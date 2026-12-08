@@ -1,0 +1,17 @@
+{
+  "name": "@manager/admin-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vue-tsc --noEmit && vite build --configLoader runner --mode production",
+    "preview": "vite preview --configLoader runner",
+    "type:check": "vue-tsc --noEmit --skipLibCheck"
+  },
+  "dependencies": {
+    "@liujitcn/kratos-admin-core": "^0.1.26",
+    "@liujitcn/kratos-admin-system": "^0.1.26",
+    "@manager/admin-module": "workspace:*"
+  }
+}

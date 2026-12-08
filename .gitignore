@@ -30,5 +30,68 @@ go.work.sum
 .env
 
 # Editor/IDE
-# .idea/
-# .vscode/
+.idea/
+.vscode/
+
+docs/prototype/
+docs/database/
+
+
+# Local config
+*_local.yaml
+.codex-output/
+web/
+service_tmp/
+/backend/web/
+/backend/api/proto/common
+
+node_modules/
+.pnpm-store/
+.turbo/
+.workbuddy/
+/docs/superpowers/
+/.audit/
+/gui-test-screenshots/
+/backend/data/
+/.zcode/
+.local
+/.superpowers/
+/docs/test-reports/
+/docs/ui-redesign/
+.mimosa
+
+# kratos-admin 项目模板规则
+*.app
+bin/
+!frontend/taro-app/packages/cli/bin/
+!frontend/taro-app/packages/cli/bin/kratos-taro-app.mjs
+dist/
+*.cover
+coverage.out
+cover.out
+vendor/
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+.DS_Store
+*~
+Thumbs.db
+.gocache/
+__debug_bin
+certs/
+/backend/logs/
+/backend/backups/
+/backend/codegen/
+/backend/legacy-data/
+/backend/runtime/
+/backend/configs/root.key
+/backend/root.key
+/gorse/data/
+*.tgz
+
+__pycache__/
+*.pyc

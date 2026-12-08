@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["vite/client", "node"],
+    "strict": true,
+    "noImplicitAny": false,
+    "jsx": "preserve",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "lib": ["ESNext", "DOM"],
+    "skipLibCheck": true,
+    "noEmit": true,
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "paths": {
+      "@manager/admin-module": [
+        "packages/modules/manager/src/index.ts"
+      ],
+      "@manager/admin-module/api/*": [
+        "packages/modules/manager/src/api/*"
+      ],
+      "@manager/admin-module/package.json": [
+        "packages/modules/manager/package.json"
+      ],
+      "@manager/admin-module/rpc/*": [
+        "packages/modules/manager/src/rpc/*"
+      ]
+    }
+  },
+  "files": []
+}

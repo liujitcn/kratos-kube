@@ -1,0 +1,20 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": false,
+    "moduleResolution": "Bundler",
+    "skipLibCheck": true,
+    "types": [
+      "@dcloudio/types",
+      "miniprogram-api-typings"
+    ]
+  },
+  "include": [
+    "apps/**/*.ts",
+    "apps/**/*.uvue",
+    "packages/**/*.ts",
+    "packages/**/*.uvue"
+  ]
+}

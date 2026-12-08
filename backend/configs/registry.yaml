@@ -1,0 +1,7 @@
+registry:
+    type:
+    consul:
+        address: 127.0.0.1:8500
+        health_check: false
+        scheme: http
+        token:

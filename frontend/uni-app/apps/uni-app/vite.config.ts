@@ -1,0 +1,80 @@
+import { dirname, resolve } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import {
+  createKratosUniPlugin,
+  defineConfig,
+  loadEnv,
+  viteMessage,
+  type ConfigEnv,
+  type UserConfig,
+} from '@liujitcn/kratos-uni-app-core/vite'
+const workspaceRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const coreRoot = resolve(workspaceRoot, 'node_modules/@liujitcn/kratos-uni-app-core')
+const systemRoot = resolve(workspaceRoot, 'node_modules/@liujitcn/kratos-uni-app-system')
+
+function resolveHttpsOptions(env: Record<string, string>, root: string) {
+  if (env.VITE_APP_HTTPS !== 'true') return undefined
+  const keyPath = resolve(root, env.VITE_APP_HTTPS_KEY || '../../certs/dev-key.pem')
+  const certPath = resolve(root, env.VITE_APP_HTTPS_CERT || '../../certs/dev-cert.pem')
+  if (!existsSync(keyPath) || !existsSync(certPath)) {
+    throw new Error(viteMessage('https_certificate_missing', { keyPath, certPath }))
+  }
+  return { key: readFileSync(keyPath), cert: readFileSync(certPath) }
+}
+
+function resolveEnv(mode: string) {
+  const modeEnv = loadEnv(mode, workspaceRoot, '')
+  if (mode === 'development-h5') return { ...loadEnv('development', workspaceRoot, ''), ...modeEnv }
+  if (mode === 'production-h5') return { ...loadEnv('production', workspaceRoot, ''), ...modeEnv }
+  return modeEnv
+}
+
+export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
+  const env = resolveEnv(mode)
+  const devEnv = mode === 'development-h5' ? loadEnv('development', workspaceRoot, '') : env
+  const base = env.VITE_APP_BASE_PATH || (mode === 'production-h5' ? '/uni-app/' : '/')
+  const httpsOptions = resolveHttpsOptions(env, workspaceRoot)
+  const apiProxyOptions = devEnv.VITE_APP_API_URL?.startsWith('https://') ? { secure: false } : {}
+  return {
+    base,
+    envDir: workspaceRoot,
+    resolve: {
+      preserveSymlinks: true,
+      alias: [
+        { find: '@', replacement: resolve(coreRoot, 'src') },
+        { find: '@system', replacement: resolve(systemRoot, 'src') },
+      ],
+    },
+    define: {
+      process: JSON.stringify({ env: {} }),
+      global: 'globalThis',
+      'import.meta.env.VITE_APP_PORT': JSON.stringify(env.VITE_APP_PORT || ''),
+      'import.meta.env.VITE_APP_BASE_PATH': JSON.stringify(base),
+      'import.meta.env.VITE_APP_BASE_API': JSON.stringify(env.VITE_APP_BASE_API || ''),
+      'import.meta.env.VITE_APP_API_URL': JSON.stringify(env.VITE_APP_API_URL || ''),
+      'import.meta.env.VITE_APP_STATIC_API': JSON.stringify(env.VITE_APP_STATIC_API || ''),
+      'import.meta.env.VITE_APP_STATIC_URL': JSON.stringify(env.VITE_APP_STATIC_URL || ''),
+    },
+    server: {
+      host: '0.0.0.0',
+      port: Number(env.VITE_APP_PORT || 5004),
+      https: httpsOptions,
+      proxy: {
+        [env.VITE_APP_BASE_API || '/api']: {
+          changeOrigin: true,
+          target: devEnv.VITE_APP_API_URL,
+          ...apiProxyOptions,
+        },
+        '/events': { changeOrigin: true, target: devEnv.VITE_APP_API_URL, ...apiProxyOptions },
+      },
+    },
+    build: {
+      ...(process.env.UNI_OUTPUT_DIR
+        ? { outDir: process.env.UNI_OUTPUT_DIR, emptyOutDir: true }
+        : {}),
+      sourcemap: process.env.NODE_ENV === 'development',
+    },
+    plugins: [createKratosUniPlugin()],
+  }
+})

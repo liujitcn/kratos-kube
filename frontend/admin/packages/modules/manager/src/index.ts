@@ -1,0 +1,1 @@
+export { managerAdminModule } from "./module";

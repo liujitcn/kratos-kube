@@ -1,0 +1,8 @@
+node_modules
+dist
+.kratos-taro-app-pages-state.json
+.kratos-taro-app-pages-state.json.*
+apps/taro-app/src/pages/*
+!apps/taro-app/src/pages/bootstrap/
+!apps/taro-app/src/pages/bootstrap/**
+apps/taro-app/src/pages?*/

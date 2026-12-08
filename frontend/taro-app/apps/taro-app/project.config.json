@@ -1,0 +1,15 @@
+{
+  "miniprogramRoot": "./dist/dev/mp-weixin",
+  "projectname": "taro-app",
+  "description": "taro-app Taro React application",
+  "appid": "",
+  "setting": {
+    "urlCheck": false,
+    "es6": false,
+    "enhance": false,
+    "compileHotReLoad": false,
+    "postcss": false,
+    "minified": true
+  },
+  "compileType": "miniprogram"
+}
