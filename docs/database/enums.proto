@@ -1,0 +1,197 @@
+syntax = "proto3";
+
+package kube.common.v1;
+
+// Kratos Kube 业务枚举设计。启用状态复用 common.v1.Status。
+
+// ClusterCredentialType 凭据类型。
+enum ClusterCredentialType {
+  CLUSTER_CREDENTIAL_TYPE_UNSPECIFIED = 0; // 未指定
+  CLUSTER_CREDENTIAL_TYPE_KUBECONFIG = 1; // Kubeconfig
+  CLUSTER_CREDENTIAL_TYPE_MONITOR_AUTH = 2; // 监控服务认证
+}
+
+// ClusterAuthType 集群接入方式。
+enum ClusterAuthType {
+  CLUSTER_AUTH_TYPE_UNSPECIFIED = 0; // 未指定
+  CLUSTER_AUTH_TYPE_KUBECONFIG = 1; // Kubeconfig
+  CLUSTER_AUTH_TYPE_IN_CLUSTER = 2; // InCluster
+}
+
+// ConnectionStatus 连接状态。
+enum ConnectionStatus {
+  CONNECTION_STATUS_UNSPECIFIED = 0; // 未指定
+  CONNECTION_STATUS_UNKNOWN = 1; // 未知
+  CONNECTION_STATUS_ONLINE = 2; // 在线
+  CONNECTION_STATUS_OFFLINE = 3; // 离线
+  CONNECTION_STATUS_AUTH_FAILED = 4; // 认证失败
+  CONNECTION_STATUS_PERMISSION_DENIED = 5; // 权限不足
+}
+
+// HealthStatus 健康状态。
+enum HealthStatus {
+  HEALTH_STATUS_UNSPECIFIED = 0; // 未指定
+  HEALTH_STATUS_HEALTHY = 1; // 健康（Healthy）
+  HEALTH_STATUS_PROGRESSING = 2; // 收敛中（Progressing）
+  HEALTH_STATUS_DEGRADED = 3; // 降级（Degraded）
+  HEALTH_STATUS_UNHEALTHY = 4; // 异常（Unhealthy）
+  HEALTH_STATUS_SUSPENDED = 5; // 暂停（Suspended）
+  HEALTH_STATUS_MISSING = 6; // 缺失（Missing）
+  HEALTH_STATUS_UNKNOWN = 7; // 无法评估（Unknown）
+}
+
+// DataSourceType 数据源类型。
+enum DataSourceType {
+  DATA_SOURCE_TYPE_UNSPECIFIED = 0; // 未指定
+  DATA_SOURCE_TYPE_PROMETHEUS = 1; // Prometheus
+  DATA_SOURCE_TYPE_OPEN_COST = 2; // OpenCost
+}
+
+// DataSourceScopeType 数据源范围。
+enum DataSourceScopeType {
+  DATA_SOURCE_SCOPE_TYPE_UNSPECIFIED = 0; // 未指定
+  DATA_SOURCE_SCOPE_TYPE_DEDICATED = 1; // 专用
+  DATA_SOURCE_SCOPE_TYPE_SHARED = 2; // 共享
+}
+
+// ResourceScopeType 资源采集范围。
+enum ResourceScopeType {
+  RESOURCE_SCOPE_TYPE_UNSPECIFIED = 0; // 未指定
+  RESOURCE_SCOPE_TYPE_CLUSTER = 1; // 集群级
+  RESOURCE_SCOPE_TYPE_ALL_NAMESPACES = 2; // 全部命名空间
+  RESOURCE_SCOPE_TYPE_NAMESPACE = 3; // 指定命名空间
+}
+
+// ResourceCollectionStatus 资源采集状态。
+enum ResourceCollectionStatus {
+  RESOURCE_COLLECTION_STATUS_UNSPECIFIED = 0; // 未指定
+  RESOURCE_COLLECTION_STATUS_PENDING = 1; // 待同步
+  RESOURCE_COLLECTION_STATUS_SYNCED = 2; // 已同步
+  RESOURCE_COLLECTION_STATUS_INTERRUPTED = 3; // 中断
+  RESOURCE_COLLECTION_STATUS_PERMISSION_DENIED = 4; // 权限不足
+  RESOURCE_COLLECTION_STATUS_UNAVAILABLE = 5; // 不可用
+  RESOURCE_COLLECTION_STATUS_STOPPED = 6; // 已停止
+}
+
+// ResourceCategory 资源分类。
+enum ResourceCategory {
+  RESOURCE_CATEGORY_UNSPECIFIED = 0; // 未指定
+  RESOURCE_CATEGORY_NAMESPACE = 1; // 命名空间
+  RESOURCE_CATEGORY_NODE = 2; // 节点
+  RESOURCE_CATEGORY_WORKLOAD = 3; // 工作负载
+  RESOURCE_CATEGORY_NETWORK = 4; // 网络
+  RESOURCE_CATEGORY_STORAGE = 5; // 存储
+  RESOURCE_CATEGORY_CONFIG = 6; // 配置
+  RESOURCE_CATEGORY_CUSTOM = 7; // 自定义资源
+  RESOURCE_CATEGORY_OTHER = 8; // 其他
+}
+
+// ResourceEventType 原生事件类型。
+enum ResourceEventType {
+  RESOURCE_EVENT_TYPE_UNSPECIFIED = 0; // 未指定
+  RESOURCE_EVENT_TYPE_NORMAL = 1; // 普通（Normal）
+  RESOURCE_EVENT_TYPE_WARNING = 2; // 警告（Warning）
+  RESOURCE_EVENT_TYPE_OTHER = 3; // 其他事件类型
+}
+
+// ResourceChangeType 资源变更类型。
+enum ResourceChangeType {
+  RESOURCE_CHANGE_TYPE_UNSPECIFIED = 0; // 未指定
+  RESOURCE_CHANGE_TYPE_CREATED = 1; // 创建
+  RESOURCE_CHANGE_TYPE_UPDATED = 2; // 更新
+  RESOURCE_CHANGE_TYPE_DELETED = 3; // 删除
+  RESOURCE_CHANGE_TYPE_OBSERVED = 4; // 首次观测
+}
+
+// ResourceChangeCategory 资源变更分类。
+enum ResourceChangeCategory {
+  RESOURCE_CHANGE_CATEGORY_UNSPECIFIED = 0; // 未指定
+  RESOURCE_CHANGE_CATEGORY_NONE = 1; // 无字段分类
+  RESOURCE_CHANGE_CATEGORY_SPEC = 2; // 配置
+  RESOURCE_CHANGE_CATEGORY_STATUS = 3; // 状态
+  RESOURCE_CHANGE_CATEGORY_METADATA = 4; // 元数据
+  RESOURCE_CHANGE_CATEGORY_OTHER = 5; // 其他字段
+  RESOURCE_CHANGE_CATEGORY_MIXED = 6; // 多类字段
+}
+
+// AlertSignalType 告警信号类型。
+enum AlertSignalType {
+  ALERT_SIGNAL_TYPE_UNSPECIFIED = 0; // 未指定
+  ALERT_SIGNAL_TYPE_RESOURCE_HEALTH = 1; // 资源健康
+  ALERT_SIGNAL_TYPE_RESOURCE_EVENT = 2; // 原生事件
+  ALERT_SIGNAL_TYPE_METRIC = 3; // 指标
+  ALERT_SIGNAL_TYPE_CERTIFICATE_EXPIRY = 4; // 证书有效期
+}
+
+// Severity 严重程度。
+enum Severity {
+  SEVERITY_UNSPECIFIED = 0; // 未指定
+  SEVERITY_INFO = 1; // 提示
+  SEVERITY_WARNING = 2; // 警告
+  SEVERITY_CRITICAL = 3; // 严重
+}
+
+// AlertStatus 告警状态。
+enum AlertStatus {
+  ALERT_STATUS_UNSPECIFIED = 0; // 未指定
+  ALERT_STATUS_PENDING = 1; // 等待触发
+  ALERT_STATUS_FIRING = 2; // 告警中
+  ALERT_STATUS_RESOLVED = 3; // 已恢复
+  ALERT_STATUS_TERMINATED = 4; // 已终止
+}
+
+// AlertActionType 告警处理动作。
+enum AlertActionType {
+  ALERT_ACTION_TYPE_UNSPECIFIED = 0; // 未指定
+  ALERT_ACTION_TYPE_ACKNOWLEDGE = 1; // 确认
+  ALERT_ACTION_TYPE_UNACKNOWLEDGE = 2; // 取消确认
+  ALERT_ACTION_TYPE_COMMENT = 3; // 备注
+}
+
+// OperationTargetType 运维操作目标类型。
+enum OperationTargetType {
+  OPERATION_TARGET_TYPE_UNSPECIFIED = 0; // 未指定
+  OPERATION_TARGET_TYPE_RESOURCE = 1; // 资源
+  OPERATION_TARGET_TYPE_CLUSTER = 2; // 集群
+  OPERATION_TARGET_TYPE_HELM_RELEASE = 3; // Helm Release
+  OPERATION_TARGET_TYPE_GITOPS = 4; // GitOps对象
+  OPERATION_TARGET_TYPE_MANIFEST = 5; // 清单
+}
+
+// OperationStatus 运维操作状态。
+enum OperationStatus {
+  OPERATION_STATUS_UNSPECIFIED = 0; // 未指定
+  OPERATION_STATUS_PENDING = 1; // 待执行
+  OPERATION_STATUS_RUNNING = 2; // 执行中
+  OPERATION_STATUS_SUCCEEDED = 3; // 成功
+  OPERATION_STATUS_FAILED = 4; // 失败
+  OPERATION_STATUS_CANCELED = 5; // 取消
+  OPERATION_STATUS_UNKNOWN = 6; // 结果未知
+}
+
+// AssessmentType 评估类型。
+enum AssessmentType {
+  ASSESSMENT_TYPE_UNSPECIFIED = 0; // 未指定
+  ASSESSMENT_TYPE_UPGRADE = 1; // 升级评估
+  ASSESSMENT_TYPE_DIAGNOSTIC = 2; // 资源诊断
+}
+
+// AssessmentStatus 评估任务状态。
+enum AssessmentStatus {
+  ASSESSMENT_STATUS_UNSPECIFIED = 0; // 未指定
+  ASSESSMENT_STATUS_PENDING = 1; // 待执行
+  ASSESSMENT_STATUS_RUNNING = 2; // 执行中
+  ASSESSMENT_STATUS_COMPLETED = 3; // 完成
+  ASSESSMENT_STATUS_FAILED = 4; // 失败
+  ASSESSMENT_STATUS_CANCELED = 5; // 取消
+}
+
+// AssessmentResult 检查结果。
+enum AssessmentResult {
+  ASSESSMENT_RESULT_UNSPECIFIED = 0; // 未指定
+  ASSESSMENT_RESULT_PASSED = 1; // 通过
+  ASSESSMENT_RESULT_WARNING = 2; // 关注
+  ASSESSMENT_RESULT_FAILED = 3; // 失败
+  ASSESSMENT_RESULT_UNKNOWN = 4; // 未知
+  ASSESSMENT_RESULT_NOT_APPLICABLE = 5; // 不适用
+}

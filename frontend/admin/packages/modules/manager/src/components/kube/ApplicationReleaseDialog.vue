@@ -1,0 +1,53 @@
+<template>
+  <el-dialog v-model="visible" :title="label('release')" width="min(850px, 95vw)" :close-on-click-modal="false" :show-close="!running">
+    <el-form label-position="top" :disabled="running || Boolean(result)">
+      <el-form-item :label="label('cluster')"><el-select v-model="request.cluster_id" :disabled="Boolean(deployment)" filterable style="width:100%"><el-option v-for="item in clusters" :key="item.id" :label="item.name" :value="item.id" /></el-select></el-form-item>
+      <el-form-item :label="label('namespace')"><el-select v-model="request.namespace" :disabled="Boolean(deployment)" filterable style="width:100%"><el-option v-for="item in namespaces" :key="item" :label="item" :value="item" /></el-select></el-form-item>
+      <el-form-item :label="label('action')"><el-select v-model="request.action" style="width:100%"><el-option v-for="item in actions" :key="item" :label="label(item)" :value="item" /></el-select></el-form-item>
+      <el-form-item v-if="request.action !== 'uninstall'" :label="label('version')"><el-select v-model="request.version_id" style="width:100%"><el-option v-for="item in versions.filter(row => row.status === 2)" :key="item.id" :label="item.version" :value="item.id" /></el-select></el-form-item>
+    </el-form>
+    <el-alert v-if="result || preview" :type="(result || preview)?.status === 3 ? 'success' : 'warning'" :title="statusMessage" :closable="false" />
+    <el-table v-if="result || preview" :data="(result || preview)?.items || []" border>
+      <el-table-column prop="kind" :label="label('kind')" /><el-table-column prop="name" :label="label('name')" /><el-table-column prop="action" :label="label('action')" /><el-table-column prop="status" :label="label('status')" /><el-table-column prop="message" :label="label('message')" min-width="160" />
+    </el-table>
+    <template #footer><el-button :disabled="running" @click="visible=false">{{ t('common.action.close') }}</el-button><el-button v-if="!result" :loading="running" :disabled="!valid" @click="loadPreview">{{ label('preview') }}</el-button><el-button v-if="!result" type="primary" :loading="running" :disabled="preview?.status !== 3" @click="execute()">{{ label('confirm_release') }}</el-button><el-button v-if="result?.status === 2" :loading="running" @click="execute(true)">{{ label('recheck_release') }}</el-button></template>
+  </el-dialog>
+</template>
+<script setup lang="ts">
+import { computed, onMounted, reactive, ref, watch } from 'vue';
+import { ElMessageBox } from 'element-plus';
+import { t } from '@liujitcn/kratos-admin-core';
+import { clusterServiceService as api } from '../../api/manager/admin/v1/cluster_service';
+import { resourceInfoService } from '../../api/manager/admin/v1/resource_info';
+import type { ClusterInfoOption } from '../../rpc/manager/admin/v1/cluster_info';
+import type { ClusterServiceDeployment, ClusterServiceReleaseRequest, ClusterServiceReleaseResult, ClusterServiceVersion } from '../../rpc/manager/admin/v1/cluster_service';
+const props = defineProps<{ applicationId: string; clusters: ClusterInfoOption[]; versions: ClusterServiceVersion[]; deployment?: ClusterServiceDeployment }>();
+const visible = defineModel<boolean>({ required: true });
+const emit = defineEmits<{ released: [] }>();
+const label = (key: string) => t(`manager.kube.application.${key}`);
+const actions = computed(() => props.deployment ? (props.deployment.current_version_id ? ['upgrade','rollback','uninstall'] : ['deploy','uninstall']) : ['deploy']);
+const request = reactive<ClusterServiceReleaseRequest>({ cluster_service_id: props.applicationId, cluster_id: props.deployment?.cluster_id ?? '', namespace: props.deployment?.namespace ?? '', version_id: '', action: actions.value[0] ?? 'deploy', operation_key: '', expected_plan_digest: '' });
+const namespaces = ref<string[]>([]);
+const preview = ref<ClusterServiceReleaseResult>();
+const result = ref<ClusterServiceReleaseResult>();
+const running = ref(false);
+const statusMessage = computed(() => {
+  if (result.value?.status === 2) return label('deployment_status_2');
+  if (result.value?.status === 6) return label('deployment_status_5');
+  return (result.value ?? preview.value)?.message || label('preview_ready');
+});
+const valid = computed(() => Boolean(request.cluster_id && request.namespace && (request.action === 'uninstall' || request.version_id)));
+watch(() => request.cluster_id, async (id, old) => { if (old) request.namespace = ''; await loadNamespaces(id); });
+watch(() => [request.cluster_id,request.namespace,request.action,request.version_id], () => { preview.value = undefined; request.operation_key = ''; });
+onMounted(() => loadNamespaces(request.cluster_id));
+async function loadNamespaces(id: string) { namespaces.value = []; if (id) namespaces.value = (await resourceInfoService.OptionResourceNamespace({ cluster_id: id, tenant_id: '', project_id: '' })).items ?? []; }
+async function loadPreview() { running.value = true; try { preview.value = await api.PreviewClusterServiceRelease({ ...request, version_id: request.action === 'uninstall' ? '' : request.version_id }); } finally { running.value = false; } }
+async function execute(recheck = false) {
+  if (!preview.value || preview.value.status !== 3) return;
+  if (!recheck) await ElMessageBox.confirm(label('release_confirm_warning'), label('confirm_release'), { type: 'warning' });
+  running.value = true;
+  if (!request.operation_key) request.operation_key = crypto.randomUUID();
+  try { result.value = await api.RunClusterServiceRelease({ ...request, version_id: request.action === 'uninstall' ? '' : request.version_id, expected_plan_digest: preview.value.plan_digest }); emit('released'); }
+  finally { running.value = false; }
+}
+</script>

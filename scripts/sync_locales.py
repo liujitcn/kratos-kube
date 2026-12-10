@@ -149,12 +149,10 @@ def render_language_migration(metadata: list[dict[str, str | int]]) -> str:
         "",
         "SET NAMES utf8mb4;",
         "",
-        "INSERT IGNORE INTO `base_language` (`language_code`, `language_name`, `native_name`, `sort`, `is_primary`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted_at`) VALUES",
     ]
-    values = []
     for item in metadata:
-        values.append(
-            "  ("
+        lines.append(
+            "INSERT IGNORE INTO `base_language` (`language_code`, `language_name`, `native_name`, `sort`, `is_primary`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted_at`) VALUES ("
             + ", ".join(
                 [
                     sql_literal(str(item["locale"])),
@@ -170,9 +168,8 @@ def render_language_migration(metadata: list[dict[str, str | int]]) -> str:
                     "0",
                 ]
             )
-            + ")"
+            + ");"
         )
-    lines.append(",\n".join(values) + ";")
     return "\n".join(lines) + "\n"
 
 

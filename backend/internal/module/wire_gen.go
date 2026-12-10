@@ -9,16 +9,120 @@ package module
 import (
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-kit/database/gorm"
-	"github.com/liujitcn/kratos-kube/backend/internal/server/manager/admin/v1"
-	v1_2 "github.com/liujitcn/kratos-kube/backend/internal/server/manager/app/v1"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/admin"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/app"
+	data2 "github.com/liujitcn/kratos-kube/backend/internal/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	v1_2 "github.com/liujitcn/kratos-kube/backend/internal/server/manager/admin/v1"
+	v1_4 "github.com/liujitcn/kratos-kube/backend/internal/server/manager/app/v1"
+	v1 "github.com/liujitcn/kratos-kube/backend/internal/service/manager/admin/v1"
+	v1_3 "github.com/liujitcn/kratos-kube/backend/internal/service/manager/app/v1"
+	"github.com/liujitcn/kratos-kube/backend/internal/task"
 )
 
 // Injectors from wire.go:
 
 // BuildModules 通过内部 Wire 装配当前项目的协议模块。
 func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (ProjectModules, func(), error) {
-	services := &v1.Services{}
-	v1Services := &v1_2.Services{}
+	dataData, err := data.NewData(databases)
+	if err != nil {
+		return nil, nil, err
+	}
+	clusterCredentialRepository := data.NewClusterCredentialRepository(dataData)
+	clusterDataSourceRepository := data.NewClusterDataSourceRepository(dataData)
+	clusterInfoRepository := data.NewClusterInfoRepository(dataData)
+	transaction := data.NewTransaction(dataData)
+	platformReferences, err := data2.NewPlatformReferences(databases)
+	if err != nil {
+		return nil, nil, err
+	}
+	clusterCredentialCase := admin.NewClusterCredentialCase(baseCase, clusterCredentialRepository, clusterDataSourceRepository, clusterInfoRepository, transaction, platformReferences)
+	clusterCredentialService := v1.NewClusterCredentialService(clusterCredentialCase)
+	alertRecordRepository := data.NewAlertRecordRepository(dataData)
+	clusterStatusRepository := data.NewClusterStatusRepository(dataData)
+	clusterInfoCase := admin.NewClusterInfoCase(baseCase, alertRecordRepository, clusterCredentialRepository, clusterInfoRepository, clusterStatusRepository, transaction, platformReferences)
+	clusterInfoService := v1.NewClusterInfoService(clusterInfoCase)
+	resourceInfoRepository := data.NewResourceInfoRepository(dataData)
+	clusterStatusCase := admin.NewClusterStatusCase(baseCase, clusterCredentialRepository, clusterDataSourceRepository, clusterInfoRepository, clusterStatusRepository, resourceInfoRepository)
+	clusterStatusService := v1.NewClusterStatusService(clusterStatusCase)
+	clusterDataSourceCase := admin.NewClusterDataSourceCase(baseCase, clusterCredentialRepository, clusterDataSourceRepository, clusterInfoRepository, transaction, platformReferences)
+	clusterDataSourceService := v1.NewClusterDataSourceService(clusterDataSourceCase)
+	resourceCollectionRepository := data.NewResourceCollectionRepository(dataData)
+	resourceCollectionCase := admin.NewResourceCollectionCase(baseCase, clusterInfoRepository, resourceCollectionRepository)
+	resourceCollectionService := v1.NewResourceCollectionService(resourceCollectionCase)
+	monitorTask := task.NewMonitorTask(databases)
+	resourceInfoCase := admin.NewResourceInfoCase(baseCase, clusterInfoRepository, resourceInfoRepository, monitorTask)
+	resourceInfoService := v1.NewResourceInfoService(resourceInfoCase)
+	resourceEventRepository := data.NewResourceEventRepository(dataData)
+	resourceEventCase := admin.NewResourceEventCase(baseCase, clusterInfoRepository, resourceEventRepository)
+	resourceEventService := v1.NewResourceEventService(resourceEventCase)
+	resourceChangeRepository := data.NewResourceChangeRepository(dataData)
+	resourceChangeCase := admin.NewResourceChangeCase(baseCase, clusterInfoRepository, resourceChangeRepository)
+	resourceChangeService := v1.NewResourceChangeService(resourceChangeCase)
+	alertRuleRepository := data.NewAlertRuleRepository(dataData)
+	alertRuleCase := admin.NewAlertRuleCase(baseCase, alertRecordRepository, alertRuleRepository, clusterInfoRepository, transaction, platformReferences)
+	alertRuleService := v1.NewAlertRuleService(alertRuleCase)
+	alertRecordCase := admin.NewAlertRecordCase(baseCase, alertRecordRepository, clusterInfoRepository)
+	alertRecordService := v1.NewAlertRecordService(alertRecordCase)
+	alertActionRepository := data.NewAlertActionRepository(dataData)
+	alertActionCase := admin.NewAlertActionCase(baseCase, alertActionRepository, alertRecordRepository, clusterInfoRepository, transaction)
+	alertActionService := v1.NewAlertActionService(alertActionCase)
+	operationRecordRepository := data.NewOperationRecordRepository(dataData)
+	operationRecordCase := admin.NewOperationRecordCase(baseCase, clusterInfoRepository, operationRecordRepository, resourceInfoRepository, platformReferences, monitorTask)
+	operationRecordService := v1.NewOperationRecordService(operationRecordCase)
+	assessmentItemRepository := data.NewAssessmentItemRepository(dataData)
+	assessmentTaskRepository := data.NewAssessmentTaskRepository(dataData)
+	assessmentTaskCase := admin.NewAssessmentTaskCase(baseCase, assessmentItemRepository, assessmentTaskRepository, clusterInfoRepository, resourceInfoRepository, transaction, platformReferences, monitorTask)
+	assessmentTaskService := v1.NewAssessmentTaskService(assessmentTaskCase)
+	assessmentItemCase := admin.NewAssessmentItemCase(baseCase, assessmentItemRepository, clusterInfoRepository)
+	assessmentItemService := v1.NewAssessmentItemService(assessmentItemCase)
+	appResourceInfoCase := app.NewResourceInfoCase(baseCase, clusterInfoRepository, resourceInfoRepository, monitorTask)
+	metricsCase := app.NewMetricsCase(baseCase, clusterCredentialRepository, clusterDataSourceRepository, clusterInfoRepository, resourceInfoRepository, appResourceInfoCase)
+	adminMetricsCase := admin.NewMetricsCase(baseCase, metricsCase)
+	metricsService := v1.NewMetricsService(adminMetricsCase)
+	clusterServiceRepository := data.NewClusterServiceRepository(dataData)
+	clusterServiceVersionRepository := data.NewClusterServiceVersionRepository(dataData)
+	clusterServiceConfigRepository := data.NewClusterServiceConfigRepository(dataData)
+	clusterServiceDeploymentRepository := data.NewClusterServiceDeploymentRepository(dataData)
+	clusterServiceCase := admin.NewClusterServiceCase(baseCase, clusterServiceRepository, clusterServiceVersionRepository, clusterServiceConfigRepository, clusterServiceDeploymentRepository, clusterInfoRepository, transaction, platformReferences)
+	clusterServiceDeliveryCase := admin.NewClusterServiceDeliveryCase(clusterServiceCase, operationRecordRepository, monitorTask, resourceInfoCase)
+	clusterServiceService := v1.NewClusterServiceService(clusterServiceCase, clusterServiceDeliveryCase)
+	services := &v1_2.Services{
+		ClusterCredential:  clusterCredentialService,
+		ClusterInfo:        clusterInfoService,
+		ClusterStatus:      clusterStatusService,
+		ClusterDataSource:  clusterDataSourceService,
+		ResourceCollection: resourceCollectionService,
+		ResourceInfo:       resourceInfoService,
+		ResourceEvent:      resourceEventService,
+		ResourceChange:     resourceChangeService,
+		AlertRule:          alertRuleService,
+		AlertRecord:        alertRecordService,
+		AlertAction:        alertActionService,
+		OperationRecord:    operationRecordService,
+		AssessmentTask:     assessmentTaskService,
+		AssessmentItem:     assessmentItemService,
+		Metrics:            metricsService,
+		ClusterService:     clusterServiceService,
+	}
+	appClusterInfoCase := app.NewClusterInfoCase(baseCase, clusterInfoRepository, clusterStatusRepository)
+	v1ClusterInfoService := v1_3.NewClusterInfoService(appClusterInfoCase)
+	v1ResourceInfoService := v1_3.NewResourceInfoService(appResourceInfoCase)
+	appResourceEventCase := app.NewResourceEventCase(baseCase, clusterInfoRepository, resourceEventRepository, appResourceInfoCase)
+	v1ResourceEventService := v1_3.NewResourceEventService(appResourceEventCase)
+	appResourceChangeCase := app.NewResourceChangeCase(baseCase, clusterInfoRepository, resourceChangeRepository, appResourceInfoCase)
+	v1ResourceChangeService := v1_3.NewResourceChangeService(appResourceChangeCase)
+	appAlertRecordCase := app.NewAlertRecordCase(baseCase, alertRecordRepository, clusterInfoRepository)
+	v1AlertRecordService := v1_3.NewAlertRecordService(appAlertRecordCase)
+	v1MetricsService := v1_3.NewMetricsService(metricsCase)
+	v1Services := &v1_4.Services{
+		ClusterInfo:    v1ClusterInfoService,
+		ResourceInfo:   v1ResourceInfoService,
+		ResourceEvent:  v1ResourceEventService,
+		ResourceChange: v1ResourceChangeService,
+		AlertRecord:    v1AlertRecordService,
+		Metrics:        v1MetricsService,
+	}
 	projectModules := NewModules(services, v1Services)
 	return projectModules, func() {
 	}, nil

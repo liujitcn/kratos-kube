@@ -1,7 +1,4948 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
 openapi: 3.0.3
 info:
-  title: kratos-kube
-  version: 1.0.0
-paths: {}
-components: {}
-tags: []
+    title: ""
+    version: 0.0.1
+paths:
+    /api/v1/admin/kube/alert-action:
+        get:
+            tags:
+                - AlertActionService
+            description: アラート処理レコードの一覧をページング取得
+            operationId: AlertActionService_PageAlertAction
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: alert_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAlertActionResponse'
+        post:
+            tags:
+                - AlertActionService
+            description: 作成アラート処理レコード
+            operationId: AlertActionService_CreateAlertAction
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.CreateAlertActionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertAction'
+    /api/v1/admin/kube/alert-action/{id}:
+        get:
+            tags:
+                - AlertActionService
+            description: アラート処理レコードの詳細を取得
+            operationId: AlertActionService_GetAlertAction
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertAction'
+    /api/v1/admin/kube/alert-record:
+        get:
+            tags:
+                - AlertRecordService
+            description: アラートレコードの一覧をページング取得
+            operationId: AlertRecordService_PageAlertRecord
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: severity
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAlertRecordResponse'
+    /api/v1/admin/kube/alert-record/{id}:
+        get:
+            tags:
+                - AlertRecordService
+            description: アラートレコードの詳細を取得
+            operationId: AlertRecordService_GetAlertRecord
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertRecord'
+    /api/v1/admin/kube/alert-rule:
+        get:
+            tags:
+                - AlertRuleService
+            description: アラートルールの一覧をページング取得
+            operationId: AlertRuleService_PageAlertRule
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAlertRuleResponse'
+    /api/v1/admin/kube/alert-rule/save:
+        post:
+            tags:
+                - AlertRuleService
+            description: アラートルールを新規作成または更新
+            operationId: AlertRuleService_SaveAlertRule
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveAlertRuleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertRule'
+    /api/v1/admin/kube/alert-rule/{id}:
+        get:
+            tags:
+                - AlertRuleService
+            description: アラートルールの詳細を取得
+            operationId: AlertRuleService_GetAlertRule
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertRule'
+        delete:
+            tags:
+                - AlertRuleService
+            description: アラートルールを削除
+            operationId: AlertRuleService_DeleteAlertRule
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/application:
+        get:
+            tags:
+                - ClusterServiceService
+            description: プラットフォームのアプリ一覧をページング取得します。
+            operationId: ClusterServiceService_PageClusterService
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterServiceResponse'
+    /api/v1/admin/kube/application/discovered/register:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 検出された外部アプリと配信元バージョンを登録します。
+            operationId: ClusterServiceService_RegisterDiscoveredClusterService
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.RegisterDiscoveredClusterServiceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDetail'
+    /api/v1/admin/kube/application/manifest/preview:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 複数リソースの YAML を解析し、リソース一覧をプレビューします。
+            operationId: ClusterServiceService_PreviewClusterServiceManifest
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.PreviewClusterServiceManifestRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResources'
+    /api/v1/admin/kube/application/release:
+        get:
+            tags:
+                - ClusterServiceService
+            description: デプロイインスタンスのリリース履歴を取得します。
+            operationId: ClusterServiceService_ListClusterServiceReleases
+            parameters:
+                - name: deployment_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ListClusterServiceReleasesResponse'
+    /api/v1/admin/kube/application/release/preview:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 初回デプロイ、アップグレード、ロールバック、アンインストールの事前チェックを実行します。
+            operationId: ClusterServiceService_PreviewClusterServiceRelease
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseResult'
+    /api/v1/admin/kube/application/release/run:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 事前チェック済みのアプリリリースを実行します。
+            operationId: ClusterServiceService_RunClusterServiceRelease
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseResult'
+    /api/v1/admin/kube/application/save:
+        post:
+            tags:
+                - ClusterServiceService
+            description: アプリの定義を保存します。
+            operationId: ClusterServiceService_SaveClusterService
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterServiceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterService'
+    /api/v1/admin/kube/application/version/compare:
+        get:
+            tags:
+                - ClusterServiceService
+            description: 同じアプリの2つのバージョンのリソーススナップショットを比較します。
+            operationId: ClusterServiceService_CompareClusterServiceVersion
+            parameters:
+                - name: source_id
+                  in: query
+                  schema:
+                    type: string
+                - name: target_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.CompareClusterServiceVersionResponse'
+    /api/v1/admin/kube/application/version/save:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 既存バージョンのコピーまたは完全なマニフェストからアプリの下書きバージョンを保存します。
+            operationId: ClusterServiceService_SaveClusterServiceVersion
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterServiceVersionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+    /api/v1/admin/kube/application/version/{id}:
+        get:
+            tags:
+                - ClusterServiceService
+            description: 検索バージョンリソース設定。
+            operationId: ClusterServiceService_GetClusterServiceVersion
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: expected_digest
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersionDetail'
+    /api/v1/admin/kube/application/version/{id}/publish:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 下書きを凍結してバージョンを公開します。
+            operationId: ClusterServiceService_PublishClusterServiceVersion
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.GetClusterServiceVersionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+    /api/v1/admin/kube/application/{id}:
+        get:
+            tags:
+                - ClusterServiceService
+            description: アプリ、バージョン、デプロイインスタンスを取得します。
+            operationId: ClusterServiceService_GetClusterService
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDetail'
+        delete:
+            tags:
+                - ClusterServiceService
+            description: デプロイインスタンスのないアプリを削除します。
+            operationId: ClusterServiceService_DeleteClusterService
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/application/{id}/sync:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 実際の配信元から観測済みのバージョンを同期します。
+            operationId: ClusterServiceService_SyncDiscoveredClusterService
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.GetClusterServiceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDetail'
+    /api/v1/admin/kube/assessment-item:
+        get:
+            tags:
+                - AssessmentItemService
+            description: ページネーション検索評価チェック項目一覧
+            operationId: AssessmentItemService_PageAssessmentItem
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: category
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: assessment_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAssessmentItemResponse'
+    /api/v1/admin/kube/assessment-item/{id}:
+        get:
+            tags:
+                - AssessmentItemService
+            description: 検索評価チェック項目詳細
+            operationId: AssessmentItemService_GetAssessmentItem
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AssessmentItem'
+    /api/v1/admin/kube/assessment-task:
+        get:
+            tags:
+                - AssessmentTaskService
+            description: 評価タスクの一覧をページング取得
+            operationId: AssessmentTaskService_PageAssessmentTask
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAssessmentTaskResponse'
+    /api/v1/admin/kube/assessment-task/run:
+        post:
+            tags:
+                - AssessmentTaskService
+            description: アップグレード評価またはリソース診断を実行します。
+            operationId: AssessmentTaskService_RunAssessment
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.RunAssessmentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AssessmentTask'
+    /api/v1/admin/kube/assessment-task/{id}:
+        get:
+            tags:
+                - AssessmentTaskService
+            description: 評価タスクの詳細を取得
+            operationId: AssessmentTaskService_GetAssessmentTask
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AssessmentTask'
+    /api/v1/admin/kube/capacity/recommendations:
+        get:
+            tags:
+                - ClusterStatusService
+            description: 指定クラスターの直近24時間の監視メトリクスを分析し、容量最適化の推奨事項を取得します。
+            operationId: ClusterStatusService_GetCapacityRecommendations
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetCapacityRecommendationsResponse'
+    /api/v1/admin/kube/cluster-cost:
+        get:
+            tags:
+                - ClusterDataSourceService
+            description: 認可済みクラスターのコストとデータソースの状態を取得します。
+            operationId: ClusterDataSourceService_QueryClusterCost
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: start_time
+                  in: query
+                  schema:
+                    type: string
+                - name: end_time
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.QueryClusterCostResponse'
+    /api/v1/admin/kube/cluster-credential:
+        get:
+            tags:
+                - ClusterCredentialService
+            description: クラスター認証情報の一覧をページング取得
+            operationId: ClusterCredentialService_PageClusterCredential
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterCredentialResponse'
+    /api/v1/admin/kube/cluster-credential/save:
+        post:
+            tags:
+                - ClusterCredentialService
+            description: クラスター認証情報を新規作成または更新
+            operationId: ClusterCredentialService_SaveClusterCredential
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterCredentialRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterCredential'
+    /api/v1/admin/kube/cluster-credential/{id}:
+        get:
+            tags:
+                - ClusterCredentialService
+            description: クラスター認証情報の詳細を取得
+            operationId: ClusterCredentialService_GetClusterCredential
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterCredential'
+        delete:
+            tags:
+                - ClusterCredentialService
+            description: クラスター認証情報を削除
+            operationId: ClusterCredentialService_DeleteClusterCredential
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/cluster-data-source:
+        get:
+            tags:
+                - ClusterDataSourceService
+            description: クラスターのデータソースの一覧をページング取得
+            operationId: ClusterDataSourceService_PageClusterDataSource
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterDataSourceResponse'
+    /api/v1/admin/kube/cluster-data-source/save:
+        post:
+            tags:
+                - ClusterDataSourceService
+            description: クラスターのデータソースを新規作成または更新
+            operationId: ClusterDataSourceService_SaveClusterDataSource
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterDataSourceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterDataSource'
+    /api/v1/admin/kube/cluster-data-source/{id}:
+        get:
+            tags:
+                - ClusterDataSourceService
+            description: クラスターのデータソースの詳細を取得
+            operationId: ClusterDataSourceService_GetClusterDataSource
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterDataSource'
+        delete:
+            tags:
+                - ClusterDataSourceService
+            description: クラスターのデータソースを削除
+            operationId: ClusterDataSourceService_DeleteClusterDataSource
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/cluster-info:
+        get:
+            tags:
+                - ClusterInfoService
+            description: クラスターの一覧をページング取得
+            operationId: ClusterInfoService_PageClusterInfo
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterInfoResponse'
+    /api/v1/admin/kube/cluster-info/option:
+        get:
+            tags:
+                - ClusterInfoService
+            description: 履歴レコードに関連する廃止済みクラスターを含め、認可済みクラスターの選択肢を取得します。
+            operationId: ClusterInfoService_OptionClusterInfo
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OptionClusterInfoResponse'
+    /api/v1/admin/kube/cluster-info/save:
+        post:
+            tags:
+                - ClusterInfoService
+            description: クラスターを新規作成または更新
+            operationId: ClusterInfoService_SaveClusterInfo
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterInfoRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterInfo'
+    /api/v1/admin/kube/cluster-info/{id}:
+        get:
+            tags:
+                - ClusterInfoService
+            description: クラスターの詳細を取得
+            operationId: ClusterInfoService_GetClusterInfo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterInfo'
+        delete:
+            tags:
+                - ClusterInfoService
+            description: クラスターを削除
+            operationId: ClusterInfoService_DeleteClusterInfo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/cluster-info/{id}/test:
+        post:
+            tags:
+                - ClusterInfoService
+            description: 登録済みクラスターの接続と実際の識別子を確認します。
+            operationId: ClusterInfoService_TestClusterConnection
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.TestClusterConnectionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.TestClusterConnectionResponse'
+    /api/v1/admin/kube/cluster-overview:
+        get:
+            tags:
+                - ClusterInfoService
+            description: 認可済みで有効なクラスターの監視概要を取得します。
+            operationId: ClusterInfoService_ListClusterOverview
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ListClusterOverviewResponse'
+    /api/v1/admin/kube/cluster-status:
+        get:
+            tags:
+                - ClusterStatusService
+            description: クラスター状態の一覧をページング取得
+            operationId: ClusterStatusService_PageClusterStatus
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterStatusResponse'
+    /api/v1/admin/kube/cluster-status/{id}:
+        get:
+            tags:
+                - ClusterStatusService
+            description: クラスター状態の詳細を取得
+            operationId: ClusterStatusService_GetClusterStatus
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterStatus'
+    /api/v1/admin/kube/metrics/trend:
+        get:
+            tags:
+                - MetricsService
+            description: 認可済みクラスターまたはリソースのメトリクストレンドを取得
+            operationId: MetricsService_GetMetricTrend
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: hours
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetMetricTrendResponse'
+    /api/v1/admin/kube/operation-record:
+        get:
+            tags:
+                - OperationRecordService
+            description: 運用操作レコードの一覧をページング取得
+            operationId: OperationRecordService_PageOperationRecord
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageOperationRecordResponse'
+    /api/v1/admin/kube/operation-record/manifest:
+        post:
+            tags:
+                - OperationRecordService
+            description: 指定クラスターと名前空間にデプロイリソースを作成し、監査記録を保存します。
+            operationId: OperationRecordService_CreateManifest
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.CreateManifestRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+    /api/v1/admin/kube/operation-record/workload:
+        post:
+            tags:
+                - OperationRecordService
+            description: 確認済みバージョンのワークロード操作を実行し、監査記録を保存します。
+            operationId: OperationRecordService_RunWorkloadOperation
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.RunWorkloadOperationRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+    /api/v1/admin/kube/operation-record/{id}:
+        get:
+            tags:
+                - OperationRecordService
+            description: 運用操作レコードの詳細を取得
+            operationId: OperationRecordService_GetOperationRecord
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+    /api/v1/admin/kube/resource-change:
+        get:
+            tags:
+                - ResourceChangeService
+            description: リソース変更の一覧をページング取得
+            operationId: ResourceChangeService_PageResourceChange
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceChangeResponse'
+    /api/v1/admin/kube/resource-change/{id}:
+        get:
+            tags:
+                - ResourceChangeService
+            description: リソース変更の詳細を取得
+            operationId: ResourceChangeService_GetResourceChange
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceChange'
+    /api/v1/admin/kube/resource-collection:
+        get:
+            tags:
+                - ResourceCollectionService
+            description: リソース収集状態の一覧をページング取得
+            operationId: ResourceCollectionService_PageResourceCollection
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceCollectionResponse'
+    /api/v1/admin/kube/resource-collection/{id}:
+        get:
+            tags:
+                - ResourceCollectionService
+            description: リソース収集状態の詳細を取得
+            operationId: ResourceCollectionService_GetResourceCollection
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceCollection'
+    /api/v1/admin/kube/resource-compare:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 同じ種類の認可済みリソースを2つ比較します。
+            operationId: ResourceInfoService_CompareResources
+            parameters:
+                - name: left_id
+                  in: query
+                  schema:
+                    type: string
+                - name: right_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.CompareResourcesResponse'
+    /api/v1/admin/kube/resource-event:
+        get:
+            tags:
+                - ResourceEventService
+            description: リソースイベントの一覧をページング取得
+            operationId: ResourceEventService_PageResourceEvent
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: event_type
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceEventResponse'
+    /api/v1/admin/kube/resource-event/{id}:
+        get:
+            tags:
+                - ResourceEventService
+            description: リソースイベントの詳細を取得
+            operationId: ResourceEventService_GetResourceEvent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceEvent'
+    /api/v1/admin/kube/resource-info:
+        get:
+            tags:
+                - ResourceInfoService
+            description: リソースインデックスの一覧をページング取得
+            operationId: ResourceInfoService_PageResourceInfo
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: category
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: health_statuses
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: integer
+                        format: int32
+                - name: related_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: delivery_view
+                  in: query
+                  schema:
+                    type: string
+                - name: certificate_only
+                  in: query
+                  schema:
+                    type: boolean
+                - name: certificate_status
+                  in: query
+                  schema:
+                    type: string
+                - name: node_ready
+                  in: query
+                  schema:
+                    type: string
+                - name: node_schedulable
+                  in: query
+                  schema:
+                    type: string
+                - name: application_deployment_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceInfoResponse'
+    /api/v1/admin/kube/resource-info/namespace-option:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 認可済みクラスター内の観測済み名前空間の選択肢を取得します。
+            operationId: ResourceInfoService_OptionResourceNamespace
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OptionResourceNamespaceResponse'
+    /api/v1/admin/kube/resource-info/{id}:
+        get:
+            tags:
+                - ResourceInfoService
+            description: リソースインデックスの詳細を取得
+            operationId: ResourceInfoService_GetResourceInfo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceInfo'
+    /api/v1/admin/kube/resource-info/{id}/logs:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 指定された Pod のログスナップショットを取得します。
+            operationId: ResourceInfoService_ReadPodLog
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: container
+                  in: query
+                  schema:
+                    type: string
+                - name: previous
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ReadPodLogResponse'
+    /api/v1/admin/kube/resource-info/{id}/manifest:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 認可済みリソースのリアルタイムのマスキング済みマニフェスト、設定キー、およびカスタムリソースのフィールド構造を取得します。
+            operationId: ResourceInfoService_ReadResourceManifest
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ReadResourceManifestResponse'
+    /api/v1/admin/kube/resource-info/{id}/namespace-statistics:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 認可済みの名前空間内で稼働中のリソースを種類別に集計します。
+            operationId: ResourceInfoService_GetNamespaceStatistics
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetNamespaceStatisticsResponse'
+    /v1/app/kube/alert/{id}:
+        get:
+            tags:
+                - AlertRecordService
+            description: 検索認可済みアラートレコード詳細
+            operationId: AlertRecordService_GetAlert
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetAlertResponse'
+    /v1/app/kube/alerts:
+        get:
+            tags:
+                - AlertRecordService
+            description: 検索認可済みアラート一覧。
+            operationId: AlertRecordService_ListAlert
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: severity
+                  in: query
+                  schema:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    format: enum
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListAlertResponse'
+    /v1/app/kube/change/{id}:
+        get:
+            tags:
+                - ResourceChangeService
+            description: 検索認可済みリソース変更詳細
+            operationId: ResourceChangeService_GetChange
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetChangeResponse'
+    /v1/app/kube/changes:
+        get:
+            tags:
+                - ResourceChangeService
+            description: 検索認可済み変更レコード。
+            operationId: ResourceChangeService_ListChange
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListChangeResponse'
+    /v1/app/kube/clusters:
+        get:
+            tags:
+                - ClusterInfoService
+            description: 認可済みクラスターの概要を取得します。
+            operationId: ClusterInfoService_ListCluster
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListClusterResponse'
+    /v1/app/kube/event/{id}:
+        get:
+            tags:
+                - ResourceEventService
+            description: 検索認可済みリソースイベント詳細
+            operationId: ResourceEventService_GetEvent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetEventResponse'
+    /v1/app/kube/events:
+        get:
+            tags:
+                - ResourceEventService
+            description: 検索認可済みイベント一覧。
+            operationId: ResourceEventService_ListEvent
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListEventResponse'
+    /v1/app/kube/metrics/trend:
+        get:
+            tags:
+                - MetricsService
+            description: 認可済みクラスターのメトリクストレンドを取得します。
+            operationId: MetricsService_GetMetricTrend
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: hours
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetMetricTrendResponse'
+    /v1/app/kube/pod/{id}/logs:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 認可済み Pod のログスナップショットを取得します。
+            operationId: ResourceInfoService_ReadPodLog
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: container
+                  in: query
+                  schema:
+                    type: string
+                - name: previous
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ReadPodLogResponse'
+    /v1/app/kube/resource/{id}:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 認可済みリソースインデックスの詳細を取得
+            operationId: ResourceInfoService_GetResource
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetResourceResponse'
+    /v1/app/kube/resources:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 検索認可済みリソース一覧。
+            operationId: ResourceInfoService_ListResource
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: related_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListResourceResponse'
+components:
+    schemas:
+        manager.admin.v1.AlertAction:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: アラート処理レコードID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                alert_id:
+                    type: string
+                    description: アラートID
+                action_type:
+                    enum:
+                        - ALERT_ACTION_TYPE_UNSPECIFIED
+                        - ALERT_ACTION_TYPE_ACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_UNACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_COMMENT
+                    type: string
+                    description: 処理アクション：enum【AlertActionType】
+                    format: enum
+                user_id:
+                    type: string
+                    description: 処理人ID
+                remark:
+                    type: string
+                    description: 処理説明
+                occurred_at:
+                    type: string
+                    description: 処理時刻
+                created_at:
+                    type: string
+                    description: 作成時刻
+            description: アラート処理レコード詳細
+        manager.admin.v1.AlertRecord:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: アラートID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                rule_id:
+                    type: string
+                    description: アラートルールID
+                rule_name:
+                    type: string
+                    description: 発報時のルール名
+                fingerprint:
+                    type: string
+                    description: 相同ルールおよび対象のアラート指纹
+                active_key:
+                    type: integer
+                    description: 稼働中アラート唯一マーク，復元後としてNULL
+                    format: int32
+                resource_id:
+                    type: string
+                    description: リソースインデックスID
+                resource_uid:
+                    type: string
+                    description: 関連リソースUID
+                api_group:
+                    type: string
+                    description: 関連リソースAPI グループ
+                kind:
+                    type: string
+                    description: 関連リソースタイプ
+                namespace:
+                    type: string
+                    description: 関連リソース名前空間
+                name:
+                    type: string
+                    description: 関連リソース名
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 重要度：enum【Severity】
+                    format: enum
+                title:
+                    type: string
+                    description: アラートタイトル
+                reason:
+                    type: string
+                    description: アラート理由
+                message:
+                    type: string
+                    description: マスキング済み後のアラート内容
+                evidence:
+                    type: string
+                    description: 許可持久化のアラート証拠および関連イベントID
+                status:
+                    enum:
+                        - ALERT_STATUS_UNSPECIFIED
+                        - ALERT_STATUS_PENDING
+                        - ALERT_STATUS_FIRING
+                        - ALERT_STATUS_RESOLVED
+                        - ALERT_STATUS_TERMINATED
+                    type: string
+                    description: アラートステータス：enum【AlertStatus】
+                    format: enum
+                acknowledged_by:
+                    type: string
+                    description: 最後の確認者 ID
+                acknowledged_at:
+                    type: string
+                    description: 最終確認時刻
+                first_observed_at:
+                    type: string
+                    description: 本轮最初の次满足条件時刻
+                last_observed_at:
+                    type: string
+                    description: 最終一次評価到の有効観測時刻
+                fired_at:
+                    type: string
+                    description: 初回の実際の発報時刻
+                closed_at:
+                    type: string
+                    description: 復元または终止時刻
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+            description: アラートレコード詳細
+        manager.admin.v1.AlertRule:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: アラートルールID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: プロジェクトID
+                cluster_id:
+                    type: string
+                    description: 指定クラスターID，空の場合はプロジェクト内クラスター
+                namespace:
+                    type: string
+                    description: 名前空間の指定。未指定の場合はすべて、空文字列の場合はクラスタースコープのリソース
+                code:
+                    type: string
+                    description: アラートルールコード
+                name:
+                    type: string
+                    description: アラートルール名
+                signal_type:
+                    enum:
+                        - ALERT_SIGNAL_TYPE_UNSPECIFIED
+                        - ALERT_SIGNAL_TYPE_RESOURCE_HEALTH
+                        - ALERT_SIGNAL_TYPE_RESOURCE_EVENT
+                        - ALERT_SIGNAL_TYPE_METRIC
+                        - ALERT_SIGNAL_TYPE_CERTIFICATE_EXPIRY
+                    type: string
+                    description: シグナルタイプ：enum【AlertSignalType】
+                    format: enum
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 重要度：enum【Severity】
+                    format: enum
+                condition_config:
+                    type: string
+                    description: バージョン化のアラート条件、リソースタイプ和選択器設定
+                duration_seconds:
+                    type: integer
+                    description: Duration seconds
+                    format: int32
+                interval_seconds:
+                    type: integer
+                    description: 評価间隔秒数
+                    format: int32
+                message_category_id:
+                    type: string
+                    description: 底座メッセージカテゴリ ID
+                notification_config:
+                    type: string
+                    description: 通知接收主体、通知阶段およびポリシー
+                remark:
+                    type: string
+                    description: 備考
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: ステータス：enum【Status】
+                    format: enum
+                created_by:
+                    type: string
+                    description: 作成人ID
+                updated_by:
+                    type: string
+                    description: Updated by
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+                deleted_at:
+                    type: string
+                    description: 软削除時刻，ミリ秒
+            description: アラートルール詳細
+        manager.admin.v1.AssessmentItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 評価明細 ID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                assessment_id:
+                    type: string
+                    description: 評価ID
+                resource_id:
+                    type: string
+                    description: 問題のあるリソースインデックスID
+                resource_uid:
+                    type: string
+                    description: 問題のあるリソースUID
+                api_group:
+                    type: string
+                    description: 問題のあるリソースAPI グループ
+                kind:
+                    type: string
+                    description: 問題のあるリソース種類
+                namespace:
+                    type: string
+                    description: 問題のあるリソース名前空間
+                name:
+                    type: string
+                    description: 問題のあるリソース名前
+                check_code:
+                    type: string
+                    description: チェック項目コード
+                category:
+                    type: string
+                    description: チェック項目カテゴリ
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 重要度：enum【Severity】
+                    format: enum
+                result:
+                    enum:
+                        - ASSESSMENT_RESULT_UNSPECIFIED
+                        - ASSESSMENT_RESULT_PASSED
+                        - ASSESSMENT_RESULT_WARNING
+                        - ASSESSMENT_RESULT_FAILED
+                        - ASSESSMENT_RESULT_UNKNOWN
+                        - ASSESSMENT_RESULT_NOT_APPLICABLE
+                    type: string
+                    description: チェック結果：enum【AssessmentResult】
+                    format: enum
+                message:
+                    type: string
+                    description: マスキング済み後のチェック結論
+                evidence:
+                    type: string
+                    description: 診断証拠、関連イベントおよび変更レコード
+                created_at:
+                    type: string
+                    description: 作成時刻
+            description: 評価チェック項目詳細
+        manager.admin.v1.AssessmentTask:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 評価ID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                assessment_type:
+                    enum:
+                        - ASSESSMENT_TYPE_UNSPECIFIED
+                        - ASSESSMENT_TYPE_UPGRADE
+                        - ASSESSMENT_TYPE_DIAGNOSTIC
+                    type: string
+                    description: 評価種類：enum【AssessmentType】
+                    format: enum
+                resource_id:
+                    type: string
+                    description: 診断対象リソースインデックスID
+                resource_uid:
+                    type: string
+                    description: 診断対象リソースUID
+                api_group:
+                    type: string
+                    description: 診断対象API グループ
+                kind:
+                    type: string
+                    description: 診断対象リソースタイプ
+                name:
+                    type: string
+                    description: 診断対象リソース名
+                namespace:
+                    type: string
+                    description: 評価対象の名前空間。NULL はすべての名前空間
+                current_version:
+                    type: string
+                    description: 評価時の Kubernetes バージョン
+                target_version:
+                    type: string
+                    description: 升レベル対象バージョン
+                rule_version:
+                    type: string
+                    description: 評価ルールバージョン
+                coverage:
+                    type: string
+                    description: 評価カバレッジ範囲および取得結果
+                summary:
+                    type: string
+                    description: 評価結果統計
+                status:
+                    enum:
+                        - ASSESSMENT_STATUS_UNSPECIFIED
+                        - ASSESSMENT_STATUS_PENDING
+                        - ASSESSMENT_STATUS_RUNNING
+                        - ASSESSMENT_STATUS_COMPLETED
+                        - ASSESSMENT_STATUS_FAILED
+                        - ASSESSMENT_STATUS_CANCELED
+                    type: string
+                    description: タスクステータス：enum【AssessmentStatus】
+                    format: enum
+                error_message:
+                    type: string
+                    description: エラー概要
+                created_by:
+                    type: string
+                    description: 実行者ID
+                started_at:
+                    type: string
+                    description: 開始時刻
+                completed_at:
+                    type: string
+                    description: 終了時刻
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+            description: 評価ジョブ詳細
+        manager.admin.v1.CapacityRecommendation:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                    description: ワークロード名前空間
+                workload_id:
+                    type: string
+                    description: ワークロードリソースインデックスID
+                workload_name:
+                    type: string
+                    description: ワークロード名前
+                workload_kind:
+                    type: string
+                    description: ワークロードリソースタイプ
+                resource:
+                    type: string
+                    description: リソースタイプ，cpu使用量ミリコア，memory使用量バイト
+                current_request:
+                    type: string
+                    description: 現在の稼働中Podのリソースリクエスト合計
+                suggested_request:
+                    type: string
+                    description: 観測ピークと30%の余裕から算出した推奨リクエスト合計
+            description: 履歴メトリクスに基づくワークロードのリソースリクエスト推奨事項
+        manager.admin.v1.ClusterCostRow:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                cluster_name:
+                    type: string
+                    description: クラスター名前
+                namespace:
+                    type: string
+                    description: 名前空間
+                cpu:
+                    type: number
+                    description: CPUコスト
+                    format: double
+                memory:
+                    type: number
+                    description: メモリコスト
+                    format: double
+                storage:
+                    type: number
+                    description: ストレージコスト
+                    format: double
+                total:
+                    type: number
+                    description: 合計コスト
+                    format: double
+            description: 名前空間リソースコスト集計
+        manager.admin.v1.ClusterCostSource:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                cluster_name:
+                    type: string
+                    description: クラスター名前
+                name:
+                    type: string
+                    description: 名前
+                configured:
+                    type: boolean
+                    description: 〜かどうか設定済みコストデータソース
+                enabled:
+                    type: boolean
+                    description: 〜かどうか有効コストデータソース
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: 接続状態
+                    format: enum
+            description: クラスターコストデータソース接続状態
+        manager.admin.v1.ClusterCredential:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 認証情報ID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: 所属プロジェクトID
+                name:
+                    type: string
+                    description: 認証情報名前
+                credential_type:
+                    enum:
+                        - CLUSTER_CREDENTIAL_TYPE_UNSPECIFIED
+                        - CLUSTER_CREDENTIAL_TYPE_KUBECONFIG
+                        - CLUSTER_CREDENTIAL_TYPE_MONITOR_AUTH
+                    type: string
+                    description: 認証情報種類：enum【ClusterCredentialType】
+                    format: enum
+                remark:
+                    type: string
+                    description: 備考
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: ステータス：enum【Status】
+                    format: enum
+                created_by:
+                    type: string
+                    description: 作成人ID
+                updated_by:
+                    type: string
+                    description: Updated by
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+                deleted_at:
+                    type: string
+                    description: 软削除時刻，ミリ秒
+            description: クラスター認証情報詳細
+        manager.admin.v1.ClusterDataSource:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: データソースID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                name:
+                    type: string
+                    description: データソース名前
+                source_type:
+                    enum:
+                        - DATA_SOURCE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_TYPE_PROMETHEUS
+                        - DATA_SOURCE_TYPE_OPEN_COST
+                    type: string
+                    description: データソース種類：enum【DataSourceType】
+                    format: enum
+                endpoint:
+                    type: string
+                    description: データソースサービスアドレス
+                credential_id:
+                    type: string
+                    description: アクセス認証情報ID
+                cluster_scope_type:
+                    enum:
+                        - DATA_SOURCE_SCOPE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_SCOPE_TYPE_DEDICATED
+                        - DATA_SOURCE_SCOPE_TYPE_SHARED
+                    type: string
+                    description: データソース範囲：enum【DataSourceScopeType】
+                    format: enum
+                cluster_label:
+                    type: string
+                    description: 共有データソースクラスターラベル名
+                cluster_label_value:
+                    type: string
+                    description: 共有データソースクラスターラベル値
+                config:
+                    type: string
+                    description: データソース機密情報を含まない扩展設定
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: 接続状態：enum【ConnectionStatus】
+                    format: enum
+                last_checked_at:
+                    type: string
+                    description: 最終チェック時刻
+                error_message:
+                    type: string
+                    description: 最新エラー概要
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: ステータス：enum【Status】
+                    format: enum
+                created_by:
+                    type: string
+                    description: 作成人ID
+                updated_by:
+                    type: string
+                    description: Updated by
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+                deleted_at:
+                    type: string
+                    description: 软削除時刻，ミリ秒
+            description: クラスターデータソース詳細
+        manager.admin.v1.ClusterInfo:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: クラスターID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: 所属プロジェクトID
+                code:
+                    type: string
+                    description: クラスターコード
+                name:
+                    type: string
+                    description: クラスター名前
+                environment:
+                    type: string
+                    description: 环境コード
+                region:
+                    type: string
+                    description: 地域
+                auth_type:
+                    enum:
+                        - CLUSTER_AUTH_TYPE_UNSPECIFIED
+                        - CLUSTER_AUTH_TYPE_KUBECONFIG
+                        - CLUSTER_AUTH_TYPE_IN_CLUSTER
+                    type: string
+                    description: 接続方式：enum【ClusterAuthType】
+                    format: enum
+                credential_id:
+                    type: string
+                    description: 認証情報ID，InCluster可能なNULL 可
+                context_name:
+                    type: string
+                    description: Kubeconfig上下文名前
+                api_server:
+                    type: string
+                    description: API Serverアドレス，由连接設定解析
+                cluster_uid:
+                    type: string
+                    description: 已验证の実際のクラスター識別子
+                labels:
+                    type: string
+                    description: 平台クラスターラベル
+                event_retention_days:
+                    type: integer
+                    description: イベント保持日数
+                    format: int32
+                change_retention_days:
+                    type: integer
+                    description: 変更保持日数
+                    format: int32
+                remark:
+                    type: string
+                    description: 備考
+                sort:
+                    type: integer
+                    description: 並び順
+                    format: int32
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: ステータス：enum【Status】
+                    format: enum
+                created_by:
+                    type: string
+                    description: 作成人ID
+                updated_by:
+                    type: string
+                    description: Updated by
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+                deleted_at:
+                    type: string
+                    description: 软削除時刻，ミリ秒
+            description: クラスター詳細
+        manager.admin.v1.ClusterInfoOption:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: クラスターID
+                name:
+                    type: string
+                    description: クラスター名前
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: 所属プロジェクトID
+            description: クラスター選択項目
+        manager.admin.v1.ClusterService:
+            type: object
+            properties:
+                id:
+                    type: string
+                tenant_id:
+                    type: string
+                project_id:
+                    type: string
+                code:
+                    type: string
+                name:
+                    type: string
+                remark:
+                    type: string
+                source:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                created_by:
+                    type: string
+                updated_by:
+                    type: string
+                created_at:
+                    type: string
+                updated_at:
+                    type: string
+                latest_version:
+                    type: string
+                deployment_count:
+                    type: integer
+                    format: int32
+            description: アプリの定義。
+        manager.admin.v1.ClusterServiceDeployment:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_id:
+                    type: string
+                cluster_id:
+                    type: string
+                namespace:
+                    type: string
+                desired_version_id:
+                    type: string
+                current_version_id:
+                    type: string
+                operation_id:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                created_at:
+                    type: string
+                updated_at:
+                    type: string
+                source_resource_id:
+                    type: string
+            description: デプロイインスタンス。
+        manager.admin.v1.ClusterServiceDetail:
+            type: object
+            properties:
+                application:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterService'
+                versions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+                deployments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDeployment'
+            description: アプリケーション詳細。
+        manager.admin.v1.ClusterServiceReleaseItem:
+            type: object
+            properties:
+                api_version:
+                    type: string
+                kind:
+                    type: string
+                name:
+                    type: string
+                action:
+                    type: string
+                status:
+                    type: string
+                message:
+                    type: string
+            description: 個別リソースの事前チェックまたはリリース結果。
+        manager.admin.v1.ClusterServiceReleaseRecord:
+            type: object
+            properties:
+                id:
+                    type: string
+                application_version_id:
+                    type: string
+                action:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                created_by:
+                    type: string
+                created_at:
+                    type: string
+                completed_at:
+                    type: string
+                error_message:
+                    type: string
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseItem'
+            description: 個別のリリースレコード。
+        manager.admin.v1.ClusterServiceReleaseRequest:
+            type: object
+            properties:
+                cluster_service_id:
+                    type: string
+                cluster_id:
+                    type: string
+                namespace:
+                    type: string
+                version_id:
+                    type: string
+                action:
+                    type: string
+                operation_key:
+                    type: string
+                expected_plan_digest:
+                    type: string
+            description: アプリケーションリリースリクエスト。
+        manager.admin.v1.ClusterServiceReleaseResult:
+            type: object
+            properties:
+                deployment_id:
+                    type: string
+                operation_id:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                message:
+                    type: string
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseItem'
+                plan_digest:
+                    type: string
+                current_version_id:
+                    type: string
+                desired_version_id:
+                    type: string
+                plan_action:
+                    type: string
+            description: アプリケーションリリース結果。
+        manager.admin.v1.ClusterServiceResource:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_version_id:
+                    type: string
+                api_version:
+                    type: string
+                api_group:
+                    type: string
+                kind:
+                    type: string
+                name:
+                    type: string
+                identity_hash:
+                    type: string
+                manifest:
+                    type: string
+                sort:
+                    type: integer
+                    format: int32
+                sensitive:
+                    type: boolean
+            description: バージョンのリソース設定。機密リソースのマニフェストはマスキング済みの内容のみ返します。
+        manager.admin.v1.ClusterServiceResourceDifference:
+            type: object
+            properties:
+                identity_hash:
+                    type: string
+                change:
+                    type: string
+                source:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+                target:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+            description: 単一のリソースのバージョン差分。
+        manager.admin.v1.ClusterServiceResources:
+            type: object
+            properties:
+                resources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+            description: アプリケーションリソースプレビュー結果。
+        manager.admin.v1.ClusterServiceVersion:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_id:
+                    type: string
+                version:
+                    type: string
+                remark:
+                    type: string
+                digest:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                published_at:
+                    type: string
+                created_by:
+                    type: string
+                updated_by:
+                    type: string
+                created_at:
+                    type: string
+                updated_at:
+                    type: string
+            description: アプリケーションバージョン。
+        manager.admin.v1.ClusterServiceVersionDetail:
+            type: object
+            properties:
+                version:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+                resources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+            description: バージョン詳細。
+        manager.admin.v1.ClusterStatus:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: クラスター稼働中ステータスID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: 接続状態：enum【ConnectionStatus】
+                    format: enum
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: クラスターヘルス状態：enum【HealthStatus】
+                    format: enum
+                kube_version:
+                    type: string
+                    description: Kubernetesバージョン
+                platform:
+                    type: string
+                    description: クラスター平台
+                capabilities:
+                    type: string
+                    description: 已发现集成能力および其使用可能ステータス
+                summary:
+                    type: string
+                    description: 最後の有効のリソース統計および各メトリクス観測時刻
+                last_checked_at:
+                    type: string
+                    description: 最終连接チェック時刻
+                last_connected_at:
+                    type: string
+                    description: 最新の连接成功時刻
+                last_synced_at:
+                    type: string
+                    description: 最後の完成预定収集範囲の時刻
+                error_message:
+                    type: string
+                    description: 最新エラー概要
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+            description: クラスターステータス詳細
+        manager.admin.v1.CompareClusterServiceVersionResponse:
+            type: object
+            properties:
+                differences:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResourceDifference'
+            description: バージョンリソース差分。
+        manager.admin.v1.CompareResourcesResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceDifference'
+                    description: リソースフィールド差分一覧
+            description: リソース比較レスポンス
+        manager.admin.v1.CreateAlertActionRequest:
+            type: object
+            properties:
+                alert_id:
+                    type: string
+                    description: アラートID
+                action_type:
+                    enum:
+                        - ALERT_ACTION_TYPE_UNSPECIFIED
+                        - ALERT_ACTION_TYPE_ACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_UNACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_COMMENT
+                    type: string
+                    description: 処理アクション：enum【AlertActionType】
+                    format: enum
+                remark:
+                    type: string
+                    description: 処理説明
+            description: 作成アラート処理レコードリクエストパラメータ
+        manager.admin.v1.CreateManifestRequest:
+            type: object
+            properties:
+                operation_key:
+                    type: string
+                    description: 操作の冪等性キー。再試行時も同一である必要があります
+                cluster_id:
+                    type: string
+                    description: 対象クラスターID
+                namespace:
+                    type: string
+                    description: 明示的に指定されたの対象名前空間
+                manifest_content_secret:
+                    type: string
+                    description: 単一デプロイリソースの YAML マニフェスト。機密設定を含む場合があり、ログと監査記録にはマスキング済み概要のみを保持
+            description: 単一の Kubernetes デプロイリソースを作成するリクエストパラメータ。
+        manager.admin.v1.GetCapacityRecommendationsResponse:
+            type: object
+            properties:
+                configured:
+                    type: boolean
+                    description: 〜かどうか設定および有効Prometheusデータソース
+                available:
+                    type: boolean
+                    description: 履歴メトリクス検索〜かどうか成功
+                observed_at:
+                    type: string
+                    description: この時刻までの24時間の観測範囲
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.CapacityRecommendation'
+                    description: サンプルのカバレッジが十分で最適化の余地があるワークロードの推奨事項
+            description: 容量最適化推奨事項照会レスポンス
+        manager.admin.v1.GetClusterServiceRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+            description: アプリケーション詳細および削除リクエスト。
+        manager.admin.v1.GetClusterServiceVersionRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                expected_digest:
+                    type: string
+            description: 検索またはリリースバージョンリクエスト。
+        manager.admin.v1.GetMetricTrendResponse:
+            type: object
+            properties:
+                series:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.MetricTrend'
+                    description: メトリクストレンド系列
+            description: 管理画面のメトリクストレンド照会レスポンス。
+        manager.admin.v1.GetNamespaceStatisticsResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceKindCount'
+                    description: ごとにAPI グループ和リソースタイプグループ化の稼働中リソース件数
+            description: 名前空間リソース統計照会レスポンス
+        manager.admin.v1.ListClusterOverviewResponse:
+            type: object
+            properties:
+                clusters:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ClusterOverview'
+                    description: 認可済みクラスター概要一覧
+            description: クラスター監視概要レスポンス。
+        manager.admin.v1.ListClusterServiceReleasesResponse:
+            type: object
+            properties:
+                releases:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseRecord'
+                total:
+                    type: string
+            description: アプリのデプロイ履歴一覧。
+        manager.admin.v1.OperationRecord:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 運用操作ID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                operation_key:
+                    type: string
+                    description: 操作冪等性識別子
+                request_hash:
+                    type: string
+                    description: 操作リクエスト概要SHA-256
+                request_id:
+                    type: string
+                    description: リクエスト ID
+                trace_id:
+                    type: string
+                    description: トレース ID
+                operation_log_id:
+                    type: string
+                    description: 底座操作ログID
+                target_type:
+                    enum:
+                        - OPERATION_TARGET_TYPE_UNSPECIFIED
+                        - OPERATION_TARGET_TYPE_RESOURCE
+                        - OPERATION_TARGET_TYPE_CLUSTER
+                        - OPERATION_TARGET_TYPE_HELM_RELEASE
+                        - OPERATION_TARGET_TYPE_GITOPS
+                        - OPERATION_TARGET_TYPE_MANIFEST
+                    type: string
+                    description: 対象種類：enum【OperationTargetType】
+                    format: enum
+                resource_id:
+                    type: string
+                    description: リソースインデックスID
+                resource_uid:
+                    type: string
+                    description: 操作対象リソースUID
+                api_group:
+                    type: string
+                    description: 対象API グループ
+                kind:
+                    type: string
+                    description: 対象リソースタイプ
+                namespace:
+                    type: string
+                    description: 操作対象名前空間
+                name:
+                    type: string
+                    description: 操作対象名前
+                action:
+                    type: string
+                    description: 运维动作コード
+                expected_version:
+                    type: string
+                    description: リクエスト確認時のリソースまたは配信バージョン
+                params:
+                    type: string
+                    description: マスキング済み後の操作パラメータ概要
+                result:
+                    type: string
+                    description: マスキング済み後の操作結果および各子リソース結果概要
+                error_message:
+                    type: string
+                    description: エラー概要
+                status:
+                    enum:
+                        - OPERATION_STATUS_UNSPECIFIED
+                        - OPERATION_STATUS_PENDING
+                        - OPERATION_STATUS_RUNNING
+                        - OPERATION_STATUS_SUCCEEDED
+                        - OPERATION_STATUS_FAILED
+                        - OPERATION_STATUS_CANCELED
+                        - OPERATION_STATUS_UNKNOWN
+                    type: string
+                    description: 操作ステータス：enum【OperationStatus】
+                    format: enum
+                created_by:
+                    type: string
+                    description: 実行者ID
+                updated_by:
+                    type: string
+                    description: Updated by
+                started_at:
+                    type: string
+                    description: 開始実行時刻
+                completed_at:
+                    type: string
+                    description: 実行终结時刻
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+            description: 運用操作レコード詳細
+        manager.admin.v1.OptionClusterInfoResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterInfoOption'
+                    description: クラスターオプション一覧
+            description: 認可済みクラスター選択肢レスポンス
+        manager.admin.v1.OptionResourceNamespaceResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        type: string
+                    description: 監視済みの名前空間名前一覧，重複排除済みかつ名前順
+            description: 名前空間選択肢レスポンス
+        manager.admin.v1.PageAlertActionResponse:
+            type: object
+            properties:
+                alert_actions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AlertAction'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: アラート処理レコードのページング照会レスポンス
+        manager.admin.v1.PageAlertRecordResponse:
+            type: object
+            properties:
+                alert_records:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AlertRecord'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: アラートレコードのページング照会レスポンス
+        manager.admin.v1.PageAlertRuleResponse:
+            type: object
+            properties:
+                alert_rules:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AlertRule'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: アラートルールのページング照会レスポンス
+        manager.admin.v1.PageAssessmentItemResponse:
+            type: object
+            properties:
+                assessment_items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AssessmentItem'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: 評価チェック項目ページング照会レスポンス
+        manager.admin.v1.PageAssessmentTaskResponse:
+            type: object
+            properties:
+                assessment_tasks:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AssessmentTask'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: 評価タスクのページング照会レスポンス
+        manager.admin.v1.PageClusterCredentialResponse:
+            type: object
+            properties:
+                cluster_credentials:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterCredential'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: クラスター認証情報のページング照会レスポンス
+        manager.admin.v1.PageClusterDataSourceResponse:
+            type: object
+            properties:
+                cluster_data_sources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterDataSource'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: クラスターのデータソースのページング照会レスポンス
+        manager.admin.v1.PageClusterInfoResponse:
+            type: object
+            properties:
+                cluster_infos:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterInfo'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+                overviews:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ClusterOverview'
+                    description: 現在のページクラスターの監視概要
+            description: クラスターのページング照会レスポンス
+        manager.admin.v1.PageClusterServiceResponse:
+            type: object
+            properties:
+                applications:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterService'
+                total:
+                    type: string
+            description: アプリケーションページネーション結果。
+        manager.admin.v1.PageClusterStatusResponse:
+            type: object
+            properties:
+                cluster_statuses:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterStatus'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: クラスター状態のページング照会レスポンス
+        manager.admin.v1.PageOperationRecordResponse:
+            type: object
+            properties:
+                operation_records:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: 運用操作レコードのページング照会レスポンス
+        manager.admin.v1.PageResourceChangeResponse:
+            type: object
+            properties:
+                resource_changes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceChange'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: リソース変更のページング照会レスポンス
+        manager.admin.v1.PageResourceCollectionResponse:
+            type: object
+            properties:
+                resource_collections:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceCollection'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: リソース収集状態のページング照会レスポンス
+        manager.admin.v1.PageResourceEventResponse:
+            type: object
+            properties:
+                resource_events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceEvent'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: リソースイベントのページング照会レスポンス
+        manager.admin.v1.PageResourceInfoResponse:
+            type: object
+            properties:
+                resource_infos:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceInfo'
+                    description: 現在のページレコード
+                total:
+                    type: string
+                    description: 一致する検索条件のレコード合計数
+            description: リソースインデックスのページング照会レスポンス
+        manager.admin.v1.PreviewClusterServiceManifestRequest:
+            type: object
+            properties:
+                manifest_content_secret:
+                    type: string
+            description: アプリケーションリソースプレビューリクエスト。
+        manager.admin.v1.QueryClusterCostResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterCostRow'
+                    description: 名前空間コスト集計一覧
+                sources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterCostSource'
+                    description: クラスターコストデータソースステータス一覧
+            description: クラスターコスト照会レスポンス
+        manager.admin.v1.ReadPodLogResponse:
+            type: object
+            properties:
+                containers:
+                    type: array
+                    items:
+                        type: string
+                    description: 可能な検索ログのコンテナ名前一覧
+                container:
+                    type: string
+                    description: コンテナ名前，空の場合は使用量既定のコンテナ
+                text:
+                    type: string
+                    description: 制限付きログスナップショットテキスト，最大200行、64 KiB
+                truncated:
+                    type: boolean
+                    description: ログ〜かどうか因长度限制被截断
+            description: Podログスナップショットレスポンス
+        manager.admin.v1.ReadResourceManifestResponse:
+            type: object
+            properties:
+                yaml:
+                    type: string
+                    description: リアルタイムリソース IDおよび制御されたフィールドのマスキング済みYAMLマニフェスト
+                config_keys:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceConfigKey'
+                    description: 設定キーのメタデータ。設定値はこのレスポンスに含まれません
+                schema_fields:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceSchemaField'
+                    description: CRD の提供バージョンのトップレベルフィールド構造
+                served_versions:
+                    type: array
+                    items:
+                        type: string
+                    description: CRD提供済みのAPIバージョン
+                scope:
+                    type: string
+                    description: CRDリソース範囲，NamespacedまたはCluster
+                resource_group:
+                    type: string
+                    description: CRD が定義するインスタンスの API グループ
+                resource_kind:
+                    type: string
+                    description: CRD が定義するインスタンスのリソースタイプ
+                helm_values_yaml:
+                    type: string
+                    description: 現在の Helm リリースの Values 構造。設定のスカラー値はすべてマスキング済み
+                helm_revision:
+                    type: string
+                    description: Helmリアルタイム取得のリリースリビジョン
+            description: リソースリアルタイムマスキング済みマニフェストおよび専用詳細レスポンス
+        manager.admin.v1.RegisterDiscoveredClusterServiceRequest:
+            type: object
+            properties:
+                resource_id:
+                    type: string
+                code:
+                    type: string
+                name:
+                    type: string
+            description: 既存クラスターの配信元を登録します。アプリコードはプロジェクト内で一意です。
+        manager.admin.v1.ResourceChange:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: リソース変更ID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                resource_id:
+                    type: string
+                    description: リソースインデックスID
+                resource_uid:
+                    type: string
+                    description: リソースUID
+                api_group:
+                    type: string
+                    description: リソースAPI グループ
+                api_version:
+                    type: string
+                    description: 観測APIバージョン
+                kind:
+                    type: string
+                    description: リソースタイプ
+                namespace:
+                    type: string
+                    description: リソース名前空間
+                name:
+                    type: string
+                    description: リソース名
+                change_type:
+                    enum:
+                        - RESOURCE_CHANGE_TYPE_UNSPECIFIED
+                        - RESOURCE_CHANGE_TYPE_CREATED
+                        - RESOURCE_CHANGE_TYPE_UPDATED
+                        - RESOURCE_CHANGE_TYPE_DELETED
+                        - RESOURCE_CHANGE_TYPE_OBSERVED
+                    type: string
+                    description: 変更種類：enum【ResourceChangeType】
+                    format: enum
+                change_category:
+                    enum:
+                        - RESOURCE_CHANGE_CATEGORY_UNSPECIFIED
+                        - RESOURCE_CHANGE_CATEGORY_NONE
+                        - RESOURCE_CHANGE_CATEGORY_SPEC
+                        - RESOURCE_CHANGE_CATEGORY_STATUS
+                        - RESOURCE_CHANGE_CATEGORY_METADATA
+                        - RESOURCE_CHANGE_CATEGORY_OTHER
+                        - RESOURCE_CHANGE_CATEGORY_MIXED
+                    type: string
+                    description: 変更カテゴリ：enum【ResourceChangeCategory】
+                    format: enum
+                resource_version:
+                    type: string
+                    description: 今回の観測リソースバージョン
+                previous_resource_version:
+                    type: string
+                    description: 監視済みの前一リソースバージョン
+                changed_fields:
+                    type: string
+                    description: 変更フィールドパス数グループ
+                field_diffs:
+                    type: string
+                    description: 经过筛选およびマスキング済みのフィールド差分
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: 変更後のヘルス状態：enum【HealthStatus】
+                    format: enum
+                reason:
+                    type: string
+                    description: 変更理由コード
+                observed_at:
+                    type: string
+                    description: 変更観測時刻
+                created_at:
+                    type: string
+                    description: 作成時刻
+            description: リソース変更詳細
+        manager.admin.v1.ResourceCollection:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: リソース収集範囲ID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                api_group:
+                    type: string
+                    description: API グループ，核心API グループNULL 可
+                api_version:
+                    type: string
+                    description: 現在の収集APIバージョン
+                api_resource:
+                    type: string
+                    description: APIリソース复数名前
+                kind:
+                    type: string
+                    description: リソースタイプ
+                scope_type:
+                    enum:
+                        - RESOURCE_SCOPE_TYPE_UNSPECIFIED
+                        - RESOURCE_SCOPE_TYPE_CLUSTER
+                        - RESOURCE_SCOPE_TYPE_ALL_NAMESPACES
+                        - RESOURCE_SCOPE_TYPE_NAMESPACE
+                    type: string
+                    description: 収集範囲：enum【ResourceScopeType】
+                    format: enum
+                namespace:
+                    type: string
+                    description: 指定の名前空間
+                status:
+                    enum:
+                        - RESOURCE_COLLECTION_STATUS_UNSPECIFIED
+                        - RESOURCE_COLLECTION_STATUS_PENDING
+                        - RESOURCE_COLLECTION_STATUS_SYNCED
+                        - RESOURCE_COLLECTION_STATUS_INTERRUPTED
+                        - RESOURCE_COLLECTION_STATUS_PERMISSION_DENIED
+                        - RESOURCE_COLLECTION_STATUS_UNAVAILABLE
+                        - RESOURCE_COLLECTION_STATUS_STOPPED
+                    type: string
+                    description: 収集状態：enum【ResourceCollectionStatus】
+                    format: enum
+                resource_version:
+                    type: string
+                    description: この収集範囲の最新の確認済みリソースバージョン
+                last_synced_at:
+                    type: string
+                    description: 最後の完全な同期時刻
+                last_event_at:
+                    type: string
+                    description: 最終一次接收イベント時刻
+                error_message:
+                    type: string
+                    description: 最新の収集エラー概要
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+            description: リソース収集ステータス詳細
+        manager.admin.v1.ResourceConfigKey:
+            type: object
+            properties:
+                key:
+                    type: string
+                    description: 設定キー名前
+                source:
+                    type: string
+                    description: 設定フィールドソース，dataまたはbinaryData
+            description: 設定リソース键のマスキング済み表示項目
+        manager.admin.v1.ResourceDifference:
+            type: object
+            properties:
+                field:
+                    type: string
+                    description: 変更フィールドパス
+                left:
+                    type: string
+                    description: 左側フィールド概要
+                right:
+                    type: string
+                    description: 右側フィールド概要
+                change:
+                    type: string
+                    description: 差分種類（新規作成、削除、変更）
+            description: リソースフィールド差分
+        manager.admin.v1.ResourceEvent:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: イベントID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                event_uid:
+                    type: string
+                    description: KubernetesイベントUID
+                event_namespace:
+                    type: string
+                    description: イベントオブジェクト所属名前空間
+                resource_id:
+                    type: string
+                    description: 已匹配のリソースインデックスID
+                resource_uid:
+                    type: string
+                    description: イベント関連リソースUID
+                api_group:
+                    type: string
+                    description: 関連リソースAPI グループ
+                kind:
+                    type: string
+                    description: 関連リソースタイプ
+                namespace:
+                    type: string
+                    description: 関連リソース名前空間
+                name:
+                    type: string
+                    description: 関連リソース名
+                event_type:
+                    enum:
+                        - RESOURCE_EVENT_TYPE_UNSPECIFIED
+                        - RESOURCE_EVENT_TYPE_NORMAL
+                        - RESOURCE_EVENT_TYPE_WARNING
+                        - RESOURCE_EVENT_TYPE_OTHER
+                    type: string
+                    description: イベント種類：enum【ResourceEventType】
+                    format: enum
+                reason:
+                    type: string
+                    description: イベント理由
+                message:
+                    type: string
+                    description: マスキング済み後のイベントメッセージ
+                reporting_controller:
+                    type: string
+                    description: イベント上报コンポーネント
+                reporting_instance:
+                    type: string
+                    description: イベント上报インスタンス
+                event_count:
+                    type: string
+                    description: 累计出现回数
+                first_occurred_at:
+                    type: string
+                    description: 最初の次发生時刻
+                last_occurred_at:
+                    type: string
+                    description: 最終发生時刻
+                observed_at:
+                    type: string
+                    description: イベント観測時刻
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+            description: リソースイベント詳細
+        manager.admin.v1.ResourceInfo:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: リソースインデックスID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                api_group:
+                    type: string
+                    description: API グループ
+                api_version:
+                    type: string
+                    description: 観測APIバージョン
+                api_resource:
+                    type: string
+                    description: APIリソース复数名前
+                kind:
+                    type: string
+                    description: リソースタイプ
+                namespace:
+                    type: string
+                    description: リソース名前空間，クラスタースコープNULL 可
+                name:
+                    type: string
+                    description: リソース名
+                uid:
+                    type: string
+                    description: KubernetesリソースUID
+                resource_version:
+                    type: string
+                    description: 不透明リソースバージョン
+                category:
+                    enum:
+                        - RESOURCE_CATEGORY_UNSPECIFIED
+                        - RESOURCE_CATEGORY_NAMESPACE
+                        - RESOURCE_CATEGORY_NODE
+                        - RESOURCE_CATEGORY_WORKLOAD
+                        - RESOURCE_CATEGORY_NETWORK
+                        - RESOURCE_CATEGORY_STORAGE
+                        - RESOURCE_CATEGORY_CONFIG
+                        - RESOURCE_CATEGORY_CUSTOM
+                        - RESOURCE_CATEGORY_OTHER
+                    type: string
+                    description: リソースカテゴリ：enum【ResourceCategory】
+                    format: enum
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: リソースヘルス状態：enum【HealthStatus】
+                    format: enum
+                health_reason:
+                    type: string
+                    description: ヘルス理由コード
+                health_message:
+                    type: string
+                    description: マスキング済み後のヘルス理由説明
+                app_name:
+                    type: string
+                    description: アプリケーション名前
+                labels:
+                    type: string
+                    description: 許可収集のリソースラベル
+                summary:
+                    type: string
+                    description: Kind ごとの機密情報を含まないリソース一覧の概要
+                object_created_at:
+                    type: string
+                    description: Kubernetesリソース作成時刻
+                observed_at:
+                    type: string
+                    description: リソース観測時刻
+                removed_at:
+                    type: string
+                    description: 確認済みリソース削除の観測時刻
+                created_at:
+                    type: string
+                    description: インデックス作成時刻
+                updated_at:
+                    type: string
+                    description: インデックス更新時刻
+            description: リソースインデックス詳細
+        manager.admin.v1.ResourceKindCount:
+            type: object
+            properties:
+                api_group:
+                    type: string
+                    description: KubernetesリソースAPI グループ，コアグループNULL 可
+                kind:
+                    type: string
+                    description: Kubernetesリソースタイプ
+                count:
+                    type: string
+                    description: 監視済みかつ削除されていないのリソース件数
+            description: 名前空間リソースタイプ統計項目
+        manager.admin.v1.ResourceSchemaField:
+            type: object
+            properties:
+                version:
+                    type: string
+                    description: このフィールド構造を提供する CRD バージョン
+                field:
+                    type: string
+                    description: リソーストップレベルフィールド名前
+                type:
+                    type: string
+                    description: OpenAPI スキーマで宣言されたフィールドタイプ
+            description: カスタムリソースのバージョン別フィールド構造
+        manager.admin.v1.RunAssessmentRequest:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                assessment_type:
+                    enum:
+                        - ASSESSMENT_TYPE_UNSPECIFIED
+                        - ASSESSMENT_TYPE_UPGRADE
+                        - ASSESSMENT_TYPE_DIAGNOSTIC
+                    type: string
+                    description: 評価種類，アップグレード評価またはリソース診断
+                    format: enum
+                target_version:
+                    type: string
+                    description: アップグレード先の Kubernetes バージョン。リソース診断時は空
+                resource_id:
+                    type: string
+                    description: リソース診断対象のリソースインデックス ID。アップグレード評価時は空
+            description: 実行アップグレード評価またはリソース診断リクエストパラメータ
+        manager.admin.v1.RunWorkloadOperationRequest:
+            type: object
+            properties:
+                operation_key:
+                    type: string
+                    description: 操作の冪等性キー。重複リクエスト間で同一である必要があります
+                resource_id:
+                    type: string
+                    description: リソースインデックスID
+                expected_version:
+                    type: string
+                    description: ユーザーが確認したリソースバージョン
+                action:
+                    type: string
+                    description: ワークロード操作種類，restartまたはscale
+                replicas:
+                    type: integer
+                    description: スケーリング対象レプリカ数，許可として0
+                    format: int32
+            description: ワークロード操作リクエストパラメータ
+        manager.admin.v1.SaveAlertRuleRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: アラートルール ID。空の場合は新規作成、非空の場合は更新
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: プロジェクトID
+                cluster_id:
+                    type: string
+                    description: 指定クラスターID，空の場合はプロジェクト内クラスター
+                namespace:
+                    type: string
+                    description: 名前空間の指定。未指定の場合はすべて、空文字列の場合はクラスタースコープのリソース
+                code:
+                    type: string
+                    description: アラートルールコード
+                name:
+                    type: string
+                    description: アラートルール名
+                signal_type:
+                    enum:
+                        - ALERT_SIGNAL_TYPE_UNSPECIFIED
+                        - ALERT_SIGNAL_TYPE_RESOURCE_HEALTH
+                        - ALERT_SIGNAL_TYPE_RESOURCE_EVENT
+                        - ALERT_SIGNAL_TYPE_METRIC
+                        - ALERT_SIGNAL_TYPE_CERTIFICATE_EXPIRY
+                    type: string
+                    description: シグナルタイプ：enum【AlertSignalType】
+                    format: enum
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 重要度：enum【Severity】
+                    format: enum
+                condition_config:
+                    type: string
+                    description: バージョン化のアラート条件、リソースタイプ和選択器設定
+                duration_seconds:
+                    type: integer
+                    description: Duration seconds
+                    format: int32
+                interval_seconds:
+                    type: integer
+                    description: 評価间隔秒数
+                    format: int32
+                message_category_id:
+                    type: string
+                    description: 底座メッセージカテゴリ ID
+                notification_config:
+                    type: string
+                    description: 通知接收主体、通知阶段およびポリシー
+                remark:
+                    type: string
+                    description: 備考
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: ステータス：enum【Status】
+                    format: enum
+            description: アラートルールの新規作成または更新のリクエストパラメータ
+        manager.admin.v1.SaveClusterCredentialRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: クラスター認証情報 ID。空の場合は新規作成、非空の場合は更新
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: 所属プロジェクトID
+                name:
+                    type: string
+                    description: 認証情報名前
+                credential_type:
+                    enum:
+                        - CLUSTER_CREDENTIAL_TYPE_UNSPECIFIED
+                        - CLUSTER_CREDENTIAL_TYPE_KUBECONFIG
+                        - CLUSTER_CREDENTIAL_TYPE_MONITOR_AUTH
+                    type: string
+                    description: 認証情報種類：enum【ClusterCredentialType】
+                    format: enum
+                credential_content_secret:
+                    type: string
+                    description: 認証情報。新規登録時は必須。更新時に空の場合は既存の暗号化済み内容を保持
+                remark:
+                    type: string
+                    description: 備考
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: ステータス：enum【Status】
+                    format: enum
+            description: クラスター認証情報の新規作成または更新のリクエストパラメータ
+        manager.admin.v1.SaveClusterDataSourceRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: クラスターのデータソース ID。空の場合は新規作成、非空の場合は更新
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                name:
+                    type: string
+                    description: データソース名前
+                source_type:
+                    enum:
+                        - DATA_SOURCE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_TYPE_PROMETHEUS
+                        - DATA_SOURCE_TYPE_OPEN_COST
+                    type: string
+                    description: データソース種類：enum【DataSourceType】
+                    format: enum
+                endpoint:
+                    type: string
+                    description: データソースサービスアドレス
+                credential_id:
+                    type: string
+                    description: アクセス認証情報ID
+                cluster_scope_type:
+                    enum:
+                        - DATA_SOURCE_SCOPE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_SCOPE_TYPE_DEDICATED
+                        - DATA_SOURCE_SCOPE_TYPE_SHARED
+                    type: string
+                    description: データソース範囲：enum【DataSourceScopeType】
+                    format: enum
+                cluster_label:
+                    type: string
+                    description: 共有データソースクラスターラベル名
+                cluster_label_value:
+                    type: string
+                    description: 共有データソースクラスターラベル値
+                config:
+                    type: string
+                    description: データソース機密情報を含まない扩展設定
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: ステータス：enum【Status】
+                    format: enum
+            description: クラスターのデータソースの新規作成または更新のリクエストパラメータ
+        manager.admin.v1.SaveClusterInfoRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: クラスター ID。空の場合は新規作成、非空の場合は更新
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: 所属プロジェクトID
+                code:
+                    type: string
+                    description: クラスターコード
+                name:
+                    type: string
+                    description: クラスター名前
+                environment:
+                    type: string
+                    description: 环境コード
+                region:
+                    type: string
+                    description: 地域
+                auth_type:
+                    enum:
+                        - CLUSTER_AUTH_TYPE_UNSPECIFIED
+                        - CLUSTER_AUTH_TYPE_KUBECONFIG
+                        - CLUSTER_AUTH_TYPE_IN_CLUSTER
+                    type: string
+                    description: 接続方式：enum【ClusterAuthType】
+                    format: enum
+                credential_id:
+                    type: string
+                    description: 認証情報ID，InCluster可能なNULL 可
+                context_name:
+                    type: string
+                    description: Kubeconfig上下文名前
+                labels:
+                    type: string
+                    description: 平台クラスターラベル
+                event_retention_days:
+                    type: integer
+                    description: イベント保持日数
+                    format: int32
+                change_retention_days:
+                    type: integer
+                    description: 変更保持日数
+                    format: int32
+                remark:
+                    type: string
+                    description: 備考
+                sort:
+                    type: integer
+                    description: 並び順。0 は既定の順序
+                    format: int32
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: ステータス：enum【Status】
+                    format: enum
+            description: クラスターの新規作成または更新のリクエストパラメータ
+        manager.admin.v1.SaveClusterServiceRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                tenant_id:
+                    type: string
+                project_id:
+                    type: string
+                code:
+                    type: string
+                name:
+                    type: string
+                remark:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                initial_version:
+                    type: string
+                manifest_content_secret:
+                    type: string
+            description: アプリの定義を保存し、必要に応じて初期下書きバージョンをインポートします。
+        manager.admin.v1.SaveClusterServiceVersionRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_id:
+                    type: string
+                version:
+                    type: string
+                remark:
+                    type: string
+                manifest_content_secret:
+                    type: string
+                base_version_id:
+                    type: string
+                expected_digest:
+                    type: string
+                retained_resource_hashes:
+                    type: array
+                    items:
+                        type: string
+                    description: 保持する未編集の既存リソース。リソース識別情報のダイジェストで関連付けます。
+                replace_resources:
+                    type: boolean
+                    description: 下書きのリソース一覧の置換には、全リソースの消去を含めて明示的な確認が必要です。
+            description: 同時編集の検証にダイジェストを使用する下書きバージョン保存リクエスト。
+        manager.admin.v1.TestClusterConnectionRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 照会または操作対象のレコード ID
+            description: クラスター接続テストのリクエスト。
+        manager.admin.v1.TestClusterConnectionResponse:
+            type: object
+            properties:
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: 接続状態
+                    format: enum
+                kube_version:
+                    type: string
+                    description: Kubernetesバージョン
+                cluster_uid:
+                    type: string
+                    description: 実際のクラスター識別子
+                error_message:
+                    type: string
+                    description: マスキング済み後のエラー概要
+            description: クラスター接続テストのレスポンス
+        manager.app.v1.AlertOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: レコードID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                cluster_name:
+                    type: string
+                    description: クラスター名前
+                namespace:
+                    type: string
+                    description: 名前空間
+                kind:
+                    type: string
+                    description: Kubernetesリソースタイプ
+                name:
+                    type: string
+                    description: 名前
+                reason:
+                    type: string
+                    description: リソースヘルス、イベントまたはアラート理由コード
+                observed_at:
+                    type: string
+                    description: 最新の観測時刻
+                resource_uid:
+                    type: string
+                    description: KubernetesリソースUID
+                message:
+                    type: string
+                    description: マスキング済み後の観測またはアラート説明
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: アラート重要度
+                    format: enum
+                status:
+                    type: integer
+                    description: イベント、変更、またはアラートの状態の列挙値
+                    format: int32
+                resource_name:
+                    type: string
+                    description: 関連リソース名
+                api_group:
+                    type: string
+                    description: Kubernetes API グループ，コアグループNULL 可
+                resource_id:
+                    type: string
+                    description: 観測レコード関連のリソースインデックスID
+            description: アラート表示概要。
+        manager.app.v1.ChangeOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: レコードID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                cluster_name:
+                    type: string
+                    description: クラスター名前
+                namespace:
+                    type: string
+                    description: 名前空間
+                kind:
+                    type: string
+                    description: Kubernetesリソースタイプ
+                name:
+                    type: string
+                    description: 名前
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: ヘルス状態
+                    format: enum
+                reason:
+                    type: string
+                    description: リソースヘルス、イベントまたはアラート理由コード
+                observed_at:
+                    type: string
+                    description: 最新の観測時刻
+                resource_uid:
+                    type: string
+                    description: KubernetesリソースUID
+                status:
+                    type: integer
+                    description: イベント、変更、またはアラートの状態の列挙値
+                    format: int32
+                changed_fields:
+                    type: string
+                    description: 変更フィールド一覧（JSON）
+            description: 変更表示概要。
+        manager.app.v1.ClusterOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: クラスターID
+                code:
+                    type: string
+                    description: コード
+                name:
+                    type: string
+                    description: 名前
+                environment:
+                    type: string
+                    description: 环境コード
+                region:
+                    type: string
+                    description: 地域
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: 接続状態
+                    format: enum
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: ヘルス状態
+                    format: enum
+                kube_version:
+                    type: string
+                    description: Kubernetesバージョン
+                node_count:
+                    type: string
+                    description: ノード総数
+                ready_node_count:
+                    type: string
+                    description: 準備完了ノード数
+                pod_count:
+                    type: string
+                    description: Pod合計数
+                active_alert_count:
+                    type: string
+                    description: 稼働中アラート件数
+                observed_at:
+                    type: string
+                    description: 最新の観測時刻
+                cpu_usage_percent:
+                    type: string
+                    description: CPU実際の使用率，パーセント文字列
+                memory_usage_percent:
+                    type: string
+                    description: メモリ実際の使用率，パーセント文字列
+                cpu_capacity_millicores:
+                    type: string
+                    description: "CPU容量，単位: ミリコア"
+                memory_capacity_bytes:
+                    type: string
+                    description: "メモリ容量，単位: バイト"
+                cpu_request_percent:
+                    type: string
+                    description: CPUリクエスト量に対する容量割合，パーセント文字列
+                memory_request_percent:
+                    type: string
+                    description: メモリリクエスト量に対する容量割合，パーセント文字列
+                auth_type:
+                    enum:
+                        - CLUSTER_AUTH_TYPE_UNSPECIFIED
+                        - CLUSTER_AUTH_TYPE_KUBECONFIG
+                        - CLUSTER_AUTH_TYPE_IN_CLUSTER
+                    type: string
+                    description: クラスター接続方式
+                    format: enum
+                namespace_count:
+                    type: string
+                    description: 監視済み名前空間件数
+                collection_total_count:
+                    type: string
+                    description: 登録済みリソース収集範囲合計数
+                collection_synced_count:
+                    type: string
+                    description: 最新のステータスとして同期済みの収集範囲件数
+            description: クラスター監視概要
+        manager.app.v1.EventOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: レコードID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                cluster_name:
+                    type: string
+                    description: クラスター名前
+                namespace:
+                    type: string
+                    description: 名前空間
+                kind:
+                    type: string
+                    description: Kubernetesリソースタイプ
+                name:
+                    type: string
+                    description: 名前
+                reason:
+                    type: string
+                    description: リソースヘルス、イベントまたはアラート理由コード
+                observed_at:
+                    type: string
+                    description: 最新の観測時刻
+                resource_uid:
+                    type: string
+                    description: KubernetesリソースUID
+                message:
+                    type: string
+                    description: マスキング済み後の観測またはアラート説明
+                status:
+                    type: integer
+                    description: イベント、変更、またはアラートの状態の列挙値
+                    format: int32
+                event_count:
+                    type: string
+                    description: イベント発生回数
+            description: イベント表示概要。
+        manager.app.v1.GetAlertResponse:
+            type: object
+            properties:
+                alert:
+                    $ref: '#/components/schemas/manager.app.v1.AlertOverview'
+            description: アラート詳細レスポンス。
+        manager.app.v1.GetChangeResponse:
+            type: object
+            properties:
+                change:
+                    $ref: '#/components/schemas/manager.app.v1.ChangeOverview'
+            description: 変更詳細レスポンス。
+        manager.app.v1.GetEventResponse:
+            type: object
+            properties:
+                event:
+                    $ref: '#/components/schemas/manager.app.v1.EventOverview'
+            description: イベント詳細レスポンス。
+        manager.app.v1.GetMetricTrendResponse:
+            type: object
+            properties:
+                series:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.MetricTrend'
+                    description: メトリクストレンド系列
+            description: メトリクストレンド照会レスポンス
+        manager.app.v1.GetResourceResponse:
+            type: object
+            properties:
+                resource:
+                    $ref: '#/components/schemas/manager.app.v1.ResourceOverview'
+            description: リソース詳細レスポンス。
+        manager.app.v1.ListAlertResponse:
+            type: object
+            properties:
+                alerts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.AlertOverview'
+                    description: アラート一覧
+                total:
+                    type: string
+                    description: 合計数
+            description: アラート照会レスポンス。
+        manager.app.v1.ListChangeResponse:
+            type: object
+            properties:
+                changes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ChangeOverview'
+                    description: 変更一覧
+                total:
+                    type: string
+                    description: 合計数
+            description: 変更照会レスポンス。
+        manager.app.v1.ListClusterResponse:
+            type: object
+            properties:
+                clusters:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ClusterOverview'
+                    description: 認可済みクラスター概要一覧
+            description: クラスター概要照会レスポンス
+        manager.app.v1.ListEventResponse:
+            type: object
+            properties:
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.EventOverview'
+                    description: イベント一覧
+                total:
+                    type: string
+                    description: 合計数
+            description: イベント照会レスポンス。
+        manager.app.v1.ListResourceResponse:
+            type: object
+            properties:
+                resources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ResourceOverview'
+                    description: リソース一覧
+                total:
+                    type: string
+                    description: 合計数
+            description: リソース照会レスポンス。
+        manager.app.v1.MetricPoint:
+            type: object
+            properties:
+                time:
+                    type: string
+                    description: メトリクスサンプル時刻
+                value:
+                    type: number
+                    description: メトリクスサンプル値
+                    format: double
+            description: メトリクスサンプルポイント
+        manager.app.v1.MetricTrend:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                cluster_name:
+                    type: string
+                    description: クラスター名前
+                metric:
+                    type: string
+                    description: メトリクスコード
+                points:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.MetricPoint'
+                    description: 時系列順のメトリクスサンプルポイント
+            description: クラスターまたはリソースメトリクストレンド
+        manager.app.v1.ReadPodLogResponse:
+            type: object
+            properties:
+                containers:
+                    type: array
+                    items:
+                        type: string
+                    description: 可能な検索ログのコンテナ名前一覧
+                container:
+                    type: string
+                    description: コンテナ名前，空の場合は使用量既定のコンテナ
+                text:
+                    type: string
+                    description: 制限付きログスナップショットテキスト，最大200行、64 KiB
+                truncated:
+                    type: boolean
+                    description: ログ〜かどうか因长度限制被截断
+            description: Podログスナップショットレスポンス
+        manager.app.v1.ResourceOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: レコードID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                cluster_name:
+                    type: string
+                    description: クラスター名前
+                namespace:
+                    type: string
+                    description: 名前空間
+                kind:
+                    type: string
+                    description: Kubernetesリソースタイプ
+                name:
+                    type: string
+                    description: 名前
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: ヘルス状態
+                    format: enum
+                reason:
+                    type: string
+                    description: リソースヘルス、イベントまたはアラート理由コード
+                observed_at:
+                    type: string
+                    description: 最新の観測時刻
+                resource_uid:
+                    type: string
+                    description: KubernetesリソースUID
+                message:
+                    type: string
+                    description: マスキング済み後の観測またはアラート説明
+                desired_replicas:
+                    type: string
+                    description: 期望レプリカ数
+                ready_replicas:
+                    type: string
+                    description: 準備完了レプリカ数
+                restart_count:
+                    type: string
+                    description: コンテナ再起動回数
+                cpu_capacity_millicores:
+                    type: string
+                    description: "CPU容量，単位: ミリコア"
+                memory_capacity_bytes:
+                    type: string
+                    description: "メモリ容量，単位: バイト"
+                phase:
+                    type: string
+                    description: リソースの現在のフェーズ
+                app_name:
+                    type: string
+                    description: アプリケーション名前
+                node_name:
+                    type: string
+                    description: 所属ノード名前
+                cpu_usage_percent:
+                    type: string
+                    description: CPU実際の使用率，パーセント文字列
+                memory_usage_percent:
+                    type: string
+                    description: メモリ実際の使用率，パーセント文字列
+                owner_name:
+                    type: string
+                    description: 直接の所有者名
+                owner_kind:
+                    type: string
+                    description: 直接の所有者のリソースタイプ
+                owner_uid:
+                    type: string
+                    description: 直接の所有者 UID
+                revision:
+                    type: string
+                    description: アプリケーション配信バージョン
+                version_history:
+                    type: string
+                    description: 配信バージョン履歴（JSON）
+                api_group:
+                    type: string
+                    description: Kubernetes API グループ，コアグループNULL 可
+                node_ready:
+                    type: string
+                    description: ノード準備状態，true または false，未観測の場合は空
+                node_schedulable:
+                    type: string
+                    description: ノードのスケジュール状態。true は可能、false は不可、未観測の場合は空
+                node_pod_count:
+                    type: string
+                    description: バインド済みかつ未終了の Pod 件数，未観測の場合は空
+                node_pod_capacity:
+                    type: string
+                    description: ノード可能な割り当ての Pod 容量上限，未観測の場合は空
+                node_abnormal_conditions:
+                    type: string
+                    description: ノード異常状態条件一覧（JSON），未観測の場合は空
+                available_replicas:
+                    type: string
+                    description: 使用可能レプリカ数，未観測の場合は空
+                updated_replicas:
+                    type: string
+                    description: 更新済みレプリカ数，未観測の場合は空
+                job_completions:
+                    type: string
+                    description: ジョブの期待完了数。未観測の場合は空
+                job_active:
+                    type: string
+                    description: 稼働中中のジョブ Pod 数，未観測の場合は空
+                job_succeeded:
+                    type: string
+                    description: ジョブ成功 Pod 数，未観測の場合は空
+                job_failed:
+                    type: string
+                    description: ジョブ失敗 Pod 数，未観測の場合は空
+                cron_schedule:
+                    type: string
+                    description: CronJobスケジュール式，未観測の場合は空
+                cron_suspended:
+                    type: string
+                    description: CronJob一時停止中，未観測の場合は空
+                cron_active:
+                    type: string
+                    description: 実行中の CronJob 数。未観測の場合は空
+                cron_last_schedule:
+                    type: string
+                    description: 前回のスケジューリング時刻，未観測の場合は空
+                cron_last_success:
+                    type: string
+                    description: 前回の成功時刻，未観測の場合は空
+                hpa_min_replicas:
+                    type: string
+                    description: 最小レプリカ数。未観測の場合は空
+                hpa_max_replicas:
+                    type: string
+                    description: 最大レプリカ数，未観測の場合は空
+                hpa_current_replicas:
+                    type: string
+                    description: 現在のスケーリングレプリカ数，未観測の場合は空
+                hpa_desired_replicas:
+                    type: string
+                    description: 対象スケーリングレプリカ数，未観測の場合は空
+                hpa_target_kind:
+                    type: string
+                    description: スケーリング対象種類，未観測の場合は空
+                hpa_target_name:
+                    type: string
+                    description: スケーリング対象名前，未観測の場合は空
+                drifted_resources:
+                    type: string
+                    description: GitOps コントローラーが報告したリソース差分一覧（JSON）。未観測の場合は空
+                chart_name:
+                    type: string
+                    description: Helm Chart 名。Helm リリース以外、または未取得の場合は空文字列
+                chart_version:
+                    type: string
+                    description: Helm Chart バージョン。Helm リリース以外、または未取得の場合は空文字列
+                app_version:
+                    type: string
+                    description: Helm Chart が宣言するアプリケーションバージョン。未宣言または未取得の場合は空文字列
+            description: リソース表示概要。
+tags:
+    - name: AlertActionService
+      description: Adminアラート処理レコードサービス
+    - name: AlertRecordService
+      description: Appアラートレコードサービス
+    - name: AlertRecordService
+      description: Adminアラートレコードサービス
+    - name: AlertRuleService
+      description: Adminアラートルールサービス
+    - name: AssessmentItemService
+      description: Admin評価チェック項目サービス
+    - name: AssessmentTaskService
+      description: Admin評価ジョブサービス
+    - name: ClusterCredentialService
+      description: Adminクラスター認証情報サービス
+    - name: ClusterDataSourceService
+      description: Adminクラスターデータソースサービス
+    - name: ClusterInfoService
+      description: Appクラスターサービス
+    - name: ClusterInfoService
+      description: Adminクラスターサービス
+    - name: ClusterServiceService
+      description: アプリのライフサイクル管理サービス。
+    - name: ClusterStatusService
+      description: Adminクラスターステータスサービス
+    - name: MetricsService
+      description: Admin監視メトリクスサービス
+    - name: MetricsService
+      description: App監視メトリクスサービス
+    - name: OperationRecordService
+      description: Admin運用操作レコードサービス
+    - name: ResourceChangeService
+      description: Adminリソース変更サービス
+    - name: ResourceChangeService
+      description: Appリソース変更サービス
+    - name: ResourceCollectionService
+      description: Adminリソース収集ステータスサービス
+    - name: ResourceEventService
+      description: Adminリソースイベントサービス
+    - name: ResourceEventService
+      description: Appリソースイベントサービス
+    - name: ResourceInfoService
+      description: Adminリソースインデックスサービス
+    - name: ResourceInfoService
+      description: Appリソースインデックスサービス

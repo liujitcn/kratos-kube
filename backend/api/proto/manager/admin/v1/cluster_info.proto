@@ -1,0 +1,387 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "common/v1/enum.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "manager/app/v1/cluster_info.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin集群服务
+service ClusterInfoService {
+  // 查询已授权集群的选项，包含历史记录所属的退役集群。
+  rpc OptionClusterInfo(OptionClusterInfoRequest) returns (OptionClusterInfoResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/cluster-info/option"
+    };
+  }
+
+  // 查询已授权启用集群的监控总览。
+  rpc ListClusterOverview(ListClusterOverviewRequest) returns (ListClusterOverviewResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/cluster-overview"
+    };
+  }
+
+  // 分页查询集群列表
+  rpc PageClusterInfo(PageClusterInfoRequest) returns (PageClusterInfoResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/cluster-info"
+    };
+  }
+
+  // 查询集群详情
+  rpc GetClusterInfo(GetClusterInfoRequest) returns (ClusterInfo) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/cluster-info/{id}"
+    };
+  }
+
+  // 新增或更新集群
+  rpc SaveClusterInfo(SaveClusterInfoRequest) returns (ClusterInfo) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/kube/cluster-info/save"
+      body: "*"
+    };
+  }
+
+  // 删除集群
+  rpc DeleteClusterInfo(DeleteClusterInfoRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/api/v1/admin/kube/cluster-info/{id}"
+    };
+  }
+
+  // 验证已登记集群的连接及实际身份。
+  rpc TestClusterConnection(TestClusterConnectionRequest) returns (TestClusterConnectionResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/kube/cluster-info/{id}/test"
+      body: "*"
+    };
+  }
+}
+
+// 集群选择项
+message ClusterInfoOption {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string name = 2 [
+    (gnostic.openapi.v3.property) = {description: "集群名称"}
+  ]; // 集群名称
+
+  string tenant_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string project_id = 4 [
+    (gnostic.openapi.v3.property) = {description: "所属项目ID"}
+  ]; // 所属项目ID
+}
+
+// 已授权集群选项响应
+message OptionClusterInfoResponse {
+  repeated ClusterInfoOption items = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群选项列表"}
+  ]; // 集群选项列表
+}
+
+// 集群详情
+message ClusterInfo {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string project_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "所属项目ID"}
+  ]; // 所属项目ID
+
+  string code = 4 [
+    (gnostic.openapi.v3.property) = {description: "集群编码"}
+  ]; // 集群编码
+
+  string name = 5 [
+    (gnostic.openapi.v3.property) = {description: "集群名称"}
+  ]; // 集群名称
+
+  string environment = 6 [
+    (gnostic.openapi.v3.property) = {description: "环境编码"}
+  ]; // 环境编码
+
+  string region = 7 [
+    (gnostic.openapi.v3.property) = {description: "区域"}
+  ]; // 区域
+
+  manager.common.v1.ClusterAuthType auth_type = 8 [
+    (gnostic.openapi.v3.property) = {description: "接入方式：枚举【ClusterAuthType】"}
+  ]; // 接入方式：枚举【ClusterAuthType】
+
+  string credential_id = 9 [
+    (gnostic.openapi.v3.property) = {description: "凭据ID，InCluster可为空"}
+  ]; // 凭据ID，InCluster可为空
+
+  string context_name = 10 [
+    (gnostic.openapi.v3.property) = {description: "Kubeconfig上下文名称"}
+  ]; // Kubeconfig上下文名称
+
+  string api_server = 11 [
+    (gnostic.openapi.v3.property) = {description: "API Server地址，由连接配置解析"}
+  ]; // API Server地址，由连接配置解析
+
+  string cluster_uid = 12 [
+    (gnostic.openapi.v3.property) = {description: "已验证的实际集群身份标识"}
+  ]; // 已验证的实际集群身份标识
+
+  string labels = 13 [
+    (gnostic.openapi.v3.property) = {description: "平台集群标签"}
+  ]; // 平台集群标签
+
+  int32 event_retention_days = 14 [
+    (gnostic.openapi.v3.property) = {description: "事件保留天数"}
+  ]; // 事件保留天数
+
+  int32 change_retention_days = 15 [
+    (gnostic.openapi.v3.property) = {description: "变更保留天数"}
+  ]; // 变更保留天数
+
+  string remark = 16 [
+    (gnostic.openapi.v3.property) = {description: "备注"}
+  ]; // 备注
+
+  int32 sort = 17 [
+    (gnostic.openapi.v3.property) = {description: "排序"}
+  ]; // 排序
+
+  .common.v1.Status status = 18 [
+    (gnostic.openapi.v3.property) = {description: "状态：枚举【Status】"}
+  ]; // 状态：枚举【Status】
+
+  string created_by = 19 [
+    (gnostic.openapi.v3.property) = {description: "创建人ID"}
+  ]; // 创建人ID
+
+  string updated_by = 20 [
+    (gnostic.openapi.v3.property) = {description: "更新人ID"}
+  ]; // 更新人ID
+
+  string created_at = 21 [
+    (gnostic.openapi.v3.property) = {description: "创建时间"}
+  ]; // 创建时间
+
+  string updated_at = 22 [
+    (gnostic.openapi.v3.property) = {description: "更新时间"}
+  ]; // 更新时间
+
+  string deleted_at = 23 [
+    (gnostic.openapi.v3.property) = {description: "软删除时间，毫秒"}
+  ]; // 软删除时间，毫秒
+}
+
+// 集群信息分页查询条件。
+message PageClusterInfoRequest {
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_info_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_info_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_info_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  string keyword = 4 [
+    (gnostic.openapi.v3.property) = {description: "名称搜索关键词"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_info_request.keyword.max_length" message: "名称搜索关键词不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // 名称搜索关键词
+
+  optional int32 status = 5 [
+    (gnostic.openapi.v3.property) = {description: "业务状态枚举值"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_info_request.status.value" message: "业务状态枚举值无效" expression: "this >= 0 && this <= 7"}
+  ]; // 业务状态枚举值
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_info_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_info_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 集群分页查询响应
+message PageClusterInfoResponse {
+  repeated ClusterInfo cluster_infos = 1 [
+    (gnostic.openapi.v3.property) = {description: "当前页记录"}
+  ]; // 当前页记录
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "符合查询条件的记录总数"}
+  ]; // 符合查询条件的记录总数
+
+  repeated manager.app.v1.ClusterOverview overviews = 3 [
+    (gnostic.openapi.v3.property) = {description: "当前页集群的监控概况"}
+  ]; // 当前页集群的监控概况
+}
+
+// 新增或更新集群请求参数
+message SaveClusterInfoRequest {
+  option (buf.validate.message).cel = {id: "manager.admin.v1.save_cluster_info_request.credential" message: "Kubeconfig接入必须指定凭据，InCluster接入无需凭据" expression: "(this.auth_type == 1 && this.credential_id != '') || (this.auth_type == 2 && this.credential_id == '')"};
+
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID，空表示新增，非空表示编辑"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID，空表示新增，非空表示编辑
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 租户ID
+
+  string project_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "所属项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.project_id.valid_id" message: "所属项目ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 所属项目ID
+
+  string code = 4 [
+    (gnostic.openapi.v3.property) = {description: "集群编码"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.code.required" message: "集群编码不能为空" expression: "this.size() > 0"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.code.max_length" message: "集群编码不能超过 50 个字符" expression: "this.size() <= 50"}
+  ]; // 集群编码
+
+  string name = 5 [
+    (gnostic.openapi.v3.property) = {description: "集群名称"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.name.required" message: "集群名称不能为空" expression: "this.size() > 0"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.name.max_length" message: "集群名称不能超过 100 个字符" expression: "this.size() <= 100"}
+  ]; // 集群名称
+
+  string environment = 6 [
+    (gnostic.openapi.v3.property) = {description: "环境编码"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.environment.max_length" message: "环境编码不能超过 32 个字符" expression: "this.size() <= 32"}
+  ]; // 环境编码
+
+  string region = 7 [
+    (gnostic.openapi.v3.property) = {description: "区域"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.region.max_length" message: "区域不能超过 100 个字符" expression: "this.size() <= 100"}
+  ]; // 区域
+
+  manager.common.v1.ClusterAuthType auth_type = 8 [
+    (gnostic.openapi.v3.property) = {description: "接入方式：枚举【ClusterAuthType】"},
+    (buf.validate.field).enum = {defined_only: true not_in: [0]}
+  ]; // 接入方式：枚举【ClusterAuthType】
+
+  string credential_id = 9 [
+    (gnostic.openapi.v3.property) = {description: "凭据ID，InCluster可为空"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.credential_id.valid_id" message: "凭据ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 凭据ID，InCluster可为空
+
+  string context_name = 10 [
+    (gnostic.openapi.v3.property) = {description: "Kubeconfig上下文名称"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.context_name.max_length" message: "Kubeconfig上下文名称不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // Kubeconfig上下文名称
+
+  string labels = 11 [
+    (gnostic.openapi.v3.property) = {description: "平台集群标签"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.labels.max_length" message: "平台集群标签不能超过 1048576 个字符" expression: "this.size() <= 1048576"}
+  ]; // 平台集群标签
+
+  int32 event_retention_days = 12 [
+    (gnostic.openapi.v3.property) = {description: "事件保留天数"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.event_retention_days.positive" message: "事件保留天数必须大于0" expression: "this > 0"}
+  ]; // 事件保留天数
+
+  int32 change_retention_days = 13 [
+    (gnostic.openapi.v3.property) = {description: "变更保留天数"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.change_retention_days.positive" message: "变更保留天数必须大于0" expression: "this > 0"}
+  ]; // 变更保留天数
+
+  string remark = 14 [
+    (gnostic.openapi.v3.property) = {description: "备注"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.remark.max_length" message: "备注不能超过 500 个字符" expression: "this.size() <= 500"}
+  ]; // 备注
+
+  int32 sort = 15 [
+    (gnostic.openapi.v3.property) = {description: "排序，0表示默认顺序"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_info_request.sort.non_negative" message: "排序不能小于0" expression: "this >= 0"}
+  ]; // 排序，0表示默认顺序
+
+  .common.v1.Status status = 16 [
+    (gnostic.openapi.v3.property) = {description: "状态：枚举【Status】"},
+    (buf.validate.field).enum = {defined_only: true not_in: [0]}
+  ]; // 状态：枚举【Status】
+}
+
+// 集群连接测试响应
+message TestClusterConnectionResponse {
+  manager.common.v1.ConnectionStatus connection_status = 1 [
+    (gnostic.openapi.v3.property) = {description: "连接状态"}
+  ]; // 连接状态
+
+  string kube_version = 2 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes版本"}
+  ]; // Kubernetes版本
+
+  string cluster_uid = 3 [
+    (gnostic.openapi.v3.property) = {description: "实际集群身份标识"}
+  ]; // 实际集群身份标识
+
+  string error_message = 4 [
+    (gnostic.openapi.v3.property) = {description: "脱敏后的错误摘要"}
+  ]; // 脱敏后的错误摘要
+}
+
+// 查询已授权集群选项请求。
+message OptionClusterInfoRequest {}
+
+// 集群监控总览查询条件。
+message ListClusterOverviewRequest {
+  optional string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID，空表示全部已授权集群"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.list_cluster_overview_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID，空表示全部已授权集群
+}
+
+// 集群监控总览响应。
+message ListClusterOverviewResponse {
+  repeated manager.app.v1.ClusterOverview clusters = 1 [
+    (gnostic.openapi.v3.property) = {description: "已授权集群概况列表"}
+  ]; // 已授权集群概况列表
+}
+
+// 查询集群信息请求。
+message GetClusterInfoRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_cluster_info_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}
+
+// 删除集群信息请求。
+message DeleteClusterInfoRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.delete_cluster_info_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}
+
+// 测试集群连接请求。
+message TestClusterConnectionRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.test_cluster_connection_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}

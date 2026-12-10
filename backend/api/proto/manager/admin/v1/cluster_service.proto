@@ -1,0 +1,292 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+// 应用生命周期管理服务。
+service ClusterServiceService {
+  // 分页查询平台应用。
+  rpc PageClusterService(PageClusterServiceRequest) returns (PageClusterServiceResponse) {
+    option (google.api.http) = {get: "/api/v1/admin/kube/application"};
+  }
+  // 查询应用、版本和部署实例。
+  rpc GetClusterService(GetClusterServiceRequest) returns (ClusterServiceDetail) {
+    option (google.api.http) = {get: "/api/v1/admin/kube/application/{id}"};
+  }
+  // 登记已发现的外部应用及其来源版本。
+  rpc RegisterDiscoveredClusterService(RegisterDiscoveredClusterServiceRequest) returns (ClusterServiceDetail) {
+    option (google.api.http) = {post: "/api/v1/admin/kube/application/discovered/register" body: "*"};
+  }
+  // 从实际交付来源同步已观测版本。
+  rpc SyncDiscoveredClusterService(GetClusterServiceRequest) returns (ClusterServiceDetail) {
+    option (google.api.http) = {post: "/api/v1/admin/kube/application/{id}/sync" body: "*"};
+  }
+  // 保存应用定义。
+  rpc SaveClusterService(SaveClusterServiceRequest) returns (ClusterService) {
+    option (google.api.http) = {post: "/api/v1/admin/kube/application/save" body: "*"};
+  }
+  // 删除没有部署实例的应用。
+  rpc DeleteClusterService(GetClusterServiceRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/v1/admin/kube/application/{id}"};
+  }
+  // 解析多资源 YAML 并预览资源列表。
+  rpc PreviewClusterServiceManifest(PreviewClusterServiceManifestRequest) returns (ClusterServiceResources) {
+    option (google.api.http) = {post: "/api/v1/admin/kube/application/manifest/preview" body: "*"};
+  }
+  // 保存应用草稿版本，可由现有版本复制或由完整清单创建。
+  rpc SaveClusterServiceVersion(SaveClusterServiceVersionRequest) returns (ClusterServiceVersion) {
+    option (google.api.http) = {post: "/api/v1/admin/kube/application/version/save" body: "*"};
+  }
+  // 查询版本资源配置。
+  rpc GetClusterServiceVersion(GetClusterServiceVersionRequest) returns (ClusterServiceVersionDetail) {
+    option (google.api.http) = {get: "/api/v1/admin/kube/application/version/{id}"};
+  }
+  // 冻结草稿并发布版本。
+  rpc PublishClusterServiceVersion(GetClusterServiceVersionRequest) returns (ClusterServiceVersion) {
+    option (google.api.http) = {post: "/api/v1/admin/kube/application/version/{id}/publish" body: "*"};
+  }
+  // 预检应用首次部署、升级、回滚或卸载。
+  rpc PreviewClusterServiceRelease(ClusterServiceReleaseRequest) returns (ClusterServiceReleaseResult) {
+    option (google.api.http) = {post: "/api/v1/admin/kube/application/release/preview" body: "*"};
+  }
+  // 执行已预检的应用发布。
+  rpc RunClusterServiceRelease(ClusterServiceReleaseRequest) returns (ClusterServiceReleaseResult) {
+    option (google.api.http) = {post: "/api/v1/admin/kube/application/release/run" body: "*"};
+  }
+  // 查询部署实例的历史发布记录。
+  rpc ListClusterServiceReleases(ListClusterServiceReleasesRequest) returns (ListClusterServiceReleasesResponse) {
+    option (google.api.http) = {get: "/api/v1/admin/kube/application/release"};
+  }
+  // 比较同一应用两个版本的资源快照。
+  rpc CompareClusterServiceVersion(CompareClusterServiceVersionRequest) returns (CompareClusterServiceVersionResponse) {
+    option (google.api.http) = {get: "/api/v1/admin/kube/application/version/compare"};
+  }
+}
+
+// 应用定义。
+message ClusterService {
+  string id = 1;
+  string tenant_id = 2;
+  string project_id = 3;
+  string code = 4;
+  string name = 5;
+  string remark = 6;
+  string source = 7;
+  int32 status = 8;
+  string created_by = 9;
+  string updated_by = 10;
+  string created_at = 11;
+  string updated_at = 12;
+  string latest_version = 13;
+  int32 deployment_count = 14;
+}
+
+// 应用版本。
+message ClusterServiceVersion {
+  string id = 1;
+  string cluster_service_id = 2;
+  string version = 3;
+  string remark = 4;
+  string digest = 5;
+  int32 status = 6;
+  string published_at = 7;
+  string created_by = 8;
+  string updated_by = 9;
+  string created_at = 10;
+  string updated_at = 11;
+}
+
+// 版本资源配置，敏感资源的清单仅返回脱敏后的内容。
+message ClusterServiceResource {
+  string id = 1;
+  string cluster_service_version_id = 2;
+  string api_version = 3;
+  string api_group = 4;
+  string kind = 5;
+  string name = 6;
+  string identity_hash = 7;
+  string manifest = 8;
+  int32 sort = 9;
+  bool sensitive = 10;
+}
+
+// 部署实例。
+message ClusterServiceDeployment {
+  string id = 1;
+  string cluster_service_id = 2;
+  string cluster_id = 3;
+  string namespace = 4;
+  string desired_version_id = 5;
+  string current_version_id = 6;
+  string operation_id = 7;
+  int32 status = 8;
+  string created_at = 9;
+  string updated_at = 10;
+  string source_resource_id = 11; // 外部交付来源的资源索引ID
+}
+
+// 应用详情。
+message ClusterServiceDetail {
+  ClusterService application = 1;
+  repeated ClusterServiceVersion versions = 2;
+  repeated ClusterServiceDeployment deployments = 3;
+}
+
+// 版本详情。
+message ClusterServiceVersionDetail {
+  ClusterServiceVersion version = 1;
+  repeated ClusterServiceResource resources = 2;
+}
+
+// 应用分页条件。
+message PageClusterServiceRequest {
+  string tenant_id = 1;
+  string project_id = 2;
+  string keyword = 3;
+  int32 page_num = 4 [(buf.validate.field).int32.gte = 0];
+  int32 page_size = 5 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+// 应用分页结果。
+message PageClusterServiceResponse {
+  repeated ClusterService applications = 1;
+  int64 total = 2;
+}
+
+// 应用详情及删除请求。
+message GetClusterServiceRequest {
+  string id = 1 [(buf.validate.field).string.min_len = 1];
+}
+
+// 登记来自已有集群的交付来源，应用编码在同项目内唯一。
+message RegisterDiscoveredClusterServiceRequest {
+  string resource_id = 1 [(buf.validate.field).string.min_len = 1];
+  string code = 2 [(buf.validate.field).string = {min_len: 1, max_len: 64}];
+  string name = 3 [(buf.validate.field).string = {min_len: 1, max_len: 100}];
+}
+
+// 保存应用定义，可同时导入一个初始草稿版本。
+message SaveClusterServiceRequest {
+  string id = 1;
+  string tenant_id = 2 [(buf.validate.field).string.min_len = 1];
+  string project_id = 3 [(buf.validate.field).string.min_len = 1];
+  string code = 4 [(buf.validate.field).string = {min_len: 1, max_len: 64}];
+  string name = 5 [(buf.validate.field).string = {min_len: 1, max_len: 100}];
+  string remark = 6 [(buf.validate.field).string.max_len = 500];
+  int32 status = 7 [(buf.validate.field).int32 = {in: [1, 2]}];
+  string initial_version = 8 [(buf.validate.field).string.max_len = 64];
+  string manifest_content_secret = 9 [(buf.validate.field).string.max_bytes = 4194304];
+}
+
+// 应用资源预览请求。
+message PreviewClusterServiceManifestRequest {
+  string manifest_content_secret = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 4194304}];
+}
+
+// 应用资源预览结果。
+message ClusterServiceResources {
+  repeated ClusterServiceResource resources = 1;
+}
+
+// 保存版本草稿请求，摘要用于并发编辑校验。
+message SaveClusterServiceVersionRequest {
+  string id = 1;
+  string cluster_service_id = 2 [(buf.validate.field).string.min_len = 1];
+  string version = 3 [(buf.validate.field).string = {min_len: 1, max_len: 64}];
+  string remark = 4 [(buf.validate.field).string.max_len = 500];
+  string manifest_content_secret = 5 [(buf.validate.field).string.max_bytes = 4194304];
+  string base_version_id = 6;
+  string expected_digest = 7;
+  // 需要保留且未编辑的已有资源，通过资源身份摘要关联。
+  repeated string retained_resource_hashes = 8 [(buf.validate.field).repeated.max_items = 200];
+  // 替换草稿资源列表时必须明确确认，包括清空全部资源。
+  bool replace_resources = 9;
+}
+
+// 查询或发布版本请求。
+message GetClusterServiceVersionRequest {
+  string id = 1 [(buf.validate.field).string.min_len = 1];
+  string expected_digest = 2;
+}
+
+// 版本对比请求。
+message CompareClusterServiceVersionRequest {
+  string source_id = 1 [(buf.validate.field).string.min_len = 1];
+  string target_id = 2 [(buf.validate.field).string.min_len = 1];
+}
+
+// 单个资源的版本差异。
+message ClusterServiceResourceDifference {
+  string identity_hash = 1;
+  string change = 2;
+  ClusterServiceResource source = 3;
+  ClusterServiceResource target = 4;
+}
+
+// 版本资源差异。
+message CompareClusterServiceVersionResponse {
+  repeated ClusterServiceResourceDifference differences = 1;
+}
+
+// 应用发布请求。
+message ClusterServiceReleaseRequest {
+  string cluster_service_id = 1 [(buf.validate.field).string.min_len = 1];
+  string cluster_id = 2 [(buf.validate.field).string.min_len = 1];
+  string namespace = 3 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string version_id = 4;
+  string action = 5 [(buf.validate.field).string = {in: ["deploy", "upgrade", "rollback", "uninstall"]}];
+  string operation_key = 6 [(buf.validate.field).string.max_len = 128];
+  string expected_plan_digest = 7;
+}
+
+// 独立资源的预检或发布结果。
+message ClusterServiceReleaseItem {
+  string api_version = 1;
+  string kind = 2;
+  string name = 3;
+  string action = 4;
+  string status = 5;
+  string message = 6;
+}
+
+// 应用发布结果。
+message ClusterServiceReleaseResult {
+  string deployment_id = 1;
+  string operation_id = 2;
+  int32 status = 3;
+  string message = 4;
+  repeated ClusterServiceReleaseItem items = 5;
+  string plan_digest = 6;
+  string current_version_id = 7;
+  string desired_version_id = 8;
+  string plan_action = 9;
+}
+
+// 应用部署历史。
+message ListClusterServiceReleasesRequest {
+  string deployment_id = 1 [(buf.validate.field).string.min_len = 1];
+  int32 page_num = 2 [(buf.validate.field).int32.gte = 0];
+  int32 page_size = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+// 单条发布记录。
+message ClusterServiceReleaseRecord {
+  string id = 1;
+  string application_version_id = 2;
+  string action = 3;
+  int32 status = 4;
+  string created_by = 5;
+  string created_at = 6;
+  string completed_at = 7;
+  string error_message = 8;
+  repeated ClusterServiceReleaseItem items = 9;
+}
+
+// 应用部署历史列表。
+message ListClusterServiceReleasesResponse {
+  repeated ClusterServiceReleaseRecord releases = 1;
+  int64 total = 2;
+}

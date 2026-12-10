@@ -1,0 +1,7 @@
+<script setup lang="ts">
+import MonitorPage from '../../../components/MonitorPage.uvue'
+</script>
+
+<template>
+  <MonitorPage page="resources" />
+</template>

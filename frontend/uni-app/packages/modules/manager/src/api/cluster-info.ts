@@ -1,0 +1,8 @@
+import { http } from '@liujitcn/kratos-uni-app-core/utils/http'
+import type { ClusterInfoService } from '../rpc/manager/app/v1/cluster_info'
+
+export const clusterInfoService: ClusterInfoService = {
+  ListCluster() {
+    return http({ url: '/v1/app/kube/clusters', method: 'GET' })
+  },
+}

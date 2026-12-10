@@ -1,0 +1,168 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "gnostic/openapi/v3/annotations.proto";
+import "buf/validate/validate.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin评估检查项服务
+service AssessmentItemService {
+  // 分页查询评估检查项列表
+  rpc PageAssessmentItem(PageAssessmentItemRequest) returns (PageAssessmentItemResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/assessment-item"
+    };
+  }
+
+  // 查询评估检查项详情
+  rpc GetAssessmentItem(GetAssessmentItemRequest) returns (AssessmentItem) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/assessment-item/{id}"
+    };
+  }
+}
+
+// 评估检查项详情
+message AssessmentItem {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "评估明细ID"}
+  ]; // 评估明细ID
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string assessment_id = 4 [
+    (gnostic.openapi.v3.property) = {description: "评估ID"}
+  ]; // 评估ID
+
+  string resource_id = 5 [
+    (gnostic.openapi.v3.property) = {description: "问题资源索引ID"}
+  ]; // 问题资源索引ID
+
+  string resource_uid = 6 [
+    (gnostic.openapi.v3.property) = {description: "问题资源UID"}
+  ]; // 问题资源UID
+
+  string api_group = 7 [
+    (gnostic.openapi.v3.property) = {description: "问题资源API组"}
+  ]; // 问题资源API组
+
+  string kind = 8 [
+    (gnostic.openapi.v3.property) = {description: "问题资源类型"}
+  ]; // 问题资源类型
+
+  string namespace = 9 [
+    (gnostic.openapi.v3.property) = {description: "问题资源命名空间"}
+  ]; // 问题资源命名空间
+
+  string name = 10 [
+    (gnostic.openapi.v3.property) = {description: "问题资源名称"}
+  ]; // 问题资源名称
+
+  string check_code = 11 [
+    (gnostic.openapi.v3.property) = {description: "检查项编码"}
+  ]; // 检查项编码
+
+  string category = 12 [
+    (gnostic.openapi.v3.property) = {description: "检查项分类"}
+  ]; // 检查项分类
+
+  manager.common.v1.Severity severity = 13 [
+    (gnostic.openapi.v3.property) = {description: "严重程度：枚举【Severity】"}
+  ]; // 严重程度：枚举【Severity】
+
+  manager.common.v1.AssessmentResult result = 14 [
+    (gnostic.openapi.v3.property) = {description: "检查结果：枚举【AssessmentResult】"}
+  ]; // 检查结果：枚举【AssessmentResult】
+
+  string message = 15 [
+    (gnostic.openapi.v3.property) = {description: "脱敏后的检查结论"}
+  ]; // 脱敏后的检查结论
+
+  string evidence = 16 [
+    (gnostic.openapi.v3.property) = {description: "诊断证据、关联事件及变更记录"}
+  ]; // 诊断证据、关联事件及变更记录
+
+  string created_at = 17 [
+    (gnostic.openapi.v3.property) = {description: "创建时间"}
+  ]; // 创建时间
+}
+
+// 评估项分页查询条件。
+message PageAssessmentItemRequest {
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_assessment_item_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_assessment_item_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_assessment_item_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  optional string namespace = 4 [
+    (gnostic.openapi.v3.property) = {description: "命名空间，未指定表示全部，空字符串表示集群级资源"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_assessment_item_request.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 命名空间，未指定表示全部，空字符串表示集群级资源
+
+  string kind = 5 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源类型"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_assessment_item_request.kind.max_length" message: "Kubernetes资源类型不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // Kubernetes资源类型
+
+  string keyword = 6 [
+    (gnostic.openapi.v3.property) = {description: "名称搜索关键词"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_assessment_item_request.keyword.max_length" message: "名称搜索关键词不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // 名称搜索关键词
+
+  optional int32 category = 7 [
+    (gnostic.openapi.v3.property) = {description: "资源分类枚举值"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_assessment_item_request.category.value" message: "资源分类值无效" expression: "this in [0, 1, 2, 3, 4, 5, 6, 7, 8]"}
+  ]; // 资源分类枚举值
+
+  string assessment_id = 8 [
+    (gnostic.openapi.v3.property) = {description: "评估任务ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_assessment_item_request.assessment_id.valid_id" message: "评估任务ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 评估任务ID
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_assessment_item_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_assessment_item_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 评估检查项分页查询响应
+message PageAssessmentItemResponse {
+  repeated AssessmentItem assessment_items = 1 [
+    (gnostic.openapi.v3.property) = {description: "当前页记录"}
+  ]; // 当前页记录
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "符合查询条件的记录总数"}
+  ]; // 符合查询条件的记录总数
+}
+
+// 查询评估项请求。
+message GetAssessmentItemRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_assessment_item_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}

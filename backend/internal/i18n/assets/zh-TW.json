@@ -1,1 +1,386 @@
-{}
+{
+  "legacy.error.034ab4564163e183": {
+    "other": "叢集憑證無法使用"
+  },
+  "legacy.error.05faa9e26b567001": {
+    "other": "新憑據不能連線原叢集上下文"
+  },
+  "legacy.error.07c845ad39dbc6c2": {
+    "other": "更新資訊清單時必須明確取代資源"
+  },
+  "legacy.error.0927f9d0b9e791c9": {
+    "other": "升級目標版本無效"
+  },
+  "legacy.error.13e822cbfd28681c": {
+    "other": "工作負載 Pod 數量超出趨勢查詢範圍"
+  },
+  "legacy.error.1d179a799d5a3ac2": {
+    "other": "應用版本或說明無效"
+  },
+  "legacy.error.1e4bcbf38d42f808": {
+    "other": "部署執行個體正在執行發布，請稍後查詢結果"
+  },
+  "legacy.error.21228ce5ed66b641": {
+    "other": "外部交付來源身分已變化"
+  },
+  "legacy.error.2125bd1384350cf7": {
+    "other": "使用者認證失敗"
+  },
+  "legacy.error.232abf7b38e20d80": {
+    "other": "資源不存在或無訪問許可權"
+  },
+  "legacy.error.23670f6f16d76429": {
+    "other": "標識必須為有效正整數"
+  },
+  "legacy.error.254121b3a544329e": {
+    "other": "沒有可解除安裝的部署執行個體"
+  },
+  "legacy.error.2579f241ddd31bcb": {
+    "other": "操作標識無效"
+  },
+  "legacy.error.2758b9a475869411": {
+    "other": "告警級別篩選僅適用於告警查詢"
+  },
+  "legacy.error.28971c7fab220e26": {
+    "other": "外部應用來源不可用"
+  },
+  "legacy.error.29c87570fc27cf77": {
+    "other": "部署資源記錄異常"
+  },
+  "legacy.error.2b103b3ca40555f3": {
+    "other": "空版本不能發布"
+  },
+  "legacy.error.2de6656ea2bc573b": {
+    "other": "通知接收人不存在、已禁用或不屬於該租戶"
+  },
+  "legacy.error.305a40d1260b870f": {
+    "other": "應用草稿不存在"
+  },
+  "legacy.error.31c0e9969ecb0c8c": {
+    "other": "部署執行個體不存在"
+  },
+  "legacy.error.3535e83bb31d162a": {
+    "other": "資源標籤記錄異常"
+  },
+  "legacy.error.3632a5f4ecf8d0ec": {
+    "other": "沒有可保留的基礎版本"
+  },
+  "legacy.error.381ff8dae7624aa6": {
+    "other": "缺少確認過的部署計畫或操作識別碼"
+  },
+  "legacy.error.3cf6e1ddff1f8fd9": {
+    "other": "應用已停用"
+  },
+  "legacy.error.3fb74b777708decc": {
+    "other": "通知接收人配置無效"
+  },
+  "legacy.error.418be0d35bd44300": {
+    "other": "部署執行個體已經變化，發布結果需要核對"
+  },
+  "legacy.error.43acd99b271bb358": {
+    "other": "目標叢集不可用或不屬於應用租戶"
+  },
+  "legacy.error.4819460a67c23f77": {
+    "other": "來源已登記為平台應用"
+  },
+  "legacy.error.49aeb87b91dc091d": {
+    "other": "該叢集已有接入配置，請編輯現有配置"
+  },
+  "legacy.error.4a32a096ec2a9552": {
+    "other": "僅支援活動的 ConfigMap 或 Service"
+  },
+  "legacy.error.4d0597c03f52f42f": {
+    "other": "實際叢集身份不一致，請重新登記叢集"
+  },
+  "legacy.error.4db7a710492d8ebc": {
+    "other": "無效的告警規則配置"
+  },
+  "legacy.error.4f3ad2acc361e112": {
+    "other": "資源快照身分驗證失敗"
+  },
+  "legacy.error.54acad36b488347f": {
+    "other": "指標服務暫不可用"
+  },
+  "legacy.error.55384bbb7d6154d3": {
+    "other": "僅支援活動名稱空間的資源統計"
+  },
+  "legacy.error.56614fb7ec905fe9": {
+    "other": "版本已經發布或草稿發生變更"
+  },
+  "legacy.error.5a5aceb6fa75e3e3": {
+    "other": "應用資源數量超過限制"
+  },
+  "legacy.error.5adbe3ba1eb702ab": {
+    "other": "配置必須為 JSON 物件"
+  },
+  "legacy.error.5b0b5ea5c1a5917d": {
+    "other": "資源已由平台應用管理"
+  },
+  "legacy.error.5b880699408d0ce4": {
+    "other": "評估型別無效"
+  },
+  "legacy.error.5bd9d21978adf06f": {
+    "other": "未獲取新建記錄 ID"
+  },
+  "legacy.error.5d929d51abb7425f": {
+    "other": "叢集配置無效"
+  },
+  "legacy.error.5e0b04271afd67f5": {
+    "other": "診斷目標無效"
+  },
+  "legacy.error.5efaff43639c1c6a": {
+    "other": "應用已部署，請使用升級或復原"
+  },
+  "legacy.error.5f31abffaa465d60": {
+    "other": "憑據內容為空或超出大小限制"
+  },
+  "legacy.error.5f3ca3d6711ab616": {
+    "other": "成本查詢開始時間無效"
+  },
+  "legacy.error.60961522f76f91e0": {
+    "other": "僅建立應用時可同時匯入初始版本"
+  },
+  "legacy.error.60ada3304343b1b0": {
+    "other": "叢集內配置僅允許平臺管理員設定，且無需憑據"
+  },
+  "legacy.error.6393fc8c7d0d49a3": {
+    "other": "未知證書狀態"
+  },
+  "legacy.error.6449fe2e33b7a5ce": {
+    "other": "憑據無法解密"
+  },
+  "legacy.error.6642bf063a531eaf": {
+    "other": "只有告警中的記錄可確認或取消確認"
+  },
+  "legacy.error.68ec694a7c3cad7d": {
+    "other": "應用編碼或名稱無效"
+  },
+  "legacy.error.6b32cddbc06b7a5b": {
+    "other": "憑據型別不可變更"
+  },
+  "legacy.error.6fb3e32d61f9d1f9": {
+    "other": "部署計畫已經變更，請重新預檢"
+  },
+  "legacy.error.763eca4e5969f3f7": {
+    "other": "配置不存在或歸屬不一致"
+  },
+  "legacy.error.799f9994526cc290": {
+    "other": "記錄不存在或無訪問許可權"
+  },
+  "legacy.error.79b0cc7441414ce8": {
+    "other": "資源當前無法讀取實時清單"
+  },
+  "legacy.error.7c0b931a673bf543": {
+    "other": "OpenCost 共享資料來源叢集標籤必須為 cluster"
+  },
+  "legacy.error.7cb2623d9c577b5c": {
+    "other": "已發布的應用版本不存在"
+  },
+  "legacy.error.7e27de009b81816a": {
+    "other": "請先解除安裝應用部署執行個體"
+  },
+  "legacy.error.7f81b4720ea65a4a": {
+    "other": "資源型別不一致"
+  },
+  "legacy.error.819da8c38114a018": {
+    "other": "監控服務認證格式無效"
+  },
+  "legacy.error.84094db2bbaf6e1f": {
+    "other": "應用設定加密金鑰未初始化"
+  },
+  "legacy.error.845d4b366156a8f8": {
+    "other": "無法驗證原叢集身份，請檢查憑據或重新登記叢集"
+  },
+  "legacy.error.8780d0528f343661": {
+    "other": "操作引數無效"
+  },
+  "legacy.error.8876afef8f1b7a5a": {
+    "other": "基礎版本不存在"
+  },
+  "legacy.error.8998525e1ee5c921": {
+    "other": "資料來源地址無效，認證資料來源必須使用 HTTPS"
+  },
+  "legacy.error.8bb347a062feb98e": {
+    "other": "僅支援 Pod 日誌查詢"
+  },
+  "legacy.error.8de0a4d78b788267": {
+    "other": "未知或不屬於當前業務的查詢檢視"
+  },
+  "legacy.error.8e743a050e871571": {
+    "other": "實際叢集身份不一致"
+  },
+  "legacy.error.8effe1a16488f160": {
+    "other": "成本查詢時間範圍無效"
+  },
+  "legacy.error.8fc0a788d72298ee": {
+    "other": "外部交付類型已改變"
+  },
+  "legacy.error.92d5e97633865473": {
+    "other": "通知階段無效"
+  },
+  "legacy.error.9319d0a893b5110f": {
+    "other": "名稱空間無效"
+  },
+  "legacy.error.94c16e320a7222c7": {
+    "other": "無法解析叢集連線配置"
+  },
+  "legacy.error.953e14118a8e0bfe": {
+    "other": "外部交付版本尚未可用"
+  },
+  "legacy.error.9549bb47f9f8964f": {
+    "other": "叢集連線已經更新，請重新整理後重試"
+  },
+  "legacy.error.97a7511f4401e8b8": {
+    "other": "外部應用版本由實際交付來源同步"
+  },
+  "legacy.error.9e6fc2ac19485c63": {
+    "other": "應用版本不存在或無存取權限"
+  },
+  "legacy.error.a0d1b6b404b58b46": {
+    "other": "未知應用交付檢視"
+  },
+  "legacy.error.a22a978b244829ed": {
+    "other": "發布操作記錄已經變化"
+  },
+  "legacy.error.a38ad944977695a3": {
+    "other": "Kubeconfig 格式或認證方式無效"
+  },
+  "legacy.error.a3f0ea83b6b22b3e": {
+    "other": "不支援的應用發布操作"
+  },
+  "legacy.error.a4253f294a8b4455": {
+    "other": "叢集配置或上下文無效"
+  },
+  "legacy.error.a5dba4782c4c286f": {
+    "other": "資源不支援此操作"
+  },
+  "legacy.error.ab8a59c2e9daac48": {
+    "other": "不支援的指標時間範圍"
+  },
+  "legacy.error.abeda23b03660c24": {
+    "other": "關聯資源查詢必須指定叢集和資源檢視"
+  },
+  "legacy.error.acc520d4eb6287e4": {
+    "other": "外部應用來源記錄異常"
+  },
+  "legacy.error.b2dbca575c6a4454": {
+    "other": "應用部署資源查詢必須指定叢集和命名空間"
+  },
+  "legacy.error.b3b586dbe3bfe83a": {
+    "other": "應用資訊清單包含重複資源"
+  },
+  "legacy.error.b54e456834d8e4fd": {
+    "other": "預設資料庫客戶端不存在"
+  },
+  "legacy.error.b65e647a4ad52508": {
+    "other": "應用不存在或無存取權限"
+  },
+  "legacy.error.bdfa6c9f2001fe01": {
+    "other": "憑據金鑰未初始化"
+  },
+  "legacy.error.c028dbcc8776dfaa": {
+    "other": "告警確認狀態已改變，請重新整理"
+  },
+  "legacy.error.c58f60e8e4477306": {
+    "other": "應用沒有可同步的外部交付來源"
+  },
+  "legacy.error.c8c6e87191c2892c": {
+    "other": "部署執行個體尚未存在已確認版本"
+  },
+  "legacy.error.ca69451ae9d2698f": {
+    "other": "應用名稱、編碼或狀態無效"
+  },
+  "legacy.error.ce7ecebc58b66edf": {
+    "other": "外部交付資源已不存在"
+  },
+  "legacy.error.d09759d47e321ed0": {
+    "other": "應用版本沒有資源設定"
+  },
+  "legacy.error.d0c8ca0899e42578": {
+    "other": "憑據不存在或歸屬不一致"
+  },
+  "legacy.error.d316eb7d8f10fabe": {
+    "other": "無專案操作許可權"
+  },
+  "legacy.error.d6116f20aee2a379": {
+    "other": "只能比對同一應用的版本"
+  },
+  "legacy.error.d7eeaefb44626b4f": {
+    "other": "編輯已有版本不能重新選擇基礎版本"
+  },
+  "legacy.error.dd38cd2bc2fc8ecb": {
+    "other": "叢集 API 不可用"
+  },
+  "legacy.error.dd57f1a01751cb31": {
+    "other": "憑據不存在、型別不符或未啟用"
+  },
+  "legacy.error.de7c1412568dc29b": {
+    "other": "訊息分類不存在或未啟用"
+  },
+  "legacy.error.e18bea47b25a833d": {
+    "other": "版本已發布或草稿已經變更，請重新整理"
+  },
+  "legacy.error.e20be18c6571aab6": {
+    "other": "通知接收人無效"
+  },
+  "legacy.error.e3f3cdbada5d4f46": {
+    "other": "外部來源資訊清單無效"
+  },
+  "legacy.error.e49bbc55eb7bb38f": {
+    "other": "部署執行個體不屬於應用租戶"
+  },
+  "legacy.error.e7303a712e354b8c": {
+    "other": "無法建立叢集客戶端"
+  },
+  "legacy.error.e8e1ac98ea9d4d0c": {
+    "other": "待保留資源已不存在"
+  },
+  "legacy.error.ea3d5ee08abe51e4": {
+    "other": "資料來源配置無效"
+  },
+  "legacy.error.ec00e8b9d2e393a3": {
+    "other": "憑據仍被叢集或資料來源引用"
+  },
+  "legacy.error.ec4cce4caa2bc4bf": {
+    "other": "應用歸屬不可變更"
+  },
+  "legacy.error.f01a20868b6179a0": {
+    "other": "操作標識已被使用"
+  },
+  "legacy.error.f10b3fa48b3f4751": {
+    "other": "資料來源叢集範圍配置無效"
+  },
+  "legacy.error.f4b2f632d010f4a0": {
+    "other": "叢集不屬於所屬專案"
+  },
+  "legacy.error.f4d5229c597d4d29": {
+    "other": "告警處理引數無效"
+  },
+  "legacy.error.f62ccb0f1d05b71c": {
+    "other": "關聯查詢必須指定叢集"
+  },
+  "legacy.error.f84b8a45419a7b0c": {
+    "other": "叢集未啟用"
+  },
+  "legacy.error.f99eb99f20dad75d": {
+    "other": "僅支援活動 Pod 的日誌查詢"
+  },
+  "legacy.error.fb18bc0d7283b803": {
+    "other": "憑據配置無效"
+  },
+  "legacy.error.fe5aa4b30d83b8c1": {
+    "other": "所屬專案不存在或未啟用"
+  },
+  "legacy.error.ff3f84b2fdf1985a": {
+    "other": "當前環境未提供叢集內配置"
+  },
+  "legacy.error.ff85ec5d17bb38a1": {
+    "other": "資源保留識別碼重複"
+  },
+  "legacy.error.ff8fa573b2b53bf2": {
+    "other": "外部應用的發布由原交付來源管理"
+  },
+  "legacy.error.ffa9ba99a9a07b69": {
+    "other": "新憑據無法驗證原叢集身份"
+  }
+}

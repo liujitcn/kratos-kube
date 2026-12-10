@@ -120,13 +120,8 @@ function scanViews(root) {
 
 function copyStatic(source, target) {
   if (!existsSync(source)) return
-  for (const entry of readdirSync(source, { withFileTypes: true })) {
-    const from = resolve(source, entry.name)
-    const to = resolve(target, entry.name)
-    if (existsSync(to)) continue
-    mkdirSync(dirname(to), { recursive: true })
-    cpSync(from, to, { recursive: true })
-  }
+  // 合并模块的静态资源目录，保留先注册模块的同名文件。
+  cpSync(source, target, { recursive: true, force: false })
 }
 
 function resolvePackage(packageName) {

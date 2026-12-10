@@ -1,1 +1,386 @@
-{}
+{
+  "legacy.error.034ab4564163e183": {
+    "other": "集群凭据不可用"
+  },
+  "legacy.error.05faa9e26b567001": {
+    "other": "新凭据不能连接原集群上下文"
+  },
+  "legacy.error.07c845ad39dbc6c2": {
+    "other": "更新清单时必须明确替换资源"
+  },
+  "legacy.error.0927f9d0b9e791c9": {
+    "other": "升级目标版本无效"
+  },
+  "legacy.error.13e822cbfd28681c": {
+    "other": "工作负载 Pod 数量超出趋势查询范围"
+  },
+  "legacy.error.1d179a799d5a3ac2": {
+    "other": "应用版本或说明无效"
+  },
+  "legacy.error.1e4bcbf38d42f808": {
+    "other": "部署实例正在执行发布，请稍后查询结果"
+  },
+  "legacy.error.21228ce5ed66b641": {
+    "other": "外部交付来源身份已变化"
+  },
+  "legacy.error.2125bd1384350cf7": {
+    "other": "用户认证失败"
+  },
+  "legacy.error.232abf7b38e20d80": {
+    "other": "资源不存在或无访问权限"
+  },
+  "legacy.error.23670f6f16d76429": {
+    "other": "标识必须为有效正整数"
+  },
+  "legacy.error.254121b3a544329e": {
+    "other": "没有可卸载的部署实例"
+  },
+  "legacy.error.2579f241ddd31bcb": {
+    "other": "操作标识无效"
+  },
+  "legacy.error.2758b9a475869411": {
+    "other": "告警级别筛选仅适用于告警查询"
+  },
+  "legacy.error.28971c7fab220e26": {
+    "other": "外部应用来源不可用"
+  },
+  "legacy.error.29c87570fc27cf77": {
+    "other": "部署资源记录异常"
+  },
+  "legacy.error.2b103b3ca40555f3": {
+    "other": "空版本不能发布"
+  },
+  "legacy.error.2de6656ea2bc573b": {
+    "other": "通知接收人不存在、已禁用或不属于该租户"
+  },
+  "legacy.error.305a40d1260b870f": {
+    "other": "应用草稿不存在"
+  },
+  "legacy.error.31c0e9969ecb0c8c": {
+    "other": "部署实例不存在"
+  },
+  "legacy.error.3535e83bb31d162a": {
+    "other": "资源标签记录异常"
+  },
+  "legacy.error.3632a5f4ecf8d0ec": {
+    "other": "没有可保留的基础版本"
+  },
+  "legacy.error.381ff8dae7624aa6": {
+    "other": "缺少确认过的部署计划或操作标识"
+  },
+  "legacy.error.3cf6e1ddff1f8fd9": {
+    "other": "应用已停用"
+  },
+  "legacy.error.3fb74b777708decc": {
+    "other": "通知接收人配置无效"
+  },
+  "legacy.error.418be0d35bd44300": {
+    "other": "部署实例已经变化，发布结果需要核对"
+  },
+  "legacy.error.43acd99b271bb358": {
+    "other": "目标集群不可用或不属于应用租户"
+  },
+  "legacy.error.4819460a67c23f77": {
+    "other": "来源已登记为平台应用"
+  },
+  "legacy.error.49aeb87b91dc091d": {
+    "other": "该集群已有接入配置，请编辑现有配置"
+  },
+  "legacy.error.4a32a096ec2a9552": {
+    "other": "仅支持活动的 ConfigMap 或 Service"
+  },
+  "legacy.error.4d0597c03f52f42f": {
+    "other": "实际集群身份不一致，请重新登记集群"
+  },
+  "legacy.error.4db7a710492d8ebc": {
+    "other": "无效的告警规则配置"
+  },
+  "legacy.error.4f3ad2acc361e112": {
+    "other": "资源快照身份校验失败"
+  },
+  "legacy.error.54acad36b488347f": {
+    "other": "指标服务暂不可用"
+  },
+  "legacy.error.55384bbb7d6154d3": {
+    "other": "仅支持活动命名空间的资源统计"
+  },
+  "legacy.error.56614fb7ec905fe9": {
+    "other": "版本已经发布或草稿发生变更"
+  },
+  "legacy.error.5a5aceb6fa75e3e3": {
+    "other": "应用资源数量超过限制"
+  },
+  "legacy.error.5adbe3ba1eb702ab": {
+    "other": "配置必须为 JSON 对象"
+  },
+  "legacy.error.5b0b5ea5c1a5917d": {
+    "other": "资源已由平台应用管理"
+  },
+  "legacy.error.5b880699408d0ce4": {
+    "other": "评估类型无效"
+  },
+  "legacy.error.5bd9d21978adf06f": {
+    "other": "未获取新建记录 ID"
+  },
+  "legacy.error.5d929d51abb7425f": {
+    "other": "集群配置无效"
+  },
+  "legacy.error.5e0b04271afd67f5": {
+    "other": "诊断目标无效"
+  },
+  "legacy.error.5efaff43639c1c6a": {
+    "other": "应用已部署，请使用升级或回滚"
+  },
+  "legacy.error.5f31abffaa465d60": {
+    "other": "凭据内容为空或超出大小限制"
+  },
+  "legacy.error.5f3ca3d6711ab616": {
+    "other": "成本查询开始时间无效"
+  },
+  "legacy.error.60961522f76f91e0": {
+    "other": "仅创建应用时可同时导入初始版本"
+  },
+  "legacy.error.60ada3304343b1b0": {
+    "other": "集群内配置仅允许平台管理员设置，且无需凭据"
+  },
+  "legacy.error.6393fc8c7d0d49a3": {
+    "other": "未知证书状态"
+  },
+  "legacy.error.6449fe2e33b7a5ce": {
+    "other": "凭据无法解密"
+  },
+  "legacy.error.6642bf063a531eaf": {
+    "other": "只有告警中的记录可确认或取消确认"
+  },
+  "legacy.error.68ec694a7c3cad7d": {
+    "other": "应用编码或名称无效"
+  },
+  "legacy.error.6b32cddbc06b7a5b": {
+    "other": "凭据类型不可变更"
+  },
+  "legacy.error.6fb3e32d61f9d1f9": {
+    "other": "部署计划已经变更，请重新预检"
+  },
+  "legacy.error.763eca4e5969f3f7": {
+    "other": "配置不存在或归属不一致"
+  },
+  "legacy.error.799f9994526cc290": {
+    "other": "记录不存在或无访问权限"
+  },
+  "legacy.error.79b0cc7441414ce8": {
+    "other": "资源当前无法读取实时清单"
+  },
+  "legacy.error.7c0b931a673bf543": {
+    "other": "OpenCost 共享数据源集群标签必须为 cluster"
+  },
+  "legacy.error.7cb2623d9c577b5c": {
+    "other": "已发布的应用版本不存在"
+  },
+  "legacy.error.7e27de009b81816a": {
+    "other": "请先卸载应用部署实例"
+  },
+  "legacy.error.7f81b4720ea65a4a": {
+    "other": "资源类型不一致"
+  },
+  "legacy.error.819da8c38114a018": {
+    "other": "监控服务认证格式无效"
+  },
+  "legacy.error.84094db2bbaf6e1f": {
+    "other": "应用配置加密密钥未初始化"
+  },
+  "legacy.error.845d4b366156a8f8": {
+    "other": "无法验证原集群身份，请检查凭据或重新登记集群"
+  },
+  "legacy.error.8780d0528f343661": {
+    "other": "操作参数无效"
+  },
+  "legacy.error.8876afef8f1b7a5a": {
+    "other": "基础版本不存在"
+  },
+  "legacy.error.8998525e1ee5c921": {
+    "other": "数据源地址无效，认证数据源必须使用 HTTPS"
+  },
+  "legacy.error.8bb347a062feb98e": {
+    "other": "仅支持 Pod 日志查询"
+  },
+  "legacy.error.8de0a4d78b788267": {
+    "other": "未知或不属于当前业务的查询视图"
+  },
+  "legacy.error.8e743a050e871571": {
+    "other": "实际集群身份不一致"
+  },
+  "legacy.error.8effe1a16488f160": {
+    "other": "成本查询时间范围无效"
+  },
+  "legacy.error.8fc0a788d72298ee": {
+    "other": "外部交付类型已改变"
+  },
+  "legacy.error.92d5e97633865473": {
+    "other": "通知阶段无效"
+  },
+  "legacy.error.9319d0a893b5110f": {
+    "other": "命名空间无效"
+  },
+  "legacy.error.94c16e320a7222c7": {
+    "other": "无法解析集群连接配置"
+  },
+  "legacy.error.953e14118a8e0bfe": {
+    "other": "外部交付版本尚未可用"
+  },
+  "legacy.error.9549bb47f9f8964f": {
+    "other": "集群连接已经更新，请刷新后重试"
+  },
+  "legacy.error.97a7511f4401e8b8": {
+    "other": "外部应用版本由实际交付来源同步"
+  },
+  "legacy.error.9e6fc2ac19485c63": {
+    "other": "应用版本不存在或无访问权限"
+  },
+  "legacy.error.a0d1b6b404b58b46": {
+    "other": "未知应用交付视图"
+  },
+  "legacy.error.a22a978b244829ed": {
+    "other": "发布操作记录已经变化"
+  },
+  "legacy.error.a38ad944977695a3": {
+    "other": "Kubeconfig 格式或认证方式无效"
+  },
+  "legacy.error.a3f0ea83b6b22b3e": {
+    "other": "不支持的应用发布操作"
+  },
+  "legacy.error.a4253f294a8b4455": {
+    "other": "集群配置或上下文无效"
+  },
+  "legacy.error.a5dba4782c4c286f": {
+    "other": "资源不支持此操作"
+  },
+  "legacy.error.ab8a59c2e9daac48": {
+    "other": "不支持的指标时间范围"
+  },
+  "legacy.error.abeda23b03660c24": {
+    "other": "关联资源查询必须指定集群和资源视图"
+  },
+  "legacy.error.acc520d4eb6287e4": {
+    "other": "外部应用来源记录异常"
+  },
+  "legacy.error.b2dbca575c6a4454": {
+    "other": "应用部署资源查询必须指定集群和命名空间"
+  },
+  "legacy.error.b3b586dbe3bfe83a": {
+    "other": "应用清单包含重复资源"
+  },
+  "legacy.error.b54e456834d8e4fd": {
+    "other": "默认数据库客户端不存在"
+  },
+  "legacy.error.b65e647a4ad52508": {
+    "other": "应用不存在或无访问权限"
+  },
+  "legacy.error.bdfa6c9f2001fe01": {
+    "other": "凭据密钥未初始化"
+  },
+  "legacy.error.c028dbcc8776dfaa": {
+    "other": "告警确认状态已改变，请刷新"
+  },
+  "legacy.error.c58f60e8e4477306": {
+    "other": "应用没有可同步的外部交付来源"
+  },
+  "legacy.error.c8c6e87191c2892c": {
+    "other": "部署实例尚未存在已确认版本"
+  },
+  "legacy.error.ca69451ae9d2698f": {
+    "other": "应用名称、编码或状态无效"
+  },
+  "legacy.error.ce7ecebc58b66edf": {
+    "other": "外部交付资源已不存在"
+  },
+  "legacy.error.d09759d47e321ed0": {
+    "other": "应用版本没有资源配置"
+  },
+  "legacy.error.d0c8ca0899e42578": {
+    "other": "凭据不存在或归属不一致"
+  },
+  "legacy.error.d316eb7d8f10fabe": {
+    "other": "无项目操作权限"
+  },
+  "legacy.error.d6116f20aee2a379": {
+    "other": "只能对比同一应用的版本"
+  },
+  "legacy.error.d7eeaefb44626b4f": {
+    "other": "编辑已有版本不能重新选择基础版本"
+  },
+  "legacy.error.dd38cd2bc2fc8ecb": {
+    "other": "集群 API 不可用"
+  },
+  "legacy.error.dd57f1a01751cb31": {
+    "other": "凭据不存在、类型不符或未启用"
+  },
+  "legacy.error.de7c1412568dc29b": {
+    "other": "消息分类不存在或未启用"
+  },
+  "legacy.error.e18bea47b25a833d": {
+    "other": "版本已发布或草稿已经变更，请刷新"
+  },
+  "legacy.error.e20be18c6571aab6": {
+    "other": "通知接收人无效"
+  },
+  "legacy.error.e3f3cdbada5d4f46": {
+    "other": "外部来源清单无效"
+  },
+  "legacy.error.e49bbc55eb7bb38f": {
+    "other": "部署实例不属于应用租户"
+  },
+  "legacy.error.e7303a712e354b8c": {
+    "other": "无法创建集群客户端"
+  },
+  "legacy.error.e8e1ac98ea9d4d0c": {
+    "other": "待保留资源已不存在"
+  },
+  "legacy.error.ea3d5ee08abe51e4": {
+    "other": "数据源配置无效"
+  },
+  "legacy.error.ec00e8b9d2e393a3": {
+    "other": "凭据仍被集群或数据源引用"
+  },
+  "legacy.error.ec4cce4caa2bc4bf": {
+    "other": "应用归属不可变更"
+  },
+  "legacy.error.f01a20868b6179a0": {
+    "other": "操作标识已被使用"
+  },
+  "legacy.error.f10b3fa48b3f4751": {
+    "other": "数据源集群范围配置无效"
+  },
+  "legacy.error.f4b2f632d010f4a0": {
+    "other": "集群不属于所属项目"
+  },
+  "legacy.error.f4d5229c597d4d29": {
+    "other": "告警处理参数无效"
+  },
+  "legacy.error.f62ccb0f1d05b71c": {
+    "other": "关联查询必须指定集群"
+  },
+  "legacy.error.f84b8a45419a7b0c": {
+    "other": "集群未启用"
+  },
+  "legacy.error.f99eb99f20dad75d": {
+    "other": "仅支持活动 Pod 的日志查询"
+  },
+  "legacy.error.fb18bc0d7283b803": {
+    "other": "凭据配置无效"
+  },
+  "legacy.error.fe5aa4b30d83b8c1": {
+    "other": "所属项目不存在或未启用"
+  },
+  "legacy.error.ff3f84b2fdf1985a": {
+    "other": "当前环境未提供集群内配置"
+  },
+  "legacy.error.ff85ec5d17bb38a1": {
+    "other": "资源保留标识重复"
+  },
+  "legacy.error.ff8fa573b2b53bf2": {
+    "other": "外部应用的发布由原交付来源管理"
+  },
+  "legacy.error.ffa9ba99a9a07b69": {
+    "other": "新凭据无法验证原集群身份"
+  }
+}

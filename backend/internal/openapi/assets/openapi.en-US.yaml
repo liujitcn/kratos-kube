@@ -1,7 +1,4948 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
 openapi: 3.0.3
 info:
-  title: kratos-kube
-  version: 1.0.0
-paths: {}
-components: {}
-tags: []
+    title: ""
+    version: 0.0.1
+paths:
+    /api/v1/admin/kube/alert-action:
+        get:
+            tags:
+                - AlertActionService
+            description: Paginated query for alert action record
+            operationId: AlertActionService_PageAlertAction
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: alert_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAlertActionResponse'
+        post:
+            tags:
+                - AlertActionService
+            description: Create alert Handle record
+            operationId: AlertActionService_CreateAlertAction
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.CreateAlertActionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertAction'
+    /api/v1/admin/kube/alert-action/{id}:
+        get:
+            tags:
+                - AlertActionService
+            description: Retrieve alert action record details
+            operationId: AlertActionService_GetAlertAction
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertAction'
+    /api/v1/admin/kube/alert-record:
+        get:
+            tags:
+                - AlertRecordService
+            description: Paginated query for alert record
+            operationId: AlertRecordService_PageAlertRecord
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: severity
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAlertRecordResponse'
+    /api/v1/admin/kube/alert-record/{id}:
+        get:
+            tags:
+                - AlertRecordService
+            description: Retrieve alert record details
+            operationId: AlertRecordService_GetAlertRecord
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertRecord'
+    /api/v1/admin/kube/alert-rule:
+        get:
+            tags:
+                - AlertRuleService
+            description: Paginated query for alert rule
+            operationId: AlertRuleService_PageAlertRule
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAlertRuleResponse'
+    /api/v1/admin/kube/alert-rule/save:
+        post:
+            tags:
+                - AlertRuleService
+            description: Create or update alert rule
+            operationId: AlertRuleService_SaveAlertRule
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveAlertRuleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertRule'
+    /api/v1/admin/kube/alert-rule/{id}:
+        get:
+            tags:
+                - AlertRuleService
+            description: Retrieve alert rule details
+            operationId: AlertRuleService_GetAlertRule
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertRule'
+        delete:
+            tags:
+                - AlertRuleService
+            description: Delete alert rule
+            operationId: AlertRuleService_DeleteAlertRule
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/application:
+        get:
+            tags:
+                - ClusterServiceService
+            description: List platform applications with pagination.
+            operationId: ClusterServiceService_PageClusterService
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterServiceResponse'
+    /api/v1/admin/kube/application/discovered/register:
+        post:
+            tags:
+                - ClusterServiceService
+            description: Register a discovered external application and its source version.
+            operationId: ClusterServiceService_RegisterDiscoveredClusterService
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.RegisterDiscoveredClusterServiceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDetail'
+    /api/v1/admin/kube/application/manifest/preview:
+        post:
+            tags:
+                - ClusterServiceService
+            description: Parse multi-resource YAML and preview the resource list.
+            operationId: ClusterServiceService_PreviewClusterServiceManifest
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.PreviewClusterServiceManifestRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResources'
+    /api/v1/admin/kube/application/release:
+        get:
+            tags:
+                - ClusterServiceService
+            description: Retrieve release history for a deployment instance.
+            operationId: ClusterServiceService_ListClusterServiceReleases
+            parameters:
+                - name: deployment_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ListClusterServiceReleasesResponse'
+    /api/v1/admin/kube/application/release/preview:
+        post:
+            tags:
+                - ClusterServiceService
+            description: Run preflight checks for initial deployment, upgrade, rollback or uninstall.
+            operationId: ClusterServiceService_PreviewClusterServiceRelease
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseResult'
+    /api/v1/admin/kube/application/release/run:
+        post:
+            tags:
+                - ClusterServiceService
+            description: Execute a preflight-checked application release.
+            operationId: ClusterServiceService_RunClusterServiceRelease
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseResult'
+    /api/v1/admin/kube/application/save:
+        post:
+            tags:
+                - ClusterServiceService
+            description: Save the application definition.
+            operationId: ClusterServiceService_SaveClusterService
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterServiceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterService'
+    /api/v1/admin/kube/application/version/compare:
+        get:
+            tags:
+                - ClusterServiceService
+            description: Compare resource snapshots for two versions of the same application.
+            operationId: ClusterServiceService_CompareClusterServiceVersion
+            parameters:
+                - name: source_id
+                  in: query
+                  schema:
+                    type: string
+                - name: target_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.CompareClusterServiceVersionResponse'
+    /api/v1/admin/kube/application/version/save:
+        post:
+            tags:
+                - ClusterServiceService
+            description: Save an application draft version by copying an existing version or importing a complete manifest.
+            operationId: ClusterServiceService_SaveClusterServiceVersion
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterServiceVersionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+    /api/v1/admin/kube/application/version/{id}:
+        get:
+            tags:
+                - ClusterServiceService
+            description: Query version resource configuration.
+            operationId: ClusterServiceService_GetClusterServiceVersion
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: expected_digest
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersionDetail'
+    /api/v1/admin/kube/application/version/{id}/publish:
+        post:
+            tags:
+                - ClusterServiceService
+            description: Freeze the draft and publish the version.
+            operationId: ClusterServiceService_PublishClusterServiceVersion
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.GetClusterServiceVersionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+    /api/v1/admin/kube/application/{id}:
+        get:
+            tags:
+                - ClusterServiceService
+            description: Retrieve an application, its versions and deployment instances.
+            operationId: ClusterServiceService_GetClusterService
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDetail'
+        delete:
+            tags:
+                - ClusterServiceService
+            description: Delete an application with no deployment instances.
+            operationId: ClusterServiceService_DeleteClusterService
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/application/{id}/sync:
+        post:
+            tags:
+                - ClusterServiceService
+            description: Synchronize the observed version from the actual delivery source.
+            operationId: ClusterServiceService_SyncDiscoveredClusterService
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.GetClusterServiceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDetail'
+    /api/v1/admin/kube/assessment-item:
+        get:
+            tags:
+                - AssessmentItemService
+            description: Paginated query for assessment check item list
+            operationId: AssessmentItemService_PageAssessmentItem
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: category
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: assessment_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAssessmentItemResponse'
+    /api/v1/admin/kube/assessment-item/{id}:
+        get:
+            tags:
+                - AssessmentItemService
+            description: Query assessment check item details
+            operationId: AssessmentItemService_GetAssessmentItem
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AssessmentItem'
+    /api/v1/admin/kube/assessment-task:
+        get:
+            tags:
+                - AssessmentTaskService
+            description: Paginated query for assessment task
+            operationId: AssessmentTaskService_PageAssessmentTask
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAssessmentTaskResponse'
+    /api/v1/admin/kube/assessment-task/run:
+        post:
+            tags:
+                - AssessmentTaskService
+            description: Run an upgrade assessment or resource diagnostics.
+            operationId: AssessmentTaskService_RunAssessment
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.RunAssessmentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AssessmentTask'
+    /api/v1/admin/kube/assessment-task/{id}:
+        get:
+            tags:
+                - AssessmentTaskService
+            description: Retrieve assessment task details
+            operationId: AssessmentTaskService_GetAssessmentTask
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AssessmentTask'
+    /api/v1/admin/kube/capacity/recommendations:
+        get:
+            tags:
+                - ClusterStatusService
+            description: Analyze the specified cluster's metrics over the last 24 hours and retrieve capacity optimization recommendations.
+            operationId: ClusterStatusService_GetCapacityRecommendations
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetCapacityRecommendationsResponse'
+    /api/v1/admin/kube/cluster-cost:
+        get:
+            tags:
+                - ClusterDataSourceService
+            description: Retrieve the cost and data source status of the authorized cluster.
+            operationId: ClusterDataSourceService_QueryClusterCost
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: start_time
+                  in: query
+                  schema:
+                    type: string
+                - name: end_time
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.QueryClusterCostResponse'
+    /api/v1/admin/kube/cluster-credential:
+        get:
+            tags:
+                - ClusterCredentialService
+            description: Paginated query for cluster credentials
+            operationId: ClusterCredentialService_PageClusterCredential
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterCredentialResponse'
+    /api/v1/admin/kube/cluster-credential/save:
+        post:
+            tags:
+                - ClusterCredentialService
+            description: Create or update cluster credentials
+            operationId: ClusterCredentialService_SaveClusterCredential
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterCredentialRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterCredential'
+    /api/v1/admin/kube/cluster-credential/{id}:
+        get:
+            tags:
+                - ClusterCredentialService
+            description: Retrieve cluster credentials details
+            operationId: ClusterCredentialService_GetClusterCredential
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterCredential'
+        delete:
+            tags:
+                - ClusterCredentialService
+            description: Delete cluster credentials
+            operationId: ClusterCredentialService_DeleteClusterCredential
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/cluster-data-source:
+        get:
+            tags:
+                - ClusterDataSourceService
+            description: Paginated query for cluster data source
+            operationId: ClusterDataSourceService_PageClusterDataSource
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterDataSourceResponse'
+    /api/v1/admin/kube/cluster-data-source/save:
+        post:
+            tags:
+                - ClusterDataSourceService
+            description: Create or update cluster data source
+            operationId: ClusterDataSourceService_SaveClusterDataSource
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterDataSourceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterDataSource'
+    /api/v1/admin/kube/cluster-data-source/{id}:
+        get:
+            tags:
+                - ClusterDataSourceService
+            description: Retrieve cluster data source details
+            operationId: ClusterDataSourceService_GetClusterDataSource
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterDataSource'
+        delete:
+            tags:
+                - ClusterDataSourceService
+            description: Delete cluster data source
+            operationId: ClusterDataSourceService_DeleteClusterDataSource
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/cluster-info:
+        get:
+            tags:
+                - ClusterInfoService
+            description: Paginated query for cluster
+            operationId: ClusterInfoService_PageClusterInfo
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterInfoResponse'
+    /api/v1/admin/kube/cluster-info/option:
+        get:
+            tags:
+                - ClusterInfoService
+            description: Retrieve authorized cluster options, including retired clusters associated with historical records.
+            operationId: ClusterInfoService_OptionClusterInfo
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OptionClusterInfoResponse'
+    /api/v1/admin/kube/cluster-info/save:
+        post:
+            tags:
+                - ClusterInfoService
+            description: Create or update cluster
+            operationId: ClusterInfoService_SaveClusterInfo
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterInfoRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterInfo'
+    /api/v1/admin/kube/cluster-info/{id}:
+        get:
+            tags:
+                - ClusterInfoService
+            description: Retrieve cluster details
+            operationId: ClusterInfoService_GetClusterInfo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterInfo'
+        delete:
+            tags:
+                - ClusterInfoService
+            description: Delete cluster
+            operationId: ClusterInfoService_DeleteClusterInfo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/cluster-info/{id}/test:
+        post:
+            tags:
+                - ClusterInfoService
+            description: Verify the connection and actual identity of a registered cluster.
+            operationId: ClusterInfoService_TestClusterConnection
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.TestClusterConnectionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.TestClusterConnectionResponse'
+    /api/v1/admin/kube/cluster-overview:
+        get:
+            tags:
+                - ClusterInfoService
+            description: Retrieve the monitoring overview of authorized and enabled clusters.
+            operationId: ClusterInfoService_ListClusterOverview
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ListClusterOverviewResponse'
+    /api/v1/admin/kube/cluster-status:
+        get:
+            tags:
+                - ClusterStatusService
+            description: Paginated query for cluster status
+            operationId: ClusterStatusService_PageClusterStatus
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterStatusResponse'
+    /api/v1/admin/kube/cluster-status/{id}:
+        get:
+            tags:
+                - ClusterStatusService
+            description: Retrieve cluster status details
+            operationId: ClusterStatusService_GetClusterStatus
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterStatus'
+    /api/v1/admin/kube/metrics/trend:
+        get:
+            tags:
+                - MetricsService
+            description: Retrieve metric trends for the authorized cluster or resource
+            operationId: MetricsService_GetMetricTrend
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: hours
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetMetricTrendResponse'
+    /api/v1/admin/kube/operation-record:
+        get:
+            tags:
+                - OperationRecordService
+            description: Paginated query for operation record
+            operationId: OperationRecordService_PageOperationRecord
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageOperationRecordResponse'
+    /api/v1/admin/kube/operation-record/manifest:
+        post:
+            tags:
+                - OperationRecordService
+            description: Create a deployment resource in the specified cluster and namespace and save an audit record.
+            operationId: OperationRecordService_CreateManifest
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.CreateManifestRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+    /api/v1/admin/kube/operation-record/workload:
+        post:
+            tags:
+                - OperationRecordService
+            description: Execute the workload operation for the confirmed version and save the audit record.
+            operationId: OperationRecordService_RunWorkloadOperation
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.RunWorkloadOperationRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+    /api/v1/admin/kube/operation-record/{id}:
+        get:
+            tags:
+                - OperationRecordService
+            description: Retrieve operation record details
+            operationId: OperationRecordService_GetOperationRecord
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+    /api/v1/admin/kube/resource-change:
+        get:
+            tags:
+                - ResourceChangeService
+            description: Paginated query for resource change
+            operationId: ResourceChangeService_PageResourceChange
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceChangeResponse'
+    /api/v1/admin/kube/resource-change/{id}:
+        get:
+            tags:
+                - ResourceChangeService
+            description: Retrieve resource change details
+            operationId: ResourceChangeService_GetResourceChange
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceChange'
+    /api/v1/admin/kube/resource-collection:
+        get:
+            tags:
+                - ResourceCollectionService
+            description: Paginated query for resource collection status
+            operationId: ResourceCollectionService_PageResourceCollection
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceCollectionResponse'
+    /api/v1/admin/kube/resource-collection/{id}:
+        get:
+            tags:
+                - ResourceCollectionService
+            description: Retrieve resource collection status details
+            operationId: ResourceCollectionService_GetResourceCollection
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceCollection'
+    /api/v1/admin/kube/resource-compare:
+        get:
+            tags:
+                - ResourceInfoService
+            description: Compare two authorized resources of the same type.
+            operationId: ResourceInfoService_CompareResources
+            parameters:
+                - name: left_id
+                  in: query
+                  schema:
+                    type: string
+                - name: right_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.CompareResourcesResponse'
+    /api/v1/admin/kube/resource-event:
+        get:
+            tags:
+                - ResourceEventService
+            description: Paginated query for resource event
+            operationId: ResourceEventService_PageResourceEvent
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: event_type
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceEventResponse'
+    /api/v1/admin/kube/resource-event/{id}:
+        get:
+            tags:
+                - ResourceEventService
+            description: Retrieve resource event details
+            operationId: ResourceEventService_GetResourceEvent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceEvent'
+    /api/v1/admin/kube/resource-info:
+        get:
+            tags:
+                - ResourceInfoService
+            description: Paginated query for resource index
+            operationId: ResourceInfoService_PageResourceInfo
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: category
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: health_statuses
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: integer
+                        format: int32
+                - name: related_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: delivery_view
+                  in: query
+                  schema:
+                    type: string
+                - name: certificate_only
+                  in: query
+                  schema:
+                    type: boolean
+                - name: certificate_status
+                  in: query
+                  schema:
+                    type: string
+                - name: node_ready
+                  in: query
+                  schema:
+                    type: string
+                - name: node_schedulable
+                  in: query
+                  schema:
+                    type: string
+                - name: application_deployment_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceInfoResponse'
+    /api/v1/admin/kube/resource-info/namespace-option:
+        get:
+            tags:
+                - ResourceInfoService
+            description: Retrieve observed namespace options within the authorized cluster.
+            operationId: ResourceInfoService_OptionResourceNamespace
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OptionResourceNamespaceResponse'
+    /api/v1/admin/kube/resource-info/{id}:
+        get:
+            tags:
+                - ResourceInfoService
+            description: Retrieve resource index details
+            operationId: ResourceInfoService_GetResourceInfo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceInfo'
+    /api/v1/admin/kube/resource-info/{id}/logs:
+        get:
+            tags:
+                - ResourceInfoService
+            description: Retrieve a log snapshot for the specified Pod.
+            operationId: ResourceInfoService_ReadPodLog
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: container
+                  in: query
+                  schema:
+                    type: string
+                - name: previous
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ReadPodLogResponse'
+    /api/v1/admin/kube/resource-info/{id}/manifest:
+        get:
+            tags:
+                - ResourceInfoService
+            description: Retrieve live redacted manifests, configuration keys, and custom resource field structures for authorized resources.
+            operationId: ResourceInfoService_ReadResourceManifest
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ReadResourceManifestResponse'
+    /api/v1/admin/kube/resource-info/{id}/namespace-statistics:
+        get:
+            tags:
+                - ResourceInfoService
+            description: Retrieve active resource counts by type in authorized namespaces.
+            operationId: ResourceInfoService_GetNamespaceStatistics
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetNamespaceStatisticsResponse'
+    /v1/app/kube/alert/{id}:
+        get:
+            tags:
+                - AlertRecordService
+            description: Query authorized alert record details
+            operationId: AlertRecordService_GetAlert
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetAlertResponse'
+    /v1/app/kube/alerts:
+        get:
+            tags:
+                - AlertRecordService
+            description: Query authorized alert list.
+            operationId: AlertRecordService_ListAlert
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: severity
+                  in: query
+                  schema:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    format: enum
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListAlertResponse'
+    /v1/app/kube/change/{id}:
+        get:
+            tags:
+                - ResourceChangeService
+            description: Query authorized resource change details
+            operationId: ResourceChangeService_GetChange
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetChangeResponse'
+    /v1/app/kube/changes:
+        get:
+            tags:
+                - ResourceChangeService
+            description: Query authorized change record.
+            operationId: ResourceChangeService_ListChange
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListChangeResponse'
+    /v1/app/kube/clusters:
+        get:
+            tags:
+                - ClusterInfoService
+            description: Retrieve the authorized cluster overview.
+            operationId: ClusterInfoService_ListCluster
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListClusterResponse'
+    /v1/app/kube/event/{id}:
+        get:
+            tags:
+                - ResourceEventService
+            description: Query authorized resource event details
+            operationId: ResourceEventService_GetEvent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetEventResponse'
+    /v1/app/kube/events:
+        get:
+            tags:
+                - ResourceEventService
+            description: Query authorized event list.
+            operationId: ResourceEventService_ListEvent
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListEventResponse'
+    /v1/app/kube/metrics/trend:
+        get:
+            tags:
+                - MetricsService
+            description: Retrieve metric trends for the authorized cluster.
+            operationId: MetricsService_GetMetricTrend
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: hours
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetMetricTrendResponse'
+    /v1/app/kube/pod/{id}/logs:
+        get:
+            tags:
+                - ResourceInfoService
+            description: Retrieve a log snapshot for the authorized Pod.
+            operationId: ResourceInfoService_ReadPodLog
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: container
+                  in: query
+                  schema:
+                    type: string
+                - name: previous
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ReadPodLogResponse'
+    /v1/app/kube/resource/{id}:
+        get:
+            tags:
+                - ResourceInfoService
+            description: Retrieve authorized resource index details
+            operationId: ResourceInfoService_GetResource
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetResourceResponse'
+    /v1/app/kube/resources:
+        get:
+            tags:
+                - ResourceInfoService
+            description: Query authorized resource list.
+            operationId: ResourceInfoService_ListResource
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: related_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListResourceResponse'
+components:
+    schemas:
+        manager.admin.v1.AlertAction:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: alert Handle record ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                alert_id:
+                    type: string
+                    description: alert ID
+                action_type:
+                    enum:
+                        - ALERT_ACTION_TYPE_UNSPECIFIED
+                        - ALERT_ACTION_TYPE_ACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_UNACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_COMMENT
+                    type: string
+                    description: "processing action: enum【Alert Action Type】"
+                    format: enum
+                user_id:
+                    type: string
+                    description: User id
+                remark:
+                    type: string
+                    description: processing description
+                occurred_at:
+                    type: string
+                    description: Handle time
+                created_at:
+                    type: string
+                    description: Create time
+            description: alert Handle record details
+        manager.admin.v1.AlertRecord:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: alert ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                rule_id:
+                    type: string
+                    description: alert rule ID
+                rule_name:
+                    type: string
+                    description: Rule name at trigger time
+                fingerprint:
+                    type: string
+                    description: Fingerprint
+                active_key:
+                    type: integer
+                    description: Active key
+                    format: int32
+                resource_id:
+                    type: string
+                    description: resource index ID
+                resource_uid:
+                    type: string
+                    description: related resource UID
+                api_group:
+                    type: string
+                    description: related resource API group
+                kind:
+                    type: string
+                    description: related resource type
+                namespace:
+                    type: string
+                    description: related resource namespace
+                name:
+                    type: string
+                    description: related resource name
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: "severity: enum【Severity】"
+                    format: enum
+                title:
+                    type: string
+                    description: alert title
+                reason:
+                    type: string
+                    description: alert reason
+                message:
+                    type: string
+                    description: redacted after alert content
+                evidence:
+                    type: string
+                    description: Evidence
+                status:
+                    enum:
+                        - ALERT_STATUS_UNSPECIFIED
+                        - ALERT_STATUS_PENDING
+                        - ALERT_STATUS_FIRING
+                        - ALERT_STATUS_RESOLVED
+                        - ALERT_STATUS_TERMINATED
+                    type: string
+                    description: "alert status: enum【Alert Status】"
+                    format: enum
+                acknowledged_by:
+                    type: string
+                    description: Most recent acknowledger ID
+                acknowledged_at:
+                    type: string
+                    description: Most recent acknowledgment time
+                first_observed_at:
+                    type: string
+                    description: First observed at
+                last_observed_at:
+                    type: string
+                    description: Last observed at
+                fired_at:
+                    type: string
+                    description: First actual trigger time
+                closed_at:
+                    type: string
+                    description: Closed at
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+            description: alert record details
+        manager.admin.v1.AlertRule:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: alert rule ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: item item ID
+                cluster_id:
+                    type: string
+                    description: specified cluster ID, empty meansitemitemincluster
+                namespace:
+                    type: string
+                    description: "Namespace filter: omitted for all namespaces, empty string for cluster-scoped resources"
+                code:
+                    type: string
+                    description: alert rule code
+                name:
+                    type: string
+                    description: alert rule name
+                signal_type:
+                    enum:
+                        - ALERT_SIGNAL_TYPE_UNSPECIFIED
+                        - ALERT_SIGNAL_TYPE_RESOURCE_HEALTH
+                        - ALERT_SIGNAL_TYPE_RESOURCE_EVENT
+                        - ALERT_SIGNAL_TYPE_METRIC
+                        - ALERT_SIGNAL_TYPE_CERTIFICATE_EXPIRY
+                    type: string
+                    description: "signal type: enum【Alert Signal Type】"
+                    format: enum
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: "severity: enum【Severity】"
+                    format: enum
+                condition_config:
+                    type: string
+                    description: Condition config
+                duration_seconds:
+                    type: integer
+                    description: Duration seconds
+                    format: int32
+                interval_seconds:
+                    type: integer
+                    description: Interval seconds
+                    format: int32
+                message_category_id:
+                    type: string
+                    description: Message category id
+                notification_config:
+                    type: string
+                    description: Notification config
+                remark:
+                    type: string
+                    description: Remarks
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: "status: enum【Status】"
+                    format: enum
+                created_by:
+                    type: string
+                    description: Created by
+                updated_by:
+                    type: string
+                    description: Updated by
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+                deleted_at:
+                    type: string
+                    description: Deleted at
+            description: alert rule details
+        manager.admin.v1.AssessmentItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Assessment detail ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                assessment_id:
+                    type: string
+                    description: assessment ID
+                resource_id:
+                    type: string
+                    description: problem resource index ID
+                resource_uid:
+                    type: string
+                    description: problem resource UID
+                api_group:
+                    type: string
+                    description: problem resource API group
+                kind:
+                    type: string
+                    description: problem resource type
+                namespace:
+                    type: string
+                    description: problem resource namespace
+                name:
+                    type: string
+                    description: problem resource name
+                check_code:
+                    type: string
+                    description: check item code
+                category:
+                    type: string
+                    description: check item category
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: "severity: enum【Severity】"
+                    format: enum
+                result:
+                    enum:
+                        - ASSESSMENT_RESULT_UNSPECIFIED
+                        - ASSESSMENT_RESULT_PASSED
+                        - ASSESSMENT_RESULT_WARNING
+                        - ASSESSMENT_RESULT_FAILED
+                        - ASSESSMENT_RESULT_UNKNOWN
+                        - ASSESSMENT_RESULT_NOT_APPLICABLE
+                    type: string
+                    description: "check result: enum【Assessment Result】"
+                    format: enum
+                message:
+                    type: string
+                    description: redacted after check conclusion
+                evidence:
+                    type: string
+                    description: diagnostics evidence、related event and change record
+                created_at:
+                    type: string
+                    description: Create time
+            description: assessment check item details
+        manager.admin.v1.AssessmentTask:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: assessment ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                assessment_type:
+                    enum:
+                        - ASSESSMENT_TYPE_UNSPECIFIED
+                        - ASSESSMENT_TYPE_UPGRADE
+                        - ASSESSMENT_TYPE_DIAGNOSTIC
+                    type: string
+                    description: "assessment type: enum【Assessment Type】"
+                    format: enum
+                resource_id:
+                    type: string
+                    description: diagnostic target resource index ID
+                resource_uid:
+                    type: string
+                    description: diagnostic target resource UID
+                api_group:
+                    type: string
+                    description: diagnostic target API group
+                kind:
+                    type: string
+                    description: diagnostic target resource type
+                name:
+                    type: string
+                    description: diagnostic target resource name
+                namespace:
+                    type: string
+                    description: Assessment namespace scope, NULL for all namespaces
+                current_version:
+                    type: string
+                    description: Kubernetes version at assessment time
+                target_version:
+                    type: string
+                    description: Target version
+                rule_version:
+                    type: string
+                    description: assessment rule version
+                coverage:
+                    type: string
+                    description: assessment coverage scope and read result
+                summary:
+                    type: string
+                    description: assessment result statistics
+                status:
+                    enum:
+                        - ASSESSMENT_STATUS_UNSPECIFIED
+                        - ASSESSMENT_STATUS_PENDING
+                        - ASSESSMENT_STATUS_RUNNING
+                        - ASSESSMENT_STATUS_COMPLETED
+                        - ASSESSMENT_STATUS_FAILED
+                        - ASSESSMENT_STATUS_CANCELED
+                    type: string
+                    description: "task status: enum【Assessment Status】"
+                    format: enum
+                error_message:
+                    type: string
+                    description: error summary
+                created_by:
+                    type: string
+                    description: initiator ID
+                started_at:
+                    type: string
+                    description: start time
+                completed_at:
+                    type: string
+                    description: end time
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+            description: assessment job details
+        manager.admin.v1.CapacityRecommendation:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                    description: workload namespace
+                workload_id:
+                    type: string
+                    description: workload resource index ID
+                workload_name:
+                    type: string
+                    description: workload name
+                workload_kind:
+                    type: string
+                    description: workload resource type
+                resource:
+                    type: string
+                    description: resource type, cpuusagemillicores, memory usage bytes
+                current_request:
+                    type: string
+                    description: current running Podof resource total requests
+                suggested_request:
+                    type: string
+                    description: Total recommended requests calculated from observed peaks and 30% headroom
+            description: Workload resource request recommendations derived from historical metrics
+        manager.admin.v1.ClusterCostRow:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                cluster_name:
+                    type: string
+                    description: cluster name
+                namespace:
+                    type: string
+                    description: namespace
+                cpu:
+                    type: number
+                    description: CPUcost
+                    format: double
+                memory:
+                    type: number
+                    description: memory cost
+                    format: double
+                storage:
+                    type: number
+                    description: storage cost
+                    format: double
+                total:
+                    type: number
+                    description: total cost
+                    format: double
+            description: namespace resource cost summary
+        manager.admin.v1.ClusterCostSource:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                cluster_name:
+                    type: string
+                    description: cluster name
+                name:
+                    type: string
+                    description: name
+                configured:
+                    type: boolean
+                    description: Whether configured cost data source
+                enabled:
+                    type: boolean
+                    description: Whether enabled cost data source
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: connection status
+                    format: enum
+            description: cluster cost data source connection status
+        manager.admin.v1.ClusterCredential:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: credentials ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: associated item item ID
+                name:
+                    type: string
+                    description: credentials name
+                credential_type:
+                    enum:
+                        - CLUSTER_CREDENTIAL_TYPE_UNSPECIFIED
+                        - CLUSTER_CREDENTIAL_TYPE_KUBECONFIG
+                        - CLUSTER_CREDENTIAL_TYPE_MONITOR_AUTH
+                    type: string
+                    description: "credentials type: enum【Cluster Credential Type】"
+                    format: enum
+                remark:
+                    type: string
+                    description: Remarks
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: "status: enum【Status】"
+                    format: enum
+                created_by:
+                    type: string
+                    description: Created by
+                updated_by:
+                    type: string
+                    description: Updated by
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+                deleted_at:
+                    type: string
+                    description: Deleted at
+            description: cluster credentials details
+        manager.admin.v1.ClusterDataSource:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: data source ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                name:
+                    type: string
+                    description: data source name
+                source_type:
+                    enum:
+                        - DATA_SOURCE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_TYPE_PROMETHEUS
+                        - DATA_SOURCE_TYPE_OPEN_COST
+                    type: string
+                    description: "data source type: enum【Data Source Type】"
+                    format: enum
+                endpoint:
+                    type: string
+                    description: data source service address
+                credential_id:
+                    type: string
+                    description: access credentials ID
+                cluster_scope_type:
+                    enum:
+                        - DATA_SOURCE_SCOPE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_SCOPE_TYPE_DEDICATED
+                        - DATA_SOURCE_SCOPE_TYPE_SHARED
+                    type: string
+                    description: "data source scope: enum【Data Source Scope Type】"
+                    format: enum
+                cluster_label:
+                    type: string
+                    description: shared data source cluster label name
+                cluster_label_value:
+                    type: string
+                    description: shared data source cluster label value
+                config:
+                    type: string
+                    description: Config
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: "connection status: enum【Connection Status】"
+                    format: enum
+                last_checked_at:
+                    type: string
+                    description: last check time
+                error_message:
+                    type: string
+                    description: latest error summary
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: "status: enum【Status】"
+                    format: enum
+                created_by:
+                    type: string
+                    description: Created by
+                updated_by:
+                    type: string
+                    description: Updated by
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+                deleted_at:
+                    type: string
+                    description: Deleted at
+            description: cluster data source details
+        manager.admin.v1.ClusterInfo:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: cluster ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: associated item item ID
+                code:
+                    type: string
+                    description: cluster code
+                name:
+                    type: string
+                    description: cluster name
+                environment:
+                    type: string
+                    description: Environment
+                region:
+                    type: string
+                    description: region
+                auth_type:
+                    enum:
+                        - CLUSTER_AUTH_TYPE_UNSPECIFIED
+                        - CLUSTER_AUTH_TYPE_KUBECONFIG
+                        - CLUSTER_AUTH_TYPE_IN_CLUSTER
+                    type: string
+                    description: "connection method: enum【Cluster Auth Type】"
+                    format: enum
+                credential_id:
+                    type: string
+                    description: credentials ID, In Clusteravailablebe null
+                context_name:
+                    type: string
+                    description: Context name
+                api_server:
+                    type: string
+                    description: Api server
+                cluster_uid:
+                    type: string
+                    description: alreadyverifyof actual cluster identity
+                labels:
+                    type: string
+                    description: Labels
+                event_retention_days:
+                    type: integer
+                    description: event retention days
+                    format: int32
+                change_retention_days:
+                    type: integer
+                    description: change retention days
+                    format: int32
+                remark:
+                    type: string
+                    description: Remarks
+                sort:
+                    type: integer
+                    description: sort
+                    format: int32
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: "status: enum【Status】"
+                    format: enum
+                created_by:
+                    type: string
+                    description: Created by
+                updated_by:
+                    type: string
+                    description: Updated by
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+                deleted_at:
+                    type: string
+                    description: Deleted at
+            description: cluster details
+        manager.admin.v1.ClusterInfoOption:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: cluster ID
+                name:
+                    type: string
+                    description: cluster name
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: associated item item ID
+            description: cluster selection item
+        manager.admin.v1.ClusterService:
+            type: object
+            properties:
+                id:
+                    type: string
+                tenant_id:
+                    type: string
+                project_id:
+                    type: string
+                code:
+                    type: string
+                name:
+                    type: string
+                remark:
+                    type: string
+                source:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                created_by:
+                    type: string
+                updated_by:
+                    type: string
+                created_at:
+                    type: string
+                updated_at:
+                    type: string
+                latest_version:
+                    type: string
+                deployment_count:
+                    type: integer
+                    format: int32
+            description: Application definition.
+        manager.admin.v1.ClusterServiceDeployment:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_id:
+                    type: string
+                cluster_id:
+                    type: string
+                namespace:
+                    type: string
+                desired_version_id:
+                    type: string
+                current_version_id:
+                    type: string
+                operation_id:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                created_at:
+                    type: string
+                updated_at:
+                    type: string
+                source_resource_id:
+                    type: string
+            description: Deployment instance.
+        manager.admin.v1.ClusterServiceDetail:
+            type: object
+            properties:
+                application:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterService'
+                versions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+                deployments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDeployment'
+            description: application details.
+        manager.admin.v1.ClusterServiceReleaseItem:
+            type: object
+            properties:
+                api_version:
+                    type: string
+                kind:
+                    type: string
+                name:
+                    type: string
+                action:
+                    type: string
+                status:
+                    type: string
+                message:
+                    type: string
+            description: Preflight or release result for an individual resource.
+        manager.admin.v1.ClusterServiceReleaseRecord:
+            type: object
+            properties:
+                id:
+                    type: string
+                application_version_id:
+                    type: string
+                action:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                created_by:
+                    type: string
+                created_at:
+                    type: string
+                completed_at:
+                    type: string
+                error_message:
+                    type: string
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseItem'
+            description: Individual release record.
+        manager.admin.v1.ClusterServiceReleaseRequest:
+            type: object
+            properties:
+                cluster_service_id:
+                    type: string
+                cluster_id:
+                    type: string
+                namespace:
+                    type: string
+                version_id:
+                    type: string
+                action:
+                    type: string
+                operation_key:
+                    type: string
+                expected_plan_digest:
+                    type: string
+            description: application release request.
+        manager.admin.v1.ClusterServiceReleaseResult:
+            type: object
+            properties:
+                deployment_id:
+                    type: string
+                operation_id:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                message:
+                    type: string
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseItem'
+                plan_digest:
+                    type: string
+                current_version_id:
+                    type: string
+                desired_version_id:
+                    type: string
+                plan_action:
+                    type: string
+            description: application release result.
+        manager.admin.v1.ClusterServiceResource:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_version_id:
+                    type: string
+                api_version:
+                    type: string
+                api_group:
+                    type: string
+                kind:
+                    type: string
+                name:
+                    type: string
+                identity_hash:
+                    type: string
+                manifest:
+                    type: string
+                sort:
+                    type: integer
+                    format: int32
+                sensitive:
+                    type: boolean
+            description: Version resource configuration. Sensitive manifests are returned with values redacted.
+        manager.admin.v1.ClusterServiceResourceDifference:
+            type: object
+            properties:
+                identity_hash:
+                    type: string
+                change:
+                    type: string
+                source:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+                target:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+            description: singleresourceof version difference.
+        manager.admin.v1.ClusterServiceResources:
+            type: object
+            properties:
+                resources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+            description: application resource Preview result.
+        manager.admin.v1.ClusterServiceVersion:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_id:
+                    type: string
+                version:
+                    type: string
+                remark:
+                    type: string
+                digest:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                published_at:
+                    type: string
+                created_by:
+                    type: string
+                updated_by:
+                    type: string
+                created_at:
+                    type: string
+                updated_at:
+                    type: string
+            description: application version.
+        manager.admin.v1.ClusterServiceVersionDetail:
+            type: object
+            properties:
+                version:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+                resources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+            description: version details.
+        manager.admin.v1.ClusterStatus:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: cluster running status ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: "connection status: enum【Connection Status】"
+                    format: enum
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: "cluster health status: enum【Health Status】"
+                    format: enum
+                kube_version:
+                    type: string
+                    description: kubernetes version
+                platform:
+                    type: string
+                    description: Platform
+                capabilities:
+                    type: string
+                    description: Capabilities
+                summary:
+                    type: string
+                    description: lastvalidof resource statistics and each metric observation time
+                last_checked_at:
+                    type: string
+                    description: Last checked at
+                last_connected_at:
+                    type: string
+                    description: Last connected at
+                last_synced_at:
+                    type: string
+                    description: Last synced at
+                error_message:
+                    type: string
+                    description: latest error summary
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+            description: cluster status details
+        manager.admin.v1.CompareClusterServiceVersionResponse:
+            type: object
+            properties:
+                differences:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResourceDifference'
+            description: version resource difference.
+        manager.admin.v1.CompareResourcesResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceDifference'
+                    description: resource field difference list
+            description: resource compare response
+        manager.admin.v1.CreateAlertActionRequest:
+            type: object
+            properties:
+                alert_id:
+                    type: string
+                    description: alert ID
+                action_type:
+                    enum:
+                        - ALERT_ACTION_TYPE_UNSPECIFIED
+                        - ALERT_ACTION_TYPE_ACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_UNACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_COMMENT
+                    type: string
+                    description: "processing action: enum【Alert Action Type】"
+                    format: enum
+                remark:
+                    type: string
+                    description: processing description
+            description: Create alert Handle record request parameters
+        manager.admin.v1.CreateManifestRequest:
+            type: object
+            properties:
+                operation_key:
+                    type: string
+                    description: Operation idempotency key, which must be consistent across retries
+                cluster_id:
+                    type: string
+                    description: target cluster ID
+                namespace:
+                    type: string
+                    description: explicitly specifiedof target namespace
+                manifest_content_secret:
+                    type: string
+                    description: YAML manifest for a single deployment resource, which may contain sensitive configuration. Logs and audit records retain only redacted summaries.
+            description: Request parameters for creating a single Kubernetes deployment resource.
+        manager.admin.v1.GetCapacityRecommendationsResponse:
+            type: object
+            properties:
+                configured:
+                    type: boolean
+                    description: Whether configuration and enabled Prometheusdata source
+                available:
+                    type: boolean
+                    description: historical metric Query Whether success
+                observed_at:
+                    type: string
+                    description: 24-hour observation window ending at this time
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.CapacityRecommendation'
+                    description: Recommendations for workloads with sufficient sample coverage and optimization potential
+            description: capacity optimization recommendation query response
+        manager.admin.v1.GetClusterServiceRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+            description: application details and delete request.
+        manager.admin.v1.GetClusterServiceVersionRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                expected_digest:
+                    type: string
+            description: Query orreleaseversionrequest.
+        manager.admin.v1.GetMetricTrendResponse:
+            type: object
+            properties:
+                series:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.MetricTrend'
+                    description: Metric trend series
+            description: Admin metric trend query response.
+        manager.admin.v1.GetNamespaceStatisticsResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceKindCount'
+                    description: by API group and resource typegroupedof active resource count
+            description: namespace resource statistics query response
+        manager.admin.v1.ListClusterOverviewResponse:
+            type: object
+            properties:
+                clusters:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ClusterOverview'
+                    description: authorized cluster overview list
+            description: cluster monitoring overview response.
+        manager.admin.v1.ListClusterServiceReleasesResponse:
+            type: object
+            properties:
+                releases:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseRecord'
+                total:
+                    type: string
+            description: Application deployment history list.
+        manager.admin.v1.OperationRecord:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: operations ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                operation_key:
+                    type: string
+                    description: operation idempotency identifier
+                request_hash:
+                    type: string
+                    description: operation request summary SHA-256
+                request_id:
+                    type: string
+                    description: request ID
+                trace_id:
+                    type: string
+                    description: trace ID
+                operation_log_id:
+                    type: string
+                    description: Operation log id
+                target_type:
+                    enum:
+                        - OPERATION_TARGET_TYPE_UNSPECIFIED
+                        - OPERATION_TARGET_TYPE_RESOURCE
+                        - OPERATION_TARGET_TYPE_CLUSTER
+                        - OPERATION_TARGET_TYPE_HELM_RELEASE
+                        - OPERATION_TARGET_TYPE_GITOPS
+                        - OPERATION_TARGET_TYPE_MANIFEST
+                    type: string
+                    description: "target type: enum【Operation Target Type】"
+                    format: enum
+                resource_id:
+                    type: string
+                    description: resource index ID
+                resource_uid:
+                    type: string
+                    description: operation target resource UID
+                api_group:
+                    type: string
+                    description: target API group
+                kind:
+                    type: string
+                    description: target resource type
+                namespace:
+                    type: string
+                    description: operation target namespace
+                name:
+                    type: string
+                    description: operation target name
+                action:
+                    type: string
+                    description: Action
+                expected_version:
+                    type: string
+                    description: Resource or delivery version at request confirmation
+                params:
+                    type: string
+                    description: redacted after operation parameter summary
+                result:
+                    type: string
+                    description: redacted after operation result and each child resource result summary
+                error_message:
+                    type: string
+                    description: error summary
+                status:
+                    enum:
+                        - OPERATION_STATUS_UNSPECIFIED
+                        - OPERATION_STATUS_PENDING
+                        - OPERATION_STATUS_RUNNING
+                        - OPERATION_STATUS_SUCCEEDED
+                        - OPERATION_STATUS_FAILED
+                        - OPERATION_STATUS_CANCELED
+                        - OPERATION_STATUS_UNKNOWN
+                    type: string
+                    description: "operation status: enum【Operation Status】"
+                    format: enum
+                created_by:
+                    type: string
+                    description: initiator ID
+                updated_by:
+                    type: string
+                    description: Updated by
+                started_at:
+                    type: string
+                    description: start Execute time
+                completed_at:
+                    type: string
+                    description: Completed at
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+            description: operations record details
+        manager.admin.v1.OptionClusterInfoResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterInfoOption'
+                    description: cluster option list
+            description: authorized cluster options response
+        manager.admin.v1.OptionResourceNamespaceResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        type: string
+                    description: observedof namespace name list, deduplicated and sorted by name
+            description: namespace options response
+        manager.admin.v1.PageAlertActionResponse:
+            type: object
+            properties:
+                alert_actions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AlertAction'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated alert action record query response
+        manager.admin.v1.PageAlertRecordResponse:
+            type: object
+            properties:
+                alert_records:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AlertRecord'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated alert record query response
+        manager.admin.v1.PageAlertRuleResponse:
+            type: object
+            properties:
+                alert_rules:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AlertRule'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated alert rule query response
+        manager.admin.v1.PageAssessmentItemResponse:
+            type: object
+            properties:
+                assessment_items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AssessmentItem'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: assessment check item paged query response
+        manager.admin.v1.PageAssessmentTaskResponse:
+            type: object
+            properties:
+                assessment_tasks:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AssessmentTask'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated assessment task query response
+        manager.admin.v1.PageClusterCredentialResponse:
+            type: object
+            properties:
+                cluster_credentials:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterCredential'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated cluster credentials query response
+        manager.admin.v1.PageClusterDataSourceResponse:
+            type: object
+            properties:
+                cluster_data_sources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterDataSource'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated cluster data source query response
+        manager.admin.v1.PageClusterInfoResponse:
+            type: object
+            properties:
+                cluster_infos:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterInfo'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+                overviews:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ClusterOverview'
+                    description: current pageclusterof monitoring overview
+            description: Paginated cluster query response
+        manager.admin.v1.PageClusterServiceResponse:
+            type: object
+            properties:
+                applications:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterService'
+                total:
+                    type: string
+            description: application pagination result.
+        manager.admin.v1.PageClusterStatusResponse:
+            type: object
+            properties:
+                cluster_statuses:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterStatus'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated cluster status query response
+        manager.admin.v1.PageOperationRecordResponse:
+            type: object
+            properties:
+                operation_records:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated operation record query response
+        manager.admin.v1.PageResourceChangeResponse:
+            type: object
+            properties:
+                resource_changes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceChange'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated resource change query response
+        manager.admin.v1.PageResourceCollectionResponse:
+            type: object
+            properties:
+                resource_collections:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceCollection'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated resource collection status query response
+        manager.admin.v1.PageResourceEventResponse:
+            type: object
+            properties:
+                resource_events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceEvent'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated resource event query response
+        manager.admin.v1.PageResourceInfoResponse:
+            type: object
+            properties:
+                resource_infos:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceInfo'
+                    description: current page record
+                total:
+                    type: string
+                    description: matching Query conditionof record total count
+            description: Paginated resource index query response
+        manager.admin.v1.PreviewClusterServiceManifestRequest:
+            type: object
+            properties:
+                manifest_content_secret:
+                    type: string
+            description: application resource Preview request.
+        manager.admin.v1.QueryClusterCostResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterCostRow'
+                    description: namespace cost summary list
+                sources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterCostSource'
+                    description: cluster cost data source status list
+            description: cluster cost query response
+        manager.admin.v1.ReadPodLogResponse:
+            type: object
+            properties:
+                containers:
+                    type: array
+                    items:
+                        type: string
+                    description: available Query logsof container name list
+                container:
+                    type: string
+                    description: container name, empty means usage default container
+                text:
+                    type: string
+                    description: bounded log snapshot text, at most200line、64 Ki B
+                truncated:
+                    type: boolean
+                    description: logs Whether truncated due to the length limit
+            description: pod log snapshot response
+        manager.admin.v1.ReadResourceManifestResponse:
+            type: object
+            properties:
+                yaml:
+                    type: string
+                    description: live resource identityandcontrolledfieldof redacted yaml manifest
+                config_keys:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceConfigKey'
+                    description: Configuration key metadata; configuration values are excluded from this response
+                schema_fields:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceSchemaField'
+                    description: Top-level field structure of the served CRD version
+                served_versions:
+                    type: array
+                    items:
+                        type: string
+                    description: CRDservedof api version
+                scope:
+                    type: string
+                    description: crd resource scope, Namespacedor Cluster
+                resource_group:
+                    type: string
+                    description: API group for instances defined by the CRD
+                resource_kind:
+                    type: string
+                    description: Resource type for instances defined by the CRD
+                helm_values_yaml:
+                    type: string
+                    description: Values structure of the current Helm release, with all configuration scalars redacted
+                helm_revision:
+                    type: string
+                    description: Helmlivereadof release revision
+            description: resource live redacted manifest and specific details response
+        manager.admin.v1.RegisterDiscoveredClusterServiceRequest:
+            type: object
+            properties:
+                resource_id:
+                    type: string
+                code:
+                    type: string
+                name:
+                    type: string
+            description: Register a delivery source from an existing cluster. Application codes are unique within a project.
+        manager.admin.v1.ResourceChange:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: resource change ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                resource_id:
+                    type: string
+                    description: resource index ID
+                resource_uid:
+                    type: string
+                    description: resource UID
+                api_group:
+                    type: string
+                    description: resource API group
+                api_version:
+                    type: string
+                    description: observed api version
+                kind:
+                    type: string
+                    description: resource type
+                namespace:
+                    type: string
+                    description: resource namespace
+                name:
+                    type: string
+                    description: resource name
+                change_type:
+                    enum:
+                        - RESOURCE_CHANGE_TYPE_UNSPECIFIED
+                        - RESOURCE_CHANGE_TYPE_CREATED
+                        - RESOURCE_CHANGE_TYPE_UPDATED
+                        - RESOURCE_CHANGE_TYPE_DELETED
+                        - RESOURCE_CHANGE_TYPE_OBSERVED
+                    type: string
+                    description: "change type: enum【Resource Change Type】"
+                    format: enum
+                change_category:
+                    enum:
+                        - RESOURCE_CHANGE_CATEGORY_UNSPECIFIED
+                        - RESOURCE_CHANGE_CATEGORY_NONE
+                        - RESOURCE_CHANGE_CATEGORY_SPEC
+                        - RESOURCE_CHANGE_CATEGORY_STATUS
+                        - RESOURCE_CHANGE_CATEGORY_METADATA
+                        - RESOURCE_CHANGE_CATEGORY_OTHER
+                        - RESOURCE_CHANGE_CATEGORY_MIXED
+                    type: string
+                    description: "change category: enum【Resource Change Category】"
+                    format: enum
+                resource_version:
+                    type: string
+                    description: current observed resource version
+                previous_resource_version:
+                    type: string
+                    description: Previous resource version
+                changed_fields:
+                    type: string
+                    description: change field path count group
+                field_diffs:
+                    type: string
+                    description: Field diffs
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: "after changeof health status: enum【Health Status】"
+                    format: enum
+                reason:
+                    type: string
+                    description: change reason code
+                observed_at:
+                    type: string
+                    description: change observation time
+                created_at:
+                    type: string
+                    description: Create time
+            description: resource change details
+        manager.admin.v1.ResourceCollection:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: resource collection scope ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                api_group:
+                    type: string
+                    description: Api group
+                api_version:
+                    type: string
+                    description: current collection api version
+                api_resource:
+                    type: string
+                    description: Api resource
+                kind:
+                    type: string
+                    description: resource type
+                scope_type:
+                    enum:
+                        - RESOURCE_SCOPE_TYPE_UNSPECIFIED
+                        - RESOURCE_SCOPE_TYPE_CLUSTER
+                        - RESOURCE_SCOPE_TYPE_ALL_NAMESPACES
+                        - RESOURCE_SCOPE_TYPE_NAMESPACE
+                    type: string
+                    description: "collection scope: enum【Resource Scope Type】"
+                    format: enum
+                namespace:
+                    type: string
+                    description: specifiedof namespace
+                status:
+                    enum:
+                        - RESOURCE_COLLECTION_STATUS_UNSPECIFIED
+                        - RESOURCE_COLLECTION_STATUS_PENDING
+                        - RESOURCE_COLLECTION_STATUS_SYNCED
+                        - RESOURCE_COLLECTION_STATUS_INTERRUPTED
+                        - RESOURCE_COLLECTION_STATUS_PERMISSION_DENIED
+                        - RESOURCE_COLLECTION_STATUS_UNAVAILABLE
+                        - RESOURCE_COLLECTION_STATUS_STOPPED
+                    type: string
+                    description: "collection status: enum【Resource Collection Status】"
+                    format: enum
+                resource_version:
+                    type: string
+                    description: Latest confirmed resource version for this collection scope
+                last_synced_at:
+                    type: string
+                    description: last complete synchronization time
+                last_event_at:
+                    type: string
+                    description: Last event at
+                error_message:
+                    type: string
+                    description: latest collection error summary
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+            description: resource collection status details
+        manager.admin.v1.ResourceConfigKey:
+            type: object
+            properties:
+                key:
+                    type: string
+                    description: configuration key name
+                source:
+                    type: string
+                    description: configuration field source, dataorbinary Data
+            description: configurationresourcekeyof redacted display item
+        manager.admin.v1.ResourceDifference:
+            type: object
+            properties:
+                field:
+                    type: string
+                    description: change field path
+                left:
+                    type: string
+                    description: left field summary
+                right:
+                    type: string
+                    description: right field summary
+                change:
+                    type: string
+                    description: difference type（create、delete、modify）
+            description: resource field difference
+        manager.admin.v1.ResourceEvent:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: event ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                event_uid:
+                    type: string
+                    description: kubernetes event UID
+                event_namespace:
+                    type: string
+                    description: event object host namespace
+                resource_id:
+                    type: string
+                    description: Resource id
+                resource_uid:
+                    type: string
+                    description: event related resource UID
+                api_group:
+                    type: string
+                    description: related resource API group
+                kind:
+                    type: string
+                    description: related resource type
+                namespace:
+                    type: string
+                    description: related resource namespace
+                name:
+                    type: string
+                    description: related resource name
+                event_type:
+                    enum:
+                        - RESOURCE_EVENT_TYPE_UNSPECIFIED
+                        - RESOURCE_EVENT_TYPE_NORMAL
+                        - RESOURCE_EVENT_TYPE_WARNING
+                        - RESOURCE_EVENT_TYPE_OTHER
+                    type: string
+                    description: "event type: enum【Resource Event Type】"
+                    format: enum
+                reason:
+                    type: string
+                    description: event reason
+                message:
+                    type: string
+                    description: redacted after event message
+                reporting_controller:
+                    type: string
+                    description: Reporting controller
+                reporting_instance:
+                    type: string
+                    description: Reporting instance
+                event_count:
+                    type: string
+                    description: Event count
+                first_occurred_at:
+                    type: string
+                    description: First occurred at
+                last_occurred_at:
+                    type: string
+                    description: Last occurred at
+                observed_at:
+                    type: string
+                    description: event observation time
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+            description: resource event details
+        manager.admin.v1.ResourceInfo:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: resource index ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                api_group:
+                    type: string
+                    description: API group
+                api_version:
+                    type: string
+                    description: observed api version
+                api_resource:
+                    type: string
+                    description: Api resource
+                kind:
+                    type: string
+                    description: resource type
+                namespace:
+                    type: string
+                    description: resource namespace, cluster-scopedbe null
+                name:
+                    type: string
+                    description: resource name
+                uid:
+                    type: string
+                    description: kubernetes resource UID
+                resource_version:
+                    type: string
+                    description: opaque resource version
+                category:
+                    enum:
+                        - RESOURCE_CATEGORY_UNSPECIFIED
+                        - RESOURCE_CATEGORY_NAMESPACE
+                        - RESOURCE_CATEGORY_NODE
+                        - RESOURCE_CATEGORY_WORKLOAD
+                        - RESOURCE_CATEGORY_NETWORK
+                        - RESOURCE_CATEGORY_STORAGE
+                        - RESOURCE_CATEGORY_CONFIG
+                        - RESOURCE_CATEGORY_CUSTOM
+                        - RESOURCE_CATEGORY_OTHER
+                    type: string
+                    description: "resource category: enum【Resource Category】"
+                    format: enum
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: "resource health status: enum【Health Status】"
+                    format: enum
+                health_reason:
+                    type: string
+                    description: health reason code
+                health_message:
+                    type: string
+                    description: redacted after health reason description
+                app_name:
+                    type: string
+                    description: application name
+                labels:
+                    type: string
+                    description: allowedcollectionof resource label
+                summary:
+                    type: string
+                    description: Non-sensitive resource list summary by kind
+                object_created_at:
+                    type: string
+                    description: kubernetes resource Create time
+                observed_at:
+                    type: string
+                    description: resource observation time
+                removed_at:
+                    type: string
+                    description: Observation time of confirmed resource removal
+                created_at:
+                    type: string
+                    description: index Create time
+                updated_at:
+                    type: string
+                    description: index update time
+            description: resource index details
+        manager.admin.v1.ResourceKindCount:
+            type: object
+            properties:
+                api_group:
+                    type: string
+                    description: kubernetes resource API group, core groupbe null
+                kind:
+                    type: string
+                    description: kubernetes resource type
+                count:
+                    type: string
+                    description: observed and not removedof resource count
+            description: namespace resource type statistics item
+        manager.admin.v1.ResourceSchemaField:
+            type: object
+            properties:
+                version:
+                    type: string
+                    description: CRD version providing this field structure
+                field:
+                    type: string
+                    description: resource top-level field name
+                type:
+                    type: string
+                    description: Field type declared by the OpenAPI schema
+            description: Custom resource version field structure
+        manager.admin.v1.RunAssessmentRequest:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                assessment_type:
+                    enum:
+                        - ASSESSMENT_TYPE_UNSPECIFIED
+                        - ASSESSMENT_TYPE_UPGRADE
+                        - ASSESSMENT_TYPE_DIAGNOSTIC
+                    type: string
+                    description: assessment type, upgrade assessmentorresource diagnostics
+                    format: enum
+                target_version:
+                    type: string
+                    description: Target Kubernetes upgrade version, empty for resource diagnostics
+                resource_id:
+                    type: string
+                    description: Resource index ID of the diagnostic target, empty for upgrade assessments
+            description: Execute upgrade assessmentorresource diagnostics request parameters
+        manager.admin.v1.RunWorkloadOperationRequest:
+            type: object
+            properties:
+                operation_key:
+                    type: string
+                    description: Operation idempotency key, which must be consistent across duplicate requests
+                resource_id:
+                    type: string
+                    description: resource index ID
+                expected_version:
+                    type: string
+                    description: Resource version confirmed by the user
+                action:
+                    type: string
+                    description: workload operation type, restartorscale
+                replicas:
+                    type: integer
+                    description: scaling target replica count, allowedas 0
+                    format: int32
+            description: workload operation request parameters
+        manager.admin.v1.SaveAlertRuleRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Alert rule ID, empty to create and nonempty to update
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: item item ID
+                cluster_id:
+                    type: string
+                    description: specified cluster ID, empty meansitemitemincluster
+                namespace:
+                    type: string
+                    description: "Namespace filter: omitted for all namespaces, empty string for cluster-scoped resources"
+                code:
+                    type: string
+                    description: alert rule code
+                name:
+                    type: string
+                    description: alert rule name
+                signal_type:
+                    enum:
+                        - ALERT_SIGNAL_TYPE_UNSPECIFIED
+                        - ALERT_SIGNAL_TYPE_RESOURCE_HEALTH
+                        - ALERT_SIGNAL_TYPE_RESOURCE_EVENT
+                        - ALERT_SIGNAL_TYPE_METRIC
+                        - ALERT_SIGNAL_TYPE_CERTIFICATE_EXPIRY
+                    type: string
+                    description: "signal type: enum【Alert Signal Type】"
+                    format: enum
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: "severity: enum【Severity】"
+                    format: enum
+                condition_config:
+                    type: string
+                    description: Condition config
+                duration_seconds:
+                    type: integer
+                    description: Duration seconds
+                    format: int32
+                interval_seconds:
+                    type: integer
+                    description: Interval seconds
+                    format: int32
+                message_category_id:
+                    type: string
+                    description: Message category id
+                notification_config:
+                    type: string
+                    description: Notification config
+                remark:
+                    type: string
+                    description: Remarks
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: "status: enum【Status】"
+                    format: enum
+            description: Request parameters for creating or updating alert rule
+        manager.admin.v1.SaveClusterCredentialRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Cluster credential ID, empty to create and nonempty to update
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: associated item item ID
+                name:
+                    type: string
+                    description: credentials name
+                credential_type:
+                    enum:
+                        - CLUSTER_CREDENTIAL_TYPE_UNSPECIFIED
+                        - CLUSTER_CREDENTIAL_TYPE_KUBECONFIG
+                        - CLUSTER_CREDENTIAL_TYPE_MONITOR_AUTH
+                    type: string
+                    description: "credentials type: enum【Cluster Credential Type】"
+                    format: enum
+                credential_content_secret:
+                    type: string
+                    description: Credential content, required on creation; leave empty on update to retain existing encrypted content
+                remark:
+                    type: string
+                    description: Remarks
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: "status: enum【Status】"
+                    format: enum
+            description: Request parameters for creating or updating cluster credentials
+        manager.admin.v1.SaveClusterDataSourceRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Cluster data source ID, empty to create and nonempty to update
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                name:
+                    type: string
+                    description: data source name
+                source_type:
+                    enum:
+                        - DATA_SOURCE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_TYPE_PROMETHEUS
+                        - DATA_SOURCE_TYPE_OPEN_COST
+                    type: string
+                    description: "data source type: enum【Data Source Type】"
+                    format: enum
+                endpoint:
+                    type: string
+                    description: data source service address
+                credential_id:
+                    type: string
+                    description: access credentials ID
+                cluster_scope_type:
+                    enum:
+                        - DATA_SOURCE_SCOPE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_SCOPE_TYPE_DEDICATED
+                        - DATA_SOURCE_SCOPE_TYPE_SHARED
+                    type: string
+                    description: "data source scope: enum【Data Source Scope Type】"
+                    format: enum
+                cluster_label:
+                    type: string
+                    description: shared data source cluster label name
+                cluster_label_value:
+                    type: string
+                    description: shared data source cluster label value
+                config:
+                    type: string
+                    description: Config
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: "status: enum【Status】"
+                    format: enum
+            description: Request parameters for creating or updating cluster data source
+        manager.admin.v1.SaveClusterInfoRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Cluster ID, empty to create and nonempty to update
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: associated item item ID
+                code:
+                    type: string
+                    description: cluster code
+                name:
+                    type: string
+                    description: cluster name
+                environment:
+                    type: string
+                    description: Environment
+                region:
+                    type: string
+                    description: region
+                auth_type:
+                    enum:
+                        - CLUSTER_AUTH_TYPE_UNSPECIFIED
+                        - CLUSTER_AUTH_TYPE_KUBECONFIG
+                        - CLUSTER_AUTH_TYPE_IN_CLUSTER
+                    type: string
+                    description: "connection method: enum【Cluster Auth Type】"
+                    format: enum
+                credential_id:
+                    type: string
+                    description: credentials ID, In Clusteravailablebe null
+                context_name:
+                    type: string
+                    description: Context name
+                labels:
+                    type: string
+                    description: Labels
+                event_retention_days:
+                    type: integer
+                    description: event retention days
+                    format: int32
+                change_retention_days:
+                    type: integer
+                    description: change retention days
+                    format: int32
+                remark:
+                    type: string
+                    description: Remarks
+                sort:
+                    type: integer
+                    description: Sort order, 0 for the default order
+                    format: int32
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: "status: enum【Status】"
+                    format: enum
+            description: Request parameters for creating or updating cluster
+        manager.admin.v1.SaveClusterServiceRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                tenant_id:
+                    type: string
+                project_id:
+                    type: string
+                code:
+                    type: string
+                name:
+                    type: string
+                remark:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                initial_version:
+                    type: string
+                manifest_content_secret:
+                    type: string
+            description: Save the application definition, optionally importing an initial draft version.
+        manager.admin.v1.SaveClusterServiceVersionRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_id:
+                    type: string
+                version:
+                    type: string
+                remark:
+                    type: string
+                manifest_content_secret:
+                    type: string
+                base_version_id:
+                    type: string
+                expected_digest:
+                    type: string
+                retained_resource_hashes:
+                    type: array
+                    items:
+                        type: string
+                    description: Unedited existing resources to retain, identified by their resource identity digest.
+                replace_resources:
+                    type: boolean
+                    description: Explicit confirmation is required to replace draft resources, including clearing all resources.
+            description: Request to save a draft version, using the digest for concurrent edit validation.
+        manager.admin.v1.TestClusterConnectionRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: ID of the record to query or operate on
+            description: Request to test the cluster connection.
+        manager.admin.v1.TestClusterConnectionResponse:
+            type: object
+            properties:
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: connection status
+                    format: enum
+                kube_version:
+                    type: string
+                    description: kubernetes version
+                cluster_uid:
+                    type: string
+                    description: actual cluster identity
+                error_message:
+                    type: string
+                    description: redacted after error summary
+            description: Cluster connection test response
+        manager.app.v1.AlertOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: record ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                cluster_name:
+                    type: string
+                    description: cluster name
+                namespace:
+                    type: string
+                    description: namespace
+                kind:
+                    type: string
+                    description: kubernetes resource type
+                name:
+                    type: string
+                    description: name
+                reason:
+                    type: string
+                    description: resource health、eventoralertreason code
+                observed_at:
+                    type: string
+                    description: latest observation time
+                resource_uid:
+                    type: string
+                    description: kubernetes resource UID
+                message:
+                    type: string
+                    description: redactedafterobservedoralertdescription
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: alert severity
+                    format: enum
+                status:
+                    type: integer
+                    description: Enumeration value for event, change, or alert status
+                    format: int32
+                resource_name:
+                    type: string
+                    description: related resource name
+                api_group:
+                    type: string
+                    description: Kubernetes API group, core groupbe null
+                resource_id:
+                    type: string
+                    description: observedrecordrelatedof resource index ID
+            description: alert display summary.
+        manager.app.v1.ChangeOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: record ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                cluster_name:
+                    type: string
+                    description: cluster name
+                namespace:
+                    type: string
+                    description: namespace
+                kind:
+                    type: string
+                    description: kubernetes resource type
+                name:
+                    type: string
+                    description: name
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: health status
+                    format: enum
+                reason:
+                    type: string
+                    description: resource health、eventoralertreason code
+                observed_at:
+                    type: string
+                    description: latest observation time
+                resource_uid:
+                    type: string
+                    description: kubernetes resource UID
+                status:
+                    type: integer
+                    description: Enumeration value for event, change, or alert status
+                    format: int32
+                changed_fields:
+                    type: string
+                    description: change field list（JSON）
+            description: change display summary.
+        manager.app.v1.ClusterOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: cluster ID
+                code:
+                    type: string
+                    description: code
+                name:
+                    type: string
+                    description: name
+                environment:
+                    type: string
+                    description: Environment
+                region:
+                    type: string
+                    description: region
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: connection status
+                    format: enum
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: health status
+                    format: enum
+                kube_version:
+                    type: string
+                    description: kubernetes version
+                node_count:
+                    type: string
+                    description: total node count
+                ready_node_count:
+                    type: string
+                    description: ready node count
+                pod_count:
+                    type: string
+                    description: pod total count
+                active_alert_count:
+                    type: string
+                    description: active alert count
+                observed_at:
+                    type: string
+                    description: latest observation time
+                cpu_usage_percent:
+                    type: string
+                    description: CPUactual utilization, percentage string
+                memory_usage_percent:
+                    type: string
+                    description: memory actual utilization, percentage string
+                cpu_capacity_millicores:
+                    type: string
+                    description: "CPUcapacity, Unit: millicores"
+                memory_capacity_bytes:
+                    type: string
+                    description: "memory capacity, Unit: bytes"
+                cpu_request_percent:
+                    type: string
+                    description: CPUrequested amountofcapacityratio, percentage string
+                memory_request_percent:
+                    type: string
+                    description: memory requested amountofcapacityratio, percentage string
+                auth_type:
+                    enum:
+                        - CLUSTER_AUTH_TYPE_UNSPECIFIED
+                        - CLUSTER_AUTH_TYPE_KUBECONFIG
+                        - CLUSTER_AUTH_TYPE_IN_CLUSTER
+                    type: string
+                    description: cluster connection method
+                    format: enum
+                namespace_count:
+                    type: string
+                    description: observed namespace count
+                collection_total_count:
+                    type: string
+                    description: registered resource collection scope total count
+                collection_synced_count:
+                    type: string
+                    description: lateststatusas synchronizedof collection scope count
+            description: Cluster monitoring overview
+        manager.app.v1.EventOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: record ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                cluster_name:
+                    type: string
+                    description: cluster name
+                namespace:
+                    type: string
+                    description: namespace
+                kind:
+                    type: string
+                    description: kubernetes resource type
+                name:
+                    type: string
+                    description: name
+                reason:
+                    type: string
+                    description: resource health、eventoralertreason code
+                observed_at:
+                    type: string
+                    description: latest observation time
+                resource_uid:
+                    type: string
+                    description: kubernetes resource UID
+                message:
+                    type: string
+                    description: redactedafterobservedoralertdescription
+                status:
+                    type: integer
+                    description: Enumeration value for event, change, or alert status
+                    format: int32
+                event_count:
+                    type: string
+                    description: event occurrence count
+            description: event display summary.
+        manager.app.v1.GetAlertResponse:
+            type: object
+            properties:
+                alert:
+                    $ref: '#/components/schemas/manager.app.v1.AlertOverview'
+            description: alert details response.
+        manager.app.v1.GetChangeResponse:
+            type: object
+            properties:
+                change:
+                    $ref: '#/components/schemas/manager.app.v1.ChangeOverview'
+            description: change details response.
+        manager.app.v1.GetEventResponse:
+            type: object
+            properties:
+                event:
+                    $ref: '#/components/schemas/manager.app.v1.EventOverview'
+            description: event details response.
+        manager.app.v1.GetMetricTrendResponse:
+            type: object
+            properties:
+                series:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.MetricTrend'
+                    description: Metric trend series
+            description: metric trend query response
+        manager.app.v1.GetResourceResponse:
+            type: object
+            properties:
+                resource:
+                    $ref: '#/components/schemas/manager.app.v1.ResourceOverview'
+            description: resource details response.
+        manager.app.v1.ListAlertResponse:
+            type: object
+            properties:
+                alerts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.AlertOverview'
+                    description: alert list
+                total:
+                    type: string
+                    description: total count
+            description: alert query response.
+        manager.app.v1.ListChangeResponse:
+            type: object
+            properties:
+                changes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ChangeOverview'
+                    description: change list
+                total:
+                    type: string
+                    description: total count
+            description: change query response.
+        manager.app.v1.ListClusterResponse:
+            type: object
+            properties:
+                clusters:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ClusterOverview'
+                    description: authorized cluster overview list
+            description: cluster overview query response
+        manager.app.v1.ListEventResponse:
+            type: object
+            properties:
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.EventOverview'
+                    description: event list
+                total:
+                    type: string
+                    description: total count
+            description: event query response.
+        manager.app.v1.ListResourceResponse:
+            type: object
+            properties:
+                resources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ResourceOverview'
+                    description: resource list
+                total:
+                    type: string
+                    description: total count
+            description: resource query response.
+        manager.app.v1.MetricPoint:
+            type: object
+            properties:
+                time:
+                    type: string
+                    description: metric sample time
+                value:
+                    type: number
+                    description: metric sample value
+                    format: double
+            description: metric sample point
+        manager.app.v1.MetricTrend:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                cluster_name:
+                    type: string
+                    description: cluster name
+                metric:
+                    type: string
+                    description: metric code
+                points:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.MetricPoint'
+                    description: chronologically orderedof metric sample point
+            description: clusterorresourcemetric trend
+        manager.app.v1.ReadPodLogResponse:
+            type: object
+            properties:
+                containers:
+                    type: array
+                    items:
+                        type: string
+                    description: available Query logsof container name list
+                container:
+                    type: string
+                    description: container name, empty means usage default container
+                text:
+                    type: string
+                    description: bounded log snapshot text, at most200line、64 Ki B
+                truncated:
+                    type: boolean
+                    description: logs Whether truncated due to the length limit
+            description: pod log snapshot response
+        manager.app.v1.ResourceOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: record ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                cluster_name:
+                    type: string
+                    description: cluster name
+                namespace:
+                    type: string
+                    description: namespace
+                kind:
+                    type: string
+                    description: kubernetes resource type
+                name:
+                    type: string
+                    description: name
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: health status
+                    format: enum
+                reason:
+                    type: string
+                    description: resource health、eventoralertreason code
+                observed_at:
+                    type: string
+                    description: latest observation time
+                resource_uid:
+                    type: string
+                    description: kubernetes resource UID
+                message:
+                    type: string
+                    description: redactedafterobservedoralertdescription
+                desired_replicas:
+                    type: string
+                    description: Desired replicas
+                ready_replicas:
+                    type: string
+                    description: ready replica count
+                restart_count:
+                    type: string
+                    description: container restart count
+                cpu_capacity_millicores:
+                    type: string
+                    description: "CPUcapacity, Unit: millicores"
+                memory_capacity_bytes:
+                    type: string
+                    description: "memory capacity, Unit: bytes"
+                phase:
+                    type: string
+                    description: Current resource phase
+                app_name:
+                    type: string
+                    description: application name
+                node_name:
+                    type: string
+                    description: host node name
+                cpu_usage_percent:
+                    type: string
+                    description: CPUactual utilization, percentage string
+                memory_usage_percent:
+                    type: string
+                    description: memory actual utilization, percentage string
+                owner_name:
+                    type: string
+                    description: Direct owner name
+                owner_kind:
+                    type: string
+                    description: Direct owner resource type
+                owner_uid:
+                    type: string
+                    description: Direct owner UID
+                revision:
+                    type: string
+                    description: application delivery version
+                version_history:
+                    type: string
+                    description: delivery version historical（JSON）
+                api_group:
+                    type: string
+                    description: Kubernetes API group, core groupbe null
+                node_ready:
+                    type: string
+                    description: node readiness, true or false, empty when not observed
+                node_schedulable:
+                    type: string
+                    description: "Node scheduling status: true for schedulable, false for unschedulable, empty when not observed"
+                node_pod_count:
+                    type: string
+                    description: bound and non-terminatedof  Pod count, empty when not observed
+                node_pod_capacity:
+                    type: string
+                    description: node available assigned Pod capacity limit, empty when not observed
+                node_abnormal_conditions:
+                    type: string
+                    description: node abnormal status condition list（JSON）, empty when not observed
+                available_replicas:
+                    type: string
+                    description: available replica count, empty when not observed
+                updated_replicas:
+                    type: string
+                    description: updated replica count, empty when not observed
+                job_completions:
+                    type: string
+                    description: Desired Job completion count, empty when not observed
+                job_active:
+                    type: string
+                    description: runninginjob Pod count, empty when not observed
+                job_succeeded:
+                    type: string
+                    description: job success Pod count, empty when not observed
+                job_failed:
+                    type: string
+                    description: job failure Pod count, empty when not observed
+                cron_schedule:
+                    type: string
+                    description: Cron job schedule expression, empty when not observed
+                cron_suspended:
+                    type: string
+                    description: Cron job suspended, empty when not observed
+                cron_active:
+                    type: string
+                    description: Number of running CronJobs, empty when not observed
+                cron_last_schedule:
+                    type: string
+                    description: last scheduling time, empty when not observed
+                cron_last_success:
+                    type: string
+                    description: last success time, empty when not observed
+                hpa_min_replicas:
+                    type: string
+                    description: Minimum replica count, empty when not observed
+                hpa_max_replicas:
+                    type: string
+                    description: maximum replica count, empty when not observed
+                hpa_current_replicas:
+                    type: string
+                    description: current scaling replica count, empty when not observed
+                hpa_desired_replicas:
+                    type: string
+                    description: target scaling replica count, empty when not observed
+                hpa_target_kind:
+                    type: string
+                    description: scaling target type, empty when not observed
+                hpa_target_name:
+                    type: string
+                    description: scaling target name, empty when not observed
+                drifted_resources:
+                    type: string
+                    description: Resource differences reported by the GitOps controller (JSON), empty when not observed
+                chart_name:
+                    type: string
+                    description: Helm chart name, empty for non-Helm releases or when unavailable
+                chart_version:
+                    type: string
+                    description: Helm chart version, empty for non-Helm releases or when unavailable
+                app_version:
+                    type: string
+                    description: Application version declared by the Helm chart, empty when undeclared or unavailable
+            description: resource display summary.
+tags:
+    - name: AlertActionService
+      description: admin alert Handle record service
+    - name: AlertRecordService
+      description: app alert record service
+    - name: AlertRecordService
+      description: admin alert record service
+    - name: AlertRuleService
+      description: admin alert rule service
+    - name: AssessmentItemService
+      description: admin assessment check item service
+    - name: AssessmentTaskService
+      description: admin assessment job service
+    - name: ClusterCredentialService
+      description: admin cluster credentials service
+    - name: ClusterDataSourceService
+      description: admin cluster data source service
+    - name: ClusterInfoService
+      description: app cluster service
+    - name: ClusterInfoService
+      description: admin cluster service
+    - name: ClusterServiceService
+      description: Application lifecycle management service.
+    - name: ClusterStatusService
+      description: admin cluster status service
+    - name: MetricsService
+      description: admin monitoring metrics service
+    - name: MetricsService
+      description: app monitoring metrics service
+    - name: OperationRecordService
+      description: admin operations record service
+    - name: ResourceChangeService
+      description: admin resource change service
+    - name: ResourceChangeService
+      description: app resource change service
+    - name: ResourceCollectionService
+      description: admin resource collection status service
+    - name: ResourceEventService
+      description: admin resource event service
+    - name: ResourceEventService
+      description: app resource event service
+    - name: ResourceInfoService
+      description: admin resource index service
+    - name: ResourceInfoService
+      description: app resource index service

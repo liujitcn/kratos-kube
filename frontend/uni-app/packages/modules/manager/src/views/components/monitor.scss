@@ -1,0 +1,40 @@
+.monitor-page { min-height: 100vh; display: flex; flex-direction: column; color: var(--kratos-color-text); }
+.monitor-scroll { flex: 1; height: 0; }
+.monitor-page { height: 100vh; }
+.monitor-content { padding: 20rpx 24rpx 188rpx; display: flex; flex-direction: column; gap: 20rpx; }
+.monitor-stack { display: flex; flex-direction: column; gap: 16rpx; }
+.monitor-card { padding: 24rpx; display: flex; flex-direction: column; gap: 14rpx; }
+.monitor-filter { padding: 8rpx 24rpx; }
+.monitor-filter .monitor-row { min-height: 80rpx; }
+.monitor-row { display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12rpx; font-size: 26rpx; }
+.monitor-name { flex: 1; font-size: 30rpx; font-weight: 700; overflow-wrap: anywhere; }
+.monitor-muted { font-size: 23rpx; color: var(--kratos-color-text-muted); }
+.monitor-link { color: var(--kratos-color-primary); font-size: 26rpx; }
+.monitor-input { height: 70rpx; color: var(--kratos-color-text); font-size: 26rpx; }
+.monitor-grid { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.monitor-grid .monitor-card { width: 48%; box-sizing: border-box; margin-bottom: 16rpx; }
+.monitor-metric { font-size: 46rpx; font-weight: 800; color: var(--kratos-color-primary); }
+.monitor-section { font-size: 29rpx; font-weight: 700; display: block; margin: 12rpx 0 18rpx; }
+.monitor-tag { font-size: 22rpx; color: var(--kratos-color-primary); border-radius: 8rpx; padding: 5rpx 12rpx; border: 1px solid currentColor; }
+.monitor-tag.degraded, .monitor-tag.warning, .monitor-tag.progressing { color: #d99b34; }
+.monitor-tag.unhealthy, .monitor-tag.critical, .monitor-tag.missing { color: #ef6262; }
+.monitor-tag.unknown { color: var(--kratos-color-text-muted); }
+.monitor-track { height: 10rpx; border-radius: 10rpx; background: var(--kratos-color-track); overflow: hidden; margin-top: 10rpx; }
+.monitor-fill { height: 10rpx; background: var(--kratos-color-primary); border-radius: 10rpx; }
+.monitor-bar-block { margin-top: 8rpx; }
+.monitor-field { display: flex; flex-direction: row; justify-content: space-between; gap: 20rpx; padding: 12rpx 0; }
+.monitor-value { flex: 1; text-align: right; font-size: 25rpx; overflow-wrap: anywhere; }
+.monitor-tabs { width: 100%; white-space: nowrap; }
+.monitor-tab-row { display: flex; flex-direction: row; gap: 18rpx; }
+.monitor-tab { padding: 18rpx 12rpx; color: var(--kratos-color-text-muted); font-size: 25rpx; flex-shrink: 0; }
+.monitor-tab.active { color: var(--kratos-color-primary); border-bottom: 2px solid var(--kratos-color-primary); }
+.monitor-message { font-size: 25rpx; overflow-wrap: anywhere; }
+.monitor-more { padding: 20rpx; text-align: center; color: var(--kratos-color-primary); }
+
+.monitor-log { font-family: monospace; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 22rpx; }
+
+.monitor-preview-item { display: flex; flex-direction: column; gap: 8rpx; padding: 12rpx 0; }
+.monitor-entry { min-height: 80rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 24rpx; }
+
+.monitor-card.monitor-entries { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 0; }
+.monitor-entries .monitor-entry { width: 25%; }

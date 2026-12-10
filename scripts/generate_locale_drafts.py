@@ -849,9 +849,13 @@ def generate_json(
         target.write_text(json.dumps(target_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+I18N_UPSERT_SUFFIX = " ON DUPLICATE KEY UPDATE `name` = VALUES(`name`)"
+
+
 def parse_sql_values(line: str) -> list[str | None] | None:
     """解析 INSERT 语句中的值，兼容逗号、SQL 双单引号和反斜杠。"""
-    values_match = re.search(r"VALUES\s*\((.*)\)\s*;\s*$", line)
+    line = line.strip().removesuffix(";").removesuffix(I18N_UPSERT_SUFFIX)
+    values_match = re.search(r"VALUES\s*\((.*)\)\s*$", line)
     if not values_match:
         return None
     values: list[str | None] = []
@@ -892,21 +896,25 @@ def parse_sql_values(line: str) -> list[str | None] | None:
     return values
 
 
-def i18n_record(line: str) -> tuple[int, int, str, str] | None:
-    """读取统一翻译表 INSERT，返回目标类型、资源编号、语言和文本。"""
-    table_match = re.search(r"INSERT IGNORE INTO `([^`]+)`", line)
+def i18n_record(line: str) -> tuple[str, int, str, str] | None:
+    """读取统一翻译表 INSERT，返回目标键、资源编号、语言和文本。"""
+    if not re.match(r"INSERT(?: IGNORE)? INTO `base_i18n`", line):
+        return None
     values = parse_sql_values(line)
-    if not table_match or table_match.group(1) != "base_i18n" or not values or len(values) < 4:
+    if not values or len(values) != 4 or not re.fullmatch(r"[a-z_]+(?:\.[a-z_]+)+", values[0] or "") or not values[2]:
         return None
     try:
-        return int(values[0] or 0), int(values[1] or 0), str(values[2] or ""), str(values[3] or "")
+        target_id = int(values[1] or 0)
+        if target_id <= 0:
+            return None
+        return str(values[0]), target_id, str(values[2]), str(values[3] or "")
     except (TypeError, ValueError):
         return None
 
 
-def parse_primary_i18n_sources(default_data: Path) -> dict[tuple[int, int], str]:
+def parse_primary_i18n_sources(default_data: Path) -> dict[tuple[str, int], str]:
     """从主数据 SQL 提取统一翻译表各目标类型对应的简体中文源文。"""
-    sources: dict[tuple[int, int], str] = {}
+    sources: dict[tuple[str, int], str] = {}
     for line in default_data.read_text(encoding="utf-8").splitlines():
         table_match = re.search(r"INSERT IGNORE INTO `([^`]+)`", line)
         values = parse_sql_values(line)
@@ -918,21 +926,21 @@ def parse_primary_i18n_sources(default_data: Path) -> dict[tuple[int, int], str]
         except (TypeError, ValueError):
             continue
         if table == "base_config" and len(values) > 5:
-            sources[(1, resource_id)] = str(values[5] or "")
-            sources[(2, resource_id)] = str(values[2] or "")
+            sources[("base_config.value", resource_id)] = str(values[5] or "")
+            sources[("base_config.name", resource_id)] = str(values[2] or "")
         elif table == "base_dict" and len(values) > 2:
-            sources[(3, resource_id)] = str(values[2] or "")
+            sources[("base_dict.name", resource_id)] = str(values[2] or "")
         elif table == "base_dict_item" and len(values) > 3:
-            sources[(4, resource_id)] = str(values[3] or "")
+            sources[("base_dict_item.label", resource_id)] = str(values[3] or "")
         elif table == "base_menu" and len(values) > 7:
             try:
                 metadata = json.loads(str(values[7] or ""))
             except json.JSONDecodeError:
                 continue
             if isinstance(metadata, dict) and isinstance(metadata.get("title"), str):
-                sources[(5, resource_id)] = metadata["title"]
+                sources[("base_menu.meta.title", resource_id)] = metadata["title"]
         elif table == "base_job" and len(values) > 1:
-            sources[(6, resource_id)] = str(values[1] or "")
+            sources[("base_job.name", resource_id)] = str(values[1] or "")
     return sources
 
 
@@ -942,24 +950,26 @@ def extract_i18n(line: str, locale: str = "en-US") -> str:
 
 
 def replace_i18n(line: str, locale: str, translated: str) -> str:
-    if "INSERT IGNORE INTO" not in line:
-        return line.replace("en-US", locale)
+    """生成目标语言译文并保留源语句的写入方式。"""
     record = i18n_record(line)
     if not record:
         return line
-    target_type, target_id, _, _ = record
-    escaped = translated.replace("\\", "\\\\").replace("'", "\\'")
+    target_key, target_id, _, _ = record
+    escaped = translated.replace("\\", "\\\\").replace("'", "''")
+    upsert = line.strip().endswith(I18N_UPSERT_SUFFIX + ";")
+    insert = "INSERT" if upsert else "INSERT IGNORE"
+    suffix = I18N_UPSERT_SUFFIX if upsert else ""
     return (
-        "INSERT IGNORE INTO `base_i18n` (`target_type`, `target_id`, `locale`, `name`) "
-        f"VALUES ({target_type}, {target_id}, '{locale}', '{escaped}');"
+        f"{insert} INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) "
+        f"VALUES ('{target_key}', {target_id}, '{locale}', '{escaped}'){suffix};"
     )
 
 
-def load_existing_i18n(path: Path) -> dict[tuple[int, int], str]:
+def load_existing_i18n(path: Path) -> dict[tuple[str, int], str]:
     """读取已有语言 SQL，供增量生成时保留人工译文。"""
     if not path.exists():
         return {}
-    records: dict[tuple[int, int], str] = {}
+    records: dict[tuple[str, int], str] = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         record = i18n_record(line)
         if record and record[3].strip():
@@ -976,12 +986,11 @@ def generate_sql(
     sql_directory: Path,
     merge: bool,
 ) -> None:
-    source = SQL_DIR / "i18n.en-US.up.sql"
+    source = SQL_DIR / "i18n.zh-CN.up.sql"
     if not source.is_file():
         print("未配置业务翻译 SQL，跳过 SQL 语言生成")
         return
     target = sql_directory / f"i18n.{locale}.up.sql"
-    primary_sources = parse_primary_i18n_sources(SQL_DIR / "default_data.up.sql")
     existing_i18n = load_existing_i18n(target) if merge else {}
     lines = source.read_text(encoding="utf-8").splitlines()
     translated_by_index: dict[int, str] = {}
@@ -992,13 +1001,11 @@ def generate_sql(
         if not record:
             continue
         key = (record[0], record[1])
-        if key not in primary_sources:
-            raise ValueError(f"默认数据缺少翻译源文本: {SQL_DIR / 'default_data.up.sql'} {key}")
         if merge and key in existing_i18n:
             translated_by_index[index] = existing_i18n[key]
             continue
         pending_indices.append(index)
-        pending_values.append(primary_sources[key])
+        pending_values.append(record[3])
     if locale == "zh-TW":
         translated = [converter.convert(value) for value in pending_values]
     elif offline:
@@ -1010,10 +1017,10 @@ def generate_sql(
     translated_by_index.update(dict(zip(pending_indices, translated)))
     generated = []
     for index, line in enumerate(lines):
-        if "INSERT IGNORE INTO" in line and i18n_record(line):
+        if i18n_record(line):
             generated.append(replace_i18n(line, locale, translated_by_index[index]))
         else:
-            generated.append(line.replace("en-US", locale))
+            generated.append(line.replace("zh-CN", locale))
     if write:
         target.write_text("\n".join(generated) + "\n", encoding="utf-8")
 
@@ -1022,7 +1029,7 @@ def render_i18n_migration_description(locales: tuple[str, ...]) -> str:
     return (
         "由 `scripts/generate_locale_drafts.py` 生成动态资源翻译草稿。\n\n"
         f"目标语言：{', '.join(locales)}。\n\n"
-        "迁移只写入非空固定译文，已有统一表记录不会被覆盖；运行时仅在记录为空时补充机器译文。\n"
+        "迁移写入非空固定译文，业务译文保留已有记录，品牌配置覆盖底座默认译文。\n"
     )
 
 

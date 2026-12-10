@@ -1,0 +1,285 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "common/v1/enum.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin告警规则服务
+service AlertRuleService {
+  // 分页查询告警规则列表
+  rpc PageAlertRule(PageAlertRuleRequest) returns (PageAlertRuleResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/alert-rule"
+    };
+  }
+
+  // 查询告警规则详情
+  rpc GetAlertRule(GetAlertRuleRequest) returns (AlertRule) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/alert-rule/{id}"
+    };
+  }
+
+  // 新增或更新告警规则
+  rpc SaveAlertRule(SaveAlertRuleRequest) returns (AlertRule) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/kube/alert-rule/save"
+      body: "*"
+    };
+  }
+
+  // 删除告警规则
+  rpc DeleteAlertRule(DeleteAlertRuleRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/api/v1/admin/kube/alert-rule/{id}"
+    };
+  }
+}
+
+// 告警规则详情
+message AlertRule {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "告警规则ID"}
+  ]; // 告警规则ID
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string project_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"}
+  ]; // 项目ID
+
+  string cluster_id = 4 [
+    (gnostic.openapi.v3.property) = {description: "指定集群ID，空表示项目内集群"}
+  ]; // 指定集群ID，空表示项目内集群
+
+  optional string namespace = 5 [
+    (gnostic.openapi.v3.property) = {description: "指定命名空间，未指定表示全部，空字符串表示集群级资源"}
+  ]; // 指定命名空间，未指定表示全部，空字符串表示集群级资源
+
+  string code = 6 [
+    (gnostic.openapi.v3.property) = {description: "告警规则编码"}
+  ]; // 告警规则编码
+
+  string name = 7 [
+    (gnostic.openapi.v3.property) = {description: "告警规则名称"}
+  ]; // 告警规则名称
+
+  manager.common.v1.AlertSignalType signal_type = 8 [
+    (gnostic.openapi.v3.property) = {description: "信号类型：枚举【AlertSignalType】"}
+  ]; // 信号类型：枚举【AlertSignalType】
+
+  manager.common.v1.Severity severity = 9 [
+    (gnostic.openapi.v3.property) = {description: "严重程度：枚举【Severity】"}
+  ]; // 严重程度：枚举【Severity】
+
+  string condition_config = 10 [
+    (gnostic.openapi.v3.property) = {description: "版本化的告警条件、资源类型和选择器配置"}
+  ]; // 版本化的告警条件、资源类型和选择器配置
+
+  int32 duration_seconds = 11 [
+    (gnostic.openapi.v3.property) = {description: "持续满足条件秒数"}
+  ]; // 持续满足条件秒数
+
+  int32 interval_seconds = 12 [
+    (gnostic.openapi.v3.property) = {description: "评估间隔秒数"}
+  ]; // 评估间隔秒数
+
+  string message_category_id = 13 [
+    (gnostic.openapi.v3.property) = {description: "底座消息分类ID"}
+  ]; // 底座消息分类ID
+
+  string notification_config = 14 [
+    (gnostic.openapi.v3.property) = {description: "通知接收主体、通知阶段及策略"}
+  ]; // 通知接收主体、通知阶段及策略
+
+  string remark = 15 [
+    (gnostic.openapi.v3.property) = {description: "备注"}
+  ]; // 备注
+
+  .common.v1.Status status = 16 [
+    (gnostic.openapi.v3.property) = {description: "状态：枚举【Status】"}
+  ]; // 状态：枚举【Status】
+
+  string created_by = 17 [
+    (gnostic.openapi.v3.property) = {description: "创建人ID"}
+  ]; // 创建人ID
+
+  string updated_by = 18 [
+    (gnostic.openapi.v3.property) = {description: "更新人ID"}
+  ]; // 更新人ID
+
+  string created_at = 19 [
+    (gnostic.openapi.v3.property) = {description: "创建时间"}
+  ]; // 创建时间
+
+  string updated_at = 20 [
+    (gnostic.openapi.v3.property) = {description: "更新时间"}
+  ]; // 更新时间
+
+  string deleted_at = 21 [
+    (gnostic.openapi.v3.property) = {description: "软删除时间，毫秒"}
+  ]; // 软删除时间，毫秒
+}
+
+// 告警规则分页查询条件。
+message PageAlertRuleRequest {
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_rule_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_rule_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_rule_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  optional string namespace = 4 [
+    (gnostic.openapi.v3.property) = {description: "命名空间，未指定表示全部，空字符串表示集群级资源"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_rule_request.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 命名空间，未指定表示全部，空字符串表示集群级资源
+
+  string keyword = 5 [
+    (gnostic.openapi.v3.property) = {description: "名称搜索关键词"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_rule_request.keyword.max_length" message: "名称搜索关键词不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // 名称搜索关键词
+
+  optional int32 status = 6 [
+    (gnostic.openapi.v3.property) = {description: "业务状态枚举值"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_rule_request.status.value" message: "业务状态枚举值无效" expression: "this >= 0 && this <= 7"}
+  ]; // 业务状态枚举值
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_rule_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_rule_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 告警规则分页查询响应
+message PageAlertRuleResponse {
+  repeated AlertRule alert_rules = 1 [
+    (gnostic.openapi.v3.property) = {description: "当前页记录"}
+  ]; // 当前页记录
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "符合查询条件的记录总数"}
+  ]; // 符合查询条件的记录总数
+}
+
+// 新增或更新告警规则请求参数
+message SaveAlertRuleRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "告警规则ID，空表示新增，非空表示编辑"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.id.valid_id" message: "告警规则ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 告警规则ID，空表示新增，非空表示编辑
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 租户ID
+
+  string project_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 项目ID
+
+  string cluster_id = 4 [
+    (gnostic.openapi.v3.property) = {description: "指定集群ID，空表示项目内集群"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.cluster_id.valid_id" message: "指定集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 指定集群ID，空表示项目内集群
+
+  optional string namespace = 5 [
+    (gnostic.openapi.v3.property) = {description: "指定命名空间，未指定表示全部，空字符串表示集群级资源"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 指定命名空间，未指定表示全部，空字符串表示集群级资源
+
+  string code = 6 [
+    (gnostic.openapi.v3.property) = {description: "告警规则编码"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.code.required" message: "告警规则编码不能为空" expression: "this.size() > 0"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.code.max_length" message: "告警规则编码不能超过 64 个字符" expression: "this.size() <= 64"}
+  ]; // 告警规则编码
+
+  string name = 7 [
+    (gnostic.openapi.v3.property) = {description: "告警规则名称"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.name.required" message: "告警规则名称不能为空" expression: "this.size() > 0"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.name.max_length" message: "告警规则名称不能超过 100 个字符" expression: "this.size() <= 100"}
+  ]; // 告警规则名称
+
+  manager.common.v1.AlertSignalType signal_type = 8 [
+    (gnostic.openapi.v3.property) = {description: "信号类型：枚举【AlertSignalType】"},
+    (buf.validate.field).enum = {defined_only: true not_in: [0]}
+  ]; // 信号类型：枚举【AlertSignalType】
+
+  manager.common.v1.Severity severity = 9 [
+    (gnostic.openapi.v3.property) = {description: "严重程度：枚举【Severity】"},
+    (buf.validate.field).enum = {defined_only: true not_in: [0]}
+  ]; // 严重程度：枚举【Severity】
+
+  string condition_config = 10 [
+    (gnostic.openapi.v3.property) = {description: "版本化的告警条件、资源类型和选择器配置"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.condition_config.required" message: "版本化的告警条件、资源类型和选择器配置不能为空" expression: "this.size() > 0"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.condition_config.max_length" message: "告警条件配置不能超过 1048576 个字符" expression: "this.size() <= 1048576"}
+  ]; // 版本化的告警条件、资源类型和选择器配置
+
+  int32 duration_seconds = 11 [
+    (gnostic.openapi.v3.property) = {description: "持续满足条件秒数"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.duration_seconds.non_negative" message: "持续满足条件秒数不能小于0" expression: "this >= 0"}
+  ]; // 持续满足条件秒数
+
+  int32 interval_seconds = 12 [
+    (gnostic.openapi.v3.property) = {description: "评估间隔秒数"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.interval_seconds.positive" message: "评估间隔秒数必须大于0" expression: "this > 0"}
+  ]; // 评估间隔秒数
+
+  string message_category_id = 13 [
+    (gnostic.openapi.v3.property) = {description: "底座消息分类ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.message_category_id.valid_id" message: "底座消息分类ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 底座消息分类ID
+
+  string notification_config = 14 [
+    (gnostic.openapi.v3.property) = {description: "通知接收主体、通知阶段及策略"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.notification_config.max_length" message: "通知策略配置不能超过 1048576 个字符" expression: "this.size() <= 1048576"}
+  ]; // 通知接收主体、通知阶段及策略
+
+  string remark = 15 [
+    (gnostic.openapi.v3.property) = {description: "备注"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_alert_rule_request.remark.max_length" message: "备注不能超过 500 个字符" expression: "this.size() <= 500"}
+  ]; // 备注
+
+  .common.v1.Status status = 16 [
+    (gnostic.openapi.v3.property) = {description: "状态：枚举【Status】"},
+    (buf.validate.field).enum = {defined_only: true not_in: [0]}
+  ]; // 状态：枚举【Status】
+}
+
+// 查询告警规则请求。
+message GetAlertRuleRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_alert_rule_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}
+
+// 删除告警规则请求。
+message DeleteAlertRuleRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.delete_alert_rule_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}

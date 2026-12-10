@@ -1,1 +1,386 @@
-{}
+{
+  "legacy.error.034ab4564163e183": {
+    "other": "クラスターの認証情報を利用できません"
+  },
+  "legacy.error.05faa9e26b567001": {
+    "other": "新しい認証情報で既存のクラスターコンテキストに接続できません"
+  },
+  "legacy.error.07c845ad39dbc6c2": {
+    "other": "マニフェストの更新時にリソースの置換を明示的に確認してください"
+  },
+  "legacy.error.0927f9d0b9e791c9": {
+    "other": "アップグレード先のバージョンが無効です"
+  },
+  "legacy.error.13e822cbfd28681c": {
+    "other": "ワークロードの Pod 数がトレンド照会の上限を超えています"
+  },
+  "legacy.error.1d179a799d5a3ac2": {
+    "other": "アプリのバージョンまたは説明が無効です"
+  },
+  "legacy.error.1e4bcbf38d42f808": {
+    "other": "リリース実行中です。後ほど結果を確認してください"
+  },
+  "legacy.error.21228ce5ed66b641": {
+    "other": "外部配信元の識別情報が変更されました"
+  },
+  "legacy.error.2125bd1384350cf7": {
+    "other": "ユーザー認証に失敗しました"
+  },
+  "legacy.error.232abf7b38e20d80": {
+    "other": "リソースが存在しないか、アクセス権限がありません"
+  },
+  "legacy.error.23670f6f16d76429": {
+    "other": "ID は有効な正の整数である必要があります"
+  },
+  "legacy.error.254121b3a544329e": {
+    "other": "アンインストール可能なデプロイインスタンスがありません"
+  },
+  "legacy.error.2579f241ddd31bcb": {
+    "other": "操作 ID が無効です"
+  },
+  "legacy.error.2758b9a475869411": {
+    "other": "重要度の絞り込みはアラート照会でのみ利用できます"
+  },
+  "legacy.error.28971c7fab220e26": {
+    "other": "外部アプリの配信元が利用できません"
+  },
+  "legacy.error.29c87570fc27cf77": {
+    "other": "デプロイリソースのレコードが無効です"
+  },
+  "legacy.error.2b103b3ca40555f3": {
+    "other": "空のバージョンは公開できません"
+  },
+  "legacy.error.2de6656ea2bc573b": {
+    "other": "通知先が存在しないか、無効か、別のテナントに属しています"
+  },
+  "legacy.error.305a40d1260b870f": {
+    "other": "アプリの下書きが存在しません"
+  },
+  "legacy.error.31c0e9969ecb0c8c": {
+    "other": "デプロイインスタンスが存在しません"
+  },
+  "legacy.error.3535e83bb31d162a": {
+    "other": "リソースのラベルレコードが無効です"
+  },
+  "legacy.error.3632a5f4ecf8d0ec": {
+    "other": "リソースを保持するためのベースバージョンがありません"
+  },
+  "legacy.error.381ff8dae7624aa6": {
+    "other": "確認済みのデプロイ計画または操作 ID が必要です"
+  },
+  "legacy.error.3cf6e1ddff1f8fd9": {
+    "other": "アプリが無効になっています"
+  },
+  "legacy.error.3fb74b777708decc": {
+    "other": "通知先の設定が無効です"
+  },
+  "legacy.error.418be0d35bd44300": {
+    "other": "デプロイインスタンスが変更されました。リリース結果を確認してください"
+  },
+  "legacy.error.43acd99b271bb358": {
+    "other": "対象クラスターが利用できないか、アプリのテナントに属していません"
+  },
+  "legacy.error.4819460a67c23f77": {
+    "other": "配信元はすでにプラットフォームのアプリとして登録されています"
+  },
+  "legacy.error.49aeb87b91dc091d": {
+    "other": "このクラスターには既に接続設定があります。既存の設定を編集してください。"
+  },
+  "legacy.error.4a32a096ec2a9552": {
+    "other": "有効な ConfigMap または Service のみサポートされます"
+  },
+  "legacy.error.4d0597c03f52f42f": {
+    "other": "実際のクラスター ID が一致しません。クラスターを再登録してください。"
+  },
+  "legacy.error.4db7a710492d8ebc": {
+    "other": "アラートルールの設定が無効です"
+  },
+  "legacy.error.4f3ad2acc361e112": {
+    "other": "リソーススナップショットの識別検証に失敗しました"
+  },
+  "legacy.error.54acad36b488347f": {
+    "other": "メトリクスサービスを一時的に利用できません"
+  },
+  "legacy.error.55384bbb7d6154d3": {
+    "other": "稼働中の名前空間のリソース統計のみ取得できます"
+  },
+  "legacy.error.56614fb7ec905fe9": {
+    "other": "バージョンが公開済みか、下書きが変更されました"
+  },
+  "legacy.error.5a5aceb6fa75e3e3": {
+    "other": "アプリのリソース数が上限を超えています"
+  },
+  "legacy.error.5adbe3ba1eb702ab": {
+    "other": "設定は JSON オブジェクトである必要があります"
+  },
+  "legacy.error.5b0b5ea5c1a5917d": {
+    "other": "リソースはすでにプラットフォームのアプリによって管理されています"
+  },
+  "legacy.error.5b880699408d0ce4": {
+    "other": "評価の種類が無効です"
+  },
+  "legacy.error.5bd9d21978adf06f": {
+    "other": "新規レコードの ID を取得できません"
+  },
+  "legacy.error.5d929d51abb7425f": {
+    "other": "クラスターの設定が無効です"
+  },
+  "legacy.error.5e0b04271afd67f5": {
+    "other": "診断対象が無効です"
+  },
+  "legacy.error.5efaff43639c1c6a": {
+    "other": "アプリはデプロイ済みです。アップグレードまたはロールバックを使用してください"
+  },
+  "legacy.error.5f31abffaa465d60": {
+    "other": "認証情報が空か、サイズ制限を超えています"
+  },
+  "legacy.error.5f3ca3d6711ab616": {
+    "other": "コスト照会の開始時刻が無効です"
+  },
+  "legacy.error.60961522f76f91e0": {
+    "other": "初期バージョンの同時インポートはアプリ作成時のみ可能です"
+  },
+  "legacy.error.60ada3304343b1b0": {
+    "other": "クラスター内接続の設定はプラットフォーム管理者のみ可能で、認証情報は不要です"
+  },
+  "legacy.error.6393fc8c7d0d49a3": {
+    "other": "不明な証明書の状態です"
+  },
+  "legacy.error.6449fe2e33b7a5ce": {
+    "other": "認証情報を復号できません"
+  },
+  "legacy.error.6642bf063a531eaf": {
+    "other": "発報中のアラートのみ確認または確認解除できます"
+  },
+  "legacy.error.68ec694a7c3cad7d": {
+    "other": "アプリコードまたは名前が無効です"
+  },
+  "legacy.error.6b32cddbc06b7a5b": {
+    "other": "認証情報の種類は変更できません"
+  },
+  "legacy.error.6fb3e32d61f9d1f9": {
+    "other": "デプロイ計画が変更されました。事前チェックを再実行してください"
+  },
+  "legacy.error.763eca4e5969f3f7": {
+    "other": "設定が存在しないか、所属が一致しません"
+  },
+  "legacy.error.799f9994526cc290": {
+    "other": "レコードが存在しないか、アクセス権限がありません"
+  },
+  "legacy.error.79b0cc7441414ce8": {
+    "other": "このリソースの現在のマニフェストを取得できません"
+  },
+  "legacy.error.7c0b931a673bf543": {
+    "other": "共有 OpenCost データソースのクラスターラベルは cluster である必要があります"
+  },
+  "legacy.error.7cb2623d9c577b5c": {
+    "other": "公開済みのアプリバージョンが存在しません"
+  },
+  "legacy.error.7e27de009b81816a": {
+    "other": "先にアプリのデプロイインスタンスをアンインストールしてください"
+  },
+  "legacy.error.7f81b4720ea65a4a": {
+    "other": "リソースの種類が一致しません"
+  },
+  "legacy.error.819da8c38114a018": {
+    "other": "監視サービスの認証形式が無効です"
+  },
+  "legacy.error.84094db2bbaf6e1f": {
+    "other": "アプリ設定の暗号化キーが初期化されていません"
+  },
+  "legacy.error.845d4b366156a8f8": {
+    "other": "既存のクラスター ID を確認できません。認証情報を確認するか、クラスターを再登録してください。"
+  },
+  "legacy.error.8780d0528f343661": {
+    "other": "操作パラメーターが無効です"
+  },
+  "legacy.error.8876afef8f1b7a5a": {
+    "other": "ベースバージョンが存在しません"
+  },
+  "legacy.error.8998525e1ee5c921": {
+    "other": "データソースのアドレスが無効です。認証付きデータソースには HTTPS が必要です。"
+  },
+  "legacy.error.8bb347a062feb98e": {
+    "other": "Pod ログの照会のみサポートされます"
+  },
+  "legacy.error.8de0a4d78b788267": {
+    "other": "不明またはサポートされていない照会ビューです"
+  },
+  "legacy.error.8e743a050e871571": {
+    "other": "実際のクラスター ID が一致しません"
+  },
+  "legacy.error.8effe1a16488f160": {
+    "other": "コスト照会の時間範囲が無効です"
+  },
+  "legacy.error.8fc0a788d72298ee": {
+    "other": "外部配信の種類が変更されました"
+  },
+  "legacy.error.92d5e97633865473": {
+    "other": "通知ステージが無効です"
+  },
+  "legacy.error.9319d0a893b5110f": {
+    "other": "名前空間が無効です"
+  },
+  "legacy.error.94c16e320a7222c7": {
+    "other": "クラスター接続設定を解析できません"
+  },
+  "legacy.error.953e14118a8e0bfe": {
+    "other": "外部配信バージョンがまだ利用できません"
+  },
+  "legacy.error.9549bb47f9f8964f": {
+    "other": "クラスター接続が変更されました。再読み込みして再試行してください。"
+  },
+  "legacy.error.97a7511f4401e8b8": {
+    "other": "外部アプリのバージョンは実際の配信元から同期されます"
+  },
+  "legacy.error.9e6fc2ac19485c63": {
+    "other": "アプリバージョンが存在しないか、アクセス権限がありません"
+  },
+  "legacy.error.a0d1b6b404b58b46": {
+    "other": "不明なアプリケーション配信ビューです"
+  },
+  "legacy.error.a22a978b244829ed": {
+    "other": "リリース操作レコードが変更されました"
+  },
+  "legacy.error.a38ad944977695a3": {
+    "other": "Kubeconfig の形式または認証方式が無効です"
+  },
+  "legacy.error.a3f0ea83b6b22b3e": {
+    "other": "未対応のアプリリリース操作です"
+  },
+  "legacy.error.a4253f294a8b4455": {
+    "other": "クラスターの設定またはコンテキストが無効です"
+  },
+  "legacy.error.a5dba4782c4c286f": {
+    "other": "このリソースはこの操作をサポートしていません"
+  },
+  "legacy.error.ab8a59c2e9daac48": {
+    "other": "サポートされていないメトリクスの時間範囲です"
+  },
+  "legacy.error.abeda23b03660c24": {
+    "other": "関連リソースの照会にはクラスターとリソースビューの指定が必要です"
+  },
+  "legacy.error.acc520d4eb6287e4": {
+    "other": "外部アプリの配信元レコードが無効です"
+  },
+  "legacy.error.b2dbca575c6a4454": {
+    "other": "アプリのデプロイリソースを照会するにはクラスターと名前空間の指定が必要です"
+  },
+  "legacy.error.b3b586dbe3bfe83a": {
+    "other": "アプリのマニフェストに重複リソースが含まれています"
+  },
+  "legacy.error.b54e456834d8e4fd": {
+    "other": "既定のデータベースクライアントを利用できません"
+  },
+  "legacy.error.b65e647a4ad52508": {
+    "other": "アプリが存在しないか、アクセス権限がありません"
+  },
+  "legacy.error.bdfa6c9f2001fe01": {
+    "other": "認証情報の暗号化キーが初期化されていません"
+  },
+  "legacy.error.c028dbcc8776dfaa": {
+    "other": "アラートの確認状態が変更されました。再読み込みしてください。"
+  },
+  "legacy.error.c58f60e8e4477306": {
+    "other": "アプリに同期可能な外部配信元がありません"
+  },
+  "legacy.error.c8c6e87191c2892c": {
+    "other": "デプロイインスタンスに確認済みのバージョンがありません"
+  },
+  "legacy.error.ca69451ae9d2698f": {
+    "other": "アプリ名、コードまたは状態が無効です"
+  },
+  "legacy.error.ce7ecebc58b66edf": {
+    "other": "外部配信リソースが存在しなくなりました"
+  },
+  "legacy.error.d09759d47e321ed0": {
+    "other": "アプリバージョンにリソース設定がありません"
+  },
+  "legacy.error.d0c8ca0899e42578": {
+    "other": "認証情報が存在しないか、所属が一致しません"
+  },
+  "legacy.error.d316eb7d8f10fabe": {
+    "other": "このプロジェクトを操作する権限がありません"
+  },
+  "legacy.error.d6116f20aee2a379": {
+    "other": "同じアプリのバージョンのみ比較できます"
+  },
+  "legacy.error.d7eeaefb44626b4f": {
+    "other": "既存バージョンの編集中にベースバージョンを変更できません"
+  },
+  "legacy.error.dd38cd2bc2fc8ecb": {
+    "other": "クラスター API を利用できません"
+  },
+  "legacy.error.dd57f1a01751cb31": {
+    "other": "認証情報が存在しないか、種類が異なるか、無効です"
+  },
+  "legacy.error.de7c1412568dc29b": {
+    "other": "メッセージカテゴリが存在しないか無効です"
+  },
+  "legacy.error.e18bea47b25a833d": {
+    "other": "バージョンが公開済みか、下書きが変更されました。再読み込みしてください"
+  },
+  "legacy.error.e20be18c6571aab6": {
+    "other": "通知先が無効です"
+  },
+  "legacy.error.e3f3cdbada5d4f46": {
+    "other": "外部配信元のマニフェストが無効です"
+  },
+  "legacy.error.e49bbc55eb7bb38f": {
+    "other": "デプロイインスタンスがアプリのテナントに属していません"
+  },
+  "legacy.error.e7303a712e354b8c": {
+    "other": "クラスタークライアントを作成できません"
+  },
+  "legacy.error.e8e1ac98ea9d4d0c": {
+    "other": "保持対象のリソースが存在しなくなりました"
+  },
+  "legacy.error.ea3d5ee08abe51e4": {
+    "other": "データソースの設定が無効です"
+  },
+  "legacy.error.ec00e8b9d2e393a3": {
+    "other": "認証情報はクラスターまたはデータソースで使用されています"
+  },
+  "legacy.error.ec4cce4caa2bc4bf": {
+    "other": "アプリの所属は変更できません"
+  },
+  "legacy.error.f01a20868b6179a0": {
+    "other": "操作 ID は既に使用されています"
+  },
+  "legacy.error.f10b3fa48b3f4751": {
+    "other": "データソースのクラスター範囲の設定が無効です"
+  },
+  "legacy.error.f4b2f632d010f4a0": {
+    "other": "クラスターが所属プロジェクトに属していません"
+  },
+  "legacy.error.f4d5229c597d4d29": {
+    "other": "アラート処理のパラメーターが無効です"
+  },
+  "legacy.error.f62ccb0f1d05b71c": {
+    "other": "関連リソースの照会にはクラスターの指定が必要です"
+  },
+  "legacy.error.f84b8a45419a7b0c": {
+    "other": "クラスターが無効です"
+  },
+  "legacy.error.f99eb99f20dad75d": {
+    "other": "稼働中の Pod のログのみ照会できます"
+  },
+  "legacy.error.fb18bc0d7283b803": {
+    "other": "認証情報の設定が無効です"
+  },
+  "legacy.error.fe5aa4b30d83b8c1": {
+    "other": "所属プロジェクトが存在しないか無効です"
+  },
+  "legacy.error.ff3f84b2fdf1985a": {
+    "other": "現在の環境ではクラスター内設定を利用できません"
+  },
+  "legacy.error.ff85ec5d17bb38a1": {
+    "other": "保持リソースの識別子が重複しています"
+  },
+  "legacy.error.ff8fa573b2b53bf2": {
+    "other": "外部アプリのリリースは元の配信元が管理します"
+  },
+  "legacy.error.ffa9ba99a9a07b69": {
+    "other": "新しい認証情報で既存のクラスター ID を確認できません"
+  }
+}

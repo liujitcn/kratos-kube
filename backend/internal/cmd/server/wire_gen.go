@@ -13,7 +13,7 @@ import (
 	"github.com/liujitcn/kratos-admin/backend/adapter/kit"
 	"github.com/liujitcn/kratos-admin/backend/pkg/aiautomation"
 	"github.com/liujitcn/kratos-admin/backend/pkg/projectaccess"
-	"github.com/liujitcn/kratos-core"
+	kratoscore "github.com/liujitcn/kratos-core"
 	biz2 "github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-core/config"
 	"github.com/liujitcn/kratos-core/data"
@@ -35,11 +35,10 @@ import (
 	"github.com/liujitcn/kratos-kit/pprof"
 	"github.com/liujitcn/kratos-kit/queue"
 	"github.com/liujitcn/kratos-kit/translator"
-	"github.com/liujitcn/kratos-kube/backend"
-)
+	kratoskube "github.com/liujitcn/kratos-kube/backend"
 
-import (
 	_ "github.com/liujitcn/kratos-kit/database/gorm/driver/mysql"
+
 	_ "github.com/liujitcn/kratos-kit/logger/zap"
 )
 
@@ -263,7 +262,7 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		cleanup()
 		return nil, nil, err
 	}
-	tasks := kratoskube.ProvideTasks(adminTasks)
+	tasks := kratoskube.ProvideTasks(adminTasks, v2)
 	jobRegistry, err := job.NewRegistry(tasks)
 	if err != nil {
 		cleanup9()

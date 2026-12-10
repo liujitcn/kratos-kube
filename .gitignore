@@ -34,11 +34,11 @@ go.work.sum
 .vscode/
 
 docs/prototype/
-docs/database/
 
 
 # Local config
 *_local.yaml
+/backend/configs/data.local.yaml
 .codex-output/
 web/
 service_tmp/
@@ -49,7 +49,10 @@ node_modules/
 .pnpm-store/
 .turbo/
 .workbuddy/
-/docs/superpowers/
+/docs/superpowers/*
+!/docs/superpowers/plans/
+/docs/superpowers/plans/*
+!/docs/superpowers/plans/2026-12-10-application-delivery.md
 /.audit/
 /gui-test-screenshots/
 /backend/data/
@@ -95,3 +98,4 @@ certs/
 
 __pycache__/
 *.pyc
+/.openidea/

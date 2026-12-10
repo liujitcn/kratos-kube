@@ -1,0 +1,139 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+
+// App资源事件服务
+service ResourceEventService {
+  // 查询授权事件列表。
+  rpc ListEvent(ListEventRequest) returns (ListEventResponse) {
+    option (google.api.http) = {
+      get: "/v1/app/kube/events"
+    };
+  }
+
+  // 查询授权资源事件详情
+  rpc GetEvent(GetEventRequest) returns (GetEventResponse) {
+    option (google.api.http) = {
+      get: "/v1/app/kube/event/{id}"
+    };
+  }
+}
+
+// 事件列表查询条件。
+message ListEventRequest {
+  string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_event_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  string namespace = 2 [
+    (gnostic.openapi.v3.property) = {description: "命名空间，空表示不限命名空间"},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_event_request.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 命名空间，空表示不限命名空间
+
+  string kind = 3 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源类型"},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_event_request.kind.max_length" message: "Kubernetes资源类型不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // Kubernetes资源类型
+
+  string keyword = 4 [
+    (gnostic.openapi.v3.property) = {description: "名称搜索关键词"},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_event_request.keyword.max_length" message: "名称搜索关键词不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // 名称搜索关键词
+
+  string resource_uid = 5 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源UID"},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_event_request.resource_uid.max_length" message: "Kubernetes资源UID不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // Kubernetes资源UID
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_event_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_event_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 事件详情查询条件。
+message GetEventRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.app.v1.get_event_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}
+
+// 事件展示摘要。
+message EventOverview {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "记录ID"}
+  ]; // 记录ID
+
+  string cluster_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string cluster_name = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群名称"}
+  ]; // 集群名称
+
+  string namespace = 4 [
+    (gnostic.openapi.v3.property) = {description: "命名空间"}
+  ]; // 命名空间
+
+  string kind = 5 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源类型"}
+  ]; // Kubernetes资源类型
+
+  string name = 6 [
+    (gnostic.openapi.v3.property) = {description: "名称"}
+  ]; // 名称
+
+  string reason = 7 [
+    (gnostic.openapi.v3.property) = {description: "资源健康、事件或告警原因编码"}
+  ]; // 资源健康、事件或告警原因编码
+
+  string observed_at = 8 [
+    (gnostic.openapi.v3.property) = {description: "最近观测时间"}
+  ]; // 最近观测时间
+
+  string resource_uid = 9 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源UID"}
+  ]; // Kubernetes资源UID
+
+  string message = 10 [
+    (gnostic.openapi.v3.property) = {description: "脱敏后的观测或告警描述"}
+  ]; // 脱敏后的观测或告警描述
+
+  int32 status = 11 [
+    (gnostic.openapi.v3.property) = {description: "事件、变更或告警业务状态枚举值"}
+  ]; // 事件、变更或告警业务状态枚举值
+
+  int64 event_count = 12 [
+    (gnostic.openapi.v3.property) = {description: "事件发生次数"}
+  ]; // 事件发生次数
+}
+
+// 事件查询响应。
+message ListEventResponse {
+  repeated EventOverview events = 1 [
+    (gnostic.openapi.v3.property) = {description: "事件列表"}
+  ]; // 事件查询列表
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "总数"}
+  ]; // 总数
+}
+
+// 事件详情响应。
+message GetEventResponse {
+  EventOverview event = 1 [
+    (gnostic.openapi.v3.property) = {description: "详情"}
+  ]; // 详情
+}

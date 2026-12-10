@@ -1,0 +1,351 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "common/v1/enum.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin集群数据源服务
+service ClusterDataSourceService {
+  // 分页查询集群数据源列表
+  rpc PageClusterDataSource(PageClusterDataSourceRequest) returns (PageClusterDataSourceResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/cluster-data-source"
+    };
+  }
+
+  // 查询集群数据源详情
+  rpc GetClusterDataSource(GetClusterDataSourceRequest) returns (ClusterDataSource) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/cluster-data-source/{id}"
+    };
+  }
+
+  // 新增或更新集群数据源
+  rpc SaveClusterDataSource(SaveClusterDataSourceRequest) returns (ClusterDataSource) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/kube/cluster-data-source/save"
+      body: "*"
+    };
+  }
+
+  // 删除集群数据源
+  rpc DeleteClusterDataSource(DeleteClusterDataSourceRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/api/v1/admin/kube/cluster-data-source/{id}"
+    };
+  }
+
+  // 查询授权集群的成本及数据源状态。
+  rpc QueryClusterCost(QueryClusterCostRequest) returns (QueryClusterCostResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/cluster-cost"
+    };
+  }
+}
+
+// 集群数据源详情
+message ClusterDataSource {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "数据源ID"}
+  ]; // 数据源ID
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string name = 4 [
+    (gnostic.openapi.v3.property) = {description: "数据源名称"}
+  ]; // 数据源名称
+
+  manager.common.v1.DataSourceType source_type = 5 [
+    (gnostic.openapi.v3.property) = {description: "数据源类型：枚举【DataSourceType】"}
+  ]; // 数据源类型：枚举【DataSourceType】
+
+  string endpoint = 6 [
+    (gnostic.openapi.v3.property) = {description: "数据源服务地址"}
+  ]; // 数据源服务地址
+
+  string credential_id = 7 [
+    (gnostic.openapi.v3.property) = {description: "访问凭据ID"}
+  ]; // 访问凭据ID
+
+  manager.common.v1.DataSourceScopeType cluster_scope_type = 8 [
+    (gnostic.openapi.v3.property) = {description: "数据源范围：枚举【DataSourceScopeType】"}
+  ]; // 数据源范围：枚举【DataSourceScopeType】
+
+  string cluster_label = 9 [
+    (gnostic.openapi.v3.property) = {description: "共享数据源集群标签名"}
+  ]; // 共享数据源集群标签名
+
+  string cluster_label_value = 10 [
+    (gnostic.openapi.v3.property) = {description: "共享数据源集群标签值"}
+  ]; // 共享数据源集群标签值
+
+  string config = 11 [
+    (gnostic.openapi.v3.property) = {description: "数据源非敏感扩展配置"}
+  ]; // 数据源非敏感扩展配置
+
+  manager.common.v1.ConnectionStatus connection_status = 12 [
+    (gnostic.openapi.v3.property) = {description: "连接状态：枚举【ConnectionStatus】"}
+  ]; // 连接状态：枚举【ConnectionStatus】
+
+  string last_checked_at = 13 [
+    (gnostic.openapi.v3.property) = {description: "最后检查时间"}
+  ]; // 最后检查时间
+
+  string error_message = 14 [
+    (gnostic.openapi.v3.property) = {description: "最近错误摘要"}
+  ]; // 最近错误摘要
+
+  .common.v1.Status status = 15 [
+    (gnostic.openapi.v3.property) = {description: "状态：枚举【Status】"}
+  ]; // 状态：枚举【Status】
+
+  string created_by = 16 [
+    (gnostic.openapi.v3.property) = {description: "创建人ID"}
+  ]; // 创建人ID
+
+  string updated_by = 17 [
+    (gnostic.openapi.v3.property) = {description: "更新人ID"}
+  ]; // 更新人ID
+
+  string created_at = 18 [
+    (gnostic.openapi.v3.property) = {description: "创建时间"}
+  ]; // 创建时间
+
+  string updated_at = 19 [
+    (gnostic.openapi.v3.property) = {description: "更新时间"}
+  ]; // 更新时间
+
+  string deleted_at = 20 [
+    (gnostic.openapi.v3.property) = {description: "软删除时间，毫秒"}
+  ]; // 软删除时间，毫秒
+}
+
+// 集群数据源分页查询条件。
+message PageClusterDataSourceRequest {
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_data_source_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_data_source_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_data_source_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  string keyword = 4 [
+    (gnostic.openapi.v3.property) = {description: "名称搜索关键词"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_data_source_request.keyword.max_length" message: "名称搜索关键词不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // 名称搜索关键词
+
+  optional int32 status = 5 [
+    (gnostic.openapi.v3.property) = {description: "业务状态枚举值"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_data_source_request.status.value" message: "业务状态枚举值无效" expression: "this >= 0 && this <= 7"}
+  ]; // 业务状态枚举值
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_data_source_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_data_source_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 集群数据源分页查询响应
+message PageClusterDataSourceResponse {
+  repeated ClusterDataSource cluster_data_sources = 1 [
+    (gnostic.openapi.v3.property) = {description: "当前页记录"}
+  ]; // 当前页记录
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "符合查询条件的记录总数"}
+  ]; // 符合查询条件的记录总数
+}
+
+// 新增或更新集群数据源请求参数
+message SaveClusterDataSourceRequest {
+  option (buf.validate.message).cel = {id: "manager.admin.v1.save_cluster_data_source_request.scope" message: "共享数据源必须指定集群标签及标签值，专用数据源无需配置" expression: "(this.cluster_scope_type == 1 && this.cluster_label == '' && this.cluster_label_value == '') || (this.cluster_scope_type == 2 && this.cluster_label.matches('^[A-Za-z_][A-Za-z0-9_]*$') && this.cluster_label_value != '')"};
+
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群数据源ID，空表示新增，非空表示编辑"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_data_source_request.id.valid_id" message: "集群数据源ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群数据源ID，空表示新增，非空表示编辑
+
+  string cluster_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_data_source_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 集群ID
+
+  string name = 3 [
+    (gnostic.openapi.v3.property) = {description: "数据源名称"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_data_source_request.name.required" message: "数据源名称不能为空" expression: "this.size() > 0"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_data_source_request.name.max_length" message: "数据源名称不能超过 100 个字符" expression: "this.size() <= 100"}
+  ]; // 数据源名称
+
+  manager.common.v1.DataSourceType source_type = 4 [
+    (gnostic.openapi.v3.property) = {description: "数据源类型：枚举【DataSourceType】"},
+    (buf.validate.field).enum = {defined_only: true not_in: [0]}
+  ]; // 数据源类型：枚举【DataSourceType】
+
+  string endpoint = 5 [
+    (gnostic.openapi.v3.property) = {description: "数据源服务地址"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_data_source_request.endpoint.required" message: "数据源服务地址不能为空" expression: "this.size() > 0"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_data_source_request.endpoint.max_length" message: "数据源服务地址不能超过 512 个字符" expression: "this.size() <= 512"}
+  ]; // 数据源服务地址
+
+  string credential_id = 6 [
+    (gnostic.openapi.v3.property) = {description: "访问凭据ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_data_source_request.credential_id.valid_id" message: "访问凭据ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 访问凭据ID
+
+  manager.common.v1.DataSourceScopeType cluster_scope_type = 7 [
+    (gnostic.openapi.v3.property) = {description: "数据源范围：枚举【DataSourceScopeType】"},
+    (buf.validate.field).enum = {defined_only: true not_in: [0]}
+  ]; // 数据源范围：枚举【DataSourceScopeType】
+
+  string cluster_label = 8 [
+    (gnostic.openapi.v3.property) = {description: "共享数据源集群标签名"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_data_source_request.cluster_label.max_length" message: "共享数据源集群标签名不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // 共享数据源集群标签名
+
+  string cluster_label_value = 9 [
+    (gnostic.openapi.v3.property) = {description: "共享数据源集群标签值"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_data_source_request.cluster_label_value.max_length" message: "共享数据源集群标签值不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // 共享数据源集群标签值
+
+  string config = 10 [
+    (gnostic.openapi.v3.property) = {description: "数据源非敏感扩展配置"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.save_cluster_data_source_request.config.max_length" message: "数据源扩展配置不能超过 1048576 个字符" expression: "this.size() <= 1048576"}
+  ]; // 数据源非敏感扩展配置
+
+  .common.v1.Status status = 11 [
+    (gnostic.openapi.v3.property) = {description: "状态：枚举【Status】"},
+    (buf.validate.field).enum = {defined_only: true not_in: [0]}
+  ]; // 状态：枚举【Status】
+}
+
+// 集群成本查询请求参数
+message QueryClusterCostRequest {
+  string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.query_cluster_cost_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  string namespace = 2 [
+    (gnostic.openapi.v3.property) = {description: "命名空间，空表示不限命名空间"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.query_cluster_cost_request.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 命名空间，空表示不限命名空间
+
+  string start_time = 3 [
+    (gnostic.openapi.v3.property) = {description: "成本统计起始时间（RFC3339）"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.query_cluster_cost_request.start_time.required" message: "成本统计起始时间（RFC3339）不能为空" expression: "this.size() > 0"}
+  ]; // 成本统计起始时间（RFC3339）
+
+  string end_time = 4 [
+    (gnostic.openapi.v3.property) = {description: "成本统计结束时间（RFC3339）"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.query_cluster_cost_request.end_time.required" message: "成本统计结束时间（RFC3339）不能为空" expression: "this.size() > 0"}
+  ]; // 成本统计结束时间（RFC3339）
+}
+
+// 命名空间资源成本汇总
+message ClusterCostRow {
+  string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string cluster_name = 2 [
+    (gnostic.openapi.v3.property) = {description: "集群名称"}
+  ]; // 集群名称
+
+  string namespace = 3 [
+    (gnostic.openapi.v3.property) = {description: "命名空间"}
+  ]; // 命名空间
+
+  double cpu = 4 [
+    (gnostic.openapi.v3.property) = {description: "CPU成本"}
+  ]; // CPU成本
+
+  double memory = 5 [
+    (gnostic.openapi.v3.property) = {description: "内存成本"}
+  ]; // 内存成本
+
+  double storage = 6 [
+    (gnostic.openapi.v3.property) = {description: "存储成本"}
+  ]; // 存储成本
+
+  double total = 7 [
+    (gnostic.openapi.v3.property) = {description: "总成本"}
+  ]; // 总成本
+}
+
+// 集群成本数据源接入状态
+message ClusterCostSource {
+  string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string cluster_name = 2 [
+    (gnostic.openapi.v3.property) = {description: "集群名称"}
+  ]; // 集群名称
+
+  string name = 3 [
+    (gnostic.openapi.v3.property) = {description: "名称"}
+  ]; // 名称
+
+  bool configured = 4 [
+    (gnostic.openapi.v3.property) = {description: "是否已配置成本数据源"}
+  ]; // 是否已配置成本数据源
+
+  bool enabled = 5 [
+    (gnostic.openapi.v3.property) = {description: "是否已启用成本数据源"}
+  ]; // 是否已启用成本数据源
+
+  manager.common.v1.ConnectionStatus connection_status = 6 [
+    (gnostic.openapi.v3.property) = {description: "连接状态"}
+  ]; // 连接状态
+}
+
+// 集群成本查询响应
+message QueryClusterCostResponse {
+  repeated ClusterCostRow items = 1 [
+    (gnostic.openapi.v3.property) = {description: "命名空间成本汇总列表"}
+  ]; // 命名空间成本汇总列表
+
+  repeated ClusterCostSource sources = 2 [
+    (gnostic.openapi.v3.property) = {description: "集群成本数据源状态列表"}
+  ]; // 集群成本数据源状态列表
+}
+
+// 查询集群数据源请求。
+message GetClusterDataSourceRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_cluster_data_source_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}
+
+// 删除集群数据源请求。
+message DeleteClusterDataSourceRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.delete_cluster_data_source_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}

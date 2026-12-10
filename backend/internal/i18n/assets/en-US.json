@@ -1,1 +1,386 @@
-{}
+{
+  "legacy.error.034ab4564163e183": {
+    "other": "Cluster credentials are unavailable"
+  },
+  "legacy.error.05faa9e26b567001": {
+    "other": "The new credentials cannot connect to the existing cluster context"
+  },
+  "legacy.error.07c845ad39dbc6c2": {
+    "other": "Resource replacement must be explicitly confirmed when updating the manifest"
+  },
+  "legacy.error.0927f9d0b9e791c9": {
+    "other": "Invalid target upgrade version"
+  },
+  "legacy.error.13e822cbfd28681c": {
+    "other": "The workload has too many Pods for the trend query"
+  },
+  "legacy.error.1d179a799d5a3ac2": {
+    "other": "Invalid application version or description"
+  },
+  "legacy.error.1e4bcbf38d42f808": {
+    "other": "A release is in progress. Check the result later"
+  },
+  "legacy.error.21228ce5ed66b641": {
+    "other": "The external delivery source identity has changed"
+  },
+  "legacy.error.2125bd1384350cf7": {
+    "other": "User authentication failed"
+  },
+  "legacy.error.232abf7b38e20d80": {
+    "other": "The resource does not exist or access is denied"
+  },
+  "legacy.error.23670f6f16d76429": {
+    "other": "The ID must be a valid positive integer"
+  },
+  "legacy.error.254121b3a544329e": {
+    "other": "No deployment instance is available to uninstall"
+  },
+  "legacy.error.2579f241ddd31bcb": {
+    "other": "Invalid operation ID"
+  },
+  "legacy.error.2758b9a475869411": {
+    "other": "Severity filtering is available only for alert queries"
+  },
+  "legacy.error.28971c7fab220e26": {
+    "other": "The external application source is unavailable"
+  },
+  "legacy.error.29c87570fc27cf77": {
+    "other": "Invalid deployment resource record"
+  },
+  "legacy.error.2b103b3ca40555f3": {
+    "other": "An empty version cannot be published"
+  },
+  "legacy.error.2de6656ea2bc573b": {
+    "other": "The notification recipient does not exist, is disabled, or belongs to another tenant"
+  },
+  "legacy.error.305a40d1260b870f": {
+    "other": "The application draft does not exist"
+  },
+  "legacy.error.31c0e9969ecb0c8c": {
+    "other": "The deployment instance does not exist"
+  },
+  "legacy.error.3535e83bb31d162a": {
+    "other": "Invalid resource label record"
+  },
+  "legacy.error.3632a5f4ecf8d0ec": {
+    "other": "No base version is available for retaining resources"
+  },
+  "legacy.error.381ff8dae7624aa6": {
+    "other": "A confirmed deployment plan or operation ID is required"
+  },
+  "legacy.error.3cf6e1ddff1f8fd9": {
+    "other": "The application is disabled"
+  },
+  "legacy.error.3fb74b777708decc": {
+    "other": "Invalid notification recipient configuration"
+  },
+  "legacy.error.418be0d35bd44300": {
+    "other": "The deployment instance has changed. Verify the release result"
+  },
+  "legacy.error.43acd99b271bb358": {
+    "other": "The target cluster is unavailable or does not belong to the application tenant"
+  },
+  "legacy.error.4819460a67c23f77": {
+    "other": "The source is already registered as a platform application"
+  },
+  "legacy.error.49aeb87b91dc091d": {
+    "other": "This cluster already has a connection configuration. Edit the existing configuration."
+  },
+  "legacy.error.4a32a096ec2a9552": {
+    "other": "Only active ConfigMaps or Services are supported"
+  },
+  "legacy.error.4d0597c03f52f42f": {
+    "other": "Actual cluster identity does not match. Register the cluster again."
+  },
+  "legacy.error.4db7a710492d8ebc": {
+    "other": "Invalid alert rule configuration"
+  },
+  "legacy.error.4f3ad2acc361e112": {
+    "other": "Resource snapshot identity validation failed"
+  },
+  "legacy.error.54acad36b488347f": {
+    "other": "Metrics service is temporarily unavailable"
+  },
+  "legacy.error.55384bbb7d6154d3": {
+    "other": "Resource statistics are available only for active namespaces"
+  },
+  "legacy.error.56614fb7ec905fe9": {
+    "other": "The version has been published or the draft has changed"
+  },
+  "legacy.error.5a5aceb6fa75e3e3": {
+    "other": "The application resource count exceeds the limit"
+  },
+  "legacy.error.5adbe3ba1eb702ab": {
+    "other": "The configuration must be a JSON object"
+  },
+  "legacy.error.5b0b5ea5c1a5917d": {
+    "other": "The resource is already managed by a platform application"
+  },
+  "legacy.error.5b880699408d0ce4": {
+    "other": "Invalid assessment type"
+  },
+  "legacy.error.5bd9d21978adf06f": {
+    "other": "Unable to obtain the new record ID"
+  },
+  "legacy.error.5d929d51abb7425f": {
+    "other": "Invalid cluster configuration"
+  },
+  "legacy.error.5e0b04271afd67f5": {
+    "other": "Invalid diagnostic target"
+  },
+  "legacy.error.5efaff43639c1c6a": {
+    "other": "The application is already deployed. Use upgrade or rollback"
+  },
+  "legacy.error.5f31abffaa465d60": {
+    "other": "Credential content is empty or exceeds the size limit"
+  },
+  "legacy.error.5f3ca3d6711ab616": {
+    "other": "Invalid cost query start time"
+  },
+  "legacy.error.60961522f76f91e0": {
+    "other": "An initial version can only be imported when creating an application"
+  },
+  "legacy.error.60ada3304343b1b0": {
+    "other": "Only platform administrators can configure in-cluster access; credentials are not required"
+  },
+  "legacy.error.6393fc8c7d0d49a3": {
+    "other": "Unknown certificate status"
+  },
+  "legacy.error.6449fe2e33b7a5ce": {
+    "other": "Unable to decrypt credentials"
+  },
+  "legacy.error.6642bf063a531eaf": {
+    "other": "Only active alerts can be acknowledged or unacknowledged"
+  },
+  "legacy.error.68ec694a7c3cad7d": {
+    "other": "Invalid application code or name"
+  },
+  "legacy.error.6b32cddbc06b7a5b": {
+    "other": "The credential type cannot be changed"
+  },
+  "legacy.error.6fb3e32d61f9d1f9": {
+    "other": "The deployment plan has changed. Run the preflight check again"
+  },
+  "legacy.error.763eca4e5969f3f7": {
+    "other": "The configuration does not exist or has different ownership"
+  },
+  "legacy.error.799f9994526cc290": {
+    "other": "The record does not exist or access is denied"
+  },
+  "legacy.error.79b0cc7441414ce8": {
+    "other": "The live manifest for this resource is currently unavailable"
+  },
+  "legacy.error.7c0b931a673bf543": {
+    "other": "The cluster label for a shared OpenCost data source must be cluster"
+  },
+  "legacy.error.7cb2623d9c577b5c": {
+    "other": "The published application version does not exist"
+  },
+  "legacy.error.7e27de009b81816a": {
+    "other": "Uninstall the application deployment instances first"
+  },
+  "legacy.error.7f81b4720ea65a4a": {
+    "other": "Resource types do not match"
+  },
+  "legacy.error.819da8c38114a018": {
+    "other": "Invalid monitoring service authentication format"
+  },
+  "legacy.error.84094db2bbaf6e1f": {
+    "other": "The application configuration encryption key is not initialized"
+  },
+  "legacy.error.845d4b366156a8f8": {
+    "other": "Unable to verify the existing cluster identity. Check the credentials or register the cluster again."
+  },
+  "legacy.error.8780d0528f343661": {
+    "other": "Invalid operation parameters"
+  },
+  "legacy.error.8876afef8f1b7a5a": {
+    "other": "The base version does not exist"
+  },
+  "legacy.error.8998525e1ee5c921": {
+    "other": "Invalid data source address. Authenticated data sources require HTTPS."
+  },
+  "legacy.error.8bb347a062feb98e": {
+    "other": "Only Pod log queries are supported"
+  },
+  "legacy.error.8de0a4d78b788267": {
+    "other": "Unknown or unsupported query view"
+  },
+  "legacy.error.8e743a050e871571": {
+    "other": "Actual cluster identity does not match"
+  },
+  "legacy.error.8effe1a16488f160": {
+    "other": "Invalid cost query time range"
+  },
+  "legacy.error.8fc0a788d72298ee": {
+    "other": "The external delivery type has changed"
+  },
+  "legacy.error.92d5e97633865473": {
+    "other": "Invalid notification stage"
+  },
+  "legacy.error.9319d0a893b5110f": {
+    "other": "Invalid namespace"
+  },
+  "legacy.error.94c16e320a7222c7": {
+    "other": "Unable to parse the cluster connection configuration"
+  },
+  "legacy.error.953e14118a8e0bfe": {
+    "other": "The external delivery version is not available yet"
+  },
+  "legacy.error.9549bb47f9f8964f": {
+    "other": "The cluster connection has changed. Refresh and retry."
+  },
+  "legacy.error.97a7511f4401e8b8": {
+    "other": "External application versions are synchronized from the actual delivery source"
+  },
+  "legacy.error.9e6fc2ac19485c63": {
+    "other": "The application version does not exist or access is denied"
+  },
+  "legacy.error.a0d1b6b404b58b46": {
+    "other": "Unknown application delivery view"
+  },
+  "legacy.error.a22a978b244829ed": {
+    "other": "The release operation record has changed"
+  },
+  "legacy.error.a38ad944977695a3": {
+    "other": "Invalid Kubeconfig format or authentication method"
+  },
+  "legacy.error.a3f0ea83b6b22b3e": {
+    "other": "Unsupported application release operation"
+  },
+  "legacy.error.a4253f294a8b4455": {
+    "other": "Invalid cluster configuration or context"
+  },
+  "legacy.error.a5dba4782c4c286f": {
+    "other": "The resource does not support this operation"
+  },
+  "legacy.error.ab8a59c2e9daac48": {
+    "other": "Unsupported metric time range"
+  },
+  "legacy.error.abeda23b03660c24": {
+    "other": "A cluster and resource view are required for related resource queries"
+  },
+  "legacy.error.acc520d4eb6287e4": {
+    "other": "Invalid external application source record"
+  },
+  "legacy.error.b2dbca575c6a4454": {
+    "other": "A cluster and namespace are required to query application deployment resources"
+  },
+  "legacy.error.b3b586dbe3bfe83a": {
+    "other": "The application manifest contains duplicate resources"
+  },
+  "legacy.error.b54e456834d8e4fd": {
+    "other": "The default database client is unavailable"
+  },
+  "legacy.error.b65e647a4ad52508": {
+    "other": "The application does not exist or access is denied"
+  },
+  "legacy.error.bdfa6c9f2001fe01": {
+    "other": "The credential encryption key has not been initialized"
+  },
+  "legacy.error.c028dbcc8776dfaa": {
+    "other": "Alert acknowledgment status has changed. Please refresh."
+  },
+  "legacy.error.c58f60e8e4477306": {
+    "other": "The application has no external delivery source to synchronize"
+  },
+  "legacy.error.c8c6e87191c2892c": {
+    "other": "The deployment instance has no confirmed version yet"
+  },
+  "legacy.error.ca69451ae9d2698f": {
+    "other": "Invalid application name, code or status"
+  },
+  "legacy.error.ce7ecebc58b66edf": {
+    "other": "The external delivery resource no longer exists"
+  },
+  "legacy.error.d09759d47e321ed0": {
+    "other": "The application version has no resource configurations"
+  },
+  "legacy.error.d0c8ca0899e42578": {
+    "other": "Credentials do not exist or have different ownership"
+  },
+  "legacy.error.d316eb7d8f10fabe": {
+    "other": "No permission to operate on this project"
+  },
+  "legacy.error.d6116f20aee2a379": {
+    "other": "Only versions of the same application can be compared"
+  },
+  "legacy.error.d7eeaefb44626b4f": {
+    "other": "The base version cannot be changed when editing an existing version"
+  },
+  "legacy.error.dd38cd2bc2fc8ecb": {
+    "other": "Cluster API is unavailable"
+  },
+  "legacy.error.dd57f1a01751cb31": {
+    "other": "Credentials do not exist, have the wrong type, or are disabled"
+  },
+  "legacy.error.de7c1412568dc29b": {
+    "other": "The message category does not exist or is disabled"
+  },
+  "legacy.error.e18bea47b25a833d": {
+    "other": "The version has been published or the draft has changed. Refresh the page"
+  },
+  "legacy.error.e20be18c6571aab6": {
+    "other": "Invalid notification recipient"
+  },
+  "legacy.error.e3f3cdbada5d4f46": {
+    "other": "Invalid external source manifest"
+  },
+  "legacy.error.e49bbc55eb7bb38f": {
+    "other": "The deployment instance does not belong to the application tenant"
+  },
+  "legacy.error.e7303a712e354b8c": {
+    "other": "Unable to create the cluster client"
+  },
+  "legacy.error.e8e1ac98ea9d4d0c": {
+    "other": "The resource to retain no longer exists"
+  },
+  "legacy.error.ea3d5ee08abe51e4": {
+    "other": "Invalid data source configuration"
+  },
+  "legacy.error.ec00e8b9d2e393a3": {
+    "other": "Credentials are still referenced by a cluster or data source"
+  },
+  "legacy.error.ec4cce4caa2bc4bf": {
+    "other": "Application ownership cannot be changed"
+  },
+  "legacy.error.f01a20868b6179a0": {
+    "other": "The operation ID is already in use"
+  },
+  "legacy.error.f10b3fa48b3f4751": {
+    "other": "Invalid data source cluster scope configuration"
+  },
+  "legacy.error.f4b2f632d010f4a0": {
+    "other": "The cluster does not belong to the associated project"
+  },
+  "legacy.error.f4d5229c597d4d29": {
+    "other": "Invalid alert handling parameters"
+  },
+  "legacy.error.f62ccb0f1d05b71c": {
+    "other": "A cluster is required for related resource queries"
+  },
+  "legacy.error.f84b8a45419a7b0c": {
+    "other": "The cluster is disabled"
+  },
+  "legacy.error.f99eb99f20dad75d": {
+    "other": "Only active Pod logs can be queried"
+  },
+  "legacy.error.fb18bc0d7283b803": {
+    "other": "Invalid credential configuration"
+  },
+  "legacy.error.fe5aa4b30d83b8c1": {
+    "other": "The associated project does not exist or is disabled"
+  },
+  "legacy.error.ff3f84b2fdf1985a": {
+    "other": "In-cluster configuration is unavailable in the current environment"
+  },
+  "legacy.error.ff85ec5d17bb38a1": {
+    "other": "Duplicate retained resource identifier"
+  },
+  "legacy.error.ff8fa573b2b53bf2": {
+    "other": "External application releases are managed by their original delivery source"
+  },
+  "legacy.error.ffa9ba99a9a07b69": {
+    "other": "The new credentials cannot verify the existing cluster identity"
+  }
+}

@@ -12,7 +12,9 @@ import (
 	corequeue "github.com/liujitcn/kratos-core/queue"
 	coresse "github.com/liujitcn/kratos-core/sse"
 	"github.com/liujitcn/kratos-kit/database/gorm"
+	"github.com/liujitcn/kratos-kit/transport/cron"
 	projectModule "github.com/liujitcn/kratos-kube/backend/internal/module"
+	"github.com/liujitcn/kratos-kube/backend/internal/task"
 )
 
 // ProviderSet 提供当前项目独立应用所需的 Core、Admin 和业务模块依赖。
@@ -53,9 +55,9 @@ func ProvideModules(adminModules adminbackend.AdminModules, baseCase *corebiz.Ba
 	return modules, cleanup, nil
 }
 
-// ProvideTasks 将 Admin 定时任务转换为 Core 任务集合。
-func ProvideTasks(adminTasks adminbackend.AdminTasks) corejob.Tasks {
-	return corejob.Tasks(adminTasks)
+// ProvideTasks 合并底座和业务定时任务。
+func ProvideTasks(adminTasks adminbackend.AdminTasks, databases map[string]*gorm.Client) corejob.Tasks {
+	return append(corejob.Tasks(adminTasks), &cron.Task{Name: task.MonitorTaskName, Exec: task.NewMonitorTask(databases)})
 }
 
 // ProvideStreams 将 Admin SSE 流转换为 Core 流集合。

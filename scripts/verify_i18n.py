@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -14,7 +15,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from generate_locale_drafts import parse_primary_i18n_sources  # noqa: E402
+from generate_locale_drafts import i18n_record, parse_primary_i18n_sources  # noqa: E402
 from sync_locales import (  # noqa: E402
     DEFAULT_LOCALE,
     LOCALE_DIRECTORIES,
@@ -25,14 +26,14 @@ from sync_locales import (  # noqa: E402
 
 LOCALE_PATTERN = re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$")
 SQL_FILE_PATTERN = re.compile(r"^i18n\.(?P<locale>[^.]+)\.up\.sql$")
-SQL_INSERT_PREFIX = "INSERT IGNORE INTO `base_i18n`"
 OPENAPI_LOCALIZED_FIELD_PATTERN = re.compile(
     r"^(?P<indent>\s*)(?P<field>description|summary|title):(?:\s.*)?$"
 )
 OPENAPI_REQUIRED_MARKERS = ("openapi:", "info:", "paths:", "components:", "tags:")
 OPENAPI_CJK_PATTERN = re.compile(r"[一-龥]")
-OPENAPI_JA_UNTRANSLATED_TERMS = ("出库", "入库")
-SQL_SOURCE_LOCALE = "en-US"
+OPENAPI_JA_UNTRANSLATED_TERMS = ("出库", "入库", "集群", "数据源", "资源", "节点", "命名空间", "监控", "变更", "凭据", "触发", "确认", "时")
+TRADITIONAL_UNTRANSLATED_TERMS = ("首页", "集群", "资源", "节点", "状态", "监控", "变更", "凭据", "数据源", "命名空间")
+SQL_SOURCE_LOCALE = "zh-CN"
 SOURCE_LOCALE = DEFAULT_LOCALE
 
 
@@ -56,70 +57,16 @@ def parse_locales(value: str) -> list[str]:
     return locales
 
 
-def parse_sql_values(line: str) -> list[str | None] | None:
-    """解析单行 SQL VALUES，兼容转义单引号、反斜杠和文本逗号。"""
-    values_match = re.search(r"VALUES\s*\((.*)\)\s*;\s*$", line)
-    if not values_match:
-        return None
-
-    values: list[str | None] = []
-    current: list[str] = []
-    quoted = False
-    escaped = False
-    value_text = values_match.group(1)
-    index = 0
-    while index < len(value_text):
-        char = value_text[index]
-        if quoted:
-            if escaped:
-                current.append(char)
-                escaped = False
-            elif char == "\\":
-                escaped = True
-            elif char == "'":
-                if index + 1 < len(value_text) and value_text[index + 1] == "'":
-                    current.append("'")
-                    index += 1
-                else:
-                    quoted = False
-            else:
-                current.append(char)
-        elif char == "'":
-            quoted = True
-        elif char == ",":
-            value = "".join(current).strip()
-            values.append(None if value.upper() == "NULL" else value)
-            current = []
-        else:
-            current.append(char)
-        index += 1
-
-    if quoted or escaped:
-        return None
-    value = "".join(current).strip()
-    values.append(None if value.upper() == "NULL" else value)
-    return values
-
-
-def parse_sql_records(path: Path) -> list[tuple[int, int, str, str]]:
-    """读取一个 i18n SQL 文件中的翻译记录。"""
-    records: list[tuple[int, int, str, str]] = []
+def parse_sql_records(path: Path) -> list[tuple[str, int, str, str]]:
+    """读取并校验一个 i18n SQL 文件中的翻译记录。"""
+    records: list[tuple[str, int, str, str]] = []
     for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-        if SQL_INSERT_PREFIX not in line:
+        if not re.match(r"INSERT(?: IGNORE)? INTO `base_i18n`", line):
             continue
-        values = parse_sql_values(line)
-        if values is None or len(values) != 4:
-            raise VerificationError(f"{path}:{line_number} 的 base_i18n INSERT 格式无效")
-        try:
-            target_type = int(values[0] or "")
-            target_id = int(values[1] or "")
-        except ValueError as error:
-            raise VerificationError(f"{path}:{line_number} 的翻译目标编号无效") from error
-        locale = str(values[2] or "")
-        name = str(values[3] or "")
-        if not locale:
-            raise VerificationError(f"{path}:{line_number} 的翻译语言为空")
-        records.append((target_type, target_id, locale, name))
+        record = i18n_record(line)
+        if not record or not record[3]:
+            raise VerificationError(f"{path}:{line_number} 的 base_i18n 翻译记录无效")
+        records.append(record)
     if not records:
         raise VerificationError(f"SQL 文件没有 base_i18n 翻译记录: {path}")
     return records
@@ -129,17 +76,64 @@ def verify_language_bundles() -> list[str]:
     """校验语言集合、语言键、占位符和前端注册生成物。"""
     file_sets = {name: locale_files(directory) for name, directory in LOCALE_DIRECTORIES.items()}
     locales = validate_locale_sets(file_sets)
+    for files in file_sets.values():
+        for locale, path in files.items():
+            if locale not in {"en-US", "ja-JP", "zh-TW"}:
+                continue
+            messages = json.loads(path.read_text(encoding="utf-8"))
+            terms = OPENAPI_JA_UNTRANSLATED_TERMS if locale == "ja-JP" else TRADITIONAL_UNTRANSLATED_TERMS
+            for key, message in messages.items():
+                value = message if isinstance(message, str) else message.get("other", "")
+                if (locale == "en-US" and OPENAPI_CJK_PATTERN.search(value)) or (
+                    locale != "en-US" and any(term in value for term in terms)
+                ):
+                    raise VerificationError(f"语言包存在未翻译文案: {path}: {key}")
     for terminal in ("admin", "uni-app", "taro-app"):
         script = ROOT / "frontend" / terminal / "scripts/sync-locales.mjs"
         result = subprocess.run(["node", str(script)], cwd=ROOT, capture_output=True, text=True)
         if result.returncode != 0:
             raise VerificationError(f"前端语言注册生成物校验失败: {script}: {result.stderr.strip() or result.stdout.strip()}")
+    verify_code_references()
     return locales
+
+
+def verify_code_references() -> None:
+    """检查业务代码直接引用的语言键和固定业务错误是否有词条。"""
+    missing: list[str] = []
+    for name, directory in LOCALE_DIRECTORIES.items():
+        messages = json.loads((directory / f"{DEFAULT_LOCALE}.json").read_text(encoding="utf-8"))
+        if name == "backend":
+            for path in (ROOT / "backend/internal/biz").rglob("*.go"):
+                if path.name.endswith("_test.go"):
+                    continue
+                text = path.read_text(encoding="utf-8")
+                for match in re.finditer(r'(?:errorsx\.(?:InvalidArgument|Unauthenticated|PermissionDenied|ResourceNotFound|Conflict|RateLimited|Internal)\(|i18n\.Localize\(ctx,\s*)"([^"\n]+)"', text):
+                    source = match.group(1)
+                    if not OPENAPI_CJK_PATTERN.search(source):
+                        continue
+                    key = "legacy.error." + hashlib.sha256(source.encode()).hexdigest()[:16]
+                    if key not in messages:
+                        missing.append(f"{path.relative_to(ROOT)}: {source}")
+            continue
+        for path in directory.parent.rglob("*"):
+            if path.suffix not in {".ts", ".tsx", ".vue", ".uvue"} or any(
+                part in {"rpc", "locales"} for part in path.relative_to(directory.parent).parts
+            ):
+                continue
+            for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                for match in re.finditer(r"\b(t|translate)\(\s*['\"]([^'\"]+)['\"]\s*\)", line):
+                    method, key = match.groups()
+                    if method == "translate" and not name.startswith("admin-"):
+                        key = f"kube.{key}"
+                    if key.startswith(("manager.", "kube.")) and key not in messages:
+                        missing.append(f"{path.relative_to(ROOT)}:{line_number}: {key}")
+    if missing:
+        raise VerificationError("业务代码缺少国际化词条: " + "; ".join(missing))
 
 
 def verify_sql(locales: list[str], source_locale: str) -> None:
     """校验每个迁移目录中的语言 SQL 文件集合和翻译主键集合。"""
-    expected_locales = set(locales) - {source_locale}
+    expected_locales = set(locales) | {source_locale}
     migration_root = ROOT / "backend/migration/assets"
     groups: dict[Path, dict[str, Path]] = {}
     for path in migration_root.glob("*/mysql/i18n.*.up.sql"):
@@ -152,7 +146,7 @@ def verify_sql(locales: list[str], source_locale: str) -> None:
         return
 
     covered_locales: set[str] = set()
-    covered_keys: set[tuple[int, int]] = set()
+    covered_keys: set[tuple[str, int]] = set()
     for directory, files in sorted(groups.items(), key=lambda item: str(item[0])):
         actual_locales = set(files)
         extra = sorted(actual_locales - expected_locales)
@@ -166,6 +160,12 @@ def verify_sql(locales: list[str], source_locale: str) -> None:
         covered_keys.update(reference_keys)
         if len(reference_keys) != len(reference_records):
             raise VerificationError(f"SQL 翻译记录重复: {files[reference_locale]}")
+        default_data = directory / "default_data.up.sql"
+        if default_data.exists() and source_locale in files:
+            source_names = {(key, target_id): name for key, target_id, _, name in parse_sql_records(files[source_locale])}
+            for key, value in parse_primary_i18n_sources(default_data).items():
+                if key[0] != "base_config.value" and value and source_names.get(key) != value:
+                    raise VerificationError(f"{files[source_locale]} 缺少或存在不一致的源译文: {key}")
         for locale, path in sorted(files.items()):
             records = parse_sql_records(path)
             keys = {(item[0], item[1]) for item in records}
@@ -186,18 +186,18 @@ def verify_sql(locales: list[str], source_locale: str) -> None:
     if missing_locales:
         raise VerificationError(f"迁移目录缺少当前语言的 SQL 翻译: {', '.join(missing_locales)}")
 
-    default_translatable_keys: set[tuple[int, int]] = set()
+    default_translatable_keys: set[tuple[str, int]] = set()
     for default_data in migration_root.glob("*/mysql/default_data.up.sql"):
         default_translatable_keys.update(
-            (target_type, target_id)
-            for (target_type, target_id), value in parse_primary_i18n_sources(default_data).items()
-            if target_type in {2, 3, 4, 5, 6} and value
+            (target_key, target_id)
+            for (target_key, target_id), value in parse_primary_i18n_sources(default_data).items()
+            if target_key != "base_config.value" and value
         )
     missing_translations = sorted(default_translatable_keys - covered_keys)
     if missing_translations:
         raise VerificationError(
             "默认数据缺少国际化 SQL 翻译: "
-            + ", ".join(f"({target_type}, {target_id})" for target_type, target_id in missing_translations)
+            + ", ".join(f"({target_key}, {target_id})" for target_key, target_id in missing_translations)
         )
 
 
@@ -243,11 +243,12 @@ def verify_openapi(target_locales: list[str]) -> None:
                 raise VerificationError(
                     f"OpenAPI {locale} 文案仍包含中文，请补充本地化术语: {path}: {residual[:3]}"
                 )
-        if locale == "ja-JP":
+        if locale in {"ja-JP", "zh-TW"}:
+            terms = OPENAPI_JA_UNTRANSLATED_TERMS if locale == "ja-JP" else TRADITIONAL_UNTRANSLATED_TERMS
             residual = [
                 line.strip()
                 for line in localized_fields
-                if any(term in line for term in OPENAPI_JA_UNTRANSLATED_TERMS)
+                if any(term in line for term in terms)
             ]
             if residual:
                 raise VerificationError(

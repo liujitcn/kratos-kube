@@ -1,0 +1,472 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin资源索引服务
+service ResourceInfoService {
+  // 查询授权集群内已观测的命名空间选项。
+  rpc OptionResourceNamespace(OptionResourceNamespaceRequest) returns (OptionResourceNamespaceResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/resource-info/namespace-option"
+    };
+  }
+
+  // 分页查询资源索引列表
+  rpc PageResourceInfo(PageResourceInfoRequest) returns (PageResourceInfoResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/resource-info"
+    };
+  }
+
+  // 查询资源索引详情
+  rpc GetResourceInfo(GetResourceInfoRequest) returns (ResourceInfo) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/resource-info/{id}"
+    };
+  }
+
+  // 查询已授权命名空间内各类型活动资源统计。
+  rpc GetNamespaceStatistics(GetNamespaceStatisticsRequest) returns (GetNamespaceStatisticsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/resource-info/{id}/namespace-statistics"
+    };
+  }
+
+  // 读取已授权资源的实时脱敏清单、配置键和自定义资源字段结构。
+  rpc ReadResourceManifest(ReadResourceManifestRequest) returns (ReadResourceManifestResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/resource-info/{id}/manifest"
+    };
+  }
+
+  // 对比同类型的两个授权资源。
+  rpc CompareResources(CompareResourcesRequest) returns (CompareResourcesResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/resource-compare"
+    };
+  }
+
+  // 查询指定 Pod 的日志快照。
+  rpc ReadPodLog(ReadPodLogRequest) returns (ReadPodLogResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/resource-info/{id}/logs"
+    };
+  }
+}
+
+// 命名空间选项查询条件
+message OptionResourceNamespaceRequest {
+  string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID，空表示全部已授权集群"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.option_resource_namespace_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID，空表示全部已授权集群
+
+  optional string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.option_resource_namespace_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  optional string project_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.option_resource_namespace_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+}
+
+// 命名空间选项响应
+message OptionResourceNamespaceResponse {
+  repeated string items = 1 [
+    (gnostic.openapi.v3.property) = {description: "已观测的命名空间名称列表，去重且按名称排序"}
+  ]; // 命名空间名称列表
+}
+
+// 资源索引详情
+message ResourceInfo {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "资源索引ID"}
+  ]; // 资源索引ID
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string api_group = 4 [
+    (gnostic.openapi.v3.property) = {description: "API组"}
+  ]; // API组
+
+  string api_version = 5 [
+    (gnostic.openapi.v3.property) = {description: "观测API版本"}
+  ]; // 观测API版本
+
+  string api_resource = 6 [
+    (gnostic.openapi.v3.property) = {description: "API资源复数名称"}
+  ]; // API资源复数名称
+
+  string kind = 7 [
+    (gnostic.openapi.v3.property) = {description: "资源类型"}
+  ]; // 资源类型
+
+  string namespace = 8 [
+    (gnostic.openapi.v3.property) = {description: "资源命名空间，集群级为空"}
+  ]; // 资源命名空间，集群级为空
+
+  string name = 9 [
+    (gnostic.openapi.v3.property) = {description: "资源名称"}
+  ]; // 资源名称
+
+  string uid = 10 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源UID"}
+  ]; // Kubernetes资源UID
+
+  string resource_version = 11 [
+    (gnostic.openapi.v3.property) = {description: "不透明资源版本"}
+  ]; // 不透明资源版本
+
+  manager.common.v1.ResourceCategory category = 12 [
+    (gnostic.openapi.v3.property) = {description: "资源分类：枚举【ResourceCategory】"}
+  ]; // 资源分类：枚举【ResourceCategory】
+
+  manager.common.v1.HealthStatus health_status = 13 [
+    (gnostic.openapi.v3.property) = {description: "资源健康状态：枚举【HealthStatus】"}
+  ]; // 资源健康状态：枚举【HealthStatus】
+
+  string health_reason = 14 [
+    (gnostic.openapi.v3.property) = {description: "健康原因编码"}
+  ]; // 健康原因编码
+
+  string health_message = 15 [
+    (gnostic.openapi.v3.property) = {description: "脱敏后的健康原因描述"}
+  ]; // 脱敏后的健康原因描述
+
+  string app_name = 16 [
+    (gnostic.openapi.v3.property) = {description: "应用名称"}
+  ]; // 应用名称
+
+  string labels = 17 [
+    (gnostic.openapi.v3.property) = {description: "允许采集的资源标签"}
+  ]; // 允许采集的资源标签
+
+  string summary = 18 [
+    (gnostic.openapi.v3.property) = {description: "按Kind生成的非敏感资源列表摘要"}
+  ]; // 按Kind生成的非敏感资源列表摘要
+
+  string object_created_at = 19 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源创建时间"}
+  ]; // Kubernetes资源创建时间
+
+  string observed_at = 20 [
+    (gnostic.openapi.v3.property) = {description: "资源观测时间"}
+  ]; // 资源观测时间
+
+  string removed_at = 21 [
+    (gnostic.openapi.v3.property) = {description: "已确认的资源移除观测时间"}
+  ]; // 已确认的资源移除观测时间
+
+  string created_at = 22 [
+    (gnostic.openapi.v3.property) = {description: "索引创建时间"}
+  ]; // 索引创建时间
+
+  string updated_at = 23 [
+    (gnostic.openapi.v3.property) = {description: "索引更新时间"}
+  ]; // 索引更新时间
+}
+
+// 资源信息分页查询条件。
+message PageResourceInfoRequest {
+  option (buf.validate.message).cel = {id: "manager.admin.v1.page_resource_info_request.related_cluster" message: "关联资源查询必须指定集群" expression: "this.related_uid == '' || this.cluster_id != ''"};
+
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  optional string namespace = 4 [
+    (gnostic.openapi.v3.property) = {description: "命名空间，未指定表示全部，空字符串表示集群级资源"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 命名空间，未指定表示全部，空字符串表示集群级资源
+
+  string kind = 5 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源类型"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.kind.max_length" message: "Kubernetes资源类型不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // Kubernetes资源类型
+
+  string keyword = 6 [
+    (gnostic.openapi.v3.property) = {description: "名称搜索关键词"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.keyword.max_length" message: "名称搜索关键词不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // 名称搜索关键词
+
+  optional int32 category = 7 [
+    (gnostic.openapi.v3.property) = {description: "资源分类枚举值"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.category.value" message: "资源分类值无效" expression: "this in [0, 1, 2, 3, 4, 5, 6, 7, 8]"}
+  ]; // 资源分类枚举值
+
+  repeated int32 health_statuses = 8 [
+    (gnostic.openapi.v3.property) = {description: "资源健康状态枚举值列表（HealthStatus），空列表表示不限，各枚举值不可重复"},
+    (buf.validate.field).repeated = {max_items: 8 unique: true},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.health_statuses.value" message: "资源健康状态值无效" expression: "this.all(value, value >= 0 && value <= 7)"}
+  ]; // 资源健康状态枚举值列表（HealthStatus），空列表表示不限，各枚举值不可重复
+
+  string related_uid = 9 [
+    (gnostic.openapi.v3.property) = {description: "关联资源UID，需同时指定集群"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.related_uid.max_length" message: "关联资源UID不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // 关联资源UID，需同时指定集群
+
+  string api_group = 10 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes API组，核心组为空"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.api_group.max_length" message: "Kubernetes API组不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // Kubernetes API组，核心组为空
+
+  string delivery_view = 11 [
+    (gnostic.openapi.v3.property) = {description: "交付视图，空表示不限，all、helm、gitops、manifest"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.delivery_view.value" message: "不支持的交付视图" expression: "this in ['', 'all', 'helm', 'gitops', 'manifest']"}
+  ]; // 交付视图，空表示不限，all、helm、gitops、manifest
+
+  bool certificate_only = 12 [
+    (gnostic.openapi.v3.property) = {description: "是否仅查询证书资源"}
+  ]; // 是否仅查询证书资源
+
+  string certificate_status = 13 [
+    (gnostic.openapi.v3.property) = {description: "证书状态筛选，unknown、expired、expiring、valid"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.certificate_status.value" message: "证书状态筛选值无效" expression: "this in ['', 'unknown', 'expired', 'expiring', 'valid']"}
+  ]; // 证书状态筛选，unknown、expired、expiring、valid
+
+  string node_ready = 14 [
+    (gnostic.openapi.v3.property) = {description: "节点就绪状态，空表示不限，true 表示就绪，false 表示未就绪"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.node_ready.value" message: "节点状态筛选值无效" expression: "this in ['', 'true', 'false']"}
+  ]; // 节点就绪状态，空表示不限，true 表示就绪，false 表示未就绪
+
+  string node_schedulable = 15 [
+    (gnostic.openapi.v3.property) = {description: "节点调度状态，空表示不限，true 表示可调度，false 表示不可调度"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.node_schedulable.value" message: "节点状态筛选值无效" expression: "this in ['', 'true', 'false']"}
+  ]; // 节点调度状态，空表示不限，true 表示可调度，false 表示不可调度
+
+  optional string application_deployment_id = 16 [
+    (gnostic.openapi.v3.property) = {description: "应用部署实例ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.application_deployment_id.valid_id" message: "应用部署实例ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 应用部署实例ID
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_info_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 资源索引分页查询响应
+message PageResourceInfoResponse {
+  repeated ResourceInfo resource_infos = 1 [
+    (gnostic.openapi.v3.property) = {description: "当前页记录"}
+  ]; // 当前页记录
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "符合查询条件的记录总数"}
+  ]; // 符合查询条件的记录总数
+}
+
+// Pod日志查询请求参数
+message ReadPodLogRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "Pod资源索引ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.read_pod_log_request.id.valid_id" message: "Pod资源索引ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // Pod资源索引ID
+
+  string container = 2 [
+    (gnostic.openapi.v3.property) = {description: "容器名称，空表示使用默认容器"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.read_pod_log_request.container.pattern" message: "容器名称必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 容器名称，空表示使用默认容器
+
+  optional bool previous = 3 [
+    (gnostic.openapi.v3.property) = {description: "是否读取上一次终止的容器实例日志，默认读取当前容器日志"}
+  ]; // 是否读取上一次终止的容器实例日志，默认读取当前容器日志
+}
+
+// Pod日志快照响应
+message ReadPodLogResponse {
+  repeated string containers = 1 [
+    (gnostic.openapi.v3.property) = {description: "可查询日志的容器名称列表"}
+  ]; // 可查询日志的容器名称列表
+
+  string container = 2 [
+    (gnostic.openapi.v3.property) = {description: "容器名称，空表示使用默认容器"}
+  ]; // 容器名称，空表示使用默认容器
+
+  string text = 3 [
+    (gnostic.openapi.v3.property) = {description: "有限日志快照文本，最多200行、64 KiB"}
+  ]; // 有限日志快照文本，最多200行、64 KiB
+
+  bool truncated = 4 [
+    (gnostic.openapi.v3.property) = {description: "日志是否因长度限制被截断"}
+  ]; // 日志是否因长度限制被截断
+}
+
+// 资源对比请求参数
+message CompareResourcesRequest {
+  string left_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "左侧资源索引ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.compare_resources_request.left_id.valid_id" message: "左侧资源索引ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 左侧资源索引ID
+
+  string right_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "右侧资源索引ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.compare_resources_request.right_id.valid_id" message: "右侧资源索引ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 右侧资源索引ID
+}
+
+// 资源字段差异
+message ResourceDifference {
+  string field = 1 [
+    (gnostic.openapi.v3.property) = {description: "变更字段路径"}
+  ]; // 变更字段路径
+
+  string left = 2 [
+    (gnostic.openapi.v3.property) = {description: "左侧字段摘要"}
+  ]; // 左侧字段摘要
+
+  string right = 3 [
+    (gnostic.openapi.v3.property) = {description: "右侧字段摘要"}
+  ]; // 右侧字段摘要
+
+  string change = 4 [
+    (gnostic.openapi.v3.property) = {description: "差异类型（新增、删除、修改）"}
+  ]; // 差异类型（新增、删除、修改）
+}
+
+// 资源对比响应
+message CompareResourcesResponse {
+  repeated ResourceDifference items = 1 [
+    (gnostic.openapi.v3.property) = {description: "资源字段差异列表"}
+  ]; // 资源字段差异列表
+}
+
+// 命名空间资源类型统计项
+message ResourceKindCount {
+  string api_group = 1 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源API组，核心组为空"}
+  ]; // Kubernetes资源API组，核心组为空
+
+  string kind = 2 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源类型"}
+  ]; // Kubernetes资源类型
+
+  int64 count = 3 [
+    (gnostic.openapi.v3.property) = {description: "已观测且未移除的资源数量"}
+  ]; // 已观测且未移除的资源数量
+}
+
+// 命名空间资源统计查询响应
+message GetNamespaceStatisticsResponse {
+  repeated ResourceKindCount items = 1 [
+    (gnostic.openapi.v3.property) = {description: "按API组和资源类型分组的活动资源数量"}
+  ]; // 按API组和资源类型分组的活动资源数量
+}
+
+// 配置资源键的脱敏展示项
+message ResourceConfigKey {
+  string key = 1 [
+    (gnostic.openapi.v3.property) = {description: "配置键名称"}
+  ]; // 配置键名称
+
+  string source = 2 [
+    (gnostic.openapi.v3.property) = {description: "配置字段来源，data或binaryData"}
+  ]; // 配置字段来源，data或binaryData
+}
+
+// 自定义资源版本字段结构
+message ResourceSchemaField {
+  string version = 1 [
+    (gnostic.openapi.v3.property) = {description: "提供该字段结构的CRD版本"}
+  ]; // 提供该字段结构的CRD版本
+
+  string field = 2 [
+    (gnostic.openapi.v3.property) = {description: "资源顶层字段名称"}
+  ]; // 资源顶层字段名称
+
+  string type = 3 [
+    (gnostic.openapi.v3.property) = {description: "OpenAPI结构声明的字段类型"}
+  ]; // OpenAPI结构声明的字段类型
+}
+
+// 资源实时脱敏清单及专属详情响应
+message ReadResourceManifestResponse {
+  string yaml = 1 [
+    (gnostic.openapi.v3.property) = {description: "实时资源身份及受控字段的脱敏YAML清单"}
+  ]; // 实时资源身份及受控字段的脱敏YAML清单
+
+  repeated ResourceConfigKey config_keys = 2 [
+    (gnostic.openapi.v3.property) = {description: "配置键元数据，配置值不进入此响应"}
+  ]; // 配置键元数据，配置值不进入此响应
+
+  repeated ResourceSchemaField schema_fields = 3 [
+    (gnostic.openapi.v3.property) = {description: "CRD已服务版本的顶层字段结构"}
+  ]; // CRD已服务版本的顶层字段结构
+
+  repeated string served_versions = 4 [
+    (gnostic.openapi.v3.property) = {description: "CRD已服务的API版本"}
+  ]; // CRD已服务的API版本
+
+  string scope = 5 [
+    (gnostic.openapi.v3.property) = {description: "CRD资源范围，Namespaced或Cluster"}
+  ]; // CRD资源范围，Namespaced或Cluster
+
+  string resource_group = 6 [
+    (gnostic.openapi.v3.property) = {description: "CRD定义的实例API组"}
+  ]; // CRD定义的实例API组
+
+  string resource_kind = 7 [
+    (gnostic.openapi.v3.property) = {description: "CRD定义的实例资源类型"}
+  ]; // CRD定义的实例资源类型
+
+  string helm_values_yaml = 8 [
+    (gnostic.openapi.v3.property) = {description: "Helm当前发布版本的Values结构，所有配置标量脱敏"}
+  ]; // Helm当前发布版本的脱敏Values
+
+  string helm_revision = 9 [
+    (gnostic.openapi.v3.property) = {description: "Helm实时读取的发布修订版本"}
+  ]; // Helm发布修订版本
+}
+
+// 查询资源信息请求。
+message GetResourceInfoRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_resource_info_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}
+
+// 查询命名空间统计请求。
+message GetNamespaceStatisticsRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_namespace_statistics_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}
+
+// 读取资源清单请求。
+message ReadResourceManifestRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.read_resource_manifest_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}

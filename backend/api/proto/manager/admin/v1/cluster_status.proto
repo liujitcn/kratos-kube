@@ -1,0 +1,205 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin集群状态服务
+service ClusterStatusService {
+  // 分页查询集群状态列表
+  rpc PageClusterStatus(PageClusterStatusRequest) returns (PageClusterStatusResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/cluster-status"
+    };
+  }
+
+  // 查询集群状态详情
+  rpc GetClusterStatus(GetClusterStatusRequest) returns (ClusterStatus) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/cluster-status/{id}"
+    };
+  }
+
+  // 分析指定集群最近24小时观测指标并查询容量优化建议。
+  rpc GetCapacityRecommendations(GetCapacityRecommendationsRequest) returns (GetCapacityRecommendationsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/capacity/recommendations"
+    };
+  }
+}
+
+// 集群状态详情
+message ClusterStatus {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群运行状态ID"}
+  ]; // 集群运行状态ID
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  manager.common.v1.ConnectionStatus connection_status = 4 [
+    (gnostic.openapi.v3.property) = {description: "连接状态：枚举【ConnectionStatus】"}
+  ]; // 连接状态：枚举【ConnectionStatus】
+
+  manager.common.v1.HealthStatus health_status = 5 [
+    (gnostic.openapi.v3.property) = {description: "集群健康状态：枚举【HealthStatus】"}
+  ]; // 集群健康状态：枚举【HealthStatus】
+
+  string kube_version = 6 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes版本"}
+  ]; // Kubernetes版本
+
+  string platform = 7 [
+    (gnostic.openapi.v3.property) = {description: "集群平台"}
+  ]; // 集群平台
+
+  string capabilities = 8 [
+    (gnostic.openapi.v3.property) = {description: "已发现集成能力及其可用状态"}
+  ]; // 已发现集成能力及其可用状态
+
+  string summary = 9 [
+    (gnostic.openapi.v3.property) = {description: "最近一次有效的资源统计及各指标观测时间"}
+  ]; // 最近一次有效的资源统计及各指标观测时间
+
+  string last_checked_at = 10 [
+    (gnostic.openapi.v3.property) = {description: "最后连接检查时间"}
+  ]; // 最后连接检查时间
+
+  string last_connected_at = 11 [
+    (gnostic.openapi.v3.property) = {description: "最近连接成功时间"}
+  ]; // 最近连接成功时间
+
+  string last_synced_at = 12 [
+    (gnostic.openapi.v3.property) = {description: "最近一次完成预定采集范围的时间"}
+  ]; // 最近一次完成预定采集范围的时间
+
+  string error_message = 13 [
+    (gnostic.openapi.v3.property) = {description: "最近错误摘要"}
+  ]; // 最近错误摘要
+
+  string created_at = 14 [
+    (gnostic.openapi.v3.property) = {description: "创建时间"}
+  ]; // 创建时间
+
+  string updated_at = 15 [
+    (gnostic.openapi.v3.property) = {description: "更新时间"}
+  ]; // 更新时间
+}
+
+// 集群状态分页查询条件。
+message PageClusterStatusRequest {
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_status_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_status_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_status_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_status_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_cluster_status_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 集群状态分页查询响应
+message PageClusterStatusResponse {
+  repeated ClusterStatus cluster_statuses = 1 [
+    (gnostic.openapi.v3.property) = {description: "当前页记录"}
+  ]; // 当前页记录
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "符合查询条件的记录总数"}
+  ]; // 符合查询条件的记录总数
+}
+
+// 容量优化建议查询参数
+message GetCapacityRecommendationsRequest {
+  string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "目标集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.capacity.cluster_id.required" message: "集群ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 目标集群ID
+
+  string namespace = 2 [
+    (gnostic.openapi.v3.property) = {description: "命名空间，不填写时查询集群全部命名空间"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.capacity.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 命名空间
+}
+
+// 基于历史指标的工作负载资源请求建议
+message CapacityRecommendation {
+  string namespace = 1 [
+    (gnostic.openapi.v3.property) = {description: "工作负载命名空间"}
+  ]; // 工作负载命名空间
+
+  string workload_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "工作负载资源索引ID"}
+  ]; // 工作负载资源索引ID
+
+  string workload_name = 3 [
+    (gnostic.openapi.v3.property) = {description: "工作负载名称"}
+  ]; // 工作负载名称
+
+  string workload_kind = 4 [
+    (gnostic.openapi.v3.property) = {description: "工作负载资源类型"}
+  ]; // 工作负载资源类型
+
+  string resource = 5 [
+    (gnostic.openapi.v3.property) = {description: "资源类型，cpu使用毫核，memory使用字节"}
+  ]; // 资源类型及计量单位
+
+  string current_request = 6 [
+    (gnostic.openapi.v3.property) = {description: "当前运行Pod的资源请求合计"}
+  ]; // 当前资源请求量
+
+  string suggested_request = 7 [
+    (gnostic.openapi.v3.property) = {description: "基于观测峰值和30%余量计算的建议请求合计"}
+  ]; // 建议资源请求量
+}
+
+// 容量优化建议查询响应
+message GetCapacityRecommendationsResponse {
+  bool configured = 1 [
+    (gnostic.openapi.v3.property) = {description: "是否配置并启用Prometheus数据源"}
+  ]; // 是否接入数据源
+
+  bool available = 2 [
+    (gnostic.openapi.v3.property) = {description: "历史指标查询是否成功"}
+  ]; // 指标查询可用状态
+
+  string observed_at = 3 [
+    (gnostic.openapi.v3.property) = {description: "截至该时间的24小时观测范围"}
+  ]; // 历史指标截止时间
+
+  repeated CapacityRecommendation items = 4 [
+    (gnostic.openapi.v3.property) = {description: "样本覆盖充分且有优化空间的工作负载建议"}
+  ]; // 容量优化建议列表
+}
+
+// 查询集群状态请求。
+message GetClusterStatusRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_cluster_status_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}

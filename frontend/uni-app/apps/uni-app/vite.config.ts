@@ -1,5 +1,5 @@
 import { dirname, resolve } from 'node:path'
-import { existsSync, readFileSync } from 'node:fs'
+import { cpSync, existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
   createKratosUniPlugin,
@@ -9,7 +9,8 @@ import {
   type ConfigEnv,
   type UserConfig,
 } from '@liujitcn/kratos-uni-app-core/vite'
-const workspaceRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const appRoot = dirname(fileURLToPath(import.meta.url))
+const workspaceRoot = resolve(appRoot, '../..')
 const coreRoot = resolve(workspaceRoot, 'node_modules/@liujitcn/kratos-uni-app-core')
 const systemRoot = resolve(workspaceRoot, 'node_modules/@liujitcn/kratos-uni-app-system')
 
@@ -75,6 +76,22 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
         : {}),
       sourcemap: process.env.NODE_ENV === 'development',
     },
-    plugins: [createKratosUniPlugin()],
+    plugins: [
+      createKratosUniPlugin(),
+      ...(mode === 'production-h5'
+        ? [
+            {
+              name: 'kratos-h5-static-assets',
+              writeBundle({ dir }: { dir?: string }) {
+                if (dir)
+                  cpSync(resolve(appRoot, 'static'), resolve(dir, 'static'), {
+                    recursive: true,
+                    force: false,
+                  })
+              },
+            },
+          ]
+        : []),
+    ],
   }
 })

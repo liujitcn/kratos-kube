@@ -1,7 +1,4948 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
 openapi: 3.0.3
 info:
-  title: kratos-kube
-  version: 1.0.0
-paths: {}
-components: {}
-tags: []
+    title: ""
+    version: 0.0.1
+paths:
+    /api/v1/admin/kube/alert-action:
+        get:
+            tags:
+                - AlertActionService
+            description: 分頁查詢告警處理記錄列表
+            operationId: AlertActionService_PageAlertAction
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: alert_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAlertActionResponse'
+        post:
+            tags:
+                - AlertActionService
+            description: 建立告警處理記錄
+            operationId: AlertActionService_CreateAlertAction
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.CreateAlertActionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertAction'
+    /api/v1/admin/kube/alert-action/{id}:
+        get:
+            tags:
+                - AlertActionService
+            description: 查詢告警處理記錄詳情
+            operationId: AlertActionService_GetAlertAction
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertAction'
+    /api/v1/admin/kube/alert-record:
+        get:
+            tags:
+                - AlertRecordService
+            description: 分頁查詢告警記錄列表
+            operationId: AlertRecordService_PageAlertRecord
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: severity
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAlertRecordResponse'
+    /api/v1/admin/kube/alert-record/{id}:
+        get:
+            tags:
+                - AlertRecordService
+            description: 查詢告警記錄詳情
+            operationId: AlertRecordService_GetAlertRecord
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertRecord'
+    /api/v1/admin/kube/alert-rule:
+        get:
+            tags:
+                - AlertRuleService
+            description: 分頁查詢告警規則列表
+            operationId: AlertRuleService_PageAlertRule
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAlertRuleResponse'
+    /api/v1/admin/kube/alert-rule/save:
+        post:
+            tags:
+                - AlertRuleService
+            description: 新增或更新告警規則
+            operationId: AlertRuleService_SaveAlertRule
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveAlertRuleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertRule'
+    /api/v1/admin/kube/alert-rule/{id}:
+        get:
+            tags:
+                - AlertRuleService
+            description: 查詢告警規則詳情
+            operationId: AlertRuleService_GetAlertRule
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AlertRule'
+        delete:
+            tags:
+                - AlertRuleService
+            description: 刪除告警規則
+            operationId: AlertRuleService_DeleteAlertRule
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/application:
+        get:
+            tags:
+                - ClusterServiceService
+            description: 分頁查詢平臺應用。
+            operationId: ClusterServiceService_PageClusterService
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterServiceResponse'
+    /api/v1/admin/kube/application/discovered/register:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 登記已發現的外部應用及其來源版本。
+            operationId: ClusterServiceService_RegisterDiscoveredClusterService
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.RegisterDiscoveredClusterServiceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDetail'
+    /api/v1/admin/kube/application/manifest/preview:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 解析多資源 YAML 並預覽資源列表。
+            operationId: ClusterServiceService_PreviewClusterServiceManifest
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.PreviewClusterServiceManifestRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResources'
+    /api/v1/admin/kube/application/release:
+        get:
+            tags:
+                - ClusterServiceService
+            description: 查詢部署例項的歷史釋出記錄。
+            operationId: ClusterServiceService_ListClusterServiceReleases
+            parameters:
+                - name: deployment_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ListClusterServiceReleasesResponse'
+    /api/v1/admin/kube/application/release/preview:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 預檢應用首次部署、升級、回滾或解除安裝。
+            operationId: ClusterServiceService_PreviewClusterServiceRelease
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseResult'
+    /api/v1/admin/kube/application/release/run:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 執行已預檢的應用釋出。
+            operationId: ClusterServiceService_RunClusterServiceRelease
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseResult'
+    /api/v1/admin/kube/application/save:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 儲存應用定義。
+            operationId: ClusterServiceService_SaveClusterService
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterServiceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterService'
+    /api/v1/admin/kube/application/version/compare:
+        get:
+            tags:
+                - ClusterServiceService
+            description: 比較同一應用兩個版本的資源快照。
+            operationId: ClusterServiceService_CompareClusterServiceVersion
+            parameters:
+                - name: source_id
+                  in: query
+                  schema:
+                    type: string
+                - name: target_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.CompareClusterServiceVersionResponse'
+    /api/v1/admin/kube/application/version/save:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 儲存應用草稿版本，可由現有版本複製或由完整清單建立。
+            operationId: ClusterServiceService_SaveClusterServiceVersion
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterServiceVersionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+    /api/v1/admin/kube/application/version/{id}:
+        get:
+            tags:
+                - ClusterServiceService
+            description: 查詢版本資源配置。
+            operationId: ClusterServiceService_GetClusterServiceVersion
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: expected_digest
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersionDetail'
+    /api/v1/admin/kube/application/version/{id}/publish:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 凍結草稿併發布版本。
+            operationId: ClusterServiceService_PublishClusterServiceVersion
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.GetClusterServiceVersionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+    /api/v1/admin/kube/application/{id}:
+        get:
+            tags:
+                - ClusterServiceService
+            description: 查詢應用、版本和部署例項。
+            operationId: ClusterServiceService_GetClusterService
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDetail'
+        delete:
+            tags:
+                - ClusterServiceService
+            description: 刪除沒有部署例項的應用。
+            operationId: ClusterServiceService_DeleteClusterService
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/application/{id}/sync:
+        post:
+            tags:
+                - ClusterServiceService
+            description: 從實際交付來源同步已觀測版本。
+            operationId: ClusterServiceService_SyncDiscoveredClusterService
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.GetClusterServiceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDetail'
+    /api/v1/admin/kube/assessment-item:
+        get:
+            tags:
+                - AssessmentItemService
+            description: 分頁查詢評估檢查項列表
+            operationId: AssessmentItemService_PageAssessmentItem
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: category
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: assessment_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAssessmentItemResponse'
+    /api/v1/admin/kube/assessment-item/{id}:
+        get:
+            tags:
+                - AssessmentItemService
+            description: 查詢評估檢查項詳情
+            operationId: AssessmentItemService_GetAssessmentItem
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AssessmentItem'
+    /api/v1/admin/kube/assessment-task:
+        get:
+            tags:
+                - AssessmentTaskService
+            description: 分頁查詢評估任務列表
+            operationId: AssessmentTaskService_PageAssessmentTask
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageAssessmentTaskResponse'
+    /api/v1/admin/kube/assessment-task/run:
+        post:
+            tags:
+                - AssessmentTaskService
+            description: 執行升級評估或資源診斷。
+            operationId: AssessmentTaskService_RunAssessment
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.RunAssessmentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AssessmentTask'
+    /api/v1/admin/kube/assessment-task/{id}:
+        get:
+            tags:
+                - AssessmentTaskService
+            description: 查詢評估任務詳情
+            operationId: AssessmentTaskService_GetAssessmentTask
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.AssessmentTask'
+    /api/v1/admin/kube/capacity/recommendations:
+        get:
+            tags:
+                - ClusterStatusService
+            description: 分析指定叢集最近24小時觀測指標並查詢容量最佳化建議。
+            operationId: ClusterStatusService_GetCapacityRecommendations
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetCapacityRecommendationsResponse'
+    /api/v1/admin/kube/cluster-cost:
+        get:
+            tags:
+                - ClusterDataSourceService
+            description: 查詢授權叢集的成本及資料來源狀態。
+            operationId: ClusterDataSourceService_QueryClusterCost
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: start_time
+                  in: query
+                  schema:
+                    type: string
+                - name: end_time
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.QueryClusterCostResponse'
+    /api/v1/admin/kube/cluster-credential:
+        get:
+            tags:
+                - ClusterCredentialService
+            description: 分頁查詢叢集憑據列表
+            operationId: ClusterCredentialService_PageClusterCredential
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterCredentialResponse'
+    /api/v1/admin/kube/cluster-credential/save:
+        post:
+            tags:
+                - ClusterCredentialService
+            description: 新增或更新叢集憑據
+            operationId: ClusterCredentialService_SaveClusterCredential
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterCredentialRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterCredential'
+    /api/v1/admin/kube/cluster-credential/{id}:
+        get:
+            tags:
+                - ClusterCredentialService
+            description: 查詢叢集憑據詳情
+            operationId: ClusterCredentialService_GetClusterCredential
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterCredential'
+        delete:
+            tags:
+                - ClusterCredentialService
+            description: 刪除叢集憑據
+            operationId: ClusterCredentialService_DeleteClusterCredential
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/cluster-data-source:
+        get:
+            tags:
+                - ClusterDataSourceService
+            description: 分頁查詢叢集資料來源列表
+            operationId: ClusterDataSourceService_PageClusterDataSource
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterDataSourceResponse'
+    /api/v1/admin/kube/cluster-data-source/save:
+        post:
+            tags:
+                - ClusterDataSourceService
+            description: 新增或更新叢集資料來源
+            operationId: ClusterDataSourceService_SaveClusterDataSource
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterDataSourceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterDataSource'
+    /api/v1/admin/kube/cluster-data-source/{id}:
+        get:
+            tags:
+                - ClusterDataSourceService
+            description: 查詢叢集資料來源詳情
+            operationId: ClusterDataSourceService_GetClusterDataSource
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterDataSource'
+        delete:
+            tags:
+                - ClusterDataSourceService
+            description: 刪除叢集資料來源
+            operationId: ClusterDataSourceService_DeleteClusterDataSource
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/cluster-info:
+        get:
+            tags:
+                - ClusterInfoService
+            description: 分頁查詢叢集列表
+            operationId: ClusterInfoService_PageClusterInfo
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterInfoResponse'
+    /api/v1/admin/kube/cluster-info/option:
+        get:
+            tags:
+                - ClusterInfoService
+            description: 查詢已授權叢集的選項，包含歷史記錄所屬的退役叢集。
+            operationId: ClusterInfoService_OptionClusterInfo
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OptionClusterInfoResponse'
+    /api/v1/admin/kube/cluster-info/save:
+        post:
+            tags:
+                - ClusterInfoService
+            description: 新增或更新叢集
+            operationId: ClusterInfoService_SaveClusterInfo
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.SaveClusterInfoRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterInfo'
+    /api/v1/admin/kube/cluster-info/{id}:
+        get:
+            tags:
+                - ClusterInfoService
+            description: 查詢叢集詳情
+            operationId: ClusterInfoService_GetClusterInfo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterInfo'
+        delete:
+            tags:
+                - ClusterInfoService
+            description: 刪除叢集
+            operationId: ClusterInfoService_DeleteClusterInfo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /api/v1/admin/kube/cluster-info/{id}/test:
+        post:
+            tags:
+                - ClusterInfoService
+            description: 驗證已登記叢集的連線及實際身份。
+            operationId: ClusterInfoService_TestClusterConnection
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.TestClusterConnectionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.TestClusterConnectionResponse'
+    /api/v1/admin/kube/cluster-overview:
+        get:
+            tags:
+                - ClusterInfoService
+            description: 查詢已授權啟用叢集的監控總覽。
+            operationId: ClusterInfoService_ListClusterOverview
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ListClusterOverviewResponse'
+    /api/v1/admin/kube/cluster-status:
+        get:
+            tags:
+                - ClusterStatusService
+            description: 分頁查詢叢集狀態列表
+            operationId: ClusterStatusService_PageClusterStatus
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageClusterStatusResponse'
+    /api/v1/admin/kube/cluster-status/{id}:
+        get:
+            tags:
+                - ClusterStatusService
+            description: 查詢叢集狀態詳情
+            operationId: ClusterStatusService_GetClusterStatus
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ClusterStatus'
+    /api/v1/admin/kube/metrics/trend:
+        get:
+            tags:
+                - MetricsService
+            description: 查詢授權叢集或資源指標趨勢
+            operationId: MetricsService_GetMetricTrend
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: hours
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetMetricTrendResponse'
+    /api/v1/admin/kube/operation-record:
+        get:
+            tags:
+                - OperationRecordService
+            description: 分頁查詢運維操作記錄列表
+            operationId: OperationRecordService_PageOperationRecord
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageOperationRecordResponse'
+    /api/v1/admin/kube/operation-record/manifest:
+        post:
+            tags:
+                - OperationRecordService
+            description: 建立指定叢集和名稱空間內的部署資源並儲存運維審計。
+            operationId: OperationRecordService_CreateManifest
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.CreateManifestRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+    /api/v1/admin/kube/operation-record/workload:
+        post:
+            tags:
+                - OperationRecordService
+            description: 執行已確認版本的工作負載操作並儲存審計記錄。
+            operationId: OperationRecordService_RunWorkloadOperation
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.RunWorkloadOperationRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+    /api/v1/admin/kube/operation-record/{id}:
+        get:
+            tags:
+                - OperationRecordService
+            description: 查詢運維操作記錄詳情
+            operationId: OperationRecordService_GetOperationRecord
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+    /api/v1/admin/kube/resource-change:
+        get:
+            tags:
+                - ResourceChangeService
+            description: 分頁查詢資源變更列表
+            operationId: ResourceChangeService_PageResourceChange
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceChangeResponse'
+    /api/v1/admin/kube/resource-change/{id}:
+        get:
+            tags:
+                - ResourceChangeService
+            description: 查詢資源變更詳情
+            operationId: ResourceChangeService_GetResourceChange
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceChange'
+    /api/v1/admin/kube/resource-collection:
+        get:
+            tags:
+                - ResourceCollectionService
+            description: 分頁查詢資源採集狀態列表
+            operationId: ResourceCollectionService_PageResourceCollection
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: status
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceCollectionResponse'
+    /api/v1/admin/kube/resource-collection/{id}:
+        get:
+            tags:
+                - ResourceCollectionService
+            description: 查詢資源採集狀態詳情
+            operationId: ResourceCollectionService_GetResourceCollection
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceCollection'
+    /api/v1/admin/kube/resource-compare:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 對比同型別的兩個授權資源。
+            operationId: ResourceInfoService_CompareResources
+            parameters:
+                - name: left_id
+                  in: query
+                  schema:
+                    type: string
+                - name: right_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.CompareResourcesResponse'
+    /api/v1/admin/kube/resource-event:
+        get:
+            tags:
+                - ResourceEventService
+            description: 分頁查詢資源事件列表
+            operationId: ResourceEventService_PageResourceEvent
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: event_type
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceEventResponse'
+    /api/v1/admin/kube/resource-event/{id}:
+        get:
+            tags:
+                - ResourceEventService
+            description: 查詢資源事件詳情
+            operationId: ResourceEventService_GetResourceEvent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceEvent'
+    /api/v1/admin/kube/resource-info:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 分頁查詢資源索引列表
+            operationId: ResourceInfoService_PageResourceInfo
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: category
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: health_statuses
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: integer
+                        format: int32
+                - name: related_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: api_group
+                  in: query
+                  schema:
+                    type: string
+                - name: delivery_view
+                  in: query
+                  schema:
+                    type: string
+                - name: certificate_only
+                  in: query
+                  schema:
+                    type: boolean
+                - name: certificate_status
+                  in: query
+                  schema:
+                    type: string
+                - name: node_ready
+                  in: query
+                  schema:
+                    type: string
+                - name: node_schedulable
+                  in: query
+                  schema:
+                    type: string
+                - name: application_deployment_id
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageResourceInfoResponse'
+    /api/v1/admin/kube/resource-info/namespace-option:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 查詢授權叢集內已觀測的名稱空間選項。
+            operationId: ResourceInfoService_OptionResourceNamespace
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.OptionResourceNamespaceResponse'
+    /api/v1/admin/kube/resource-info/{id}:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 查詢資源索引詳情
+            operationId: ResourceInfoService_GetResourceInfo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ResourceInfo'
+    /api/v1/admin/kube/resource-info/{id}/logs:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 查詢指定 Pod 的日誌快照。
+            operationId: ResourceInfoService_ReadPodLog
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: container
+                  in: query
+                  schema:
+                    type: string
+                - name: previous
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ReadPodLogResponse'
+    /api/v1/admin/kube/resource-info/{id}/manifest:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 讀取已授權資源的實時脫敏清單、配置鍵和自定義資源欄位結構。
+            operationId: ResourceInfoService_ReadResourceManifest
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.ReadResourceManifestResponse'
+    /api/v1/admin/kube/resource-info/{id}/namespace-statistics:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 查詢已授權名稱空間內各型別活動資源統計。
+            operationId: ResourceInfoService_GetNamespaceStatistics
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetNamespaceStatisticsResponse'
+    /v1/app/kube/alert/{id}:
+        get:
+            tags:
+                - AlertRecordService
+            description: 查詢授權告警記錄詳情
+            operationId: AlertRecordService_GetAlert
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetAlertResponse'
+    /v1/app/kube/alerts:
+        get:
+            tags:
+                - AlertRecordService
+            description: 查詢授權告警列表。
+            operationId: AlertRecordService_ListAlert
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: severity
+                  in: query
+                  schema:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    format: enum
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListAlertResponse'
+    /v1/app/kube/change/{id}:
+        get:
+            tags:
+                - ResourceChangeService
+            description: 查詢授權資源變更詳情
+            operationId: ResourceChangeService_GetChange
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetChangeResponse'
+    /v1/app/kube/changes:
+        get:
+            tags:
+                - ResourceChangeService
+            description: 查詢授權變更記錄。
+            operationId: ResourceChangeService_ListChange
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListChangeResponse'
+    /v1/app/kube/clusters:
+        get:
+            tags:
+                - ClusterInfoService
+            description: 查詢授權叢集概況。
+            operationId: ClusterInfoService_ListCluster
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListClusterResponse'
+    /v1/app/kube/event/{id}:
+        get:
+            tags:
+                - ResourceEventService
+            description: 查詢授權資源事件詳情
+            operationId: ResourceEventService_GetEvent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetEventResponse'
+    /v1/app/kube/events:
+        get:
+            tags:
+                - ResourceEventService
+            description: 查詢授權事件列表。
+            operationId: ResourceEventService_ListEvent
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListEventResponse'
+    /v1/app/kube/metrics/trend:
+        get:
+            tags:
+                - MetricsService
+            description: 查詢授權叢集指標趨勢。
+            operationId: MetricsService_GetMetricTrend
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: hours
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_id
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetMetricTrendResponse'
+    /v1/app/kube/pod/{id}/logs:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 查詢授權 Pod 日誌快照。
+            operationId: ResourceInfoService_ReadPodLog
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: container
+                  in: query
+                  schema:
+                    type: string
+                - name: previous
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ReadPodLogResponse'
+    /v1/app/kube/resource/{id}:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 查詢授權資源索引詳情
+            operationId: ResourceInfoService_GetResource
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.GetResourceResponse'
+    /v1/app/kube/resources:
+        get:
+            tags:
+                - ResourceInfoService
+            description: 查詢授權資源列表。
+            operationId: ResourceInfoService_ListResource
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: view
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: related_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListResourceResponse'
+components:
+    schemas:
+        manager.admin.v1.AlertAction:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 告警處理記錄ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                alert_id:
+                    type: string
+                    description: 告警ID
+                action_type:
+                    enum:
+                        - ALERT_ACTION_TYPE_UNSPECIFIED
+                        - ALERT_ACTION_TYPE_ACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_UNACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_COMMENT
+                    type: string
+                    description: 處理動作：列舉【AlertActionType】
+                    format: enum
+                user_id:
+                    type: string
+                    description: 處理人ID
+                remark:
+                    type: string
+                    description: 處理說明
+                occurred_at:
+                    type: string
+                    description: 處理時間
+                created_at:
+                    type: string
+                    description: 建立時間
+            description: 告警處理記錄詳情
+        manager.admin.v1.AlertRecord:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 告警ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                rule_id:
+                    type: string
+                    description: 告警規則ID
+                rule_name:
+                    type: string
+                    description: 觸發時規則名稱
+                fingerprint:
+                    type: string
+                    description: 相同規則及目標的告警指紋
+                active_key:
+                    type: integer
+                    description: 活動告警唯一標記，恢復後為NULL
+                    format: int32
+                resource_id:
+                    type: string
+                    description: 資源索引ID
+                resource_uid:
+                    type: string
+                    description: 關聯資源UID
+                api_group:
+                    type: string
+                    description: 關聯資源API組
+                kind:
+                    type: string
+                    description: 關聯資源型別
+                namespace:
+                    type: string
+                    description: 關聯資源名稱空間
+                name:
+                    type: string
+                    description: 關聯資源名稱
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 嚴重程度：列舉【Severity】
+                    format: enum
+                title:
+                    type: string
+                    description: 告警標題
+                reason:
+                    type: string
+                    description: 告警原因
+                message:
+                    type: string
+                    description: 脫敏後的告警內容
+                evidence:
+                    type: string
+                    description: 允許持久化的告警證據及關聯事件ID
+                status:
+                    enum:
+                        - ALERT_STATUS_UNSPECIFIED
+                        - ALERT_STATUS_PENDING
+                        - ALERT_STATUS_FIRING
+                        - ALERT_STATUS_RESOLVED
+                        - ALERT_STATUS_TERMINATED
+                    type: string
+                    description: 告警狀態：列舉【AlertStatus】
+                    format: enum
+                acknowledged_by:
+                    type: string
+                    description: 最近確認人ID
+                acknowledged_at:
+                    type: string
+                    description: 最近確認時間
+                first_observed_at:
+                    type: string
+                    description: 本輪首次滿足條件時間
+                last_observed_at:
+                    type: string
+                    description: 最後一次評估到的有效觀測時間
+                fired_at:
+                    type: string
+                    description: 首次實際觸發時間
+                closed_at:
+                    type: string
+                    description: 恢復或終止時間
+                created_at:
+                    type: string
+                    description: 建立時間
+                updated_at:
+                    type: string
+                    description: 更新時間
+            description: 告警記錄詳情
+        manager.admin.v1.AlertRule:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 告警規則ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                project_id:
+                    type: string
+                    description: 專案ID
+                cluster_id:
+                    type: string
+                    description: 指定叢集ID，空表示專案內叢集
+                namespace:
+                    type: string
+                    description: 指定名稱空間，未指定表示全部，空字串表示叢集級資源
+                code:
+                    type: string
+                    description: 告警規則編碼
+                name:
+                    type: string
+                    description: 告警規則名稱
+                signal_type:
+                    enum:
+                        - ALERT_SIGNAL_TYPE_UNSPECIFIED
+                        - ALERT_SIGNAL_TYPE_RESOURCE_HEALTH
+                        - ALERT_SIGNAL_TYPE_RESOURCE_EVENT
+                        - ALERT_SIGNAL_TYPE_METRIC
+                        - ALERT_SIGNAL_TYPE_CERTIFICATE_EXPIRY
+                    type: string
+                    description: 訊號型別：列舉【AlertSignalType】
+                    format: enum
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 嚴重程度：列舉【Severity】
+                    format: enum
+                condition_config:
+                    type: string
+                    description: 版本化的告警條件、資源型別和選擇器配置
+                duration_seconds:
+                    type: integer
+                    description: 持續滿足條件秒數
+                    format: int32
+                interval_seconds:
+                    type: integer
+                    description: 評估間隔秒數
+                    format: int32
+                message_category_id:
+                    type: string
+                    description: 底座訊息分類ID
+                notification_config:
+                    type: string
+                    description: 通知接收主體、通知階段及策略
+                remark:
+                    type: string
+                    description: 備註
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: 狀態：列舉【Status】
+                    format: enum
+                created_by:
+                    type: string
+                    description: 建立人ID
+                updated_by:
+                    type: string
+                    description: 更新人ID
+                created_at:
+                    type: string
+                    description: 建立時間
+                updated_at:
+                    type: string
+                    description: 更新時間
+                deleted_at:
+                    type: string
+                    description: 軟刪除時間，毫秒
+            description: 告警規則詳情
+        manager.admin.v1.AssessmentItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 評估明細ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                assessment_id:
+                    type: string
+                    description: 評估ID
+                resource_id:
+                    type: string
+                    description: 問題資源索引ID
+                resource_uid:
+                    type: string
+                    description: 問題資源UID
+                api_group:
+                    type: string
+                    description: 問題資源API組
+                kind:
+                    type: string
+                    description: 問題資源型別
+                namespace:
+                    type: string
+                    description: 問題資源名稱空間
+                name:
+                    type: string
+                    description: 問題資源名稱
+                check_code:
+                    type: string
+                    description: 檢查項編碼
+                category:
+                    type: string
+                    description: 檢查項分類
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 嚴重程度：列舉【Severity】
+                    format: enum
+                result:
+                    enum:
+                        - ASSESSMENT_RESULT_UNSPECIFIED
+                        - ASSESSMENT_RESULT_PASSED
+                        - ASSESSMENT_RESULT_WARNING
+                        - ASSESSMENT_RESULT_FAILED
+                        - ASSESSMENT_RESULT_UNKNOWN
+                        - ASSESSMENT_RESULT_NOT_APPLICABLE
+                    type: string
+                    description: 檢查結果：列舉【AssessmentResult】
+                    format: enum
+                message:
+                    type: string
+                    description: 脫敏後的檢查結論
+                evidence:
+                    type: string
+                    description: 診斷證據、關聯事件及變更記錄
+                created_at:
+                    type: string
+                    description: 建立時間
+            description: 評估檢查項詳情
+        manager.admin.v1.AssessmentTask:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 評估ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                assessment_type:
+                    enum:
+                        - ASSESSMENT_TYPE_UNSPECIFIED
+                        - ASSESSMENT_TYPE_UPGRADE
+                        - ASSESSMENT_TYPE_DIAGNOSTIC
+                    type: string
+                    description: 評估型別：列舉【AssessmentType】
+                    format: enum
+                resource_id:
+                    type: string
+                    description: 診斷目標資源索引ID
+                resource_uid:
+                    type: string
+                    description: 診斷目標資源UID
+                api_group:
+                    type: string
+                    description: 診斷目標API組
+                kind:
+                    type: string
+                    description: 診斷目標資源型別
+                name:
+                    type: string
+                    description: 診斷目標資源名稱
+                namespace:
+                    type: string
+                    description: 評估名稱空間範圍，NULL表示全部
+                current_version:
+                    type: string
+                    description: 評估時Kubernetes版本
+                target_version:
+                    type: string
+                    description: 升級目標版本
+                rule_version:
+                    type: string
+                    description: 評估規則版本
+                coverage:
+                    type: string
+                    description: 評估覆蓋範圍及讀取結果
+                summary:
+                    type: string
+                    description: 評估結果統計
+                status:
+                    enum:
+                        - ASSESSMENT_STATUS_UNSPECIFIED
+                        - ASSESSMENT_STATUS_PENDING
+                        - ASSESSMENT_STATUS_RUNNING
+                        - ASSESSMENT_STATUS_COMPLETED
+                        - ASSESSMENT_STATUS_FAILED
+                        - ASSESSMENT_STATUS_CANCELED
+                    type: string
+                    description: 任務狀態：列舉【AssessmentStatus】
+                    format: enum
+                error_message:
+                    type: string
+                    description: 錯誤摘要
+                created_by:
+                    type: string
+                    description: 發起人ID
+                started_at:
+                    type: string
+                    description: 開始時間
+                completed_at:
+                    type: string
+                    description: 結束時間
+                created_at:
+                    type: string
+                    description: 建立時間
+                updated_at:
+                    type: string
+                    description: 更新時間
+            description: 評估任務詳情
+        manager.admin.v1.CapacityRecommendation:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                    description: 工作負載名稱空間
+                workload_id:
+                    type: string
+                    description: 工作負載資源索引ID
+                workload_name:
+                    type: string
+                    description: 工作負載名稱
+                workload_kind:
+                    type: string
+                    description: 工作負載資源型別
+                resource:
+                    type: string
+                    description: 資源型別，cpu使用毫核，memory使用位元組
+                current_request:
+                    type: string
+                    description: 當前執行Pod的資源請求合計
+                suggested_request:
+                    type: string
+                    description: 基於觀測峰值和30%餘量計算的建議請求合計
+            description: 基於歷史指標的工作負載資源請求建議
+        manager.admin.v1.ClusterCostRow:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                cluster_name:
+                    type: string
+                    description: 叢集名稱
+                namespace:
+                    type: string
+                    description: 命名空間
+                cpu:
+                    type: number
+                    description: CPU成本
+                    format: double
+                memory:
+                    type: number
+                    description: 記憶體成本
+                    format: double
+                storage:
+                    type: number
+                    description: 儲存成本
+                    format: double
+                total:
+                    type: number
+                    description: 總成本
+                    format: double
+            description: 名稱空間資源成本彙總
+        manager.admin.v1.ClusterCostSource:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                cluster_name:
+                    type: string
+                    description: 叢集名稱
+                name:
+                    type: string
+                    description: 名稱
+                configured:
+                    type: boolean
+                    description: 是否已配置成本資料來源
+                enabled:
+                    type: boolean
+                    description: 是否已啟用成本資料來源
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: 連線狀態
+                    format: enum
+            description: 叢集成本資料來源接入狀態
+        manager.admin.v1.ClusterCredential:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 憑據ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                project_id:
+                    type: string
+                    description: 所屬專案ID
+                name:
+                    type: string
+                    description: 憑據名稱
+                credential_type:
+                    enum:
+                        - CLUSTER_CREDENTIAL_TYPE_UNSPECIFIED
+                        - CLUSTER_CREDENTIAL_TYPE_KUBECONFIG
+                        - CLUSTER_CREDENTIAL_TYPE_MONITOR_AUTH
+                    type: string
+                    description: 憑據型別：列舉【ClusterCredentialType】
+                    format: enum
+                remark:
+                    type: string
+                    description: 備註
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: 狀態：列舉【Status】
+                    format: enum
+                created_by:
+                    type: string
+                    description: 建立人ID
+                updated_by:
+                    type: string
+                    description: 更新人ID
+                created_at:
+                    type: string
+                    description: 建立時間
+                updated_at:
+                    type: string
+                    description: 更新時間
+                deleted_at:
+                    type: string
+                    description: 軟刪除時間，毫秒
+            description: 叢集憑據詳情
+        manager.admin.v1.ClusterDataSource:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 資料來源ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                name:
+                    type: string
+                    description: 資料來源名稱
+                source_type:
+                    enum:
+                        - DATA_SOURCE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_TYPE_PROMETHEUS
+                        - DATA_SOURCE_TYPE_OPEN_COST
+                    type: string
+                    description: 資料來源型別：列舉【DataSourceType】
+                    format: enum
+                endpoint:
+                    type: string
+                    description: 資料來源服務地址
+                credential_id:
+                    type: string
+                    description: 訪問憑據ID
+                cluster_scope_type:
+                    enum:
+                        - DATA_SOURCE_SCOPE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_SCOPE_TYPE_DEDICATED
+                        - DATA_SOURCE_SCOPE_TYPE_SHARED
+                    type: string
+                    description: 資料來源範圍：列舉【DataSourceScopeType】
+                    format: enum
+                cluster_label:
+                    type: string
+                    description: 共享資料來源叢集標籤名
+                cluster_label_value:
+                    type: string
+                    description: 共享資料來源叢集標籤值
+                config:
+                    type: string
+                    description: 資料來源非敏感擴充套件配置
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: 連線狀態：列舉【ConnectionStatus】
+                    format: enum
+                last_checked_at:
+                    type: string
+                    description: 最後檢查時間
+                error_message:
+                    type: string
+                    description: 最近錯誤摘要
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: 狀態：列舉【Status】
+                    format: enum
+                created_by:
+                    type: string
+                    description: 建立人ID
+                updated_by:
+                    type: string
+                    description: 更新人ID
+                created_at:
+                    type: string
+                    description: 建立時間
+                updated_at:
+                    type: string
+                    description: 更新時間
+                deleted_at:
+                    type: string
+                    description: 軟刪除時間，毫秒
+            description: 叢集資料來源詳情
+        manager.admin.v1.ClusterInfo:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 叢集ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                project_id:
+                    type: string
+                    description: 所屬專案ID
+                code:
+                    type: string
+                    description: 叢集編碼
+                name:
+                    type: string
+                    description: 叢集名稱
+                environment:
+                    type: string
+                    description: 環境編碼
+                region:
+                    type: string
+                    description: 區域
+                auth_type:
+                    enum:
+                        - CLUSTER_AUTH_TYPE_UNSPECIFIED
+                        - CLUSTER_AUTH_TYPE_KUBECONFIG
+                        - CLUSTER_AUTH_TYPE_IN_CLUSTER
+                    type: string
+                    description: 接入方式：列舉【ClusterAuthType】
+                    format: enum
+                credential_id:
+                    type: string
+                    description: 憑據ID，InCluster可為空
+                context_name:
+                    type: string
+                    description: Kubeconfig上下文名稱
+                api_server:
+                    type: string
+                    description: API Server地址，由連線配置解析
+                cluster_uid:
+                    type: string
+                    description: 已驗證的實際叢集身份標識
+                labels:
+                    type: string
+                    description: 平臺叢集標籤
+                event_retention_days:
+                    type: integer
+                    description: 事件保留天數
+                    format: int32
+                change_retention_days:
+                    type: integer
+                    description: 變更保留天數
+                    format: int32
+                remark:
+                    type: string
+                    description: 備註
+                sort:
+                    type: integer
+                    description: 排序
+                    format: int32
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: 狀態：列舉【Status】
+                    format: enum
+                created_by:
+                    type: string
+                    description: 建立人ID
+                updated_by:
+                    type: string
+                    description: 更新人ID
+                created_at:
+                    type: string
+                    description: 建立時間
+                updated_at:
+                    type: string
+                    description: 更新時間
+                deleted_at:
+                    type: string
+                    description: 軟刪除時間，毫秒
+            description: 叢集詳情
+        manager.admin.v1.ClusterInfoOption:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 叢集ID
+                name:
+                    type: string
+                    description: 叢集名稱
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                project_id:
+                    type: string
+                    description: 所屬專案ID
+            description: 叢集選擇項
+        manager.admin.v1.ClusterService:
+            type: object
+            properties:
+                id:
+                    type: string
+                tenant_id:
+                    type: string
+                project_id:
+                    type: string
+                code:
+                    type: string
+                name:
+                    type: string
+                remark:
+                    type: string
+                source:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                created_by:
+                    type: string
+                updated_by:
+                    type: string
+                created_at:
+                    type: string
+                updated_at:
+                    type: string
+                latest_version:
+                    type: string
+                deployment_count:
+                    type: integer
+                    format: int32
+            description: 應用定義。
+        manager.admin.v1.ClusterServiceDeployment:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_id:
+                    type: string
+                cluster_id:
+                    type: string
+                namespace:
+                    type: string
+                desired_version_id:
+                    type: string
+                current_version_id:
+                    type: string
+                operation_id:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                created_at:
+                    type: string
+                updated_at:
+                    type: string
+                source_resource_id:
+                    type: string
+            description: 部署例項。
+        manager.admin.v1.ClusterServiceDetail:
+            type: object
+            properties:
+                application:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterService'
+                versions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+                deployments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceDeployment'
+            description: 應用詳情。
+        manager.admin.v1.ClusterServiceReleaseItem:
+            type: object
+            properties:
+                api_version:
+                    type: string
+                kind:
+                    type: string
+                name:
+                    type: string
+                action:
+                    type: string
+                status:
+                    type: string
+                message:
+                    type: string
+            description: 獨立資源的預檢或釋出結果。
+        manager.admin.v1.ClusterServiceReleaseRecord:
+            type: object
+            properties:
+                id:
+                    type: string
+                application_version_id:
+                    type: string
+                action:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                created_by:
+                    type: string
+                created_at:
+                    type: string
+                completed_at:
+                    type: string
+                error_message:
+                    type: string
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseItem'
+            description: 單條釋出記錄。
+        manager.admin.v1.ClusterServiceReleaseRequest:
+            type: object
+            properties:
+                cluster_service_id:
+                    type: string
+                cluster_id:
+                    type: string
+                namespace:
+                    type: string
+                version_id:
+                    type: string
+                action:
+                    type: string
+                operation_key:
+                    type: string
+                expected_plan_digest:
+                    type: string
+            description: 應用釋出請求。
+        manager.admin.v1.ClusterServiceReleaseResult:
+            type: object
+            properties:
+                deployment_id:
+                    type: string
+                operation_id:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                message:
+                    type: string
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseItem'
+                plan_digest:
+                    type: string
+                current_version_id:
+                    type: string
+                desired_version_id:
+                    type: string
+                plan_action:
+                    type: string
+            description: 應用釋出結果。
+        manager.admin.v1.ClusterServiceResource:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_version_id:
+                    type: string
+                api_version:
+                    type: string
+                api_group:
+                    type: string
+                kind:
+                    type: string
+                name:
+                    type: string
+                identity_hash:
+                    type: string
+                manifest:
+                    type: string
+                sort:
+                    type: integer
+                    format: int32
+                sensitive:
+                    type: boolean
+            description: 版本資源配置，敏感資源的清單僅返回脫敏後的內容。
+        manager.admin.v1.ClusterServiceResourceDifference:
+            type: object
+            properties:
+                identity_hash:
+                    type: string
+                change:
+                    type: string
+                source:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+                target:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+            description: 單個資源的版本差異。
+        manager.admin.v1.ClusterServiceResources:
+            type: object
+            properties:
+                resources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+            description: 應用資源預覽結果。
+        manager.admin.v1.ClusterServiceVersion:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_id:
+                    type: string
+                version:
+                    type: string
+                remark:
+                    type: string
+                digest:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                published_at:
+                    type: string
+                created_by:
+                    type: string
+                updated_by:
+                    type: string
+                created_at:
+                    type: string
+                updated_at:
+                    type: string
+            description: 應用版本。
+        manager.admin.v1.ClusterServiceVersionDetail:
+            type: object
+            properties:
+                version:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceVersion'
+                resources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
+            description: 版本詳情。
+        manager.admin.v1.ClusterStatus:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 叢集執行狀態ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: 連線狀態：列舉【ConnectionStatus】
+                    format: enum
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: 叢集健康狀態：列舉【HealthStatus】
+                    format: enum
+                kube_version:
+                    type: string
+                    description: Kubernetes版本
+                platform:
+                    type: string
+                    description: 叢集平臺
+                capabilities:
+                    type: string
+                    description: 已發現整合能力及其可用狀態
+                summary:
+                    type: string
+                    description: 最近一次有效的資源統計及各指標觀測時間
+                last_checked_at:
+                    type: string
+                    description: 最後連線檢查時間
+                last_connected_at:
+                    type: string
+                    description: 最近連線成功時間
+                last_synced_at:
+                    type: string
+                    description: 最近一次完成預定採集範圍的時間
+                error_message:
+                    type: string
+                    description: 最近錯誤摘要
+                created_at:
+                    type: string
+                    description: 建立時間
+                updated_at:
+                    type: string
+                    description: 更新時間
+            description: 叢集狀態詳情
+        manager.admin.v1.CompareClusterServiceVersionResponse:
+            type: object
+            properties:
+                differences:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResourceDifference'
+            description: 版本資源差異。
+        manager.admin.v1.CompareResourcesResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceDifference'
+                    description: 資源欄位差異列表
+            description: 資源對比響應
+        manager.admin.v1.CreateAlertActionRequest:
+            type: object
+            properties:
+                alert_id:
+                    type: string
+                    description: 告警ID
+                action_type:
+                    enum:
+                        - ALERT_ACTION_TYPE_UNSPECIFIED
+                        - ALERT_ACTION_TYPE_ACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_UNACKNOWLEDGE
+                        - ALERT_ACTION_TYPE_COMMENT
+                    type: string
+                    description: 處理動作：列舉【AlertActionType】
+                    format: enum
+                remark:
+                    type: string
+                    description: 處理說明
+            description: 建立告警處理記錄請求引數
+        manager.admin.v1.CreateManifestRequest:
+            type: object
+            properties:
+                operation_key:
+                    type: string
+                    description: 操作冪等標識，重試須保持一致
+                cluster_id:
+                    type: string
+                    description: 目標叢集ID
+                namespace:
+                    type: string
+                    description: 明確指定的目標名稱空間
+                manifest_content_secret:
+                    type: string
+                    description: 單個部署資源的YAML清單，可能包含敏感配置，日誌及審計僅保留脫敏摘要
+            description: 建立單個 Kubernetes 部署資源的請求引數。
+        manager.admin.v1.GetCapacityRecommendationsResponse:
+            type: object
+            properties:
+                configured:
+                    type: boolean
+                    description: 是否配置並啟用Prometheus資料來源
+                available:
+                    type: boolean
+                    description: 歷史指標查詢是否成功
+                observed_at:
+                    type: string
+                    description: 截至該時間的24小時觀測範圍
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.CapacityRecommendation'
+                    description: 樣本覆蓋充分且有最佳化空間的工作負載建議
+            description: 容量最佳化建議查詢響應
+        manager.admin.v1.GetClusterServiceRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+            description: 應用詳情及刪除請求。
+        manager.admin.v1.GetClusterServiceVersionRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                expected_digest:
+                    type: string
+            description: 查詢或釋出版本請求。
+        manager.admin.v1.GetMetricTrendResponse:
+            type: object
+            properties:
+                series:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.MetricTrend'
+                    description: 指標趨勢序列
+            description: 管理端指標趨勢查詢響應。
+        manager.admin.v1.GetNamespaceStatisticsResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceKindCount'
+                    description: 按API組和資源型別分組的活動資源數量
+            description: 名稱空間資源統計查詢響應
+        manager.admin.v1.ListClusterOverviewResponse:
+            type: object
+            properties:
+                clusters:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ClusterOverview'
+                    description: 已授權叢集概況列表
+            description: 叢集監控總覽響應。
+        manager.admin.v1.ListClusterServiceReleasesResponse:
+            type: object
+            properties:
+                releases:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseRecord'
+                total:
+                    type: string
+            description: 應用部署歷史列表。
+        manager.admin.v1.OperationRecord:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 運維操作ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                operation_key:
+                    type: string
+                    description: 操作冪等標識
+                request_hash:
+                    type: string
+                    description: 操作請求摘要SHA-256
+                request_id:
+                    type: string
+                    description: 請求ID
+                trace_id:
+                    type: string
+                    description: 鏈路追蹤ID
+                operation_log_id:
+                    type: string
+                    description: 底座操作日誌ID
+                target_type:
+                    enum:
+                        - OPERATION_TARGET_TYPE_UNSPECIFIED
+                        - OPERATION_TARGET_TYPE_RESOURCE
+                        - OPERATION_TARGET_TYPE_CLUSTER
+                        - OPERATION_TARGET_TYPE_HELM_RELEASE
+                        - OPERATION_TARGET_TYPE_GITOPS
+                        - OPERATION_TARGET_TYPE_MANIFEST
+                    type: string
+                    description: 目標型別：列舉【OperationTargetType】
+                    format: enum
+                resource_id:
+                    type: string
+                    description: 資源索引ID
+                resource_uid:
+                    type: string
+                    description: 操作目標資源UID
+                api_group:
+                    type: string
+                    description: 目標API組
+                kind:
+                    type: string
+                    description: 目標資源型別
+                namespace:
+                    type: string
+                    description: 操作目標名稱空間
+                name:
+                    type: string
+                    description: 操作目標名稱
+                action:
+                    type: string
+                    description: 運維動作編碼
+                expected_version:
+                    type: string
+                    description: 請求確認時的資源或交付版本
+                params:
+                    type: string
+                    description: 脫敏後的操作引數摘要
+                result:
+                    type: string
+                    description: 脫敏後的操作結果及各子資源結果摘要
+                error_message:
+                    type: string
+                    description: 錯誤摘要
+                status:
+                    enum:
+                        - OPERATION_STATUS_UNSPECIFIED
+                        - OPERATION_STATUS_PENDING
+                        - OPERATION_STATUS_RUNNING
+                        - OPERATION_STATUS_SUCCEEDED
+                        - OPERATION_STATUS_FAILED
+                        - OPERATION_STATUS_CANCELED
+                        - OPERATION_STATUS_UNKNOWN
+                    type: string
+                    description: 操作狀態：列舉【OperationStatus】
+                    format: enum
+                created_by:
+                    type: string
+                    description: 發起人ID
+                updated_by:
+                    type: string
+                    description: 更新人ID
+                started_at:
+                    type: string
+                    description: 開始執行時間
+                completed_at:
+                    type: string
+                    description: 執行終結時間
+                created_at:
+                    type: string
+                    description: 建立時間
+                updated_at:
+                    type: string
+                    description: 更新時間
+            description: 運維操作記錄詳情
+        manager.admin.v1.OptionClusterInfoResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterInfoOption'
+                    description: 叢集選項列表
+            description: 已授權叢集選項響應
+        manager.admin.v1.OptionResourceNamespaceResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        type: string
+                    description: 已觀測的名稱空間名稱列表，去重且按名稱排序
+            description: 名稱空間選項響應
+        manager.admin.v1.PageAlertActionResponse:
+            type: object
+            properties:
+                alert_actions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AlertAction'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 告警處理記錄分頁查詢響應
+        manager.admin.v1.PageAlertRecordResponse:
+            type: object
+            properties:
+                alert_records:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AlertRecord'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 告警記錄分頁查詢響應
+        manager.admin.v1.PageAlertRuleResponse:
+            type: object
+            properties:
+                alert_rules:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AlertRule'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 告警規則分頁查詢響應
+        manager.admin.v1.PageAssessmentItemResponse:
+            type: object
+            properties:
+                assessment_items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AssessmentItem'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 評估檢查項分頁查詢響應
+        manager.admin.v1.PageAssessmentTaskResponse:
+            type: object
+            properties:
+                assessment_tasks:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.AssessmentTask'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 評估任務分頁查詢響應
+        manager.admin.v1.PageClusterCredentialResponse:
+            type: object
+            properties:
+                cluster_credentials:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterCredential'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 叢集憑據分頁查詢響應
+        manager.admin.v1.PageClusterDataSourceResponse:
+            type: object
+            properties:
+                cluster_data_sources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterDataSource'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 叢集資料來源分頁查詢響應
+        manager.admin.v1.PageClusterInfoResponse:
+            type: object
+            properties:
+                cluster_infos:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterInfo'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+                overviews:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ClusterOverview'
+                    description: 當前頁叢集的監控概況
+            description: 叢集分頁查詢響應
+        manager.admin.v1.PageClusterServiceResponse:
+            type: object
+            properties:
+                applications:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterService'
+                total:
+                    type: string
+            description: 應用分頁結果。
+        manager.admin.v1.PageClusterStatusResponse:
+            type: object
+            properties:
+                cluster_statuses:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterStatus'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 叢集狀態分頁查詢響應
+        manager.admin.v1.PageOperationRecordResponse:
+            type: object
+            properties:
+                operation_records:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.OperationRecord'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 運維操作記錄分頁查詢響應
+        manager.admin.v1.PageResourceChangeResponse:
+            type: object
+            properties:
+                resource_changes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceChange'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 資源變更分頁查詢響應
+        manager.admin.v1.PageResourceCollectionResponse:
+            type: object
+            properties:
+                resource_collections:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceCollection'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 資源採集狀態分頁查詢響應
+        manager.admin.v1.PageResourceEventResponse:
+            type: object
+            properties:
+                resource_events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceEvent'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 資源事件分頁查詢響應
+        manager.admin.v1.PageResourceInfoResponse:
+            type: object
+            properties:
+                resource_infos:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceInfo'
+                    description: 當前頁記錄
+                total:
+                    type: string
+                    description: 符合查詢條件的記錄總數
+            description: 資源索引分頁查詢響應
+        manager.admin.v1.PreviewClusterServiceManifestRequest:
+            type: object
+            properties:
+                manifest_content_secret:
+                    type: string
+            description: 應用資源預覽請求。
+        manager.admin.v1.QueryClusterCostResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterCostRow'
+                    description: 名稱空間成本彙總列表
+                sources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ClusterCostSource'
+                    description: 叢集成本資料來源狀態列表
+            description: 叢集成本查詢響應
+        manager.admin.v1.ReadPodLogResponse:
+            type: object
+            properties:
+                containers:
+                    type: array
+                    items:
+                        type: string
+                    description: 可查詢日誌的容器名稱列表
+                container:
+                    type: string
+                    description: 容器名稱，空表示使用預設容器
+                text:
+                    type: string
+                    description: 有限日誌快照文字，最多200行、64 KiB
+                truncated:
+                    type: boolean
+                    description: 日誌是否因長度限制被截斷
+            description: Pod日誌快照響應
+        manager.admin.v1.ReadResourceManifestResponse:
+            type: object
+            properties:
+                yaml:
+                    type: string
+                    description: 實時資源身份及受控欄位的脫敏YAML清單
+                config_keys:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceConfigKey'
+                    description: 配置鍵後設資料，配置值不進入此響應
+                schema_fields:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.ResourceSchemaField'
+                    description: CRD已服務版本的頂層欄位結構
+                served_versions:
+                    type: array
+                    items:
+                        type: string
+                    description: CRD已服務的API版本
+                scope:
+                    type: string
+                    description: CRD資源範圍，Namespaced或Cluster
+                resource_group:
+                    type: string
+                    description: CRD定義的例項API組
+                resource_kind:
+                    type: string
+                    description: CRD定義的例項資源型別
+                helm_values_yaml:
+                    type: string
+                    description: Helm當前釋出版本的Values結構，所有配置標量脫敏
+                helm_revision:
+                    type: string
+                    description: Helm實時讀取的釋出修訂版本
+            description: 資源實時脫敏清單及專屬詳情響應
+        manager.admin.v1.RegisterDiscoveredClusterServiceRequest:
+            type: object
+            properties:
+                resource_id:
+                    type: string
+                code:
+                    type: string
+                name:
+                    type: string
+            description: 登記來自已有叢集的交付來源，應用編碼在同專案內唯一。
+        manager.admin.v1.ResourceChange:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 資源變更ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                resource_id:
+                    type: string
+                    description: 資源索引ID
+                resource_uid:
+                    type: string
+                    description: 資源UID
+                api_group:
+                    type: string
+                    description: 資源API組
+                api_version:
+                    type: string
+                    description: 觀測API版本
+                kind:
+                    type: string
+                    description: 資源類型
+                namespace:
+                    type: string
+                    description: 資源名稱空間
+                name:
+                    type: string
+                    description: 資源名稱
+                change_type:
+                    enum:
+                        - RESOURCE_CHANGE_TYPE_UNSPECIFIED
+                        - RESOURCE_CHANGE_TYPE_CREATED
+                        - RESOURCE_CHANGE_TYPE_UPDATED
+                        - RESOURCE_CHANGE_TYPE_DELETED
+                        - RESOURCE_CHANGE_TYPE_OBSERVED
+                    type: string
+                    description: 變更型別：列舉【ResourceChangeType】
+                    format: enum
+                change_category:
+                    enum:
+                        - RESOURCE_CHANGE_CATEGORY_UNSPECIFIED
+                        - RESOURCE_CHANGE_CATEGORY_NONE
+                        - RESOURCE_CHANGE_CATEGORY_SPEC
+                        - RESOURCE_CHANGE_CATEGORY_STATUS
+                        - RESOURCE_CHANGE_CATEGORY_METADATA
+                        - RESOURCE_CHANGE_CATEGORY_OTHER
+                        - RESOURCE_CHANGE_CATEGORY_MIXED
+                    type: string
+                    description: 變更分類：列舉【ResourceChangeCategory】
+                    format: enum
+                resource_version:
+                    type: string
+                    description: 本次觀測資源版本
+                previous_resource_version:
+                    type: string
+                    description: 已觀測的前一資源版本
+                changed_fields:
+                    type: string
+                    description: 變更欄位路徑陣列
+                field_diffs:
+                    type: string
+                    description: 經過篩選及脫敏的欄位差異
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: 變更後的健康狀態：列舉【HealthStatus】
+                    format: enum
+                reason:
+                    type: string
+                    description: 變更原因編碼
+                observed_at:
+                    type: string
+                    description: 變更觀測時間
+                created_at:
+                    type: string
+                    description: 建立時間
+            description: 資源變更詳情
+        manager.admin.v1.ResourceCollection:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 資源採集範圍ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                api_group:
+                    type: string
+                    description: API組，核心API組為空
+                api_version:
+                    type: string
+                    description: 當前採集API版本
+                api_resource:
+                    type: string
+                    description: API資源複數名稱
+                kind:
+                    type: string
+                    description: 資源類型
+                scope_type:
+                    enum:
+                        - RESOURCE_SCOPE_TYPE_UNSPECIFIED
+                        - RESOURCE_SCOPE_TYPE_CLUSTER
+                        - RESOURCE_SCOPE_TYPE_ALL_NAMESPACES
+                        - RESOURCE_SCOPE_TYPE_NAMESPACE
+                    type: string
+                    description: 採集範圍：列舉【ResourceScopeType】
+                    format: enum
+                namespace:
+                    type: string
+                    description: 指定的名稱空間
+                status:
+                    enum:
+                        - RESOURCE_COLLECTION_STATUS_UNSPECIFIED
+                        - RESOURCE_COLLECTION_STATUS_PENDING
+                        - RESOURCE_COLLECTION_STATUS_SYNCED
+                        - RESOURCE_COLLECTION_STATUS_INTERRUPTED
+                        - RESOURCE_COLLECTION_STATUS_PERMISSION_DENIED
+                        - RESOURCE_COLLECTION_STATUS_UNAVAILABLE
+                        - RESOURCE_COLLECTION_STATUS_STOPPED
+                    type: string
+                    description: 採集狀態：列舉【ResourceCollectionStatus】
+                    format: enum
+                resource_version:
+                    type: string
+                    description: 該採集範圍最近已確認的資源版本
+                last_synced_at:
+                    type: string
+                    description: 最近一次完整同步時間
+                last_event_at:
+                    type: string
+                    description: 最後一次接收事件時間
+                error_message:
+                    type: string
+                    description: 最近採集錯誤摘要
+                created_at:
+                    type: string
+                    description: 建立時間
+                updated_at:
+                    type: string
+                    description: 更新時間
+            description: 資源採集狀態詳情
+        manager.admin.v1.ResourceConfigKey:
+            type: object
+            properties:
+                key:
+                    type: string
+                    description: 配置鍵名稱
+                source:
+                    type: string
+                    description: 配置欄位來源，data或binaryData
+            description: 配置資源鍵的脫敏展示項
+        manager.admin.v1.ResourceDifference:
+            type: object
+            properties:
+                field:
+                    type: string
+                    description: 變更欄位路徑
+                left:
+                    type: string
+                    description: 左側欄位摘要
+                right:
+                    type: string
+                    description: 右側欄位摘要
+                change:
+                    type: string
+                    description: 差異型別（新增、刪除、修改）
+            description: 資源欄位差異
+        manager.admin.v1.ResourceEvent:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 事件ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                event_uid:
+                    type: string
+                    description: Kubernetes事件UID
+                event_namespace:
+                    type: string
+                    description: 事件物件所在名稱空間
+                resource_id:
+                    type: string
+                    description: 已匹配的資源索引ID
+                resource_uid:
+                    type: string
+                    description: 事件關聯資源UID
+                api_group:
+                    type: string
+                    description: 關聯資源API組
+                kind:
+                    type: string
+                    description: 關聯資源型別
+                namespace:
+                    type: string
+                    description: 關聯資源名稱空間
+                name:
+                    type: string
+                    description: 關聯資源名稱
+                event_type:
+                    enum:
+                        - RESOURCE_EVENT_TYPE_UNSPECIFIED
+                        - RESOURCE_EVENT_TYPE_NORMAL
+                        - RESOURCE_EVENT_TYPE_WARNING
+                        - RESOURCE_EVENT_TYPE_OTHER
+                    type: string
+                    description: 事件型別：列舉【ResourceEventType】
+                    format: enum
+                reason:
+                    type: string
+                    description: 事件原因
+                message:
+                    type: string
+                    description: 脫敏後的事件訊息
+                reporting_controller:
+                    type: string
+                    description: 事件上報元件
+                reporting_instance:
+                    type: string
+                    description: 事件上報例項
+                event_count:
+                    type: string
+                    description: 累計出現次數
+                first_occurred_at:
+                    type: string
+                    description: 首次發生時間
+                last_occurred_at:
+                    type: string
+                    description: 最後發生時間
+                observed_at:
+                    type: string
+                    description: 事件觀測時間
+                created_at:
+                    type: string
+                    description: 建立時間
+                updated_at:
+                    type: string
+                    description: 更新時間
+            description: 資源事件詳情
+        manager.admin.v1.ResourceInfo:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 資源索引ID
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                api_group:
+                    type: string
+                    description: API組
+                api_version:
+                    type: string
+                    description: 觀測API版本
+                api_resource:
+                    type: string
+                    description: API資源複數名稱
+                kind:
+                    type: string
+                    description: 資源類型
+                namespace:
+                    type: string
+                    description: 資源名稱空間，叢集級為空
+                name:
+                    type: string
+                    description: 資源名稱
+                uid:
+                    type: string
+                    description: Kubernetes資源UID
+                resource_version:
+                    type: string
+                    description: 不透明資源版本
+                category:
+                    enum:
+                        - RESOURCE_CATEGORY_UNSPECIFIED
+                        - RESOURCE_CATEGORY_NAMESPACE
+                        - RESOURCE_CATEGORY_NODE
+                        - RESOURCE_CATEGORY_WORKLOAD
+                        - RESOURCE_CATEGORY_NETWORK
+                        - RESOURCE_CATEGORY_STORAGE
+                        - RESOURCE_CATEGORY_CONFIG
+                        - RESOURCE_CATEGORY_CUSTOM
+                        - RESOURCE_CATEGORY_OTHER
+                    type: string
+                    description: 資源分類：列舉【ResourceCategory】
+                    format: enum
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: 資源健康狀態：列舉【HealthStatus】
+                    format: enum
+                health_reason:
+                    type: string
+                    description: 健康原因編碼
+                health_message:
+                    type: string
+                    description: 脫敏後的健康原因描述
+                app_name:
+                    type: string
+                    description: 應用名稱
+                labels:
+                    type: string
+                    description: 允許採集的資源標籤
+                summary:
+                    type: string
+                    description: 按Kind生成的非敏感資源列表摘要
+                object_created_at:
+                    type: string
+                    description: Kubernetes資源建立時間
+                observed_at:
+                    type: string
+                    description: 資源觀測時間
+                removed_at:
+                    type: string
+                    description: 已確認的資源移除觀測時間
+                created_at:
+                    type: string
+                    description: 索引建立時間
+                updated_at:
+                    type: string
+                    description: 索引更新時間
+            description: 資源索引詳情
+        manager.admin.v1.ResourceKindCount:
+            type: object
+            properties:
+                api_group:
+                    type: string
+                    description: Kubernetes資源API組，核心組為空
+                kind:
+                    type: string
+                    description: Kubernetes資源型別
+                count:
+                    type: string
+                    description: 已觀測且未移除的資源數量
+            description: 名稱空間資源型別統計項
+        manager.admin.v1.ResourceSchemaField:
+            type: object
+            properties:
+                version:
+                    type: string
+                    description: 提供該欄位結構的CRD版本
+                field:
+                    type: string
+                    description: 資源頂層欄位名稱
+                type:
+                    type: string
+                    description: OpenAPI結構宣告的欄位型別
+            description: 自定義資源版本欄位結構
+        manager.admin.v1.RunAssessmentRequest:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                assessment_type:
+                    enum:
+                        - ASSESSMENT_TYPE_UNSPECIFIED
+                        - ASSESSMENT_TYPE_UPGRADE
+                        - ASSESSMENT_TYPE_DIAGNOSTIC
+                    type: string
+                    description: 評估型別，升級評估或資源診斷
+                    format: enum
+                target_version:
+                    type: string
+                    description: 升級目標Kubernetes版本，資源診斷時為空
+                resource_id:
+                    type: string
+                    description: 資源診斷目標資源索引ID，升級評估時為空
+            description: 執行升級評估或資源診斷請求引數
+        manager.admin.v1.RunWorkloadOperationRequest:
+            type: object
+            properties:
+                operation_key:
+                    type: string
+                    description: 操作冪等標識，重複請求須保持一致
+                resource_id:
+                    type: string
+                    description: 資源索引ID
+                expected_version:
+                    type: string
+                    description: 使用者確認時的資源版本
+                action:
+                    type: string
+                    description: 工作負載操作型別，restart或scale
+                replicas:
+                    type: integer
+                    description: 擴縮容目標副本數，允許為0
+                    format: int32
+            description: 工作負載操作請求引數
+        manager.admin.v1.SaveAlertRuleRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 告警規則ID，空表示新增，非空表示編輯
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                project_id:
+                    type: string
+                    description: 專案ID
+                cluster_id:
+                    type: string
+                    description: 指定叢集ID，空表示專案內叢集
+                namespace:
+                    type: string
+                    description: 指定名稱空間，未指定表示全部，空字串表示叢集級資源
+                code:
+                    type: string
+                    description: 告警規則編碼
+                name:
+                    type: string
+                    description: 告警規則名稱
+                signal_type:
+                    enum:
+                        - ALERT_SIGNAL_TYPE_UNSPECIFIED
+                        - ALERT_SIGNAL_TYPE_RESOURCE_HEALTH
+                        - ALERT_SIGNAL_TYPE_RESOURCE_EVENT
+                        - ALERT_SIGNAL_TYPE_METRIC
+                        - ALERT_SIGNAL_TYPE_CERTIFICATE_EXPIRY
+                    type: string
+                    description: 訊號型別：列舉【AlertSignalType】
+                    format: enum
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 嚴重程度：列舉【Severity】
+                    format: enum
+                condition_config:
+                    type: string
+                    description: 版本化的告警條件、資源型別和選擇器配置
+                duration_seconds:
+                    type: integer
+                    description: 持續滿足條件秒數
+                    format: int32
+                interval_seconds:
+                    type: integer
+                    description: 評估間隔秒數
+                    format: int32
+                message_category_id:
+                    type: string
+                    description: 底座訊息分類ID
+                notification_config:
+                    type: string
+                    description: 通知接收主體、通知階段及策略
+                remark:
+                    type: string
+                    description: 備註
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: 狀態：列舉【Status】
+                    format: enum
+            description: 新增或更新告警規則請求引數
+        manager.admin.v1.SaveClusterCredentialRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 叢集憑據ID，空表示新增，非空表示編輯
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                project_id:
+                    type: string
+                    description: 所屬專案ID
+                name:
+                    type: string
+                    description: 憑據名稱
+                credential_type:
+                    enum:
+                        - CLUSTER_CREDENTIAL_TYPE_UNSPECIFIED
+                        - CLUSTER_CREDENTIAL_TYPE_KUBECONFIG
+                        - CLUSTER_CREDENTIAL_TYPE_MONITOR_AUTH
+                    type: string
+                    description: 憑據型別：列舉【ClusterCredentialType】
+                    format: enum
+                credential_content_secret:
+                    type: string
+                    description: 憑據內容，新增時必填，編輯時為空保留原加密內容
+                remark:
+                    type: string
+                    description: 備註
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: 狀態：列舉【Status】
+                    format: enum
+            description: 新增或更新叢集憑據請求引數
+        manager.admin.v1.SaveClusterDataSourceRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 叢集資料來源ID，空表示新增，非空表示編輯
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                name:
+                    type: string
+                    description: 資料來源名稱
+                source_type:
+                    enum:
+                        - DATA_SOURCE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_TYPE_PROMETHEUS
+                        - DATA_SOURCE_TYPE_OPEN_COST
+                    type: string
+                    description: 資料來源型別：列舉【DataSourceType】
+                    format: enum
+                endpoint:
+                    type: string
+                    description: 資料來源服務地址
+                credential_id:
+                    type: string
+                    description: 訪問憑據ID
+                cluster_scope_type:
+                    enum:
+                        - DATA_SOURCE_SCOPE_TYPE_UNSPECIFIED
+                        - DATA_SOURCE_SCOPE_TYPE_DEDICATED
+                        - DATA_SOURCE_SCOPE_TYPE_SHARED
+                    type: string
+                    description: 資料來源範圍：列舉【DataSourceScopeType】
+                    format: enum
+                cluster_label:
+                    type: string
+                    description: 共享資料來源叢集標籤名
+                cluster_label_value:
+                    type: string
+                    description: 共享資料來源叢集標籤值
+                config:
+                    type: string
+                    description: 資料來源非敏感擴充套件配置
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: 狀態：列舉【Status】
+                    format: enum
+            description: 新增或更新叢集資料來源請求引數
+        manager.admin.v1.SaveClusterInfoRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 叢集ID，空表示新增，非空表示編輯
+                tenant_id:
+                    type: string
+                    description: 租戶ID
+                project_id:
+                    type: string
+                    description: 所屬專案ID
+                code:
+                    type: string
+                    description: 叢集編碼
+                name:
+                    type: string
+                    description: 叢集名稱
+                environment:
+                    type: string
+                    description: 環境編碼
+                region:
+                    type: string
+                    description: 區域
+                auth_type:
+                    enum:
+                        - CLUSTER_AUTH_TYPE_UNSPECIFIED
+                        - CLUSTER_AUTH_TYPE_KUBECONFIG
+                        - CLUSTER_AUTH_TYPE_IN_CLUSTER
+                    type: string
+                    description: 接入方式：列舉【ClusterAuthType】
+                    format: enum
+                credential_id:
+                    type: string
+                    description: 憑據ID，InCluster可為空
+                context_name:
+                    type: string
+                    description: Kubeconfig上下文名稱
+                labels:
+                    type: string
+                    description: 平臺叢集標籤
+                event_retention_days:
+                    type: integer
+                    description: 事件保留天數
+                    format: int32
+                change_retention_days:
+                    type: integer
+                    description: 變更保留天數
+                    format: int32
+                remark:
+                    type: string
+                    description: 備註
+                sort:
+                    type: integer
+                    description: 排序，0表示預設順序
+                    format: int32
+                status:
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - STATUS_ENABLE
+                        - STATUS_DISABLE
+                    type: string
+                    description: 狀態：列舉【Status】
+                    format: enum
+            description: 新增或更新叢集請求引數
+        manager.admin.v1.SaveClusterServiceRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                tenant_id:
+                    type: string
+                project_id:
+                    type: string
+                code:
+                    type: string
+                name:
+                    type: string
+                remark:
+                    type: string
+                status:
+                    type: integer
+                    format: int32
+                initial_version:
+                    type: string
+                manifest_content_secret:
+                    type: string
+            description: 儲存應用定義，可同時匯入一個初始草稿版本。
+        manager.admin.v1.SaveClusterServiceVersionRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                cluster_service_id:
+                    type: string
+                version:
+                    type: string
+                remark:
+                    type: string
+                manifest_content_secret:
+                    type: string
+                base_version_id:
+                    type: string
+                expected_digest:
+                    type: string
+                retained_resource_hashes:
+                    type: array
+                    items:
+                        type: string
+                    description: 需要保留且未編輯的已有資源，透過資源身份摘要關聯。
+                replace_resources:
+                    type: boolean
+                    description: 替換草稿資源列表時必須明確確認，包括清空全部資源。
+            description: 儲存版本草稿請求，摘要用於併發編輯校驗。
+        manager.admin.v1.TestClusterConnectionRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 待查詢或操作記錄ID
+            description: 測試叢集連線請求。
+        manager.admin.v1.TestClusterConnectionResponse:
+            type: object
+            properties:
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: 連線狀態
+                    format: enum
+                kube_version:
+                    type: string
+                    description: Kubernetes版本
+                cluster_uid:
+                    type: string
+                    description: 實際叢集身份標識
+                error_message:
+                    type: string
+                    description: 脫敏後的錯誤摘要
+            description: 叢集連線測試響應
+        manager.app.v1.AlertOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 記錄ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                cluster_name:
+                    type: string
+                    description: 叢集名稱
+                namespace:
+                    type: string
+                    description: 命名空間
+                kind:
+                    type: string
+                    description: Kubernetes資源型別
+                name:
+                    type: string
+                    description: 名稱
+                reason:
+                    type: string
+                    description: 資源健康、事件或告警原因編碼
+                observed_at:
+                    type: string
+                    description: 最近觀測時間
+                resource_uid:
+                    type: string
+                    description: Kubernetes資源UID
+                message:
+                    type: string
+                    description: 脫敏後的觀測或告警描述
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 告警嚴重級別
+                    format: enum
+                status:
+                    type: integer
+                    description: 事件、變更或告警業務狀態列舉值
+                    format: int32
+                resource_name:
+                    type: string
+                    description: 關聯資源名稱
+                api_group:
+                    type: string
+                    description: Kubernetes API組，核心組為空
+                resource_id:
+                    type: string
+                    description: 觀測記錄關聯的資源索引ID
+            description: 告警展示摘要。
+        manager.app.v1.ChangeOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 記錄ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                cluster_name:
+                    type: string
+                    description: 叢集名稱
+                namespace:
+                    type: string
+                    description: 命名空間
+                kind:
+                    type: string
+                    description: Kubernetes資源型別
+                name:
+                    type: string
+                    description: 名稱
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: 健康狀態
+                    format: enum
+                reason:
+                    type: string
+                    description: 資源健康、事件或告警原因編碼
+                observed_at:
+                    type: string
+                    description: 最近觀測時間
+                resource_uid:
+                    type: string
+                    description: Kubernetes資源UID
+                status:
+                    type: integer
+                    description: 事件、變更或告警業務狀態列舉值
+                    format: int32
+                changed_fields:
+                    type: string
+                    description: 變更欄位列表（JSON）
+            description: 變更展示摘要。
+        manager.app.v1.ClusterOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 叢集ID
+                code:
+                    type: string
+                    description: 編碼
+                name:
+                    type: string
+                    description: 名稱
+                environment:
+                    type: string
+                    description: 環境編碼
+                region:
+                    type: string
+                    description: 區域
+                connection_status:
+                    enum:
+                        - CONNECTION_STATUS_UNSPECIFIED
+                        - CONNECTION_STATUS_UNKNOWN
+                        - CONNECTION_STATUS_ONLINE
+                        - CONNECTION_STATUS_OFFLINE
+                        - CONNECTION_STATUS_AUTH_FAILED
+                        - CONNECTION_STATUS_PERMISSION_DENIED
+                    type: string
+                    description: 連線狀態
+                    format: enum
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: 健康狀態
+                    format: enum
+                kube_version:
+                    type: string
+                    description: Kubernetes版本
+                node_count:
+                    type: string
+                    description: 節點總數
+                ready_node_count:
+                    type: string
+                    description: 就緒節點數
+                pod_count:
+                    type: string
+                    description: Pod總數
+                active_alert_count:
+                    type: string
+                    description: 活動告警數量
+                observed_at:
+                    type: string
+                    description: 最近觀測時間
+                cpu_usage_percent:
+                    type: string
+                    description: CPU實際使用率，百分比字串
+                memory_usage_percent:
+                    type: string
+                    description: 記憶體實際使用率，百分比字串
+                cpu_capacity_millicores:
+                    type: string
+                    description: CPU容量，單位毫核
+                memory_capacity_bytes:
+                    type: string
+                    description: 記憶體容量，單位位元組
+                cpu_request_percent:
+                    type: string
+                    description: CPU請求量佔容量比例，百分比字串
+                memory_request_percent:
+                    type: string
+                    description: 記憶體請求量佔容量比例，百分比字串
+                auth_type:
+                    enum:
+                        - CLUSTER_AUTH_TYPE_UNSPECIFIED
+                        - CLUSTER_AUTH_TYPE_KUBECONFIG
+                        - CLUSTER_AUTH_TYPE_IN_CLUSTER
+                    type: string
+                    description: 叢集接入方式
+                    format: enum
+                namespace_count:
+                    type: string
+                    description: 已觀測名稱空間數量
+                collection_total_count:
+                    type: string
+                    description: 已登記資源採集範圍總數
+                collection_synced_count:
+                    type: string
+                    description: 最近狀態為已同步的採集範圍數量
+            description: 叢集監控概況
+        manager.app.v1.EventOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 記錄ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                cluster_name:
+                    type: string
+                    description: 叢集名稱
+                namespace:
+                    type: string
+                    description: 命名空間
+                kind:
+                    type: string
+                    description: Kubernetes資源型別
+                name:
+                    type: string
+                    description: 名稱
+                reason:
+                    type: string
+                    description: 資源健康、事件或告警原因編碼
+                observed_at:
+                    type: string
+                    description: 最近觀測時間
+                resource_uid:
+                    type: string
+                    description: Kubernetes資源UID
+                message:
+                    type: string
+                    description: 脫敏後的觀測或告警描述
+                status:
+                    type: integer
+                    description: 事件、變更或告警業務狀態列舉值
+                    format: int32
+                event_count:
+                    type: string
+                    description: 事件發生次數
+            description: 事件展示摘要。
+        manager.app.v1.GetAlertResponse:
+            type: object
+            properties:
+                alert:
+                    $ref: '#/components/schemas/manager.app.v1.AlertOverview'
+            description: 告警詳情響應。
+        manager.app.v1.GetChangeResponse:
+            type: object
+            properties:
+                change:
+                    $ref: '#/components/schemas/manager.app.v1.ChangeOverview'
+            description: 變更詳情響應。
+        manager.app.v1.GetEventResponse:
+            type: object
+            properties:
+                event:
+                    $ref: '#/components/schemas/manager.app.v1.EventOverview'
+            description: 事件詳情響應。
+        manager.app.v1.GetMetricTrendResponse:
+            type: object
+            properties:
+                series:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.MetricTrend'
+                    description: 指標趨勢序列
+            description: 指標趨勢查詢響應
+        manager.app.v1.GetResourceResponse:
+            type: object
+            properties:
+                resource:
+                    $ref: '#/components/schemas/manager.app.v1.ResourceOverview'
+            description: 資源詳情響應。
+        manager.app.v1.ListAlertResponse:
+            type: object
+            properties:
+                alerts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.AlertOverview'
+                    description: 告警列表
+                total:
+                    type: string
+                    description: 總數
+            description: 告警查詢響應。
+        manager.app.v1.ListChangeResponse:
+            type: object
+            properties:
+                changes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ChangeOverview'
+                    description: 變更列表
+                total:
+                    type: string
+                    description: 總數
+            description: 變更查詢響應。
+        manager.app.v1.ListClusterResponse:
+            type: object
+            properties:
+                clusters:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ClusterOverview'
+                    description: 已授權叢集概況列表
+            description: 叢集概況查詢響應
+        manager.app.v1.ListEventResponse:
+            type: object
+            properties:
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.EventOverview'
+                    description: 事件列表
+                total:
+                    type: string
+                    description: 總數
+            description: 事件查詢響應。
+        manager.app.v1.ListResourceResponse:
+            type: object
+            properties:
+                resources:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.ResourceOverview'
+                    description: 資源列表
+                total:
+                    type: string
+                    description: 總數
+            description: 資源查詢響應。
+        manager.app.v1.MetricPoint:
+            type: object
+            properties:
+                time:
+                    type: string
+                    description: 指標取樣時間
+                value:
+                    type: number
+                    description: 指標取樣值
+                    format: double
+            description: 指標取樣點
+        manager.app.v1.MetricTrend:
+            type: object
+            properties:
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                cluster_name:
+                    type: string
+                    description: 叢集名稱
+                metric:
+                    type: string
+                    description: 指標編碼
+                points:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.MetricPoint'
+                    description: 按時間排列的指標取樣點
+            description: 叢集或資源指標趨勢
+        manager.app.v1.ReadPodLogResponse:
+            type: object
+            properties:
+                containers:
+                    type: array
+                    items:
+                        type: string
+                    description: 可查詢日誌的容器名稱列表
+                container:
+                    type: string
+                    description: 容器名稱，空表示使用預設容器
+                text:
+                    type: string
+                    description: 有限日誌快照文字，最多200行、64 KiB
+                truncated:
+                    type: boolean
+                    description: 日誌是否因長度限制被截斷
+            description: Pod日誌快照響應
+        manager.app.v1.ResourceOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 記錄ID
+                cluster_id:
+                    type: string
+                    description: 叢集ID
+                cluster_name:
+                    type: string
+                    description: 叢集名稱
+                namespace:
+                    type: string
+                    description: 命名空間
+                kind:
+                    type: string
+                    description: Kubernetes資源型別
+                name:
+                    type: string
+                    description: 名稱
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: 健康狀態
+                    format: enum
+                reason:
+                    type: string
+                    description: 資源健康、事件或告警原因編碼
+                observed_at:
+                    type: string
+                    description: 最近觀測時間
+                resource_uid:
+                    type: string
+                    description: Kubernetes資源UID
+                message:
+                    type: string
+                    description: 脫敏後的觀測或告警描述
+                desired_replicas:
+                    type: string
+                    description: 期望副本數
+                ready_replicas:
+                    type: string
+                    description: 就緒副本數
+                restart_count:
+                    type: string
+                    description: 容器重啟次數
+                cpu_capacity_millicores:
+                    type: string
+                    description: CPU容量，單位毫核
+                memory_capacity_bytes:
+                    type: string
+                    description: 記憶體容量，單位位元組
+                phase:
+                    type: string
+                    description: 資源當前階段
+                app_name:
+                    type: string
+                    description: 應用名稱
+                node_name:
+                    type: string
+                    description: 所在節點名稱
+                cpu_usage_percent:
+                    type: string
+                    description: CPU實際使用率，百分比字串
+                memory_usage_percent:
+                    type: string
+                    description: 記憶體實際使用率，百分比字串
+                owner_name:
+                    type: string
+                    description: 直接控制者名稱
+                owner_kind:
+                    type: string
+                    description: 直接控制者資源型別
+                owner_uid:
+                    type: string
+                    description: 直接控制者UID
+                revision:
+                    type: string
+                    description: 應用交付版本
+                version_history:
+                    type: string
+                    description: 交付版本歷史（JSON）
+                api_group:
+                    type: string
+                    description: Kubernetes API組，核心組為空
+                node_ready:
+                    type: string
+                    description: 節點就緒狀態，true 或 false，未觀測為空
+                node_schedulable:
+                    type: string
+                    description: 節點排程狀態，true 表示可排程，false 表示不可排程，未觀測為空
+                node_pod_count:
+                    type: string
+                    description: 已繫結且未終止的 Pod 數量，未觀測為空
+                node_pod_capacity:
+                    type: string
+                    description: 節點可分配的 Pod 容量上限，未觀測為空
+                node_abnormal_conditions:
+                    type: string
+                    description: 節點異常狀態條件列表（JSON），未觀測為空
+                available_replicas:
+                    type: string
+                    description: 可用副本數，未觀測為空
+                updated_replicas:
+                    type: string
+                    description: 已更新副本數，未觀測為空
+                job_completions:
+                    type: string
+                    description: 任務期望完成數，未觀測為空
+                job_active:
+                    type: string
+                    description: 執行中的任務 Pod 數，未觀測為空
+                job_succeeded:
+                    type: string
+                    description: 任務成功 Pod 數，未觀測為空
+                job_failed:
+                    type: string
+                    description: 任務失敗 Pod 數，未觀測為空
+                cron_schedule:
+                    type: string
+                    description: 定時任務排程表示式，未觀測為空
+                cron_suspended:
+                    type: string
+                    description: 定時任務已暫停，未觀測為空
+                cron_active:
+                    type: string
+                    description: 執行中定時任務數，未觀測為空
+                cron_last_schedule:
+                    type: string
+                    description: 上次排程時間，未觀測為空
+                cron_last_success:
+                    type: string
+                    description: 上次成功時間，未觀測為空
+                hpa_min_replicas:
+                    type: string
+                    description: 最小副本數，未觀測為空
+                hpa_max_replicas:
+                    type: string
+                    description: 最大副本數，未觀測為空
+                hpa_current_replicas:
+                    type: string
+                    description: 當前伸縮副本數，未觀測為空
+                hpa_desired_replicas:
+                    type: string
+                    description: 目標伸縮副本數，未觀測為空
+                hpa_target_kind:
+                    type: string
+                    description: 伸縮目標型別，未觀測為空
+                hpa_target_name:
+                    type: string
+                    description: 伸縮目標名稱，未觀測為空
+                drifted_resources:
+                    type: string
+                    description: GitOps 控制器報告的資源差異列表（JSON），未觀測為空
+                chart_name:
+                    type: string
+                    description: Helm Chart 名稱，非 Helm 釋出或未獲取時為空
+                chart_version:
+                    type: string
+                    description: Helm Chart 版本，非 Helm 釋出或未獲取時為空
+                app_version:
+                    type: string
+                    description: Helm Chart 宣告的應用版本，未宣告或未獲取時為空
+            description: 資源展示摘要。
+tags:
+    - name: AlertActionService
+      description: Admin告警處理記錄服務
+    - name: AlertRecordService
+      description: App告警記錄服務
+    - name: AlertRecordService
+      description: Admin告警記錄服務
+    - name: AlertRuleService
+      description: Admin告警規則服務
+    - name: AssessmentItemService
+      description: Admin評估檢查項服務
+    - name: AssessmentTaskService
+      description: Admin評估任務服務
+    - name: ClusterCredentialService
+      description: Admin叢集憑據服務
+    - name: ClusterDataSourceService
+      description: Admin叢集資料來源服務
+    - name: ClusterInfoService
+      description: App叢集服務
+    - name: ClusterInfoService
+      description: Admin叢集服務
+    - name: ClusterServiceService
+      description: 應用生命週期管理服務。
+    - name: ClusterStatusService
+      description: Admin叢集狀態服務
+    - name: MetricsService
+      description: Admin監控指標服務
+    - name: MetricsService
+      description: App監控指標服務
+    - name: OperationRecordService
+      description: Admin運維操作記錄服務
+    - name: ResourceChangeService
+      description: Admin資源變更服務
+    - name: ResourceChangeService
+      description: App資源變更服務
+    - name: ResourceCollectionService
+      description: Admin資源採集狀態服務
+    - name: ResourceEventService
+      description: Admin資源事件服務
+    - name: ResourceEventService
+      description: App資源事件服務
+    - name: ResourceInfoService
+      description: Admin資源索引服務
+    - name: ResourceInfoService
+      description: App資源索引服務

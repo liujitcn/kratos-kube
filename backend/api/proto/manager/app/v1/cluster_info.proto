@@ -1,0 +1,128 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// App集群服务
+service ClusterInfoService {
+  // 查询授权集群概况。
+  rpc ListCluster(ListClusterRequest) returns (ListClusterResponse) {
+    option (google.api.http) = {
+      get: "/v1/app/kube/clusters"
+    };
+  }
+}
+
+// 查询当前用户已授权集群概况的请求参数
+message ListClusterRequest {
+  optional string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID，空表示全部已授权集群"},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_cluster_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID，空表示全部已授权集群
+}
+
+// 集群监控概况
+message ClusterOverview {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string code = 2 [
+    (gnostic.openapi.v3.property) = {description: "编码"}
+  ]; // 编码
+
+  string name = 3 [
+    (gnostic.openapi.v3.property) = {description: "名称"}
+  ]; // 名称
+
+  string environment = 4 [
+    (gnostic.openapi.v3.property) = {description: "环境编码"}
+  ]; // 环境编码
+
+  string region = 5 [
+    (gnostic.openapi.v3.property) = {description: "区域"}
+  ]; // 区域
+
+  manager.common.v1.ConnectionStatus connection_status = 6 [
+    (gnostic.openapi.v3.property) = {description: "连接状态"}
+  ]; // 连接状态
+
+  manager.common.v1.HealthStatus health_status = 7 [
+    (gnostic.openapi.v3.property) = {description: "健康状态"}
+  ]; // 健康状态
+
+  string kube_version = 8 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes版本"}
+  ]; // Kubernetes版本
+
+  int64 node_count = 9 [
+    (gnostic.openapi.v3.property) = {description: "节点总数"}
+  ]; // 节点总数
+
+  int64 ready_node_count = 10 [
+    (gnostic.openapi.v3.property) = {description: "就绪节点数"}
+  ]; // 就绪节点数
+
+  int64 pod_count = 11 [
+    (gnostic.openapi.v3.property) = {description: "Pod总数"}
+  ]; // Pod总数
+
+  int64 active_alert_count = 12 [
+    (gnostic.openapi.v3.property) = {description: "活动告警数量"}
+  ]; // 活动告警数量
+
+  string observed_at = 13 [
+    (gnostic.openapi.v3.property) = {description: "最近观测时间"}
+  ]; // 最近观测时间
+
+  string cpu_usage_percent = 14 [
+    (gnostic.openapi.v3.property) = {description: "CPU实际使用率，百分比字符串"}
+  ]; // CPU实际使用率，百分比字符串
+
+  string memory_usage_percent = 15 [
+    (gnostic.openapi.v3.property) = {description: "内存实际使用率，百分比字符串"}
+  ]; // 内存实际使用率，百分比字符串
+
+  string cpu_capacity_millicores = 16 [
+    (gnostic.openapi.v3.property) = {description: "CPU容量，单位毫核"}
+  ]; // CPU容量，单位毫核
+
+  string memory_capacity_bytes = 17 [
+    (gnostic.openapi.v3.property) = {description: "内存容量，单位字节"}
+  ]; // 内存容量，单位字节
+
+  string cpu_request_percent = 18 [
+    (gnostic.openapi.v3.property) = {description: "CPU请求量占容量比例，百分比字符串"}
+  ]; // CPU请求量占容量比例，百分比字符串
+
+  string memory_request_percent = 19 [
+    (gnostic.openapi.v3.property) = {description: "内存请求量占容量比例，百分比字符串"}
+  ]; // 内存请求量占容量比例，百分比字符串
+
+  manager.common.v1.ClusterAuthType auth_type = 20 [
+    (gnostic.openapi.v3.property) = {description: "集群接入方式"}
+  ]; // 集群接入方式
+
+  int64 namespace_count = 21 [
+    (gnostic.openapi.v3.property) = {description: "已观测命名空间数量"}
+  ]; // 已观测命名空间数量
+
+  int64 collection_total_count = 22 [
+    (gnostic.openapi.v3.property) = {description: "已登记资源采集范围总数"}
+  ]; // 已登记资源采集范围总数
+
+  int64 collection_synced_count = 23 [
+    (gnostic.openapi.v3.property) = {description: "最近状态为已同步的采集范围数量"}
+  ]; // 最近状态为已同步的采集范围数量
+}
+
+// 集群概况查询响应
+message ListClusterResponse {
+  repeated ClusterOverview clusters = 1 [
+    (gnostic.openapi.v3.property) = {description: "已授权集群概况列表"}
+  ]; // 已授权集群概况列表
+}

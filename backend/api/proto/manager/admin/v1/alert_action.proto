@@ -1,0 +1,144 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin告警处理记录服务
+service AlertActionService {
+  // 分页查询告警处理记录列表
+  rpc PageAlertAction(PageAlertActionRequest) returns (PageAlertActionResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/alert-action"
+    };
+  }
+
+  // 查询告警处理记录详情
+  rpc GetAlertAction(GetAlertActionRequest) returns (AlertAction) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/alert-action/{id}"
+    };
+  }
+
+  // 创建告警处理记录
+  rpc CreateAlertAction(CreateAlertActionRequest) returns (AlertAction) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/kube/alert-action"
+      body: "*"
+    };
+  }
+}
+
+// 告警处理记录详情
+message AlertAction {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "告警处理记录ID"}
+  ]; // 告警处理记录ID
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string alert_id = 4 [
+    (gnostic.openapi.v3.property) = {description: "告警ID"}
+  ]; // 告警ID
+
+  manager.common.v1.AlertActionType action_type = 5 [
+    (gnostic.openapi.v3.property) = {description: "处理动作：枚举【AlertActionType】"}
+  ]; // 处理动作：枚举【AlertActionType】
+
+  string user_id = 6 [
+    (gnostic.openapi.v3.property) = {description: "处理人ID"}
+  ]; // 处理人ID
+
+  string remark = 7 [
+    (gnostic.openapi.v3.property) = {description: "处理说明"}
+  ]; // 处理说明
+
+  string occurred_at = 8 [
+    (gnostic.openapi.v3.property) = {description: "处理时间"}
+  ]; // 处理时间
+
+  string created_at = 9 [
+    (gnostic.openapi.v3.property) = {description: "创建时间"}
+  ]; // 创建时间
+}
+
+// 告警操作分页查询条件。
+message PageAlertActionRequest {
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_action_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_action_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_action_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  string alert_id = 4 [
+    (gnostic.openapi.v3.property) = {description: "告警记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_action_request.alert_id.valid_id" message: "告警记录ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 告警记录ID
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_action_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_action_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 告警处理记录分页查询响应
+message PageAlertActionResponse {
+  repeated AlertAction alert_actions = 1 [
+    (gnostic.openapi.v3.property) = {description: "当前页记录"}
+  ]; // 当前页记录
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "符合查询条件的记录总数"}
+  ]; // 符合查询条件的记录总数
+}
+
+// 创建告警处理记录请求参数
+message CreateAlertActionRequest {
+  option (buf.validate.message).cel = {id: "manager.admin.v1.create_alert_action_request.remark" message: "备注操作必须填写处理说明" expression: "this.action_type != 3 || this.remark != ''"};
+
+  string alert_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "告警ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.create_alert_action_request.alert_id.valid_id" message: "告警ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 告警ID
+
+  manager.common.v1.AlertActionType action_type = 2 [
+    (gnostic.openapi.v3.property) = {description: "处理动作：枚举【AlertActionType】"},
+    (buf.validate.field).enum = {defined_only: true not_in: [0]}
+  ]; // 处理动作：枚举【AlertActionType】
+
+  string remark = 3 [
+    (gnostic.openapi.v3.property) = {description: "处理说明"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.create_alert_action_request.remark.max_length" message: "处理说明不能超过1000个字符" expression: "this.size() <= 1000"}
+  ]; // 处理说明
+}
+
+// 查询告警操作请求。
+message GetAlertActionRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_alert_action_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}

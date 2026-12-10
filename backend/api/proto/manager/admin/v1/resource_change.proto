@@ -1,0 +1,180 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "gnostic/openapi/v3/annotations.proto";
+import "buf/validate/validate.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin资源变更服务
+service ResourceChangeService {
+  // 分页查询资源变更列表
+  rpc PageResourceChange(PageResourceChangeRequest) returns (PageResourceChangeResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/resource-change"
+    };
+  }
+
+  // 查询资源变更详情
+  rpc GetResourceChange(GetResourceChangeRequest) returns (ResourceChange) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/resource-change/{id}"
+    };
+  }
+}
+
+// 资源变更详情
+message ResourceChange {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "资源变更ID"}
+  ]; // 资源变更ID
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string resource_id = 4 [
+    (gnostic.openapi.v3.property) = {description: "资源索引ID"}
+  ]; // 资源索引ID
+
+  string resource_uid = 5 [
+    (gnostic.openapi.v3.property) = {description: "资源UID"}
+  ]; // 资源UID
+
+  string api_group = 6 [
+    (gnostic.openapi.v3.property) = {description: "资源API组"}
+  ]; // 资源API组
+
+  string api_version = 7 [
+    (gnostic.openapi.v3.property) = {description: "观测API版本"}
+  ]; // 观测API版本
+
+  string kind = 8 [
+    (gnostic.openapi.v3.property) = {description: "资源类型"}
+  ]; // 资源类型
+
+  string namespace = 9 [
+    (gnostic.openapi.v3.property) = {description: "资源命名空间"}
+  ]; // 资源命名空间
+
+  string name = 10 [
+    (gnostic.openapi.v3.property) = {description: "资源名称"}
+  ]; // 资源名称
+
+  manager.common.v1.ResourceChangeType change_type = 11 [
+    (gnostic.openapi.v3.property) = {description: "变更类型：枚举【ResourceChangeType】"}
+  ]; // 变更类型：枚举【ResourceChangeType】
+
+  manager.common.v1.ResourceChangeCategory change_category = 12 [
+    (gnostic.openapi.v3.property) = {description: "变更分类：枚举【ResourceChangeCategory】"}
+  ]; // 变更分类：枚举【ResourceChangeCategory】
+
+  string resource_version = 13 [
+    (gnostic.openapi.v3.property) = {description: "本次观测资源版本"}
+  ]; // 本次观测资源版本
+
+  string previous_resource_version = 14 [
+    (gnostic.openapi.v3.property) = {description: "已观测的前一资源版本"}
+  ]; // 已观测的前一资源版本
+
+  string changed_fields = 15 [
+    (gnostic.openapi.v3.property) = {description: "变更字段路径数组"}
+  ]; // 变更字段路径数组
+
+  string field_diffs = 16 [
+    (gnostic.openapi.v3.property) = {description: "经过筛选及脱敏的字段差异"}
+  ]; // 经过筛选及脱敏的字段差异
+
+  manager.common.v1.HealthStatus health_status = 17 [
+    (gnostic.openapi.v3.property) = {description: "变更后的健康状态：枚举【HealthStatus】"}
+  ]; // 变更后的健康状态：枚举【HealthStatus】
+
+  string reason = 18 [
+    (gnostic.openapi.v3.property) = {description: "变更原因编码"}
+  ]; // 变更原因编码
+
+  string observed_at = 19 [
+    (gnostic.openapi.v3.property) = {description: "变更观测时间"}
+  ]; // 变更观测时间
+
+  string created_at = 20 [
+    (gnostic.openapi.v3.property) = {description: "创建时间"}
+  ]; // 创建时间
+}
+
+// 资源变更分页查询条件。
+message PageResourceChangeRequest {
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_change_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_change_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_change_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  optional string namespace = 4 [
+    (gnostic.openapi.v3.property) = {description: "命名空间，未指定表示全部，空字符串表示集群级资源"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_change_request.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 命名空间，未指定表示全部，空字符串表示集群级资源
+
+  string kind = 5 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源类型"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_change_request.kind.max_length" message: "Kubernetes资源类型不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // Kubernetes资源类型
+
+  string keyword = 6 [
+    (gnostic.openapi.v3.property) = {description: "名称搜索关键词"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_change_request.keyword.max_length" message: "名称搜索关键词不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // 名称搜索关键词
+
+  string resource_uid = 7 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源UID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_change_request.resource_uid.max_length" message: "Kubernetes资源UID不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // Kubernetes资源UID
+
+  string api_group = 8 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes API组，核心组为空"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_change_request.api_group.max_length" message: "Kubernetes API组不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // Kubernetes API组，核心组为空
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_change_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_resource_change_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 资源变更分页查询响应
+message PageResourceChangeResponse {
+  repeated ResourceChange resource_changes = 1 [
+    (gnostic.openapi.v3.property) = {description: "当前页记录"}
+  ]; // 当前页记录
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "符合查询条件的记录总数"}
+  ]; // 符合查询条件的记录总数
+}
+
+// 查询资源变更请求。
+message GetResourceChangeRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_resource_change_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}

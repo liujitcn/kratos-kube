@@ -1,0 +1,58 @@
+import type { Component } from "vue";
+import type { SearchProps } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
+import type { PageAlertActionRequest } from "../../rpc/manager/admin/v1/alert_action";
+import type { PageAlertRecordRequest } from "../../rpc/manager/admin/v1/alert_record";
+import type { PageAlertRuleRequest } from "../../rpc/manager/admin/v1/alert_rule";
+import type { PageAssessmentItemRequest } from "../../rpc/manager/admin/v1/assessment_item";
+import type { PageAssessmentTaskRequest } from "../../rpc/manager/admin/v1/assessment_task";
+import type { PageClusterCredentialRequest } from "../../rpc/manager/admin/v1/cluster_credential";
+import type { PageClusterDataSourceRequest } from "../../rpc/manager/admin/v1/cluster_data_source";
+import type { PageClusterInfoRequest } from "../../rpc/manager/admin/v1/cluster_info";
+import type { PageClusterStatusRequest } from "../../rpc/manager/admin/v1/cluster_status";
+import type { PageOperationRecordRequest } from "../../rpc/manager/admin/v1/operation_record";
+import type { PageResourceChangeRequest } from "../../rpc/manager/admin/v1/resource_change";
+import type { PageResourceCollectionRequest } from "../../rpc/manager/admin/v1/resource_collection";
+import type { PageResourceEventRequest } from "../../rpc/manager/admin/v1/resource_event";
+import type { PageResourceInfoRequest } from "../../rpc/manager/admin/v1/resource_info";
+
+export type KubePageFilters = PageAlertActionRequest & PageAlertRecordRequest & PageAlertRuleRequest & PageAssessmentItemRequest & PageAssessmentTaskRequest & PageClusterCredentialRequest & PageClusterDataSourceRequest & PageClusterInfoRequest & PageClusterStatusRequest & PageOperationRecordRequest & PageResourceChangeRequest & PageResourceCollectionRequest & PageResourceEventRequest & PageResourceInfoRequest;
+import type { ProFormField } from "@liujitcn/kratos-admin-core/components/ProForm/interface";
+
+export interface Row {
+  id: string;
+  [key: string]: unknown;
+}
+
+export interface TableConfig {
+  title: string;
+  fields: string[];
+  detailComponent?: Component;
+  search?: string[];
+  searchConfig?: Record<string, SearchProps>;
+  filters?: Partial<KubePageFilters>;
+  page: (request: KubePageFilters) => Promise<{ items: Row[]; total: number }>;
+  get: (id: string) => Promise<Row>;
+  rowActions?: {
+    key: string;
+    label: string;
+    visible?: (row: Row) => boolean;
+    run: (row: Row) => Promise<unknown>;
+  }[];
+  manifestAction?: { key: string; label: string };
+  edit?: {
+    permission: string;
+    defaults: Record<string, unknown>;
+    fields: ProFormField[];
+    save: (data: Record<string, unknown>) => Promise<unknown>;
+    remove: (id: string) => Promise<unknown>;
+    prepare?: (row: Row) => Record<string, unknown>;
+  };
+}
+
+export function pageRequest(params: Partial<KubePageFilters> = {}): KubePageFilters {
+  return {
+    tenant_id: "", project_id: "", cluster_id: "", kind: "", keyword: "", assessment_id: "", alert_id: "",
+    page_num: 1, page_size: 20, health_statuses: [], resource_uid: "", related_uid: "", api_group: "", delivery_view: "", certificate_only: false, certificate_status: "", node_ready: "", node_schedulable: "",
+    ...params,
+  };
+}

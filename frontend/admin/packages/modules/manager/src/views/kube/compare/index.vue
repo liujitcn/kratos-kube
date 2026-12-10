@@ -1,0 +1,115 @@
+<template>
+  <div class="compare-page">
+    <el-card shadow="never">
+      <el-radio-group v-model="kind" @change="reset">
+        <el-radio-button value="ConfigMap">ConfigMap</el-radio-button>
+        <el-radio-button value="Service">Service</el-radio-button>
+      </el-radio-group>
+      <div class="selectors">
+        <div v-for="(selector, index) in selectors" :key="index">
+          <ClusterScopeSelect v-model="selector.clusterId" :scope="scope" @change="changeCluster(selector)" />
+          <el-select v-model="selector.namespace" clearable filterable :placeholder="t('manager.kube.field.namespace')" @change="clearSelection(selector)">
+            <el-option v-for="namespace in selector.namespaces" :key="namespace" :label="namespace" :value="namespace" />
+          </el-select>
+          <el-select v-model="selector.id" filterable remote :remote-method="keyword => search(selector, keyword)" :loading="selector.loading" :placeholder="t(index === 0 ? 'manager.kube.compare_left' : 'manager.kube.compare_right')" @change="result = undefined" @visible-change="opened => { if (opened) search(selector, '') }">
+            <el-option v-for="item in selector.items" :key="item.id" :value="item.id" :label="`${scope.label(item)} / ${item.namespace} / ${item.name}`" />
+          </el-select>
+          <el-descriptions v-if="selector.selected" :column="1" border>
+            <el-descriptions-item v-for="field in ['cluster_id','namespace','name'] as const" :key="field" :label="field === 'cluster_id' ? scope.scopeLabel.value : t(`manager.kube.field.${field}`)">{{ field === 'cluster_id' ? scope.label(selector.selected) : selector.selected[field] }}</el-descriptions-item>
+          </el-descriptions>
+        </div>
+      </div>
+      <el-button type="primary" :loading="loading" :disabled="selectors.some(item => !item.id)" @click="compare">{{ t('manager.kube.compare_run') }}</el-button>
+    </el-card>
+    <el-card v-if="result" shadow="never">
+      <template #header><el-tag :type="result.length ? 'warning' : 'success'">{{ t('manager.kube.compare_differences') }} {{ result.length }}</el-tag></template>
+      <el-table :data="result" border>
+        <el-table-column prop="field" :label="t('manager.kube.compare_field')" />
+        <el-table-column :label="t('manager.kube.compare_left')"><template #default="{row}">{{ row.left || '—' }}</template></el-table-column>
+        <el-table-column :label="t('manager.kube.compare_right')"><template #default="{row}">{{ row.right || '—' }}</template></el-table-column>
+        <el-table-column :label="t('manager.kube.field.status')"><template #default="{row}">{{ t(`manager.kube.compare_${row.change}`) }}</template></el-table-column>
+      </el-table>
+    </el-card>
+  </div>
+</template>
+<script setup lang="ts">
+import { onMounted, reactive, ref, watch } from 'vue';
+import { t } from '@liujitcn/kratos-admin-core';
+import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
+import { useClusterScope } from '../../../components/kube/cluster-scope';
+import { resourceInfoService } from '../../../api/manager/admin/v1/resource_info';
+import { pageRequest } from '../../../components/kube/types';
+import type { ResourceInfo, ResourceDifference } from '../../../rpc/manager/admin/v1/resource_info';
+defineOptions({ name: 'KubeCompare' });
+interface Selector {
+  clusterId: string;
+  namespace?: string;
+  namespaces: string[];
+  namespaceRevision: number;
+  id: string;
+  items: ResourceInfo[];
+  selected?: ResourceInfo;
+  loading: boolean;
+  revision: number;
+}
+const kind = ref('ConfigMap');
+const scope = useClusterScope();
+const selectors = reactive<Selector[]>([0, 1].map(() => ({clusterId:'', namespaces:[], namespaceRevision:0, id:'', items:[], loading:false, revision:0})));
+const result = ref<ResourceDifference[]>();
+const loading = ref(false);
+let comparisons = 0;
+function clearSelection(selector: Selector) {
+  selector.revision++;
+  selector.id = '';
+  selector.items = [];
+  selector.selected = undefined;
+  selector.loading = false;
+  result.value = undefined;
+}
+async function changeCluster(selector: Selector) {
+  selector.namespace = undefined;
+  selector.namespaces = [];
+  clearSelection(selector);
+  const revision = ++selector.namespaceRevision;
+  const response = await resourceInfoService.OptionResourceNamespace({cluster_id: selector.clusterId || ''});
+  if (revision === selector.namespaceRevision) selector.namespaces = response.items ?? [];
+}
+function reset() {
+  comparisons++;
+  for (const selector of selectors) clearSelection(selector);
+  loading.value = false;
+  result.value = undefined;
+}
+async function search(selector: Selector, keyword: string) {
+  const revision = ++selector.revision;
+  selector.loading = true;
+  try {
+    const response = await resourceInfoService.PageResourceInfo(pageRequest({kind:kind.value, cluster_id: selector.clusterId || '', namespace: selector.namespace || undefined, keyword, page_size:100}));
+    if (revision === selector.revision) selector.items = response.resource_infos ?? [];
+  } finally { if (revision === selector.revision) selector.loading = false; }
+}
+watch(() => selectors.map(item => item.id), () => {
+  comparisons++;
+  loading.value = false;
+  result.value = undefined;
+  for (const selector of selectors) selector.selected = selector.items.find(item => item.id === selector.id);
+});
+onMounted(async () => {
+  await scope.load();
+  await Promise.all(selectors.map(changeCluster));
+});
+async function compare() {
+  const revision = ++comparisons;
+  const [left,right] = selectors;
+  loading.value = true;
+  try {
+    const response = await resourceInfoService.CompareResources({left_id:left!.id, right_id:right!.id});
+    if (revision === comparisons) result.value = response.items ?? [];
+  } finally { if (revision === comparisons) loading.value = false; }
+}
+</script>
+<style scoped>
+.compare-page { display: flex; flex-direction: column; gap: 12px; height: 100%; overflow: auto; }
+.selectors { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 18px 0; }
+.selectors :deep(.el-select), .selectors :deep(.el-cascader) { width: 100%; margin-bottom: 10px; }
+</style>

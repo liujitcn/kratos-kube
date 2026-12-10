@@ -1,0 +1,218 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "gnostic/openapi/v3/annotations.proto";
+import "buf/validate/validate.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin告警记录服务
+service AlertRecordService {
+  // 分页查询告警记录列表
+  rpc PageAlertRecord(PageAlertRecordRequest) returns (PageAlertRecordResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/alert-record"
+    };
+  }
+
+  // 查询告警记录详情
+  rpc GetAlertRecord(GetAlertRecordRequest) returns (AlertRecord) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/alert-record/{id}"
+    };
+  }
+}
+
+// 告警记录详情
+message AlertRecord {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "告警ID"}
+  ]; // 告警ID
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string rule_id = 4 [
+    (gnostic.openapi.v3.property) = {description: "告警规则ID"}
+  ]; // 告警规则ID
+
+  string rule_name = 5 [
+    (gnostic.openapi.v3.property) = {description: "触发时规则名称"}
+  ]; // 触发时规则名称
+
+  string fingerprint = 6 [
+    (gnostic.openapi.v3.property) = {description: "相同规则及目标的告警指纹"}
+  ]; // 相同规则及目标的告警指纹
+
+  int32 active_key = 7 [
+    (gnostic.openapi.v3.property) = {description: "活动告警唯一标记，恢复后为NULL"}
+  ]; // 活动告警唯一标记，恢复后为NULL
+
+  string resource_id = 8 [
+    (gnostic.openapi.v3.property) = {description: "资源索引ID"}
+  ]; // 资源索引ID
+
+  string resource_uid = 9 [
+    (gnostic.openapi.v3.property) = {description: "关联资源UID"}
+  ]; // 关联资源UID
+
+  string api_group = 10 [
+    (gnostic.openapi.v3.property) = {description: "关联资源API组"}
+  ]; // 关联资源API组
+
+  string kind = 11 [
+    (gnostic.openapi.v3.property) = {description: "关联资源类型"}
+  ]; // 关联资源类型
+
+  string namespace = 12 [
+    (gnostic.openapi.v3.property) = {description: "关联资源命名空间"}
+  ]; // 关联资源命名空间
+
+  string name = 13 [
+    (gnostic.openapi.v3.property) = {description: "关联资源名称"}
+  ]; // 关联资源名称
+
+  manager.common.v1.Severity severity = 14 [
+    (gnostic.openapi.v3.property) = {description: "严重程度：枚举【Severity】"}
+  ]; // 严重程度：枚举【Severity】
+
+  string title = 15 [
+    (gnostic.openapi.v3.property) = {description: "告警标题"}
+  ]; // 告警标题
+
+  string reason = 16 [
+    (gnostic.openapi.v3.property) = {description: "告警原因"}
+  ]; // 告警原因
+
+  string message = 17 [
+    (gnostic.openapi.v3.property) = {description: "脱敏后的告警内容"}
+  ]; // 脱敏后的告警内容
+
+  string evidence = 18 [
+    (gnostic.openapi.v3.property) = {description: "允许持久化的告警证据及关联事件ID"}
+  ]; // 允许持久化的告警证据及关联事件ID
+
+  manager.common.v1.AlertStatus status = 19 [
+    (gnostic.openapi.v3.property) = {description: "告警状态：枚举【AlertStatus】"}
+  ]; // 告警状态：枚举【AlertStatus】
+
+  string acknowledged_by = 20 [
+    (gnostic.openapi.v3.property) = {description: "最近确认人ID"}
+  ]; // 最近确认人ID
+
+  string acknowledged_at = 21 [
+    (gnostic.openapi.v3.property) = {description: "最近确认时间"}
+  ]; // 最近确认时间
+
+  string first_observed_at = 22 [
+    (gnostic.openapi.v3.property) = {description: "本轮首次满足条件时间"}
+  ]; // 本轮首次满足条件时间
+
+  string last_observed_at = 23 [
+    (gnostic.openapi.v3.property) = {description: "最后一次评估到的有效观测时间"}
+  ]; // 最后一次评估到的有效观测时间
+
+  string fired_at = 24 [
+    (gnostic.openapi.v3.property) = {description: "首次实际触发时间"}
+  ]; // 首次实际触发时间
+
+  string closed_at = 25 [
+    (gnostic.openapi.v3.property) = {description: "恢复或终止时间"}
+  ]; // 恢复或终止时间
+
+  string created_at = 26 [
+    (gnostic.openapi.v3.property) = {description: "创建时间"}
+  ]; // 创建时间
+
+  string updated_at = 27 [
+    (gnostic.openapi.v3.property) = {description: "更新时间"}
+  ]; // 更新时间
+}
+
+// 告警记录分页查询条件。
+message PageAlertRecordRequest {
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  optional string namespace = 4 [
+    (gnostic.openapi.v3.property) = {description: "命名空间，未指定表示全部，空字符串表示集群级资源"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 命名空间，未指定表示全部，空字符串表示集群级资源
+
+  string kind = 5 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源类型"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.kind.max_length" message: "Kubernetes资源类型不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // Kubernetes资源类型
+
+  string keyword = 6 [
+    (gnostic.openapi.v3.property) = {description: "名称搜索关键词"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.keyword.max_length" message: "名称搜索关键词不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // 名称搜索关键词
+
+  optional int32 status = 7 [
+    (gnostic.openapi.v3.property) = {description: "业务状态枚举值"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.status.value" message: "业务状态枚举值无效" expression: "this >= 0 && this <= 7"}
+  ]; // 业务状态枚举值
+
+  string resource_uid = 8 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源UID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.resource_uid.max_length" message: "Kubernetes资源UID不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // Kubernetes资源UID
+
+  optional int32 severity = 9 [
+    (gnostic.openapi.v3.property) = {description: "告警严重级别"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.severity.value" message: "告警级别值无效" expression: "this in [0, 1, 2, 3]"}
+  ]; // 告警严重级别
+
+  string api_group = 10 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes API组，核心组为空"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.api_group.max_length" message: "Kubernetes API组不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // Kubernetes API组，核心组为空
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_alert_record_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 告警记录分页查询响应
+message PageAlertRecordResponse {
+  repeated AlertRecord alert_records = 1 [
+    (gnostic.openapi.v3.property) = {description: "当前页记录"}
+  ]; // 当前页记录
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "符合查询条件的记录总数"}
+  ]; // 符合查询条件的记录总数
+}
+
+// 查询告警记录请求。
+message GetAlertRecordRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_alert_record_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}

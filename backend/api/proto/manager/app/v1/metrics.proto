@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+
+// App监控指标服务
+service MetricsService {
+  // 查询授权集群指标趋势。
+  rpc GetMetricTrend(GetMetricTrendRequest) returns (GetMetricTrendResponse) {
+    option (google.api.http) = {
+      get: "/v1/app/kube/metrics/trend"
+    };
+  }
+}
+
+// 指标趋势查询请求参数
+message GetMetricTrendRequest {
+  string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.app.v1.get_metric_trend_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  int32 hours = 2 [
+    (gnostic.openapi.v3.property) = {description: "趋势查询时长，0使用默认1小时，可选1、6、24小时"},
+    (buf.validate.field).cel = {id: "manager.app.v1.get_metric_trend_request.hours.range" message: "指标查询时长只能为0、1、6或24小时" expression: "this in [0, 1, 6, 24]"}
+  ]; // 趋势查询时长，0使用默认1小时，可选1、6、24小时
+
+  string resource_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "资源索引ID"},
+    (buf.validate.field).cel = {id: "manager.app.v1.get_metric_trend_request.resource_id.valid_id" message: "资源索引ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 资源索引ID
+}
+
+// 指标采样点
+message MetricPoint {
+  string time = 1 [
+    (gnostic.openapi.v3.property) = {description: "指标采样时间"}
+  ]; // 指标采样时间
+
+  double value = 2 [
+    (gnostic.openapi.v3.property) = {description: "指标采样值"}
+  ]; // 指标采样值
+}
+
+// 集群或资源指标趋势
+message MetricTrend {
+  string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string cluster_name = 2 [
+    (gnostic.openapi.v3.property) = {description: "集群名称"}
+  ]; // 集群名称
+
+  string metric = 3 [
+    (gnostic.openapi.v3.property) = {description: "指标编码"}
+  ]; // 指标编码
+
+  repeated MetricPoint points = 4 [
+    (gnostic.openapi.v3.property) = {description: "按时间排列的指标采样点"}
+  ]; // 按时间排列的指标采样点
+}
+
+// 指标趋势查询响应
+message GetMetricTrendResponse {
+  repeated MetricTrend series = 1 [
+    (gnostic.openapi.v3.property) = {description: "指标趋势序列"}
+  ]; // 指标趋势序列
+}

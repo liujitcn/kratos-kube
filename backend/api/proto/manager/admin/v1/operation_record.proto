@@ -1,0 +1,273 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin运维操作记录服务
+service OperationRecordService {
+  // 分页查询运维操作记录列表
+  rpc PageOperationRecord(PageOperationRecordRequest) returns (PageOperationRecordResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/operation-record"
+    };
+  }
+
+  // 查询运维操作记录详情
+  rpc GetOperationRecord(GetOperationRecordRequest) returns (OperationRecord) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/operation-record/{id}"
+    };
+  }
+
+  // 创建指定集群和命名空间内的部署资源并保存运维审计。
+  rpc CreateManifest(CreateManifestRequest) returns (OperationRecord) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/kube/operation-record/manifest"
+      body: "*"
+    };
+  }
+
+  // 执行已确认版本的工作负载操作并保存审计记录。
+  rpc RunWorkloadOperation(RunWorkloadOperationRequest) returns (OperationRecord) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/kube/operation-record/workload"
+      body: "*"
+    };
+  }
+}
+
+// 运维操作记录详情
+message OperationRecord {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "运维操作ID"}
+  ]; // 运维操作ID
+
+  string tenant_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"}
+  ]; // 租户ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"}
+  ]; // 集群ID
+
+  string operation_key = 4 [
+    (gnostic.openapi.v3.property) = {description: "操作幂等标识"}
+  ]; // 操作幂等标识
+
+  string request_hash = 5 [
+    (gnostic.openapi.v3.property) = {description: "操作请求摘要SHA-256"}
+  ]; // 操作请求摘要SHA-256
+
+  string request_id = 6 [
+    (gnostic.openapi.v3.property) = {description: "请求ID"}
+  ]; // 请求ID
+
+  string trace_id = 7 [
+    (gnostic.openapi.v3.property) = {description: "链路追踪ID"}
+  ]; // 链路追踪ID
+
+  string operation_log_id = 8 [
+    (gnostic.openapi.v3.property) = {description: "底座操作日志ID"}
+  ]; // 底座操作日志ID
+
+  manager.common.v1.OperationTargetType target_type = 9 [
+    (gnostic.openapi.v3.property) = {description: "目标类型：枚举【OperationTargetType】"}
+  ]; // 目标类型：枚举【OperationTargetType】
+
+  string resource_id = 10 [
+    (gnostic.openapi.v3.property) = {description: "资源索引ID"}
+  ]; // 资源索引ID
+
+  string resource_uid = 11 [
+    (gnostic.openapi.v3.property) = {description: "操作目标资源UID"}
+  ]; // 操作目标资源UID
+
+  string api_group = 12 [
+    (gnostic.openapi.v3.property) = {description: "目标API组"}
+  ]; // 目标API组
+
+  string kind = 13 [
+    (gnostic.openapi.v3.property) = {description: "目标资源类型"}
+  ]; // 目标资源类型
+
+  string namespace = 14 [
+    (gnostic.openapi.v3.property) = {description: "操作目标命名空间"}
+  ]; // 操作目标命名空间
+
+  string name = 15 [
+    (gnostic.openapi.v3.property) = {description: "操作目标名称"}
+  ]; // 操作目标名称
+
+  string action = 16 [
+    (gnostic.openapi.v3.property) = {description: "运维动作编码"}
+  ]; // 运维动作编码
+
+  string expected_version = 17 [
+    (gnostic.openapi.v3.property) = {description: "请求确认时的资源或交付版本"}
+  ]; // 请求确认时的资源或交付版本
+
+  string params = 18 [
+    (gnostic.openapi.v3.property) = {description: "脱敏后的操作参数摘要"}
+  ]; // 脱敏后的操作参数摘要
+
+  string result = 19 [
+    (gnostic.openapi.v3.property) = {description: "脱敏后的操作结果及各子资源结果摘要"}
+  ]; // 脱敏后的操作结果及各子资源结果摘要
+
+  string error_message = 20 [
+    (gnostic.openapi.v3.property) = {description: "错误摘要"}
+  ]; // 错误摘要
+
+  manager.common.v1.OperationStatus status = 21 [
+    (gnostic.openapi.v3.property) = {description: "操作状态：枚举【OperationStatus】"}
+  ]; // 操作状态：枚举【OperationStatus】
+
+  string created_by = 22 [
+    (gnostic.openapi.v3.property) = {description: "发起人ID"}
+  ]; // 发起人ID
+
+  string updated_by = 23 [
+    (gnostic.openapi.v3.property) = {description: "更新人ID"}
+  ]; // 更新人ID
+
+  string started_at = 24 [
+    (gnostic.openapi.v3.property) = {description: "开始执行时间"}
+  ]; // 开始执行时间
+
+  string completed_at = 25 [
+    (gnostic.openapi.v3.property) = {description: "执行终结时间"}
+  ]; // 执行终结时间
+
+  string created_at = 26 [
+    (gnostic.openapi.v3.property) = {description: "创建时间"}
+  ]; // 创建时间
+
+  string updated_at = 27 [
+    (gnostic.openapi.v3.property) = {description: "更新时间"}
+  ]; // 更新时间
+}
+
+// 操作记录分页查询条件。
+message PageOperationRecordRequest {
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_operation_record_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 租户ID
+
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_operation_record_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 项目ID
+
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_operation_record_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ]; // 集群ID
+
+  optional string namespace = 4 [
+    (gnostic.openapi.v3.property) = {description: "命名空间，未指定表示全部，空字符串表示集群级资源"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_operation_record_request.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ]; // 命名空间，未指定表示全部，空字符串表示集群级资源
+
+  string kind = 5 [
+    (gnostic.openapi.v3.property) = {description: "Kubernetes资源类型"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_operation_record_request.kind.max_length" message: "Kubernetes资源类型不能超过 128 个字符" expression: "this.size() <= 128"}
+  ]; // Kubernetes资源类型
+
+  string keyword = 6 [
+    (gnostic.openapi.v3.property) = {description: "名称搜索关键词"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_operation_record_request.keyword.max_length" message: "名称搜索关键词不能超过 253 个字符" expression: "this.size() <= 253"}
+  ]; // 名称搜索关键词
+
+  optional int32 status = 7 [
+    (gnostic.openapi.v3.property) = {description: "业务状态枚举值"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_operation_record_request.status.value" message: "业务状态枚举值无效" expression: "this >= 0 && this <= 7"}
+  ]; // 业务状态枚举值
+
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_operation_record_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ]; // 当前页码
+
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页行数", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_operation_record_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ]; // 每页行数
+}
+
+// 运维操作记录分页查询响应
+message PageOperationRecordResponse {
+  repeated OperationRecord operation_records = 1 [
+    (gnostic.openapi.v3.property) = {description: "当前页记录"}
+  ]; // 当前页记录
+
+  int64 total = 2 [
+    (gnostic.openapi.v3.property) = {description: "符合查询条件的记录总数"}
+  ]; // 符合查询条件的记录总数
+}
+
+// 创建单个 Kubernetes 部署资源的请求参数。
+message CreateManifestRequest {
+  string operation_key = 1 [
+    (gnostic.openapi.v3.property) = {description: "操作幂等标识，重试须保持一致"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.create_manifest_request.operation_key.pattern" message: "操作幂等标识必须为1至128位字母、数字、下划线或连字符" expression: "this.matches('^[a-zA-Z0-9_-]{1,128}$')"}
+  ]; // 操作幂等标识
+
+  string cluster_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "目标集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.create_manifest_request.cluster_id.valid_id" message: "目标集群ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 目标集群ID
+
+  string namespace = 3 [
+    (gnostic.openapi.v3.property) = {description: "明确指定的目标命名空间"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.create_manifest_request.namespace.pattern" message: "命名空间必须为1至63位有效DNS标签" expression: "this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$')"}
+  ]; // 明确指定的目标命名空间
+
+  string manifest_content_secret = 4 [
+    json_name = "manifest_secret",
+    (gnostic.openapi.v3.property) = {description: "单个部署资源的YAML清单，可能包含敏感配置，日志及审计仅保留脱敏摘要"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.create_manifest_request.manifest_content_secret.length" message: "资源清单不能为空且不能超过262144个字符" expression: "this.size() > 0 && this.size() <= 262144"}
+  ]; // 单个资源YAML清单
+}
+
+// 工作负载操作请求参数
+message RunWorkloadOperationRequest {
+  option (buf.validate.message).cel = {id: "manager.admin.v1.run_workload_operation_request.replicas" message: "扩缩容必须指定副本数，滚动重启无需副本数" expression: "(this.action == 'scale' && has(this.replicas)) || (this.action == 'restart' && !has(this.replicas))"};
+
+  string operation_key = 1 [
+    (gnostic.openapi.v3.property) = {description: "操作幂等标识，重复请求须保持一致"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.run_workload_operation_request.operation_key.pattern" message: "操作幂等标识必须为1至128位字母、数字、下划线或连字符" expression: "this.matches('^[a-zA-Z0-9_-]{1,128}$')"}
+  ]; // 操作幂等标识，重复请求须保持一致
+
+  string resource_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "资源索引ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.run_workload_operation_request.resource_id.valid_id" message: "资源索引ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 资源索引ID
+
+  string expected_version = 3 [
+    (gnostic.openapi.v3.property) = {description: "用户确认时的资源版本"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.run_workload_operation_request.expected_version.length" message: "确认版本不能为空且不能超过128个字符" expression: "this.size() > 0 && this.size() <= 128"}
+  ]; // 用户确认时的资源版本
+
+  string action = 4 [
+    (gnostic.openapi.v3.property) = {description: "工作负载操作类型，restart或scale"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.run_workload_operation_request.action.value" message: "仅支持滚动重启和扩缩容" expression: "this in ['restart', 'scale']"}
+  ]; // 工作负载操作类型，restart或scale
+
+  optional int32 replicas = 5 [
+    (gnostic.openapi.v3.property) = {description: "扩缩容目标副本数，允许为0"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.run_workload_operation_request.replicas.non_negative" message: "扩缩容目标副本数不能小于0" expression: "this >= 0"}
+  ]; // 扩缩容目标副本数，允许为0
+}
+
+// 查询操作记录请求。
+message GetOperationRecordRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "待查询或操作记录ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_operation_record_request.id.valid_id" message: "待查询或操作记录ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ]; // 待查询或操作记录ID
+}
