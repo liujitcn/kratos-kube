@@ -7,7 +7,7 @@ export const alertActionTable: TableConfig = {
   search: ["keyword", "cluster_id"],
   page: async request => {
     const response = await alertActionService.PageAlertAction(request);
-    return { items: (response.alert_actions ?? []) as unknown as Row[], total: Number(response.total) };
+    return { items: (response.alert_actions ?? []) as unknown as Row[], total: Number(response.total ?? 0) };
   },
   get: async id => await alertActionService.GetAlertAction({ id }) as unknown as Row,
 };

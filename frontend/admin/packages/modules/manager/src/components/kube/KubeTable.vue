@@ -10,7 +10,10 @@
       </el-descriptions>
     </el-dialog>
     <ManifestCreate v-if="config.manifestAction && manifestVisible" v-model="manifestVisible" :title="t(config.manifestAction.label)" @created="table?.getTableList()" />
-    <FormDialog v-if="config.edit" v-model="formVisible" :title="t(form.id ? 'common.action.edit' : 'common.action.create')" width="720px" :model="form" :fields="formFields" @confirm="submit">
+    <FormDialog v-if="config.edit" v-model="formVisible" :title="t(form.id ? 'common.action.edit' : 'common.action.create')" width="720px" :model="form" :fields="formFields" :confirm-loading="saving" @confirm="submit">
+      <template #submit_error>
+        <el-alert :title="submitError" type="error" :closable="false" show-icon />
+      </template>
       <template #kubeconfig_command>
         <div class="kubeconfig-hint">
           <code>kubectl config view --minify --flatten --raw</code>
@@ -37,6 +40,8 @@ import ManifestCreate from "./ManifestCreate.vue";
 import ClusterScopeSelect from "./ClusterScopeSelect.vue";
 import { useClusterScope } from "./cluster-scope";
 import { resourceInfoService } from "../../api/manager/admin/v1/resource_info";
+import { clusterCredentialService } from "../../api/manager/admin/v1/cluster_credential";
+import type { ProFormField, ProFormOption } from "@liujitcn/kratos-admin-core/components/ProForm/interface";
 
 const props = defineProps<{ config: TableConfig }>();
 const { BUTTONS } = useAuthButtons();
@@ -69,9 +74,56 @@ const detailVisible = ref(false);
 const formVisible = ref(false);
 const manifestVisible = ref(false);
 const form = reactive<Record<string, unknown>>({});
+const saving = ref(false);
+const submitError = ref("");
+const credentialOptions = ref<ProFormOption[]>([]);
+const credentialLoading = ref(false);
+const hasCredential = computed(() => props.config.edit?.fields.some(field => field.prop === "credential_id"));
+const credentialOwner = computed(() => {
+  const cluster = scope.clusterMap.value.get(String(form.cluster_id ?? props.config.filters?.cluster_id ?? ""));
+  return {
+    tenant_id: String(form.tenant_id || props.config.filters?.tenant_id || cluster?.tenant_id || ""),
+    project_id: String(form.project_id || props.config.filters?.project_id || cluster?.project_id || ""),
+  };
+});
+watch([formVisible, hasCredential, credentialOwner], async ([opened, enabled, owner], _, onCleanup) => {
+  credentialOptions.value = [];
+  credentialLoading.value = false;
+  if (!opened || !enabled || !owner.tenant_id || !owner.project_id) return;
+  let cancelled = false;
+  onCleanup(() => { cancelled = true; });
+  credentialLoading.value = true;
+  try {
+    const options: ProFormOption[] = [];
+    const type = props.config.title === "cluster_info" ? 1 : 2;
+    for (let page = 1; ; page++) {
+      const result = await clusterCredentialService.PageClusterCredential({ ...owner, keyword: "", status: 1, page_num: page, page_size: 100 });
+      if (cancelled) return;
+      const rows = result.cluster_credentials ?? [];
+      options.push(...rows.filter(row => Number(row.credential_type) === type).map(row => ({ value: row.id, label: row.name })));
+      if (rows.length < 100 || page * 100 >= Number(result.total ?? 0)) break;
+    }
+    credentialOptions.value = options;
+  } catch { /* 请求层统一展示错误 */ }
+  finally { if (!cancelled) credentialLoading.value = false; }
+});
 const canEdit = computed(() => Boolean(props.config.edit && BUTTONS.value[`${props.config.edit.permission}:save`]));
 const canDelete = computed(() => Boolean(props.config.edit && BUTTONS.value[`${props.config.edit.permission}:delete`]));
-const formFields = computed(() => props.config.edit?.fields.map(field => ({ ...field, label: fieldLabel(field.prop), ...(field.prop === "credential_content_secret" ? { props: { ...field.props, placeholder: t("manager.kube.credential_keep_placeholder") } } : {}), ...(Array.isArray(field.options) && enumOptions(props.config.title,field.prop) ? {options: field.options.map(option => ({...option,label:enumLabel(props.config.title,field.prop,option.value) ?? option.label}))} : {}) })) ?? []);
+const formFields = computed<ProFormField[]>(() => {
+  const fields = (props.config.edit?.fields ?? []).map(field => {
+    const result = { ...field, label: fieldLabel(field.prop) };
+    if (field.prop === "credential_content_secret") result.props = { ...field.props, placeholder: t("manager.kube.credential_keep_placeholder") };
+    if (field.prop === "credential_id") {
+      result.options = credentialOptions.value;
+      result.props = { ...field.props, loading: credentialLoading.value };
+    } else if (Array.isArray(field.options) && enumOptions(props.config.title, field.prop)) {
+      result.options = field.options.map(option => ({ ...option, label: enumLabel(props.config.title, field.prop, option.value) ?? option.label }));
+    }
+    return result;
+  });
+  if (submitError.value) fields.push({ prop: "submit_error", label: "", component: "slot", itemProps: { labelWidth: "0" } });
+  return fields;
+});
 function fieldLabel(key: string) { return t(`manager.kube.field.${key}`); }
 function display(value: unknown) {
   if (value == null || value === "") return "—";
@@ -141,18 +193,24 @@ async function openForm(id?: string) {
   const edit = props.config.edit;
   if (!edit) return;
   const row = id ? (edit.prepare ? edit.prepare(await props.config.get(id)) : await props.config.get(id)) : {};
+  submitError.value = "";
   Object.keys(form).forEach(key => delete form[key]);
   for (const [key, value] of Object.entries(edit.defaults)) form[key] = key in row ? row[key as keyof typeof row] : value;
   formVisible.value = true;
 }
 async function submit() {
-  if (!props.config.edit) return;
+  if (!props.config.edit || saving.value) return;
+  submitError.value = "";
+  saving.value = true;
   try {
     await props.config.edit.save({ ...form });
     formVisible.value = false;
     ElMessage.success(t("common.message.success"));
     table.value?.getTableList();
+  } catch (error) {
+    submitError.value = error instanceof Error && error.message ? error.message : t("common.message.system_error");
   } finally {
+    saving.value = false;
     if (!formVisible.value && "credential_content_secret" in form) form.credential_content_secret = "";
   }
 }

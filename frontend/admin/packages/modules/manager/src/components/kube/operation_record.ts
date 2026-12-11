@@ -7,7 +7,7 @@ export const operationRecordTable: TableConfig = {
   search: ["keyword", "cluster_id", "namespace", "kind"],
   page: async request => {
     const response = await operationRecordService.PageOperationRecord(request);
-    return { items: (response.operation_records ?? []) as unknown as Row[], total: Number(response.total) };
+    return { items: (response.operation_records ?? []) as unknown as Row[], total: Number(response.total ?? 0) };
   },
   get: async id => await operationRecordService.GetOperationRecord({ id }) as unknown as Row,
 };

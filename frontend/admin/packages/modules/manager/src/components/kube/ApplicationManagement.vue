@@ -145,7 +145,7 @@ const runtimeConfig=computed(()=> {
 });
 const historyDeployment=ref(''); const history=ref<ClusterServiceReleaseRecord[]>([]); const historyVisible=ref(false); const releaseItems=ref<ClusterServiceReleaseItem[]>([]);
 onMounted(async()=> { await scope.load(); await load(); if(props.initialApplicationId)await openDetail(props.initialApplicationId); });
-async function load() { loading.value=true; try { const selected=scope.normalize(scopeValue.value); const response=await api.PageClusterService({...selected,keyword:keyword.value,page_num:page.value,page_size:pageSize.value}); applications.value=response.applications ?? []; total.value=Number(response.total); } finally { loading.value=false; } }
+async function load() { loading.value=true; try { const selected=scope.normalize(scopeValue.value); const response=await api.PageClusterService({...selected,keyword:keyword.value,page_num:page.value,page_size:pageSize.value}); applications.value=response.applications ?? []; total.value=Number(response.total ?? 0); } finally { loading.value=false; } }
 function search() { page.value=1; void load(); }
 function openForm(importing: boolean,row?: ClusterService) { importMode.value=importing; Object.assign(form,{id:row?.id??'',tenant_id:row?.tenant_id??'',project_id:row?.project_id??'',code:row?.code??'',name:row?.name??'',remark:row?.remark??'',status:row?.status??1,initial_version:importing?'v1.0.0':'',manifest_content_secret:''}); owner.value=row?`${row.tenant_id}:${row.project_id}`:owners.value[0]?.value??''; importPreview.value=[]; formVisible.value=true; }
 async function readFile(event: Event) { const file=(event.target as HTMLInputElement).files?.[0]; if(file) { form.manifest_content_secret=await file.text(); importPreview.value=[]; } }

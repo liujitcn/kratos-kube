@@ -9,7 +9,7 @@ export const clusterDataSourceTable: TableConfig = {
   search: ["keyword", "cluster_id"],
   page: async request => {
     const response = await clusterDataSourceService.PageClusterDataSource(request);
-    return { items: (response.cluster_data_sources ?? []) as unknown as Row[], total: Number(response.total) };
+    return { items: (response.cluster_data_sources ?? []) as unknown as Row[], total: Number(response.total ?? 0) };
   },
   get: async id => await clusterDataSourceService.GetClusterDataSource({ id }) as unknown as Row,
   edit: {

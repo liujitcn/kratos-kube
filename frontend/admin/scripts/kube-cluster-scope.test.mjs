@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { clusterCredentialForm } from '../packages/modules/manager/src/components/kube/forms.ts';
+import { clusterCredentialForm, clusterInfoForm, clusterDataSourceForm } from '../packages/modules/manager/src/components/kube/forms.ts';
 import { scopedClusterTable } from '../packages/modules/manager/src/components/kube/scoped-cluster-table.ts';
 
 const project = { tenant_id: '10', project_id: '20', name: '集群 A', code: 'a' };
@@ -42,4 +42,17 @@ test('凭据表单仅在 Kubeconfig 类型下展示获取命令', () => {
   assert.equal(field.visible(config.edit.defaults), true);
   assert.equal(field.visible({ ...config.edit.defaults, credential_type: 2 }), false);
   assert.equal('kubeconfig_command' in config.edit.defaults, false);
+});
+
+test('接入配置及数据源使用凭据下拉选择，允许清除可选凭据', () => {
+  for (const form of [clusterInfoForm, clusterDataSourceForm]) {
+    const field = form.fields.find(item => item.prop === 'credential_id');
+    assert.equal(field.component, 'select');
+    assert.equal(field.props.filterable, true);
+    assert.equal(field.props.clearable, true);
+    assert.equal(field.props.valueOnClear, '');
+  }
+  const field = clusterInfoForm.fields.find(item => item.prop === 'credential_id');
+  assert.equal(field.visible({ auth_type: 1 }), true);
+  assert.equal(field.visible({ auth_type: 2 }), false);
 });

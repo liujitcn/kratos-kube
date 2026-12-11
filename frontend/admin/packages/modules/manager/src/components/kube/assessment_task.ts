@@ -7,7 +7,7 @@ export const assessmentTaskTable: TableConfig = {
   search: ["keyword", "cluster_id"],
   page: async request => {
     const response = await assessmentTaskService.PageAssessmentTask(request);
-    return { items: (response.assessment_tasks ?? []) as unknown as Row[], total: Number(response.total) };
+    return { items: (response.assessment_tasks ?? []) as unknown as Row[], total: Number(response.total ?? 0) };
   },
   get: async id => await assessmentTaskService.GetAssessmentTask({ id }) as unknown as Row,
 };

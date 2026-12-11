@@ -64,7 +64,7 @@ async function loadRelated() {
     const row = await resourceInfoService.GetResourceInfo({ id: selected.value });
     const result = await resourceInfoService.PageResourceInfo(pageRequest({cluster_id: row.cluster_id, related_uid: row.uid, page_size: 50}));
     if (current !== generation) return;
-    root.value = row; related.value = result.resource_infos ?? []; total.value = Number(result.total); page = 1;
+    root.value = row; related.value = result.resource_infos ?? []; total.value = Number(result.total ?? 0); page = 1;
   } finally { if (current === generation) loading.value = false; }
 }
 async function nextPage() {

@@ -2,6 +2,7 @@ import type { ProFormField } from "@liujitcn/kratos-admin-core/components/ProFor
 
 const input = (prop: string, label: string): ProFormField => ({ prop, label, component: "input" });
 const select = (prop: string, label: string, options: {value: number; label: string}[]): ProFormField => ({ prop, label, component: "select", options });
+const credential = (): ProFormField => ({ prop: "credential_id", label: "凭据", component: "select", options: [], props: { filterable: true, clearable: true, valueOnClear: "" } });
 const status = select("status", "状态", [{value: 1, label: "启用"}, {value: 2, label: "禁用"}]);
 const ownership: ProFormField[] = [input("tenant_id", "租户ID"), input("project_id", "集群授权ID")];
 const number = (prop: string, label: string, min: number): ProFormField => ({ prop, label, component: "input-number", props: { min } });
@@ -12,7 +13,7 @@ export const clusterInfoForm = {
   fields: [
     ...ownership, input("name", "集群名称"), input("code", "集群编码"), input("environment", "环境编码"), input("region", "区域"),
     select("auth_type", "接入方式", [{value: 1, label: "Kubeconfig"}, {value: 2, label: "InCluster"}]),
-    {...input("credential_id", "凭据ID"), visible: model => model.auth_type === 1},
+    {...credential(), visible: model => model.auth_type === 1},
     {...input("context_name", "Kubeconfig上下文"), visible: model => model.auth_type === 1},
     text("labels", "标签（JSON）"), number("event_retention_days", "事件保留天数", 1), number("change_retention_days", "变更保留天数", 1), number("sort", "排序", 0), text("remark", "备注"), status
   ] as ProFormField[],
@@ -34,7 +35,7 @@ export const clusterDataSourceForm = {
   fields: [
     input("cluster_id", "集群ID"), input("name", "数据源名称"),
     select("source_type", "数据源类型", [{value: 1, label: "Prometheus"}, {value: 2, label: "OpenCost"}]),
-    input("endpoint", "服务地址"), input("credential_id", "凭据ID"),
+    input("endpoint", "服务地址"), credential(),
     select("cluster_scope_type", "数据源范围", [{value: 1, label: "专用"}, {value: 2, label: "共享"}]),
     {...input("cluster_label", "共享集群标签"), visible: model => model.cluster_scope_type === 2},
     {...input("cluster_label_value", "标签值"), visible: model => model.cluster_scope_type === 2},

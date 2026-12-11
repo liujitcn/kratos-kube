@@ -10,7 +10,7 @@ export const alertRecordTable: TableConfig = {
   search: ["keyword", "cluster_id", "namespace"],
   page: async request => {
     const response = await alertRecordService.PageAlertRecord(request);
-    return { items: (response.alert_records ?? []) as unknown as Row[], total: Number(response.total) };
+    return { items: (response.alert_records ?? []) as unknown as Row[], total: Number(response.total ?? 0) };
   },
   get: async id => await alertRecordService.GetAlertRecord({ id }) as unknown as Row,
   rowActions: [

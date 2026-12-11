@@ -7,7 +7,7 @@ export const resourceChangeTable: TableConfig = {
   search: ["keyword", "cluster_id", "namespace", "kind"],
   page: async request => {
     const response = await resourceChangeService.PageResourceChange(request);
-    return { items: (response.resource_changes ?? []) as unknown as Row[], total: Number(response.total) };
+    return { items: (response.resource_changes ?? []) as unknown as Row[], total: Number(response.total ?? 0) };
   },
   get: async id => await resourceChangeService.GetResourceChange({ id }) as unknown as Row,
 };

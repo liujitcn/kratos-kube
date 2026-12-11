@@ -16,7 +16,7 @@ export const resourceInfoTable: TableConfig = {
   page: async request => {
     const response = await resourceInfoService.PageResourceInfo(request);
     const items = (response.resource_infos ?? []).map(row => ({ ...row, resource_summary: resourceSummaryText(row.summary), ...(request.delivery_view ? deliveryFields(row) : {}) })) as unknown as Row[];
-    return { items, total: Number(response.total) };
+    return { items, total: Number(response.total ?? 0) };
   },
   get: async id => await resourceInfoService.GetResourceInfo({ id }) as unknown as Row,
 };

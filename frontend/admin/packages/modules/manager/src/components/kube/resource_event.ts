@@ -7,7 +7,7 @@ export const resourceEventTable: TableConfig = {
   search: ["keyword", "cluster_id", "namespace", "kind"],
   page: async request => {
     const response = await resourceEventService.PageResourceEvent(request);
-    return { items: (response.resource_events ?? []) as unknown as Row[], total: Number(response.total) };
+    return { items: (response.resource_events ?? []) as unknown as Row[], total: Number(response.total ?? 0) };
   },
   get: async id => await resourceEventService.GetResourceEvent({ id }) as unknown as Row,
 };

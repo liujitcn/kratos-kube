@@ -9,7 +9,7 @@ export const alertRuleTable: TableConfig = {
   search: ["keyword", "cluster_id", "namespace"],
   page: async request => {
     const response = await alertRuleService.PageAlertRule(request);
-    return { items: (response.alert_rules ?? []) as unknown as Row[], total: Number(response.total) };
+    return { items: (response.alert_rules ?? []) as unknown as Row[], total: Number(response.total ?? 0) };
   },
   get: async id => await alertRuleService.GetAlertRule({ id }) as unknown as Row,
   edit: {

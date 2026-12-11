@@ -7,7 +7,7 @@ export const clusterStatusTable: TableConfig = {
   search: ["keyword", "cluster_id"],
   page: async request => {
     const response = await clusterStatusService.PageClusterStatus(request);
-    return { items: (response.cluster_statuses ?? []) as unknown as Row[], total: Number(response.total) };
+    return { items: (response.cluster_statuses ?? []) as unknown as Row[], total: Number(response.total ?? 0) };
   },
   get: async id => await clusterStatusService.GetClusterStatus({ id }) as unknown as Row,
 };

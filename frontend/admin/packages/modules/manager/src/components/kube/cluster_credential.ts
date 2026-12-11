@@ -9,7 +9,7 @@ export const clusterCredentialTable: TableConfig = {
   search: ["keyword"],
   page: async request => {
     const response = await clusterCredentialService.PageClusterCredential(request);
-    return { items: (response.cluster_credentials ?? []) as unknown as Row[], total: Number(response.total) };
+    return { items: (response.cluster_credentials ?? []) as unknown as Row[], total: Number(response.total ?? 0) };
   },
   get: async id => await clusterCredentialService.GetClusterCredential({ id }) as unknown as Row,
   edit: {

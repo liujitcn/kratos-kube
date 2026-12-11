@@ -18,11 +18,12 @@ export const clusterInfoTable: TableConfig = {
       const overview = overviews.get(cluster.id);
       return {
         ...cluster, ...overview,
-        node_ready: overview ? `${overview.ready_node_count}/${overview.node_count}` : '',
-        collection_coverage: overview ? `${overview.collection_synced_count}/${overview.collection_total_count}` : '',
+        node_ready: overview ? `${overview.ready_node_count ?? 0}/${overview.node_count ?? 0}` : '',
+        kube_version: overview?.kube_version || (!overview?.observed_at ? t("manager.kube.cluster_not_observed") : ""),
+        collection_coverage: overview ? `${overview.collection_synced_count ?? 0}/${overview.collection_total_count ?? 0}` : '',
       };
     });
-    return { items, total: Number(response.total) };
+    return { items, total: Number(response.total ?? 0) };
   },
   get: async id => await clusterInfoService.GetClusterInfo({ id }) as unknown as Row,
   rowActions: [{ key: "kube:cluster-info:test", label: "manager.kube.connection_test", run: async row => {
@@ -32,7 +33,7 @@ export const clusterInfoTable: TableConfig = {
   edit: {
     ...clusterInfoForm,
     permission: "kube:cluster-info",
-    save: data => clusterInfoService.SaveClusterInfo(data as unknown as SaveClusterInfoRequest),
+    save: data => clusterInfoService.SaveClusterInfo({ ...data, ...(Number(data.auth_type) === 2 ? { credential_id: "", context_name: "" } : {}) } as unknown as SaveClusterInfoRequest),
     remove: id => clusterInfoService.DeleteClusterInfo({ id }),
   },
 };

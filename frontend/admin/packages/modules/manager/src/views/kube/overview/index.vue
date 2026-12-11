@@ -53,7 +53,7 @@ const loaded = ref(false);
 const visible = computed(() => clusters.value.filter(cluster => !clusterId.value || cluster.id === clusterId.value));
 const alerts = computed(() => ({...alertRecordTable, filters: {cluster_id: clusterId.value,status:2}}));
 const issues = computed(() => ({...resourceInfoTable, filters: {cluster_id: clusterId.value,category:3,health_statuses:[3,4,6]}}));
-function sum(key:'node_count'|'ready_node_count'|'pod_count'|'active_alert_count') {return visible.value.reduce((value, cluster) => value + Number(cluster[key]),0);}
+function sum(key:'node_count'|'ready_node_count'|'pod_count'|'active_alert_count') {return visible.value.reduce((value, cluster) => value + Number(cluster[key] ?? 0),0);}
 function percent(value:string) {return value === '' ? undefined : Number(value);}
 async function reload() {
   loading.value = true;

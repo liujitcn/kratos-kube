@@ -1,0 +1,22 @@
+diff --git a/dist/package/src/routers/index.ts b/dist/package/src/routers/index.ts
+index f7e49b55da262b53c8e223a0c9b051f91513a49e..af3e566a9a945a235c43b53c6794e653d5b780f2 100644
+--- a/dist/package/src/routers/index.ts
++++ b/dist/package/src/routers/index.ts
+@@ -99,7 +99,7 @@ router.beforeEach(async to => {
+       // 无菜单权限账号保留登录态并引导到 403 页，避免踢回登录页后因会话有效被弹回。
+       return { path: "/403", replace: true };
+     }
+-    if (isUnmatchedRoute(router, to.path)) return getFirstAccessibleRoutePath();
++    if (isUnmatchedRoute(router, to.path)) return to.path === HOME_URL ? getFirstAccessibleRoutePath() : { path: "/404", replace: true };
+     return { ...to, replace: true };
+   }
+ 
+@@ -110,7 +110,7 @@ router.beforeEach(async to => {
+     } catch {
+       return { path: "/403", replace: true };
+     }
+-    if (isUnmatchedRoute(router, to.path)) return getFirstAccessibleRoutePath();
++    if (isUnmatchedRoute(router, to.path)) return to.path === HOME_URL ? getFirstAccessibleRoutePath() : { path: "/404", replace: true };
+     return { ...to, replace: true };
+   }
+ 
