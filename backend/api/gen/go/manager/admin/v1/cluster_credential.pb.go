@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v11 "github.com/liujitcn/kratos-core/api/gen/go/common/v1"
+	"github.com/liujitcn/kratos-core/api/gen/go/common/v1"
 	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -37,7 +37,7 @@ type ClusterCredential struct {
 	Name           string                   `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`                                                                                         // 凭据名称
 	CredentialType v1.ClusterCredentialType `protobuf:"varint,5,opt,name=credential_type,json=credentialType,proto3,enum=manager.common.v1.ClusterCredentialType" json:"credential_type,omitempty"` // 凭据类型：枚举【ClusterCredentialType】
 	Remark         string                   `protobuf:"bytes,6,opt,name=remark,proto3" json:"remark,omitempty"`                                                                                     // 备注
-	Status         v11.Status               `protobuf:"varint,7,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                                              // 状态：枚举【Status】
+	Status         commonv1.Status               `protobuf:"varint,7,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                                              // 状态：枚举【Status】
 	CreatedBy      string                   `protobuf:"bytes,8,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`                                                              // 创建人ID
 	UpdatedBy      string                   `protobuf:"bytes,9,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`                                                              // 更新人ID
 	CreatedAt      string                   `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                                             // 创建时间
@@ -119,11 +119,11 @@ func (x *ClusterCredential) GetRemark() string {
 	return ""
 }
 
-func (x *ClusterCredential) GetStatus() v11.Status {
+func (x *ClusterCredential) GetStatus() commonv1.Status {
 	if x != nil {
 		return x.Status
 	}
-	return v11.Status(0)
+	return commonv1.Status(0)
 }
 
 func (x *ClusterCredential) GetCreatedBy() string {
@@ -309,7 +309,7 @@ type SaveClusterCredentialRequest struct {
 	CredentialType          v1.ClusterCredentialType `protobuf:"varint,5,opt,name=credential_type,json=credentialType,proto3,enum=manager.common.v1.ClusterCredentialType" json:"credential_type,omitempty"` // 凭据类型：枚举【ClusterCredentialType】
 	CredentialContentSecret string                   `protobuf:"bytes,6,opt,name=credential_content_secret,json=secret,proto3" json:"credential_content_secret,omitempty"`                                   // 凭据内容，新增时必填，编辑时为空保留原加密内容
 	Remark                  string                   `protobuf:"bytes,7,opt,name=remark,proto3" json:"remark,omitempty"`                                                                                     // 备注
-	Status                  v11.Status               `protobuf:"varint,8,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                                              // 状态：枚举【Status】
+	Status                  commonv1.Status               `protobuf:"varint,8,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                                              // 状态：枚举【Status】
 	unknownFields           protoimpl.UnknownFields
 	sizeCache               protoimpl.SizeCache
 }
@@ -393,11 +393,11 @@ func (x *SaveClusterCredentialRequest) GetRemark() string {
 	return ""
 }
 
-func (x *SaveClusterCredentialRequest) GetStatus() v11.Status {
+func (x *SaveClusterCredentialRequest) GetStatus() commonv1.Status {
 	if x != nil {
 		return x.Status
 	}
-	return v11.Status(0)
+	return commonv1.Status(0)
 }
 
 // 查询集群凭据请求。
@@ -585,7 +585,7 @@ var file_manager_admin_v1_cluster_credential_proto_goTypes = []any{
 	(*GetClusterCredentialRequest)(nil),    // 4: manager.admin.v1.GetClusterCredentialRequest
 	(*DeleteClusterCredentialRequest)(nil), // 5: manager.admin.v1.DeleteClusterCredentialRequest
 	(v1.ClusterCredentialType)(0),          // 6: manager.common.v1.ClusterCredentialType
-	(v11.Status)(0),                        // 7: common.v1.Status
+	(commonv1.Status)(0),                        // 7: common.v1.Status
 	(*emptypb.Empty)(nil),                  // 8: google.protobuf.Empty
 }
 var file_manager_admin_v1_cluster_credential_proto_depIdxs = []int32{

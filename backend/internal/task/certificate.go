@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/client-go/kubernetes"
@@ -36,7 +36,7 @@ func enrichTLSMetadata(ctx context.Context, kube kubernetes.Interface, objects [
 		}
 		for _, secret := range page.Items {
 			obj := candidates[string(secret.UID)]
-			if obj == nil || obj.GetResourceVersion() != secret.ResourceVersion || secret.Type != corev1.SecretTypeTLS {
+			if obj == nil || obj.GetResourceVersion() != secret.ResourceVersion || secret.Type != v1.SecretTypeTLS {
 				continue
 			}
 			summaries[string(secret.UID)] = tlsSummary(&secret)
@@ -56,9 +56,9 @@ func enrichTLSMetadata(ctx context.Context, kube kubernetes.Interface, objects [
 }
 
 // tlsSummary 解析证书公开信息，且不包含 Secret 内容或私钥。
-func tlsSummary(secret *corev1.Secret) map[string]any {
+func tlsSummary(secret *v1.Secret) map[string]any {
 	result := map[string]any{"type": string(secret.Type), "key_count": len(secret.Data)}
-	block, _ := pem.Decode(secret.Data[corev1.TLSCertKey])
+	block, _ := pem.Decode(secret.Data[v1.TLSCertKey])
 	if block == nil || block.Type != "CERTIFICATE" {
 		return result
 	}

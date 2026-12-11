@@ -4,28 +4,28 @@ import (
 	"github.com/go-kratos/kratos/v3/transport/http"
 	"github.com/liujitcn/kratos-kit/transport/mcp"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
-	service "github.com/liujitcn/kratos-kube/backend/internal/service/manager/admin/v1"
+	"github.com/liujitcn/kratos-kube/backend/internal/service/manager/admin/v1"
 	"google.golang.org/grpc"
 )
 
 // Services 汇总当前业务管理端的服务实现。
 type Services struct {
-	ClusterCredential  *service.ClusterCredentialService
-	ClusterInfo        *service.ClusterInfoService
-	ClusterStatus      *service.ClusterStatusService
-	ClusterDataSource  *service.ClusterDataSourceService
-	ResourceCollection *service.ResourceCollectionService
-	ResourceInfo       *service.ResourceInfoService
-	ResourceEvent      *service.ResourceEventService
-	ResourceChange     *service.ResourceChangeService
-	AlertRule          *service.AlertRuleService
-	AlertRecord        *service.AlertRecordService
-	AlertAction        *service.AlertActionService
-	OperationRecord    *service.OperationRecordService
-	AssessmentTask     *service.AssessmentTaskService
-	AssessmentItem     *service.AssessmentItemService
-	Metrics            *service.MetricsService
-	ClusterService     *service.ClusterServiceService
+	ClusterCredential  *v1.ClusterCredentialService
+	ClusterInfo        *v1.ClusterInfoService
+	ClusterStatus      *v1.ClusterStatusService
+	ClusterDataSource  *v1.ClusterDataSourceService
+	ResourceCollection *v1.ResourceCollectionService
+	ResourceInfo       *v1.ResourceInfoService
+	ResourceEvent      *v1.ResourceEventService
+	ResourceChange     *v1.ResourceChangeService
+	AlertRule          *v1.AlertRuleService
+	AlertRecord        *v1.AlertRecordService
+	AlertAction        *v1.AlertActionService
+	OperationRecord    *v1.OperationRecordService
+	AssessmentTask     *v1.AssessmentTaskService
+	AssessmentItem     *v1.AssessmentItemService
+	Metrics            *v1.MetricsService
+	ClusterService     *v1.ClusterServiceService
 }
 
 // RegisterGRPC 注册当前业务管理端的 gRPC 服务。

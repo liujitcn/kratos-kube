@@ -3,7 +3,7 @@ package task
 import (
 	"github.com/liujitcn/kube-kit/health"
 	"github.com/liujitcn/kube-kit/serving"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	discoveryv1 "k8s.io/api/discovery/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
@@ -14,7 +14,7 @@ func networkSummary(obj *unstructured.Unstructured, fields map[string]any, endpo
 	state := health.Result{Status: health.Unknown}
 	switch obj.GetKind() {
 	case "Service":
-		var value corev1.Service
+		var value v1.Service
 		if runtime.DefaultUnstructuredConverter.FromUnstructured(obj.Object, &value) != nil {
 			return state
 		}

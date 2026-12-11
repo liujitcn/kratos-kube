@@ -10,8 +10,8 @@ import (
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	"github.com/liujitcn/kube-kit/client"
 	"github.com/liujitcn/kube-kit/resource"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/api/errors"
+	"k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/util/validation"
@@ -87,7 +87,7 @@ func (s *MonitorTask) CreateManifestOperation(ctx context.Context, clusterID int
 
 // executeManifestCreate 先校验资源创建请求，再提交并核对服务端返回身份。
 func executeManifestCreate(ctx context.Context, c resource.Client, obj *unstructured.Unstructured) WorkloadOutcome {
-	options := metav1.CreateOptions{FieldManager: "kratos-kube", FieldValidation: metav1.FieldValidationStrict, DryRun: []string{metav1.DryRunAll}}
+	options := v1.CreateOptions{FieldManager: "kratos-kube", FieldValidation: v1.FieldValidationStrict, DryRun: []string{v1.DryRunAll}}
 	_, err := c.Create(ctx, obj, options)
 	if err != nil {
 		return WorkloadOutcome{Status: 4, Message: "集群预校验失败，请核对清单、目标命名空间及权限"}
@@ -96,7 +96,7 @@ func executeManifestCreate(ctx context.Context, c resource.Client, obj *unstruct
 	var created *unstructured.Unstructured
 	created, err = c.Create(ctx, obj, options)
 	if err != nil {
-		if apierrors.IsAlreadyExists(err) || apierrors.IsConflict(err) || apierrors.IsForbidden(err) || apierrors.IsInvalid(err) || apierrors.IsNotFound(err) || apierrors.IsUnauthorized(err) || apierrors.IsBadRequest(err) {
+		if errors.IsAlreadyExists(err) || errors.IsConflict(err) || errors.IsForbidden(err) || errors.IsInvalid(err) || errors.IsNotFound(err) || errors.IsUnauthorized(err) || errors.IsBadRequest(err) {
 			return WorkloadOutcome{Status: 4, Message: "集群拒绝资源创建"}
 		}
 		return WorkloadOutcome{Status: 6, Message: "无法确认集群是否已接受创建，请核对实际状态"}

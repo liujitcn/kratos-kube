@@ -12,7 +12,7 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-kit/auth/authn/engine"
-	authdata "github.com/liujitcn/kratos-kit/auth/data"
+	"github.com/liujitcn/kratos-kit/auth/data"
 	"github.com/liujitcn/kratos-kit/sdk"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
@@ -40,7 +40,7 @@ func TestConfigMySQL(t *testing.T) {
 	}
 	sdk.Runtime.SetKey(testCredentialKey{})
 	t.Cleanup(func() { sdk.Runtime.SetKey(nil) })
-	identity := &authdata.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", UserName: "test", RoleCode: "test", TenantProjects: []authdata.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
+	identity := &data.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", UserName: "test", RoleCode: "test", TenantProjects: []data.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
 	ctx := engine.ContextWithAuthClaims(t.Context(), identity.MakeAuthClaims())
 	repos, platform := testutil.NewRepositories(t, db)
 	credentials := NewClusterCredentialCase(&biz.BaseCase{}, repos.ClusterCredential, repos.ClusterDataSource, repos.ClusterInfo, repos.Tx, platform)
@@ -165,7 +165,7 @@ users:
 	if err != nil || len(statistics.GetItems()) != 1 || statistics.GetItems()[0].GetCount() != 1 || statistics.GetItems()[0].GetKind() != "Pod" {
 		t.Fatalf("命名空间活动资源统计失败: %v, %v", statistics, err)
 	}
-	identity.TenantProjects = []authdata.TenantProjectScope{{TenantId: 21, ProjectId: []int64{43}}}
+	identity.TenantProjects = []data.TenantProjectScope{{TenantId: 21, ProjectId: []int64{43}}}
 	other := engine.ContextWithAuthClaims(t.Context(), identity.MakeAuthClaims())
 	_, err = nodes.GetNamespaceStatistics(other, &adminv1.GetNamespaceStatisticsRequest{Id: namespaceID})
 	if err == nil {

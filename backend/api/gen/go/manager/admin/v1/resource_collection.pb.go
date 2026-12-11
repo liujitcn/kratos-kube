@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -36,9 +36,9 @@ type ResourceCollection struct {
 	ApiVersion      string                      `protobuf:"bytes,5,opt,name=api_version,json=apiVersion,proto3" json:"api_version,omitempty"`                                        // 当前采集API版本
 	ApiResource     string                      `protobuf:"bytes,6,opt,name=api_resource,json=apiResource,proto3" json:"api_resource,omitempty"`                                     // API资源复数名称
 	Kind            string                      `protobuf:"bytes,7,opt,name=kind,proto3" json:"kind,omitempty"`                                                                      // 资源类型
-	ScopeType       v1.ResourceScopeType        `protobuf:"varint,8,opt,name=scope_type,json=scopeType,proto3,enum=manager.common.v1.ResourceScopeType" json:"scope_type,omitempty"` // 采集范围：枚举【ResourceScopeType】
+	ScopeType       commonv1.ResourceScopeType        `protobuf:"varint,8,opt,name=scope_type,json=scopeType,proto3,enum=manager.common.v1.ResourceScopeType" json:"scope_type,omitempty"` // 采集范围：枚举【ResourceScopeType】
 	Namespace       string                      `protobuf:"bytes,9,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                            // 指定的命名空间
-	Status          v1.ResourceCollectionStatus `protobuf:"varint,10,opt,name=status,proto3,enum=manager.common.v1.ResourceCollectionStatus" json:"status,omitempty"`                // 采集状态：枚举【ResourceCollectionStatus】
+	Status          commonv1.ResourceCollectionStatus `protobuf:"varint,10,opt,name=status,proto3,enum=manager.common.v1.ResourceCollectionStatus" json:"status,omitempty"`                // 采集状态：枚举【ResourceCollectionStatus】
 	ResourceVersion string                      `protobuf:"bytes,11,opt,name=resource_version,json=resourceVersion,proto3" json:"resource_version,omitempty"`                        // 该采集范围最近已确认的资源版本
 	LastSyncedAt    string                      `protobuf:"bytes,12,opt,name=last_synced_at,json=lastSyncedAt,proto3" json:"last_synced_at,omitempty"`                               // 最近一次完整同步时间
 	LastEventAt     string                      `protobuf:"bytes,13,opt,name=last_event_at,json=lastEventAt,proto3" json:"last_event_at,omitempty"`                                  // 最后一次接收事件时间
@@ -128,11 +128,11 @@ func (x *ResourceCollection) GetKind() string {
 	return ""
 }
 
-func (x *ResourceCollection) GetScopeType() v1.ResourceScopeType {
+func (x *ResourceCollection) GetScopeType() commonv1.ResourceScopeType {
 	if x != nil {
 		return x.ScopeType
 	}
-	return v1.ResourceScopeType(0)
+	return commonv1.ResourceScopeType(0)
 }
 
 func (x *ResourceCollection) GetNamespace() string {
@@ -142,11 +142,11 @@ func (x *ResourceCollection) GetNamespace() string {
 	return ""
 }
 
-func (x *ResourceCollection) GetStatus() v1.ResourceCollectionStatus {
+func (x *ResourceCollection) GetStatus() commonv1.ResourceCollectionStatus {
 	if x != nil {
 		return x.Status
 	}
-	return v1.ResourceCollectionStatus(0)
+	return commonv1.ResourceCollectionStatus(0)
 }
 
 func (x *ResourceCollection) GetResourceVersion() string {
@@ -479,8 +479,8 @@ var file_manager_admin_v1_resource_collection_proto_goTypes = []any{
 	(*PageResourceCollectionRequest)(nil),  // 1: manager.admin.v1.PageResourceCollectionRequest
 	(*PageResourceCollectionResponse)(nil), // 2: manager.admin.v1.PageResourceCollectionResponse
 	(*GetResourceCollectionRequest)(nil),   // 3: manager.admin.v1.GetResourceCollectionRequest
-	(v1.ResourceScopeType)(0),              // 4: manager.common.v1.ResourceScopeType
-	(v1.ResourceCollectionStatus)(0),       // 5: manager.common.v1.ResourceCollectionStatus
+	(commonv1.ResourceScopeType)(0),              // 4: manager.common.v1.ResourceScopeType
+	(commonv1.ResourceCollectionStatus)(0),       // 5: manager.common.v1.ResourceCollectionStatus
 }
 var file_manager_admin_v1_resource_collection_proto_depIdxs = []int32{
 	4, // 0: manager.admin.v1.ResourceCollection.scope_type:type_name -> manager.common.v1.ResourceScopeType

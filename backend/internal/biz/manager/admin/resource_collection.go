@@ -5,22 +5,22 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 )
 
 // ResourceCollectionCase 提供resource_collection业务查询。
 type ResourceCollectionCase struct {
 	*biz.BaseCase
-	clusterInfoRepo        *gendata.ClusterInfoRepository
-	resourceCollectionRepo *gendata.ResourceCollectionRepository
+	clusterInfoRepo        *data.ClusterInfoRepository
+	resourceCollectionRepo *data.ResourceCollectionRepository
 }
 
 // NewResourceCollectionCase 创建业务查询。
 func NewResourceCollectionCase(
 	baseCase *biz.BaseCase,
-	clusterInfoRepo *gendata.ClusterInfoRepository,
-	resourceCollectionRepo *gendata.ResourceCollectionRepository,
+	clusterInfoRepo *data.ClusterInfoRepository,
+	resourceCollectionRepo *data.ResourceCollectionRepository,
 ) *ResourceCollectionCase {
 	return &ResourceCollectionCase{
 		BaseCase:               baseCase,

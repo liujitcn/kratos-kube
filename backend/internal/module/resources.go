@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io/fs"
 
-	coremodule "github.com/liujitcn/kratos-core/module"
+	"github.com/liujitcn/kratos-core/module"
 	"github.com/liujitcn/kratos-kit/database/gorm"
 	_const "github.com/liujitcn/kratos-kube/backend/internal/const"
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
@@ -16,16 +16,16 @@ import (
 type resource struct {
 	projectKey  string
 	projectName string
-	models      coremodule.Models
+	models      module.Models
 	i18n        fs.FS
 	openAPI     fs.FS
-	migrations  coremodule.Migrations
+	migrations  module.Migrations
 }
 
 // ProjectResources 表示当前项目提供给 Core 的具名静态资源集合。
-type ProjectResources []coremodule.Resource
+type ProjectResources []module.Resource
 
-var _ coremodule.Resource = (*resource)(nil)
+var _ module.Resource = (*resource)(nil)
 
 // NewModuleResources 创建当前项目提供给 Core 的具名资源集合。
 func NewModuleResources() ProjectResources {
@@ -33,10 +33,10 @@ func NewModuleResources() ProjectResources {
 		&resource{
 			projectKey:  fmt.Sprintf("%s-%s", _const.Project, _const.AppID),
 			projectName: _const.Name,
-			models:      coremodule.Models{gorm.DefaultClientName: data.Models()},
+			models:      module.Models{gorm.DefaultClientName: data.Models()},
 			i18n:        i18n.Assets(),
 			openAPI:     openapi.Assets(),
-			migrations: coremodule.Migrations{
+			migrations: module.Migrations{
 				{Name: migration.ModuleName, FS: migration.Assets(), Path: ".", Dependencies: []string{"admin"}},
 			},
 		},
@@ -54,7 +54,7 @@ func (r *resource) ProjectName() string {
 }
 
 // Models 返回当前项目的数据库模型集合。
-func (r *resource) Models() coremodule.Models {
+func (r *resource) Models() module.Models {
 	return r.models
 }
 
@@ -69,6 +69,6 @@ func (r *resource) OpenAPI() fs.FS {
 }
 
 // Migrations 返回当前项目的数据库迁移资源。
-func (r *resource) Migrations() coremodule.Migrations {
+func (r *resource) Migrations() module.Migrations {
 	return r.migrations
 }

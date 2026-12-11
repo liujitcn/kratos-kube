@@ -8,7 +8,7 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-core/errorsx"
-	corei18n "github.com/liujitcn/kratos-core/resource/i18n"
+	"github.com/liujitcn/kratos-core/resource/i18n"
 )
 
 //go:embed assets/*.json
@@ -23,8 +23,8 @@ func Assets() fs.FS {
 	return value
 }
 
-var catalog = sync.OnceValue(func() *corei18n.I18n {
-	value, err := corei18n.NewI18n("manager", Assets())
+var catalog = sync.OnceValue(func() *i18n.I18n {
+	value, err := i18n.NewI18n("manager", Assets())
 	if err != nil {
 		panic(err)
 	}

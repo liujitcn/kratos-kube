@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -79,8 +79,8 @@ type ClusterOverview struct {
 	Name                  string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`                                                                                          // 名称
 	Environment           string                 `protobuf:"bytes,4,opt,name=environment,proto3" json:"environment,omitempty"`                                                                            // 环境编码
 	Region                string                 `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`                                                                                      // 区域
-	ConnectionStatus      v1.ConnectionStatus    `protobuf:"varint,6,opt,name=connection_status,json=connectionStatus,proto3,enum=manager.common.v1.ConnectionStatus" json:"connection_status,omitempty"` // 连接状态
-	HealthStatus          v1.HealthStatus        `protobuf:"varint,7,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 健康状态
+	ConnectionStatus      commonv1.ConnectionStatus    `protobuf:"varint,6,opt,name=connection_status,json=connectionStatus,proto3,enum=manager.common.v1.ConnectionStatus" json:"connection_status,omitempty"` // 连接状态
+	HealthStatus          commonv1.HealthStatus        `protobuf:"varint,7,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 健康状态
 	KubeVersion           string                 `protobuf:"bytes,8,opt,name=kube_version,json=kubeVersion,proto3" json:"kube_version,omitempty"`                                                         // Kubernetes版本
 	NodeCount             int64                  `protobuf:"varint,9,opt,name=node_count,json=nodeCount,proto3" json:"node_count,omitempty"`                                                              // 节点总数
 	ReadyNodeCount        int64                  `protobuf:"varint,10,opt,name=ready_node_count,json=readyNodeCount,proto3" json:"ready_node_count,omitempty"`                                            // 就绪节点数
@@ -93,7 +93,7 @@ type ClusterOverview struct {
 	MemoryCapacityBytes   string                 `protobuf:"bytes,17,opt,name=memory_capacity_bytes,json=memoryCapacityBytes,proto3" json:"memory_capacity_bytes,omitempty"`                              // 内存容量，单位字节
 	CpuRequestPercent     string                 `protobuf:"bytes,18,opt,name=cpu_request_percent,json=cpuRequestPercent,proto3" json:"cpu_request_percent,omitempty"`                                    // CPU请求量占容量比例，百分比字符串
 	MemoryRequestPercent  string                 `protobuf:"bytes,19,opt,name=memory_request_percent,json=memoryRequestPercent,proto3" json:"memory_request_percent,omitempty"`                           // 内存请求量占容量比例，百分比字符串
-	AuthType              v1.ClusterAuthType     `protobuf:"varint,20,opt,name=auth_type,json=authType,proto3,enum=manager.common.v1.ClusterAuthType" json:"auth_type,omitempty"`                         // 集群接入方式
+	AuthType              commonv1.ClusterAuthType     `protobuf:"varint,20,opt,name=auth_type,json=authType,proto3,enum=manager.common.v1.ClusterAuthType" json:"auth_type,omitempty"`                         // 集群接入方式
 	NamespaceCount        int64                  `protobuf:"varint,21,opt,name=namespace_count,json=namespaceCount,proto3" json:"namespace_count,omitempty"`                                              // 已观测命名空间数量
 	CollectionTotalCount  int64                  `protobuf:"varint,22,opt,name=collection_total_count,json=collectionTotalCount,proto3" json:"collection_total_count,omitempty"`                          // 已登记资源采集范围总数
 	CollectionSyncedCount int64                  `protobuf:"varint,23,opt,name=collection_synced_count,json=collectionSyncedCount,proto3" json:"collection_synced_count,omitempty"`                       // 最近状态为已同步的采集范围数量
@@ -166,18 +166,18 @@ func (x *ClusterOverview) GetRegion() string {
 	return ""
 }
 
-func (x *ClusterOverview) GetConnectionStatus() v1.ConnectionStatus {
+func (x *ClusterOverview) GetConnectionStatus() commonv1.ConnectionStatus {
 	if x != nil {
 		return x.ConnectionStatus
 	}
-	return v1.ConnectionStatus(0)
+	return commonv1.ConnectionStatus(0)
 }
 
-func (x *ClusterOverview) GetHealthStatus() v1.HealthStatus {
+func (x *ClusterOverview) GetHealthStatus() commonv1.HealthStatus {
 	if x != nil {
 		return x.HealthStatus
 	}
-	return v1.HealthStatus(0)
+	return commonv1.HealthStatus(0)
 }
 
 func (x *ClusterOverview) GetKubeVersion() string {
@@ -264,11 +264,11 @@ func (x *ClusterOverview) GetMemoryRequestPercent() string {
 	return ""
 }
 
-func (x *ClusterOverview) GetAuthType() v1.ClusterAuthType {
+func (x *ClusterOverview) GetAuthType() commonv1.ClusterAuthType {
 	if x != nil {
 		return x.AuthType
 	}
-	return v1.ClusterAuthType(0)
+	return commonv1.ClusterAuthType(0)
 }
 
 func (x *ClusterOverview) GetNamespaceCount() int64 {
@@ -397,9 +397,9 @@ var file_manager_app_v1_cluster_info_proto_goTypes = []any{
 	(*ListClusterRequest)(nil),  // 0: manager.app.v1.ListClusterRequest
 	(*ClusterOverview)(nil),     // 1: manager.app.v1.ClusterOverview
 	(*ListClusterResponse)(nil), // 2: manager.app.v1.ListClusterResponse
-	(v1.ConnectionStatus)(0),    // 3: manager.common.v1.ConnectionStatus
-	(v1.HealthStatus)(0),        // 4: manager.common.v1.HealthStatus
-	(v1.ClusterAuthType)(0),     // 5: manager.common.v1.ClusterAuthType
+	(commonv1.ConnectionStatus)(0),    // 3: manager.common.v1.ConnectionStatus
+	(commonv1.HealthStatus)(0),        // 4: manager.common.v1.HealthStatus
+	(commonv1.ClusterAuthType)(0),     // 5: manager.common.v1.ClusterAuthType
 }
 var file_manager_app_v1_cluster_info_proto_depIdxs = []int32{
 	3, // 0: manager.app.v1.ClusterOverview.connection_status:type_name -> manager.common.v1.ConnectionStatus

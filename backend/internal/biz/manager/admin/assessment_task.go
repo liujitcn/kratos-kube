@@ -14,7 +14,7 @@ import (
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 	"github.com/liujitcn/kratos-kube/backend/internal/task"
 	"gorm.io/gen/field"
-	utilversion "k8s.io/apimachinery/pkg/util/version"
+	"k8s.io/apimachinery/pkg/util/version"
 )
 
 // AssessmentTaskCase 提供assessment_task业务查询。
@@ -91,8 +91,8 @@ func (s *AssessmentTaskCase) RunAssessment(ctx context.Context, req *adminv1.Run
 	targetUID, namespace := "", ""
 	switch req.AssessmentType {
 	case 1:
-		var target *utilversion.Version
-		target, err = utilversion.ParseGeneric(req.TargetVersion)
+		var target *version.Version
+		target, err = version.ParseGeneric(req.TargetVersion)
 		if err != nil || target.Major() != 1 || req.ResourceId != "" {
 			return nil, errorsx.InvalidArgument("升级目标版本无效")
 		}

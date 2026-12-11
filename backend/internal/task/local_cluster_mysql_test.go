@@ -19,7 +19,7 @@ import (
 	"helm.sh/helm/v3/pkg/chart"
 	"helm.sh/helm/v3/pkg/release"
 	"helm.sh/helm/v3/pkg/storage/driver"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -51,7 +51,7 @@ func TestLocalClusterMySQL(t *testing.T) {
 	ctx, cancel := context.WithTimeout(t.Context(), 90*time.Second)
 	defer cancel()
 	namespace := fmt.Sprintf("kratos-kube-e2e-%d", time.Now().UnixNano())
-	_, err = kube.Kubernetes.CoreV1().Namespaces().Create(ctx, &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: namespace}}, metav1.CreateOptions{})
+	_, err = kube.Kubernetes.CoreV1().Namespaces().Create(ctx, &v1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: namespace}}, metav1.CreateOptions{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -96,7 +96,7 @@ func TestLocalClusterMySQL(t *testing.T) {
 			t.Fatalf("真实集群资源创建失败: %+v", outcome)
 		}
 	}
-	var left, right *corev1.ConfigMap
+	var left, right *v1.ConfigMap
 	left, err = kube.Kubernetes.CoreV1().ConfigMaps(namespace).Get(ctx, "left", metav1.GetOptions{})
 	if err != nil {
 		t.Fatal(err)
@@ -190,8 +190,8 @@ func TestLocalClusterMySQL(t *testing.T) {
 		t.Fatal("ConfigMap 未启用元数据监听")
 	}
 	// 先在真实集群产生完整变更序列，再验证从 List 版本恢复的事件流。
-	var observed *corev1.ConfigMap
-	observed, err = kube.Kubernetes.CoreV1().ConfigMaps(namespace).Create(ctx, &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{Name: "watch"}, Data: map[string]string{"private": "watch-private-test-value"}}, metav1.CreateOptions{})
+	var observed *v1.ConfigMap
+	observed, err = kube.Kubernetes.CoreV1().ConfigMaps(namespace).Create(ctx, &v1.ConfigMap{ObjectMeta: metav1.ObjectMeta{Name: "watch"}, Data: map[string]string{"private": "watch-private-test-value"}}, metav1.CreateOptions{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -221,15 +221,15 @@ func TestLocalClusterMySQL(t *testing.T) {
 		t.Fatal("ConfigMap 元数据投影异常", err)
 	}
 	if image := os.Getenv("KUBE_TEST_LOG_IMAGE"); image != "" {
-		var pod *corev1.Pod
-		pod, err = kube.Kubernetes.CoreV1().Pods(namespace).Create(ctx, &corev1.Pod{
+		var pod *v1.Pod
+		pod, err = kube.Kubernetes.CoreV1().Pods(namespace).Create(ctx, &v1.Pod{
 			ObjectMeta: metav1.ObjectMeta{Name: "log-check"},
-			Spec: corev1.PodSpec{
-				RestartPolicy: corev1.RestartPolicyOnFailure,
-				Containers: []corev1.Container{{Name: "app", Image: image, ImagePullPolicy: corev1.PullIfNotPresent,
+			Spec: v1.PodSpec{
+				RestartPolicy: v1.RestartPolicyOnFailure,
+				Containers: []v1.Container{{Name: "app", Image: image, ImagePullPolicy: v1.PullIfNotPresent,
 					Command:      []string{"sh", "-c", "if test -f /state/restarted; then echo current-log; sleep 120; else touch /state/restarted; echo previous-log; exit 1; fi"},
-					VolumeMounts: []corev1.VolumeMount{{Name: "state", MountPath: "/state"}}}},
-				Volumes: []corev1.Volume{{Name: "state", VolumeSource: corev1.VolumeSource{EmptyDir: &corev1.EmptyDirVolumeSource{}}}},
+					VolumeMounts: []v1.VolumeMount{{Name: "state", MountPath: "/state"}}}},
+				Volumes: []v1.Volume{{Name: "state", VolumeSource: v1.VolumeSource{EmptyDir: &v1.EmptyDirVolumeSource{}}}},
 			},
 		}, metav1.CreateOptions{})
 		if err != nil {

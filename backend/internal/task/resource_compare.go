@@ -10,7 +10,7 @@ import (
 
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	"github.com/liujitcn/kube-kit/client"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/client-go/rest"
@@ -70,7 +70,7 @@ func (s *MonitorTask) readCompareResource(ctx context.Context, target CompareTar
 		resourceName = "configmaps"
 	}
 	var obj *unstructured.Unstructured
-	obj, err = kube.Dynamic.Resource(schema.GroupVersionResource{Version: "v1", Resource: resourceName}).Namespace(target.Namespace).Get(ctx, target.Name, metav1.GetOptions{})
+	obj, err = kube.Dynamic.Resource(schema.GroupVersionResource{Version: "v1", Resource: resourceName}).Namespace(target.Namespace).Get(ctx, target.Name, v1.GetOptions{})
 	if err != nil || string(obj.GetUID()) != target.UID {
 		return nil, fmt.Errorf("对比资源已发生变化或无法访问")
 	}

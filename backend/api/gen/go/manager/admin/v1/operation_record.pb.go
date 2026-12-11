@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -37,7 +37,7 @@ type OperationRecord struct {
 	RequestId       string                 `protobuf:"bytes,6,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`                                                // 请求ID
 	TraceId         string                 `protobuf:"bytes,7,opt,name=trace_id,json=traceId,proto3" json:"trace_id,omitempty"`                                                      // 链路追踪ID
 	OperationLogId  string                 `protobuf:"bytes,8,opt,name=operation_log_id,json=operationLogId,proto3" json:"operation_log_id,omitempty"`                               // 底座操作日志ID
-	TargetType      v1.OperationTargetType `protobuf:"varint,9,opt,name=target_type,json=targetType,proto3,enum=manager.common.v1.OperationTargetType" json:"target_type,omitempty"` // 目标类型：枚举【OperationTargetType】
+	TargetType      commonv1.OperationTargetType `protobuf:"varint,9,opt,name=target_type,json=targetType,proto3,enum=manager.common.v1.OperationTargetType" json:"target_type,omitempty"` // 目标类型：枚举【OperationTargetType】
 	ResourceId      string                 `protobuf:"bytes,10,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                            // 资源索引ID
 	ResourceUid     string                 `protobuf:"bytes,11,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                         // 操作目标资源UID
 	ApiGroup        string                 `protobuf:"bytes,12,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                                  // 目标API组
@@ -49,7 +49,7 @@ type OperationRecord struct {
 	Params          string                 `protobuf:"bytes,18,opt,name=params,proto3" json:"params,omitempty"`                                                                      // 脱敏后的操作参数摘要
 	Result          string                 `protobuf:"bytes,19,opt,name=result,proto3" json:"result,omitempty"`                                                                      // 脱敏后的操作结果及各子资源结果摘要
 	ErrorMessage    string                 `protobuf:"bytes,20,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                                      // 错误摘要
-	Status          v1.OperationStatus     `protobuf:"varint,21,opt,name=status,proto3,enum=manager.common.v1.OperationStatus" json:"status,omitempty"`                              // 操作状态：枚举【OperationStatus】
+	Status          commonv1.OperationStatus     `protobuf:"varint,21,opt,name=status,proto3,enum=manager.common.v1.OperationStatus" json:"status,omitempty"`                              // 操作状态：枚举【OperationStatus】
 	CreatedBy       string                 `protobuf:"bytes,22,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`                                               // 发起人ID
 	UpdatedBy       string                 `protobuf:"bytes,23,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`                                               // 更新人ID
 	StartedAt       string                 `protobuf:"bytes,24,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`                                               // 开始执行时间
@@ -146,11 +146,11 @@ func (x *OperationRecord) GetOperationLogId() string {
 	return ""
 }
 
-func (x *OperationRecord) GetTargetType() v1.OperationTargetType {
+func (x *OperationRecord) GetTargetType() commonv1.OperationTargetType {
 	if x != nil {
 		return x.TargetType
 	}
-	return v1.OperationTargetType(0)
+	return commonv1.OperationTargetType(0)
 }
 
 func (x *OperationRecord) GetResourceId() string {
@@ -230,11 +230,11 @@ func (x *OperationRecord) GetErrorMessage() string {
 	return ""
 }
 
-func (x *OperationRecord) GetStatus() v1.OperationStatus {
+func (x *OperationRecord) GetStatus() commonv1.OperationStatus {
 	if x != nil {
 		return x.Status
 	}
-	return v1.OperationStatus(0)
+	return commonv1.OperationStatus(0)
 }
 
 func (x *OperationRecord) GetCreatedBy() string {
@@ -756,8 +756,8 @@ var file_manager_admin_v1_operation_record_proto_goTypes = []any{
 	(*CreateManifestRequest)(nil),       // 3: manager.admin.v1.CreateManifestRequest
 	(*RunWorkloadOperationRequest)(nil), // 4: manager.admin.v1.RunWorkloadOperationRequest
 	(*GetOperationRecordRequest)(nil),   // 5: manager.admin.v1.GetOperationRecordRequest
-	(v1.OperationTargetType)(0),         // 6: manager.common.v1.OperationTargetType
-	(v1.OperationStatus)(0),             // 7: manager.common.v1.OperationStatus
+	(commonv1.OperationTargetType)(0),         // 6: manager.common.v1.OperationTargetType
+	(commonv1.OperationStatus)(0),             // 7: manager.common.v1.OperationStatus
 }
 var file_manager_admin_v1_operation_record_proto_depIdxs = []int32{
 	6, // 0: manager.admin.v1.OperationRecord.target_type:type_name -> manager.common.v1.OperationTargetType

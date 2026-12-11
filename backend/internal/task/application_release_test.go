@@ -13,7 +13,7 @@ import (
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	networkingv1 "k8s.io/api/networking/v1"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	"k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/client-go/discovery/cached/memory"
@@ -194,7 +194,7 @@ spec:
 		t.Fatalf("升级数据异常: %v", err)
 	}
 	_, err = kube.Kubernetes.CoreV1().Secrets(namespace).Get(ctx, "credential", metav1.GetOptions{})
-	if !apierrors.IsNotFound(err) {
+	if !errors.IsNotFound(err) {
 		t.Fatalf("旧版本资源仍然存在: %v", err)
 	}
 	deployed, err = kube.Kubernetes.AppsV1().Deployments(namespace).Get(ctx, "app", metav1.GetOptions{})
@@ -227,19 +227,19 @@ spec:
 		t.Fatalf("卸载失败: %+v", outcome)
 	}
 	_, err = kube.Kubernetes.CoreV1().ConfigMaps(namespace).Get(ctx, "config", metav1.GetOptions{})
-	if !apierrors.IsNotFound(err) {
+	if !errors.IsNotFound(err) {
 		t.Fatalf("卸载后资源仍然存在: %v", err)
 	}
 	_, err = kube.Kubernetes.AppsV1().Deployments(namespace).Get(ctx, "app", metav1.GetOptions{})
-	if !apierrors.IsNotFound(err) {
+	if !errors.IsNotFound(err) {
 		t.Fatalf("卸载后 Deployment 仍然存在：%v", err)
 	}
 	_, err = kube.Kubernetes.CoreV1().Services(namespace).Get(ctx, "app", metav1.GetOptions{})
-	if !apierrors.IsNotFound(err) {
+	if !errors.IsNotFound(err) {
 		t.Fatalf("卸载后 Service 仍然存在：%v", err)
 	}
 	_, err = kube.Kubernetes.NetworkingV1().Ingresses(namespace).Get(ctx, "app", metav1.GetOptions{})
-	if !apierrors.IsNotFound(err) {
+	if !errors.IsNotFound(err) {
 		t.Fatalf("卸载后 Ingress 仍然存在：%v", err)
 	}
 }

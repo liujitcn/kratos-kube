@@ -9,7 +9,7 @@ import (
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	"github.com/liujitcn/kube-kit/client"
 	"github.com/liujitcn/kube-kit/logs"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/rest"
 )
@@ -38,7 +38,7 @@ func (s *MonitorTask) ReadPodLog(ctx context.Context, clusterID int64, namespace
 	if err != nil {
 		return nil, "", "", false, err
 	}
-	var pod *corev1.Pod
+	var pod *v1.Pod
 	pod, err = kube.Kubernetes.CoreV1().Pods(namespace).Get(ctx, name, metav1.GetOptions{})
 	if err != nil || string(pod.UID) != uid {
 		return nil, "", "", false, fmt.Errorf("Pod 当前不可用")
@@ -58,7 +58,7 @@ func (s *MonitorTask) ReadPodLog(ctx context.Context, clusterID int64, namespace
 	}
 	var data []byte
 	var truncated bool
-	data, truncated, err = logs.Read(ctx, kube.Kubernetes, namespace, name, corev1.PodLogOptions{Container: container, Previous: previous, TailLines: new(int64(200)), Timestamps: true}, 64*1024)
+	data, truncated, err = logs.Read(ctx, kube.Kubernetes, namespace, name, v1.PodLogOptions{Container: container, Previous: previous, TailLines: new(int64(200)), Timestamps: true}, 64*1024)
 	if err != nil {
 		return nil, "", "", false, fmt.Errorf("日志读取失败")
 	}

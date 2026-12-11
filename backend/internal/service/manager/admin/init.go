@@ -2,7 +2,7 @@ package admin
 
 import (
 	"github.com/google/wire"
-	"github.com/liujitcn/kratos-kube/backend/internal/service/manager/admin/v1"
+	v1 "github.com/liujitcn/kratos-kube/backend/internal/service/manager/admin/v1"
 )
 
 // ProviderSet 汇总当前业务的 admin 端版本依赖。

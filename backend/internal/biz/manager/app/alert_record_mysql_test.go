@@ -7,7 +7,7 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-kit/auth/authn/engine"
-	authdata "github.com/liujitcn/kratos-kit/auth/data"
+	"github.com/liujitcn/kratos-kit/auth/data"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
 	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/testutil"
@@ -41,7 +41,7 @@ func TestAlertRecordMySQL(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	identity := &authdata.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", RoleCode: "test", TenantProjects: []authdata.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
+	identity := &data.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", RoleCode: "test", TenantProjects: []data.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
 	ctx := engine.ContextWithAuthClaims(t.Context(), identity.MakeAuthClaims())
 	err = db.Table("resource_info").Create([]map[string]any{
 		{"tenant_id": 21, "cluster_id": 1, "api_version": "v1", "api_resource": "nodes", "kind": "Node", "name": "node-visible", "uid": "node-visible", "category": 2, "health_status": 3, "summary": `{"ready":true,"schedulable":false,"pod_count":0,"pod_capacity":100,"abnormal_conditions":["MemoryPressure"]}`, "observed_at": now},

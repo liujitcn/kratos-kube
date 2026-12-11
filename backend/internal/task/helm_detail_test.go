@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -18,7 +18,7 @@ func TestHelmDetailProjection(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: target.Namespace, Labels: map[string]string{"owner": "helm", "name": target.Name, "version": "2"}}, Type: corev1.SecretType("helm.sh/release.v1"), Data: map[string][]byte{"release": []byte(base64.StdEncoding.EncodeToString(data))}}
+	secret := &v1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: target.Namespace, Labels: map[string]string{"owner": "helm", "name": target.Name, "version": "2"}}, Type: v1.SecretType("helm.sh/release.v1"), Data: map[string][]byte{"release": []byte(base64.StdEncoding.EncodeToString(data))}}
 	metadata, err := helmReleaseMetadata(secret, target, 2)
 	if err != nil || metadata["chart_name"] != "demo-chart" || metadata["chart_version"] != "1.4.2+build.1" || metadata["app_version"] != "2.0.1" || len(metadata) != 3 {
 		t.Fatalf("Helm Chart 版本投影错误: %v, %v", metadata, err)

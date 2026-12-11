@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -146,8 +146,8 @@ type ResourceInfo struct {
 	Name            string                 `protobuf:"bytes,9,opt,name=name,proto3" json:"name,omitempty"`                                                                           // 资源名称
 	Uid             string                 `protobuf:"bytes,10,opt,name=uid,proto3" json:"uid,omitempty"`                                                                            // Kubernetes资源UID
 	ResourceVersion string                 `protobuf:"bytes,11,opt,name=resource_version,json=resourceVersion,proto3" json:"resource_version,omitempty"`                             // 不透明资源版本
-	Category        v1.ResourceCategory    `protobuf:"varint,12,opt,name=category,proto3,enum=manager.common.v1.ResourceCategory" json:"category,omitempty"`                         // 资源分类：枚举【ResourceCategory】
-	HealthStatus    v1.HealthStatus        `protobuf:"varint,13,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"` // 资源健康状态：枚举【HealthStatus】
+	Category        commonv1.ResourceCategory    `protobuf:"varint,12,opt,name=category,proto3,enum=manager.common.v1.ResourceCategory" json:"category,omitempty"`                         // 资源分类：枚举【ResourceCategory】
+	HealthStatus    commonv1.HealthStatus        `protobuf:"varint,13,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"` // 资源健康状态：枚举【HealthStatus】
 	HealthReason    string                 `protobuf:"bytes,14,opt,name=health_reason,json=healthReason,proto3" json:"health_reason,omitempty"`                                      // 健康原因编码
 	HealthMessage   string                 `protobuf:"bytes,15,opt,name=health_message,json=healthMessage,proto3" json:"health_message,omitempty"`                                   // 脱敏后的健康原因描述
 	AppName         string                 `protobuf:"bytes,16,opt,name=app_name,json=appName,proto3" json:"app_name,omitempty"`                                                     // 应用名称
@@ -269,18 +269,18 @@ func (x *ResourceInfo) GetResourceVersion() string {
 	return ""
 }
 
-func (x *ResourceInfo) GetCategory() v1.ResourceCategory {
+func (x *ResourceInfo) GetCategory() commonv1.ResourceCategory {
 	if x != nil {
 		return x.Category
 	}
-	return v1.ResourceCategory(0)
+	return commonv1.ResourceCategory(0)
 }
 
-func (x *ResourceInfo) GetHealthStatus() v1.HealthStatus {
+func (x *ResourceInfo) GetHealthStatus() commonv1.HealthStatus {
 	if x != nil {
 		return x.HealthStatus
 	}
-	return v1.HealthStatus(0)
+	return commonv1.HealthStatus(0)
 }
 
 func (x *ResourceInfo) GetHealthReason() string {
@@ -1549,8 +1549,8 @@ var file_manager_admin_v1_resource_info_proto_goTypes = []any{
 	(*GetResourceInfoRequest)(nil),          // 15: manager.admin.v1.GetResourceInfoRequest
 	(*GetNamespaceStatisticsRequest)(nil),   // 16: manager.admin.v1.GetNamespaceStatisticsRequest
 	(*ReadResourceManifestRequest)(nil),     // 17: manager.admin.v1.ReadResourceManifestRequest
-	(v1.ResourceCategory)(0),                // 18: manager.common.v1.ResourceCategory
-	(v1.HealthStatus)(0),                    // 19: manager.common.v1.HealthStatus
+	(commonv1.ResourceCategory)(0),                // 18: manager.common.v1.ResourceCategory
+	(commonv1.HealthStatus)(0),                    // 19: manager.common.v1.HealthStatus
 }
 var file_manager_admin_v1_resource_info_proto_depIdxs = []int32{
 	18, // 0: manager.admin.v1.ResourceInfo.category:type_name -> manager.common.v1.ResourceCategory

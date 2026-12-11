@@ -10,7 +10,7 @@ import (
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-core/errorsx"
 	authdata "github.com/liujitcn/kratos-kit/auth/data"
-	kitgorm "github.com/liujitcn/kratos-kit/database/gorm"
+	"github.com/liujitcn/kratos-kit/database/gorm"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/app"
@@ -401,7 +401,7 @@ func projectQuery(ctx context.Context, baseCase *biz.BaseCase, query gen.Dao, al
 
 // isPlatformAdmin 判断底座平台管理角色。
 func isPlatformAdmin(identity *authdata.UserTokenPayload) bool {
-	return identity.TenantCode == kitgorm.DefaultTenantCode && (identity.RoleCode == "super" || identity.RoleCode == "admin")
+	return identity.TenantCode == gorm.DefaultTenantCode && (identity.RoleCode == "super" || identity.RoleCode == "admin")
 }
 
 // pageFilter 描述内部业务表分页筛选条件。

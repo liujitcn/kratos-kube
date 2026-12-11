@@ -5,8 +5,8 @@
 初始化数据按文件名顺序执行：
 
 - `default_data.up.sql`：管理端、移动端菜单及按钮权限、观测任务、告警消息分类。
-- `default_data_update.up.sql`：更新 kratos-admin 已有的系统名称、版权、ICP备案号、水印、移动端首页标题、应用 LOGO、隐私协议、服务条款、登录验证码类型、管理端首页及接口权限、移动端首页接口权限和默认角色授权。
-- `tenant_cluster.up.sql`：将底座项目管理、切换及授权统一为集群语义，并接入集群接入配置页面。
+- `default_data_update.up.sql`：更新 kratos-admin 已有的系统名称、版权、ICP备案号、水印、移动端首页标题、应用 LOGO、隐私协议、服务条款、登录验证码类型、管理端首页及接口权限、移动端首页接口权限、默认角色授权及应用版本交付权限。
+- `tenant_cluster.up.sql`：将底座项目管理、切换及授权统一为集群语义，配置集群自定义国际化、集群接入页面及资源列表授权范围接口。
 - `tenant_cluster_operations.up.sql`：将集群管理提升为一级菜单，集群接入配置为集群列表的行操作，命名空间、节点及运行状态为独立子页面，沿用原有授权。
 - `i18n.zh-CN.up.sql`：简体中文译文及其他语言生成的源文本。
 - `i18n.en-US.up.sql`、`i18n.ja-JP.up.sql`、`i18n.zh-TW.up.sql`：英文、日文及繁体中文译文。

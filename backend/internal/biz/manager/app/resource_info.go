@@ -8,7 +8,7 @@ import (
 	"github.com/liujitcn/kratos-core/errorsx"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
 	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/task"
 	"gorm.io/gen"
 	"gorm.io/gen/field"
@@ -17,16 +17,16 @@ import (
 // ResourceInfoCase 提供resource_info的授权查询业务。
 type ResourceInfoCase struct {
 	*biz.BaseCase
-	clusterInfoRepo  *gendata.ClusterInfoRepository
-	resourceInfoRepo *gendata.ResourceInfoRepository
+	clusterInfoRepo  *data.ClusterInfoRepository
+	resourceInfoRepo *data.ResourceInfoRepository
 	monitorTask      *task.MonitorTask
 }
 
 // NewResourceInfoCase 创建resource_info查询业务。
 func NewResourceInfoCase(
 	baseCase *biz.BaseCase,
-	clusterInfoRepo *gendata.ClusterInfoRepository,
-	resourceInfoRepo *gendata.ResourceInfoRepository,
+	clusterInfoRepo *data.ClusterInfoRepository,
+	resourceInfoRepo *data.ResourceInfoRepository,
 	monitorTask *task.MonitorTask,
 ) *ResourceInfoCase {
 	return &ResourceInfoCase{
@@ -133,7 +133,7 @@ type observationFilter struct {
 }
 
 // listObservation 查询授权范围内的资源及观测记录。
-func listObservation[T any](ctx context.Context, baseCase *biz.BaseCase, dao gen.Dao, clusterInfoRepo *gendata.ClusterInfoRepository, table string, req observationFilter) ([]*T, int64, error) {
+func listObservation[T any](ctx context.Context, baseCase *biz.BaseCase, dao gen.Dao, clusterInfoRepo *data.ClusterInfoRepository, table string, req observationFilter) ([]*T, int64, error) {
 	query, projection, err := resourceQuery(ctx, baseCase, dao, clusterInfoRepo, table, req.View)
 	if err != nil {
 		return nil, 0, err
@@ -203,7 +203,7 @@ func listObservation[T any](ctx context.Context, baseCase *biz.BaseCase, dao gen
 }
 
 // getObservation 查询单条观测记录，使用与列表相同的数据权限。
-func getObservation[T any](ctx context.Context, baseCase *biz.BaseCase, dao gen.Dao, clusterInfoRepo *gendata.ClusterInfoRepository, table, view, id string) (*T, error) {
+func getObservation[T any](ctx context.Context, baseCase *biz.BaseCase, dao gen.Dao, clusterInfoRepo *data.ClusterInfoRepository, table, view, id string) (*T, error) {
 	query, projection, err := resourceQuery(ctx, baseCase, dao, clusterInfoRepo, table, view)
 	if err != nil {
 		return nil, err
@@ -220,7 +220,7 @@ func getObservation[T any](ctx context.Context, baseCase *biz.BaseCase, dao gen.
 }
 
 // resourceQuery 根据固定视图选择表和投影，所有记录均关联授权集群。
-func resourceQuery(ctx context.Context, baseCase *biz.BaseCase, dao gen.Dao, clusterInfoRepo *gendata.ClusterInfoRepository, table, view string) (gen.Dao, string, error) {
+func resourceQuery(ctx context.Context, baseCase *biz.BaseCase, dao gen.Dao, clusterInfoRepo *data.ClusterInfoRepository, table, view string) (gen.Dao, string, error) {
 	definition, err := observationView(table, view)
 	if err != nil {
 		return nil, "", err

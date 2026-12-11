@@ -2,7 +2,7 @@ package task
 
 import (
 	"github.com/liujitcn/kube-kit/health"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )
 
@@ -101,7 +101,7 @@ func hpaSummary(obj *unstructured.Unstructured, fields map[string]any) health.Re
 }
 
 // workloadRestarts 按控制器 UID 汇总已观测 Pod 的容器重启次数。
-func workloadRestarts(pods []corev1.Pod, owners map[string]string) map[string]int64 {
+func workloadRestarts(pods []v1.Pod, owners map[string]string) map[string]int64 {
 	if pods == nil {
 		return nil
 	}

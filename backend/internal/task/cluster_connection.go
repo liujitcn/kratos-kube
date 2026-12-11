@@ -12,14 +12,14 @@ import (
 	"github.com/liujitcn/kube-kit/client"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
 )
 
 // ClusterIdentity 读取系统命名空间的稳定 UID，用于识别实际集群。
 func ClusterIdentity(ctx context.Context, kube *client.Client) (string, error) {
-	namespace, err := kube.Kubernetes.CoreV1().Namespaces().Get(ctx, "kube-system", metav1.GetOptions{})
+	namespace, err := kube.Kubernetes.CoreV1().Namespaces().Get(ctx, "kube-system", v1.GetOptions{})
 	if err != nil || namespace.UID == "" {
 		return "", fmt.Errorf("无法验证集群身份，请检查 kube-system 命名空间读取权限")
 	}

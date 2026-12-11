@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -40,7 +40,7 @@ type ResourceEvent struct {
 	Kind                string                 `protobuf:"bytes,9,opt,name=kind,proto3" json:"kind,omitempty"`                                                                       // 关联资源类型
 	Namespace           string                 `protobuf:"bytes,10,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                            // 关联资源命名空间
 	Name                string                 `protobuf:"bytes,11,opt,name=name,proto3" json:"name,omitempty"`                                                                      // 关联资源名称
-	EventType           v1.ResourceEventType   `protobuf:"varint,12,opt,name=event_type,json=eventType,proto3,enum=manager.common.v1.ResourceEventType" json:"event_type,omitempty"` // 事件类型：枚举【ResourceEventType】
+	EventType           commonv1.ResourceEventType   `protobuf:"varint,12,opt,name=event_type,json=eventType,proto3,enum=manager.common.v1.ResourceEventType" json:"event_type,omitempty"` // 事件类型：枚举【ResourceEventType】
 	Reason              string                 `protobuf:"bytes,13,opt,name=reason,proto3" json:"reason,omitempty"`                                                                  // 事件原因
 	Message             string                 `protobuf:"bytes,14,opt,name=message,proto3" json:"message,omitempty"`                                                                // 脱敏后的事件消息
 	ReportingController string                 `protobuf:"bytes,15,opt,name=reporting_controller,json=reportingController,proto3" json:"reporting_controller,omitempty"`             // 事件上报组件
@@ -162,11 +162,11 @@ func (x *ResourceEvent) GetName() string {
 	return ""
 }
 
-func (x *ResourceEvent) GetEventType() v1.ResourceEventType {
+func (x *ResourceEvent) GetEventType() commonv1.ResourceEventType {
 	if x != nil {
 		return x.EventType
 	}
-	return v1.ResourceEventType(0)
+	return commonv1.ResourceEventType(0)
 }
 
 func (x *ResourceEvent) GetReason() string {
@@ -557,7 +557,7 @@ var file_manager_admin_v1_resource_event_proto_goTypes = []any{
 	(*PageResourceEventRequest)(nil),  // 1: manager.admin.v1.PageResourceEventRequest
 	(*PageResourceEventResponse)(nil), // 2: manager.admin.v1.PageResourceEventResponse
 	(*GetResourceEventRequest)(nil),   // 3: manager.admin.v1.GetResourceEventRequest
-	(v1.ResourceEventType)(0),         // 4: manager.common.v1.ResourceEventType
+	(commonv1.ResourceEventType)(0),         // 4: manager.common.v1.ResourceEventType
 }
 var file_manager_admin_v1_resource_event_proto_depIdxs = []int32{
 	4, // 0: manager.admin.v1.ResourceEvent.event_type:type_name -> manager.common.v1.ResourceEventType

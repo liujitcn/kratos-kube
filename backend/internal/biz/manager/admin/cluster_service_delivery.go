@@ -12,7 +12,7 @@ import (
 	"github.com/liujitcn/kratos-core/errorsx"
 	"github.com/liujitcn/kratos-core/server/requestmeta"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 	"github.com/liujitcn/kratos-kube/backend/internal/task"
 	"gorm.io/gorm"
@@ -22,13 +22,13 @@ import (
 // ClusterServiceDeliveryCase 管理应用部署实例及历史发布记录。
 type ClusterServiceDeliveryCase struct {
 	*ClusterServiceCase
-	operations *gendata.OperationRecordRepository
+	operations *data.OperationRecordRepository
 	monitor    *task.MonitorTask
 	resources  *ResourceInfoCase
 }
 
 // NewClusterServiceDeliveryCase 创建应用发布业务。
-func NewClusterServiceDeliveryCase(applications *ClusterServiceCase, operations *gendata.OperationRecordRepository, monitor *task.MonitorTask, resources *ResourceInfoCase) *ClusterServiceDeliveryCase {
+func NewClusterServiceDeliveryCase(applications *ClusterServiceCase, operations *data.OperationRecordRepository, monitor *task.MonitorTask, resources *ResourceInfoCase) *ClusterServiceDeliveryCase {
 	return &ClusterServiceDeliveryCase{ClusterServiceCase: applications, operations: operations, monitor: monitor, resources: resources}
 }
 

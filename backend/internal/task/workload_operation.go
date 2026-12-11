@@ -5,14 +5,14 @@ import (
 	"fmt"
 	"time"
 
-	autoscalingv1 "k8s.io/api/autoscaling/v1"
+	"k8s.io/api/autoscaling/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	"github.com/liujitcn/kube-kit/client"
 	"github.com/liujitcn/kube-kit/resource"
 	"github.com/liujitcn/kube-kit/workload"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	"k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/client-go/rest"
@@ -68,7 +68,7 @@ func executeWorkloadOperation(ctx context.Context, c resource.Client, gvk schema
 	var updated *unstructured.Unstructured
 	switch operation.Action {
 	case "scale":
-		var scale *autoscalingv1.Scale
+		var scale *v1.Scale
 		scale, err = c.GetScale(ctx, gvk, operation.Namespace, operation.Name, metav1.GetOptions{})
 		if err != nil || scale.UID != live.GetUID() || scale.ResourceVersion != live.GetResourceVersion() {
 			return WorkloadOutcome{Status: 4, Message: "扩缩容前资源身份或版本已变化"}
@@ -86,7 +86,7 @@ func executeWorkloadOperation(ctx context.Context, c resource.Client, gvk schema
 		return WorkloadOutcome{Status: 4, Message: "不支持的工作负载操作"}
 	}
 	if err != nil {
-		if apierrors.IsConflict(err) || apierrors.IsForbidden(err) || apierrors.IsInvalid(err) || apierrors.IsNotFound(err) || apierrors.IsUnauthorized(err) {
+		if errors.IsConflict(err) || errors.IsForbidden(err) || errors.IsInvalid(err) || errors.IsNotFound(err) || errors.IsUnauthorized(err) {
 			return WorkloadOutcome{Status: 4, Message: "集群拒绝操作，资源版本或权限可能已变化"}
 		}
 		return WorkloadOutcome{Status: 6, Message: "无法确认集群是否已接受操作，请核对实际状态"}

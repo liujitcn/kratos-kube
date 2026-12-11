@@ -7,7 +7,7 @@ import (
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-core/errorsx"
 	authdata "github.com/liujitcn/kratos-kit/auth/data"
-	kitgorm "github.com/liujitcn/kratos-kit/database/gorm"
+	"github.com/liujitcn/kratos-kit/database/gorm"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
@@ -103,7 +103,7 @@ func authorizedClusters(ctx context.Context, baseCase *biz.BaseCase, clusterInfo
 
 // allowsProject 依据认证声明判断用户的集群项目访问权限。
 func allowsProject(identity *authdata.UserTokenPayload, tenantID, projectID int64) bool {
-	if identity.TenantCode == kitgorm.DefaultTenantCode && (identity.RoleCode == "super" || identity.RoleCode == "admin") {
+	if identity.TenantCode == gorm.DefaultTenantCode && (identity.RoleCode == "super" || identity.RoleCode == "admin") {
 		return true
 	}
 	for _, scope := range identity.TenantProjects {

@@ -10,7 +10,7 @@ import (
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	"github.com/liujitcn/kube-kit/client"
 	"github.com/liujitcn/kube-kit/gitops"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/client-go/rest"
@@ -70,7 +70,7 @@ func (s *MonitorTask) ReadResourceManifest(ctx context.Context, target ManifestT
 		return readHelmDetail(ctx, kube, config, target)
 	}
 	var obj *unstructured.Unstructured
-	obj, err = kube.Dynamic.Resource(schema.GroupVersionResource{Group: target.Group, Version: target.Version, Resource: target.Resource}).Namespace(target.Namespace).Get(ctx, target.Name, metav1.GetOptions{})
+	obj, err = kube.Dynamic.Resource(schema.GroupVersionResource{Group: target.Group, Version: target.Version, Resource: target.Resource}).Namespace(target.Namespace).Get(ctx, target.Name, v1.GetOptions{})
 	if err != nil || string(obj.GetUID()) != target.UID || obj.GetKind() != target.Kind {
 		return ResourceManifest{}, fmt.Errorf("资源已发生变化或无法访问")
 	}

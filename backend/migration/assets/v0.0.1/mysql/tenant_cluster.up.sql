@@ -77,3 +77,24 @@ INSERT INTO `base_i18n_custom` (`tenant_id`, `site`, `key`, `locale`, `value`, `
 INSERT INTO `base_i18n_custom` (`tenant_id`, `site`, `key`, `locale`, `value`, `status`, `remark`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted_at`) VALUES (1, 2, 'system.base.tenant_project_grant.title', 'ja-JP', 'クラスター権限', 1, '集群管理默认文案', 1, 1, NOW(3), NOW(3), 0) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`), `status` = 1, `remark` = VALUES(`remark`), `updated_by` = 1, `updated_at` = NOW(3);
 INSERT INTO `base_i18n_custom` (`tenant_id`, `site`, `key`, `locale`, `value`, `status`, `remark`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted_at`) VALUES (1, 2, 'system.base.tenant_project_grant.resource', 'ja-JP', 'クラスター権限', 1, '集群管理默认文案', 1, 1, NOW(3), NOW(3), 0) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`), `status` = 1, `remark` = VALUES(`remark`), `updated_by` = 1, `updated_at` = NOW(3);
 INSERT INTO `base_i18n_custom` (`tenant_id`, `site`, `key`, `locale`, `value`, `status`, `remark`, `created_by`, `updated_by`, `created_at`, `updated_at`, `deleted_at`) VALUES (1, 2, 'system.base.tenant_project_grant.tooltip.scope', 'ja-JP', 'オン：この主体に対象テナントの全クラスターへのアクセスを付与します。オフ：選択したクラスターだけにアクセスを付与します。', 1, '集群管理默认文案', 1, 1, NOW(3), NOW(3), 0) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`), `status` = 1, `remark` = VALUES(`remark`), `updated_by` = 1, `updated_at` = NOW(3);
+
+-- 集群列表统一读取已授权的租户项目目录、集群归属及命名空间选项。
+UPDATE `base_menu`
+SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/system.admin.v1.BaseTenantProjectService/TreeBaseTenantProject')
+WHERE `type` = 2 AND `component` LIKE 'manager/kube/%' AND `deleted_at` = 0
+  AND NOT JSON_CONTAINS(`api`, '"/system.admin.v1.BaseTenantProjectService/TreeBaseTenantProject"');
+
+UPDATE `base_menu`
+SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/system.admin.v1.BaseTenantProjectService/OptionBaseTenantProject')
+WHERE `type` = 2 AND `component` LIKE 'manager/kube/%' AND `deleted_at` = 0
+  AND NOT JSON_CONTAINS(`api`, '"/system.admin.v1.BaseTenantProjectService/OptionBaseTenantProject"');
+
+UPDATE `base_menu`
+SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterInfoService/OptionClusterInfo')
+WHERE `type` = 2 AND `component` LIKE 'manager/kube/%' AND `deleted_at` = 0
+  AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterInfoService/OptionClusterInfo"');
+
+UPDATE `base_menu`
+SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ResourceInfoService/OptionResourceNamespace')
+WHERE `type` = 2 AND `component` LIKE 'manager/kube/%' AND `deleted_at` = 0
+  AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ResourceInfoService/OptionResourceNamespace"');

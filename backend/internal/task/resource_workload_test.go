@@ -3,7 +3,7 @@ package task
 import (
 	"testing"
 
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )
@@ -20,7 +20,7 @@ func TestWorkloadSummary(t *testing.T) {
 		{"Job", "batch/v1", map[string]any{"completions": int64(2)}, map[string]any{"active": int64(1), "succeeded": int64(1)}, map[string]any{"job_completions": int64(2), "job_active": int64(1), "job_succeeded": int64(1), "job_failed": int64(0)}},
 		{"CronJob", "batch/v1", map[string]any{"schedule": "0 * * * *", "suspend": true}, map[string]any{"lastScheduleTime": "2026-12-09T01:00:00Z"}, map[string]any{"cron_schedule": "0 * * * *", "cron_suspended": true, "cron_last_schedule": "2026-12-09T01:00:00Z"}},
 	}
-	observed := resourceObservation{pods: []corev1.Pod{{ObjectMeta: metav1.ObjectMeta{UID: "pod"}, Status: corev1.PodStatus{ContainerStatuses: []corev1.ContainerStatus{{RestartCount: 2}}, InitContainerStatuses: []corev1.ContainerStatus{{RestartCount: 1}}}}, {ObjectMeta: metav1.ObjectMeta{UID: "other"}, Status: corev1.PodStatus{ContainerStatuses: []corev1.ContainerStatus{{RestartCount: 9}}}}}, owners: map[string]string{"pod": "intermediate", "intermediate": "target"}}
+	observed := resourceObservation{pods: []v1.Pod{{ObjectMeta: metav1.ObjectMeta{UID: "pod"}, Status: v1.PodStatus{ContainerStatuses: []v1.ContainerStatus{{RestartCount: 2}}, InitContainerStatuses: []v1.ContainerStatus{{RestartCount: 1}}}}, {ObjectMeta: metav1.ObjectMeta{UID: "other"}, Status: v1.PodStatus{ContainerStatuses: []v1.ContainerStatus{{RestartCount: 9}}}}}, owners: map[string]string{"pod": "intermediate", "intermediate": "target"}}
 	observed.restarts = workloadRestarts(observed.pods, observed.owners)
 	for _, tc := range cases {
 		t.Run(tc.kind, func(t *testing.T) {

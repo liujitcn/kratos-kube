@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"time"
 
-	mysqlDriver "github.com/go-sql-driver/mysql"
+	"github.com/go-sql-driver/mysql"
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-core/errorsx"
 	"github.com/liujitcn/kratos-core/server/requestmeta"
@@ -224,7 +224,7 @@ func (s *OperationRecordCase) RunWorkloadOperation(ctx context.Context, req *adm
 func (s *OperationRecordCase) runRecordedOperation(ctx context.Context, tenantID int64, operationKey, hash string, values map[string]any, execute func(context.Context) task.WorkloadOutcome) (*adminv1.OperationRecord, error) {
 	err := new(s.operationRecordRepo.Query(ctx).OperationRecord.WithContext(ctx).DO).Unscoped().Create(&values)
 	if err != nil {
-		var duplicate *mysqlDriver.MySQLError
+		var duplicate *mysql.MySQLError
 		if !errors.As(err, &duplicate) || duplicate.Number != 1062 {
 			return nil, err
 		}

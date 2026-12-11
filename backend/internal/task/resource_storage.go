@@ -3,18 +3,18 @@ package task
 import (
 	"github.com/liujitcn/kube-kit/health"
 	"github.com/liujitcn/kube-kit/storage"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	storagev1 "k8s.io/api/storage/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 )
 
 // storageSummary 投影卷声明、实际绑定卷和存储类的非敏感容量及状态字段。
-func storageSummary(obj *unstructured.Unstructured, fields map[string]any, volumes map[string]*corev1.PersistentVolume, classes map[string]*storagev1.StorageClass) health.Result {
+func storageSummary(obj *unstructured.Unstructured, fields map[string]any, volumes map[string]*v1.PersistentVolume, classes map[string]*storagev1.StorageClass) health.Result {
 	state := health.Result{Status: health.Unknown}
 	switch obj.GetKind() {
 	case "PersistentVolumeClaim":
-		var value corev1.PersistentVolumeClaim
+		var value v1.PersistentVolumeClaim
 		if runtime.DefaultUnstructuredConverter.FromUnstructured(obj.Object, &value) != nil {
 			return state
 		}
@@ -23,10 +23,10 @@ func storageSummary(obj *unstructured.Unstructured, fields map[string]any, volum
 		fields["storage_class"] = report.StorageClass
 		fields["volume_name"] = report.Volume
 		fields["access_modes"] = value.Spec.AccessModes
-		if requested, ok := value.Spec.Resources.Requests[corev1.ResourceStorage]; ok {
+		if requested, ok := value.Spec.Resources.Requests[v1.ResourceStorage]; ok {
 			fields["requested_bytes"] = requested.Value()
 		}
-		if capacity, ok := value.Status.Capacity[corev1.ResourceStorage]; ok {
+		if capacity, ok := value.Status.Capacity[v1.ResourceStorage]; ok {
 			fields["capacity_bytes"] = capacity.Value()
 		}
 		if volume := volumes[value.Spec.VolumeName]; volume != nil {
@@ -42,7 +42,7 @@ func storageSummary(obj *unstructured.Unstructured, fields map[string]any, volum
 			fields["allow_expansion"] = *class.AllowVolumeExpansion
 		}
 	case "PersistentVolume":
-		var value corev1.PersistentVolume
+		var value v1.PersistentVolume
 		if runtime.DefaultUnstructuredConverter.FromUnstructured(obj.Object, &value) != nil {
 			return state
 		}
@@ -52,17 +52,17 @@ func storageSummary(obj *unstructured.Unstructured, fields map[string]any, volum
 		if value.Spec.ClaimRef != nil {
 			fields["claim_name"], fields["claim_namespace"] = value.Spec.ClaimRef.Name, value.Spec.ClaimRef.Namespace
 		}
-		if capacity, ok := value.Spec.Capacity[corev1.ResourceStorage]; ok {
+		if capacity, ok := value.Spec.Capacity[v1.ResourceStorage]; ok {
 			fields["capacity_bytes"] = capacity.Value()
 		}
 		switch value.Status.Phase {
-		case corev1.VolumeBound, corev1.VolumeAvailable:
+		case v1.VolumeBound, v1.VolumeAvailable:
 			state = health.Result{Status: health.Healthy, Reason: string(value.Status.Phase)}
-		case corev1.VolumePending:
+		case v1.VolumePending:
 			state = health.Result{Status: health.Progressing, Reason: string(value.Status.Phase)}
-		case corev1.VolumeReleased:
+		case v1.VolumeReleased:
 			state = health.Result{Status: health.Degraded, Reason: string(value.Status.Phase)}
-		case corev1.VolumeFailed:
+		case v1.VolumeFailed:
 			state = health.Result{Status: health.Unhealthy, Reason: string(value.Status.Phase)}
 		}
 	case "StorageClass":

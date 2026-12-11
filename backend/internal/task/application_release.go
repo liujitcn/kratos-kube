@@ -11,9 +11,9 @@ import (
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	"github.com/liujitcn/kube-kit/client"
 	"github.com/liujitcn/kube-kit/resource"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	"k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/meta"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
@@ -89,7 +89,7 @@ func (s *MonitorTask) RunApplicationRelease(ctx context.Context, release Applica
 	if err = s.verifyClusterIdentity(ctx, cluster, kube); err != nil {
 		return ApplicationReleaseOutcome{Status: 4, Message: "无法验证集群身份"}
 	}
-	_, err = kube.Kubernetes.CoreV1().Namespaces().Get(ctx, release.Namespace, metav1.GetOptions{})
+	_, err = kube.Kubernetes.CoreV1().Namespaces().Get(ctx, release.Namespace, v1.GetOptions{})
 	if err != nil {
 		return ApplicationReleaseOutcome{Status: 4, Message: "目标命名空间不可用"}
 	}
@@ -121,7 +121,7 @@ func executeApplicationRelease(ctx context.Context, c resource.Client, release A
 			return out
 		}
 		step.live, err = c.Get(ctx, gvk, release.Namespace, step.ref.Name)
-		if apierrors.IsNotFound(err) {
+		if errors.IsNotFound(err) {
 			step.live = nil
 			if step.action == "delete" {
 				step.action = "skip"
@@ -172,7 +172,7 @@ func executeApplicationRelease(ctx context.Context, c resource.Client, release A
 func applyApplicationStep(ctx context.Context, c resource.Client, namespace string, step applicationReleaseStep, preview bool) error {
 	var dryRun []string
 	if preview {
-		dryRun = []string{metav1.DryRunAll}
+		dryRun = []string{v1.DryRunAll}
 	}
 	var result *unstructured.Unstructured
 	var err error
@@ -180,7 +180,7 @@ func applyApplicationStep(ctx context.Context, c resource.Client, namespace stri
 	case "skip":
 		return nil
 	case "create":
-		result, err = c.Create(ctx, step.object, metav1.CreateOptions{DryRun: dryRun, FieldManager: applicationFieldManager, FieldValidation: metav1.FieldValidationStrict})
+		result, err = c.Create(ctx, step.object, v1.CreateOptions{DryRun: dryRun, FieldManager: applicationFieldManager, FieldValidation: v1.FieldValidationStrict})
 	case "apply", "delete":
 		uid := step.live.GetUID()
 		if uid == "" || step.live.GetResourceVersion() == "" {
@@ -197,11 +197,11 @@ func applyApplicationStep(ctx context.Context, c resource.Client, namespace stri
 			}
 			version := current.GetResourceVersion()
 			if step.action == "delete" {
-				return c.Delete(ctx, applicationGVK(step.ref), namespace, step.ref.Name, metav1.DeleteOptions{DryRun: dryRun, Preconditions: &metav1.Preconditions{UID: &uid, ResourceVersion: &version}})
+				return c.Delete(ctx, applicationGVK(step.ref), namespace, step.ref.Name, v1.DeleteOptions{DryRun: dryRun, Preconditions: &v1.Preconditions{UID: &uid, ResourceVersion: &version}})
 			}
 			obj := step.object.DeepCopy()
 			obj.SetResourceVersion(version)
-			result, err = c.Apply(ctx, obj, metav1.ApplyOptions{DryRun: dryRun, FieldManager: applicationFieldManager, Force: false})
+			result, err = c.Apply(ctx, obj, v1.ApplyOptions{DryRun: dryRun, FieldManager: applicationFieldManager, Force: false})
 			return err
 		})
 		if step.action == "apply" {
@@ -213,7 +213,7 @@ func applyApplicationStep(ctx context.Context, c resource.Client, namespace stri
 		// 删除 API 受理后可能仍有 finalizer。等待原资源 UID 确认消失再推进版本。
 		return wait.PollUntilContextTimeout(ctx, 200*time.Millisecond, 15*time.Second, true, func(ctx context.Context) (bool, error) {
 			current, err := c.Get(ctx, applicationGVK(step.ref), namespace, step.ref.Name)
-			if apierrors.IsNotFound(err) {
+			if errors.IsNotFound(err) {
 				return true, nil
 			}
 			if err != nil {
@@ -247,7 +247,7 @@ func applyApplicationStep(ctx context.Context, c resource.Client, namespace stri
 				return err
 			}
 			var migrated *unstructured.Unstructured
-			migrated, err = c.Patch(ctx, applicationGVK(step.ref), namespace, step.ref.Name, types.JSONPatchType, patch, metav1.PatchOptions{FieldManager: applicationFieldManager})
+			migrated, err = c.Patch(ctx, applicationGVK(step.ref), namespace, step.ref.Name, types.JSONPatchType, patch, v1.PatchOptions{FieldManager: applicationFieldManager})
 			if err != nil {
 				return err
 			}

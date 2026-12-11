@@ -47,6 +47,10 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
         { find: '@system', replacement: resolve(systemRoot, 'src') },
       ],
     },
+    optimizeDeps: {
+      // 包内的 .uvue 源码需要交给 uni-app x 编译器处理。
+      exclude: ['@liujitcn/kratos-uni-app-core', '@liujitcn/kratos-uni-app-system'],
+    },
     define: {
       process: JSON.stringify({ env: {} }),
       global: 'globalThis',

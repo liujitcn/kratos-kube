@@ -13,7 +13,7 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-kit/auth/authn/engine"
-	authdata "github.com/liujitcn/kratos-kit/auth/data"
+	"github.com/liujitcn/kratos-kit/auth/data"
 	kitgorm "github.com/liujitcn/kratos-kit/database/gorm"
 	"github.com/liujitcn/kratos-kit/sdk"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
@@ -66,7 +66,7 @@ func TestApplicationVersionMySQL(t *testing.T) {
 	}
 	sdk.Runtime.SetKey(testCredentialKey{})
 	t.Cleanup(func() { sdk.Runtime.SetKey(nil) })
-	identity := &authdata.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", UserName: "test", RoleCode: "test", TenantProjects: []authdata.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
+	identity := &data.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", UserName: "test", RoleCode: "test", TenantProjects: []data.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
 	ctx := engine.ContextWithAuthClaims(t.Context(), identity.MakeAuthClaims())
 	repos, platform := testutil.NewRepositories(t, db)
 	app := NewClusterServiceCase(&biz.BaseCase{}, repos.ClusterService, repos.ClusterServiceVersion, repos.ClusterServiceConfig, repos.ClusterServiceDeployment, repos.ClusterInfo, repos.Tx, platform)
@@ -119,7 +119,7 @@ func TestApplicationVersionMySQL(t *testing.T) {
 	if err != nil || len(difference.GetDifferences()) != 0 {
 		t.Fatalf("相同快照出现差异: %v", err)
 	}
-	identity.TenantProjects = []authdata.TenantProjectScope{{TenantId: 21, ProjectId: []int64{43}}}
+	identity.TenantProjects = []data.TenantProjectScope{{TenantId: 21, ProjectId: []int64{43}}}
 	unauthorized := engine.ContextWithAuthClaims(t.Context(), identity.MakeAuthClaims())
 	_, err = app.GetClusterServiceVersion(unauthorized, &adminv1.GetClusterServiceVersionRequest{Id: v1.Id})
 	if err == nil {
@@ -154,7 +154,7 @@ func TestApplicationDeliveryMySQLKubernetes(t *testing.T) {
 	}
 	sdk.Runtime.SetKey(testCredentialKey{})
 	t.Cleanup(func() { sdk.Runtime.SetKey(nil) })
-	identity := &authdata.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", UserName: "test", RoleCode: "test", TenantProjects: []authdata.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
+	identity := &data.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", UserName: "test", RoleCode: "test", TenantProjects: []data.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
 	ctx := engine.ContextWithAuthClaims(t.Context(), identity.MakeAuthClaims())
 	namespace := fmt.Sprintf("app-biz-e2e-%d", time.Now().UnixNano())
 	_, err = kube.Kubernetes.CoreV1().Namespaces().Create(ctx, &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: namespace}}, metav1.CreateOptions{})

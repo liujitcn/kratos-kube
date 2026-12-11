@@ -6,7 +6,7 @@ import (
 
 	"github.com/liujitcn/kube-kit/health"
 	"github.com/liujitcn/kube-kit/metrics"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	discoveryv1 "k8s.io/api/discovery/v1"
 	storagev1 "k8s.io/api/storage/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
@@ -17,10 +17,10 @@ import (
 // resourceObservation 保存本轮用于构建资源摘要和关联的已观测数据。
 type resourceObservation struct {
 	usage     map[string]metrics.Usage
-	pods      []corev1.Pod
+	pods      []v1.Pod
 	restarts  map[string]int64
 	endpoints []discoveryv1.EndpointSlice
-	volumes   map[string]*corev1.PersistentVolume
+	volumes   map[string]*v1.PersistentVolume
 	classes   map[string]*storagev1.StorageClass
 	owners    map[string]string
 	related   map[string][]string
@@ -84,7 +84,7 @@ func resourceSummary(obj *unstructured.Unstructured, observation resourceObserva
 			state = health.Result{Status: health.Healthy, Reason: "Active"}
 		}
 	case "/Node":
-		var value corev1.Node
+		var value v1.Node
 		if runtime.DefaultUnstructuredConverter.FromUnstructured(obj.Object, &value) == nil {
 			state = health.Node(&value)
 			fields["schedulable"] = !value.Spec.Unschedulable
@@ -92,14 +92,14 @@ func resourceSummary(obj *unstructured.Unstructured, observation resourceObserva
 			abnormal := make([]string, 0)
 			for _, condition := range value.Status.Conditions {
 				conditions = append(conditions, map[string]string{"type": string(condition.Type), "status": string(condition.Status), "reason": condition.Reason})
-				if condition.Type == corev1.NodeReady {
-					if condition.Status != corev1.ConditionUnknown {
-						fields["ready"] = condition.Status == corev1.ConditionTrue
+				if condition.Type == v1.NodeReady {
+					if condition.Status != v1.ConditionUnknown {
+						fields["ready"] = condition.Status == v1.ConditionTrue
 					}
-					if condition.Status != corev1.ConditionTrue {
+					if condition.Status != v1.ConditionTrue {
 						abnormal = append(abnormal, string(condition.Type))
 					}
-				} else if condition.Status != corev1.ConditionFalse {
+				} else if condition.Status != v1.ConditionFalse {
 					abnormal = append(abnormal, string(condition.Type))
 				}
 			}
@@ -111,7 +111,7 @@ func resourceSummary(obj *unstructured.Unstructured, observation resourceObserva
 			fields["taints"] = taints
 			fields["cpu_allocatable_millicores"] = value.Status.Allocatable.Cpu().MilliValue()
 			fields["memory_allocatable_bytes"] = value.Status.Allocatable.Memory().Value()
-			if limit, ok := value.Status.Allocatable[corev1.ResourcePods]; ok {
+			if limit, ok := value.Status.Allocatable[v1.ResourcePods]; ok {
 				fields["pod_capacity"] = limit.Value()
 			}
 			if observation.pods != nil {
@@ -122,7 +122,7 @@ func resourceSummary(obj *unstructured.Unstructured, observation resourceObserva
 				fields["memory_limit_bytes"] = capacity.Limits.Memory().Value()
 				count := 0
 				for _, pod := range observation.pods {
-					if pod.Spec.NodeName == value.Name && pod.Status.Phase != corev1.PodSucceeded && pod.Status.Phase != corev1.PodFailed {
+					if pod.Spec.NodeName == value.Name && pod.Status.Phase != v1.PodSucceeded && pod.Status.Phase != v1.PodFailed {
 						count++
 					}
 				}
@@ -138,7 +138,7 @@ func resourceSummary(obj *unstructured.Unstructured, observation resourceObserva
 			fields["memory_usage_percent"] = float64(sample.Memory.Value()) * 100 / float64(memory)
 		}
 	case "/Pod":
-		var value corev1.Pod
+		var value v1.Pod
 		if runtime.DefaultUnstructuredConverter.FromUnstructured(obj.Object, &value) == nil {
 			state = health.Pod(&value)
 			fields["node_name"] = value.Spec.NodeName

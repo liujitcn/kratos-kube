@@ -25,8 +25,8 @@ admin
 | Path | Purpose |
 | --- | --- |
 | `apps/admin/` | Runnable thin host that starts the app and selects enabled business modules. |
-| `packages/modules/manager/` | An independently publishable `@manager/admin-module` business module. |
-| `scripts/build-package.mjs` | Produces publishable module source and TypeScript declarations. |
+| `packages/modules/manager/` | An local `@manager/admin-module` business module. |
+| `scripts/build-package.mjs` | Produces packaged module source and TypeScript declarations. |
 | `.gitignore` | Excludes dependencies, caches, and build artifacts. |
 | `package.json` | Defines workspace commands, tooling, and runtime versions. |
 | `pnpm-workspace.yaml` | Defines the host and business module workspace packages. |
@@ -56,7 +56,7 @@ pnpm package
 | `pnpm dev` | Starts the `apps/admin` development server. |
 | `pnpm type:check` | Checks types in the host and all business modules. |
 | `pnpm build` | Builds the host application. |
-| `pnpm build:package` | Creates npm publish directories for custom modules. |
+| `pnpm build:package` | Creates local package directories for custom modules. |
 | `pnpm package` | Builds custom modules and creates npm packages. |
 
 Keep business APIs, RPCs, pages, and components in `packages/modules/<module>/src`. Backend menu component paths for business pages must use the module prefix, such as `shop/index/index`.

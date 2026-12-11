@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/liujitcn/kube-kit/metrics"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
 
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
@@ -85,10 +85,10 @@ func TestNodeSummary(t *testing.T) {
 			"conditions":  []any{map[string]any{"type": "Ready", "status": "True"}, map[string]any{"type": "MemoryPressure", "status": "True", "reason": "KubeletHasInsufficientMemory"}},
 		},
 	}}
-	pods := []corev1.Pod{
-		{Spec: corev1.PodSpec{NodeName: "worker", Containers: []corev1.Container{{Resources: corev1.ResourceRequirements{Requests: corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("500m")}, Limits: corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("1")}}}}}},
-		{Spec: corev1.PodSpec{NodeName: "worker"}, Status: corev1.PodStatus{Phase: corev1.PodSucceeded}},
-		{Spec: corev1.PodSpec{NodeName: "another"}},
+	pods := []v1.Pod{
+		{Spec: v1.PodSpec{NodeName: "worker", Containers: []v1.Container{{Resources: v1.ResourceRequirements{Requests: v1.ResourceList{v1.ResourceCPU: resource.MustParse("500m")}, Limits: v1.ResourceList{v1.ResourceCPU: resource.MustParse("1")}}}}}},
+		{Spec: v1.PodSpec{NodeName: "worker"}, Status: v1.PodStatus{Phase: v1.PodSucceeded}},
+		{Spec: v1.PodSpec{NodeName: "another"}},
 	}
 	usage := map[string]metrics.Usage{"worker": {CPU: resource.MustParse("2"), Memory: resource.MustParse("8Gi")}}
 	_, _, fields := resourceSummary(obj, resourceObservation{usage: usage, pods: pods})

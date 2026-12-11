@@ -1,6 +1,6 @@
 {
   "name": "@manager/admin-module",
-  "private": false,
+  "private": true,
   "version": "0.0.1",
   "type": "module",
   "description": "Manager admin business module",
@@ -42,8 +42,5 @@
   },
   "files": [
     "dist/package"
-  ],
-  "publishConfig": {
-    "access": "public"
-  }
+  ]
 }

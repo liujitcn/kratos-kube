@@ -1,5 +1,6 @@
 {
   "name": "@manager/uni-app-module",
+  "private": true,
   "description": "Local Kratos uni-app module for manager.",
   "version": "0.0.1",
   "type": "module",

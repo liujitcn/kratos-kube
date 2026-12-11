@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -33,7 +33,7 @@ type AlertAction struct {
 	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                               // 租户ID
 	ClusterId     string                 `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                            // 集群ID
 	AlertId       string                 `protobuf:"bytes,4,opt,name=alert_id,json=alertId,proto3" json:"alert_id,omitempty"`                                                  // 告警ID
-	ActionType    v1.AlertActionType     `protobuf:"varint,5,opt,name=action_type,json=actionType,proto3,enum=manager.common.v1.AlertActionType" json:"action_type,omitempty"` // 处理动作：枚举【AlertActionType】
+	ActionType    commonv1.AlertActionType     `protobuf:"varint,5,opt,name=action_type,json=actionType,proto3,enum=manager.common.v1.AlertActionType" json:"action_type,omitempty"` // 处理动作：枚举【AlertActionType】
 	UserId        string                 `protobuf:"bytes,6,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`                                                     // 处理人ID
 	Remark        string                 `protobuf:"bytes,7,opt,name=remark,proto3" json:"remark,omitempty"`                                                                   // 处理说明
 	OccurredAt    string                 `protobuf:"bytes,8,opt,name=occurred_at,json=occurredAt,proto3" json:"occurred_at,omitempty"`                                         // 处理时间
@@ -100,11 +100,11 @@ func (x *AlertAction) GetAlertId() string {
 	return ""
 }
 
-func (x *AlertAction) GetActionType() v1.AlertActionType {
+func (x *AlertAction) GetActionType() commonv1.AlertActionType {
 	if x != nil {
 		return x.ActionType
 	}
-	return v1.AlertActionType(0)
+	return commonv1.AlertActionType(0)
 }
 
 func (x *AlertAction) GetUserId() string {
@@ -277,7 +277,7 @@ func (x *PageAlertActionResponse) GetTotal() int64 {
 type CreateAlertActionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AlertId       string                 `protobuf:"bytes,1,opt,name=alert_id,json=alertId,proto3" json:"alert_id,omitempty"`                                                  // 告警ID
-	ActionType    v1.AlertActionType     `protobuf:"varint,2,opt,name=action_type,json=actionType,proto3,enum=manager.common.v1.AlertActionType" json:"action_type,omitempty"` // 处理动作：枚举【AlertActionType】
+	ActionType    commonv1.AlertActionType     `protobuf:"varint,2,opt,name=action_type,json=actionType,proto3,enum=manager.common.v1.AlertActionType" json:"action_type,omitempty"` // 处理动作：枚举【AlertActionType】
 	Remark        string                 `protobuf:"bytes,3,opt,name=remark,proto3" json:"remark,omitempty"`                                                                   // 处理说明
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -320,11 +320,11 @@ func (x *CreateAlertActionRequest) GetAlertId() string {
 	return ""
 }
 
-func (x *CreateAlertActionRequest) GetActionType() v1.AlertActionType {
+func (x *CreateAlertActionRequest) GetActionType() commonv1.AlertActionType {
 	if x != nil {
 		return x.ActionType
 	}
-	return v1.AlertActionType(0)
+	return commonv1.AlertActionType(0)
 }
 
 func (x *CreateAlertActionRequest) GetRemark() string {
@@ -453,7 +453,7 @@ var file_manager_admin_v1_alert_action_proto_goTypes = []any{
 	(*PageAlertActionResponse)(nil),  // 2: manager.admin.v1.PageAlertActionResponse
 	(*CreateAlertActionRequest)(nil), // 3: manager.admin.v1.CreateAlertActionRequest
 	(*GetAlertActionRequest)(nil),    // 4: manager.admin.v1.GetAlertActionRequest
-	(v1.AlertActionType)(0),          // 5: manager.common.v1.AlertActionType
+	(commonv1.AlertActionType)(0),          // 5: manager.common.v1.AlertActionType
 }
 var file_manager_admin_v1_alert_action_proto_depIdxs = []int32{
 	5, // 0: manager.admin.v1.AlertAction.action_type:type_name -> manager.common.v1.AlertActionType

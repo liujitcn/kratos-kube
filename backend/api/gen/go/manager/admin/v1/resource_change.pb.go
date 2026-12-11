@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -39,13 +39,13 @@ type ResourceChange struct {
 	Kind                    string                    `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`                                                                                           // 资源类型
 	Namespace               string                    `protobuf:"bytes,9,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                                 // 资源命名空间
 	Name                    string                    `protobuf:"bytes,10,opt,name=name,proto3" json:"name,omitempty"`                                                                                          // 资源名称
-	ChangeType              v1.ResourceChangeType     `protobuf:"varint,11,opt,name=change_type,json=changeType,proto3,enum=manager.common.v1.ResourceChangeType" json:"change_type,omitempty"`                 // 变更类型：枚举【ResourceChangeType】
-	ChangeCategory          v1.ResourceChangeCategory `protobuf:"varint,12,opt,name=change_category,json=changeCategory,proto3,enum=manager.common.v1.ResourceChangeCategory" json:"change_category,omitempty"` // 变更分类：枚举【ResourceChangeCategory】
+	ChangeType              commonv1.ResourceChangeType     `protobuf:"varint,11,opt,name=change_type,json=changeType,proto3,enum=manager.common.v1.ResourceChangeType" json:"change_type,omitempty"`                 // 变更类型：枚举【ResourceChangeType】
+	ChangeCategory          commonv1.ResourceChangeCategory `protobuf:"varint,12,opt,name=change_category,json=changeCategory,proto3,enum=manager.common.v1.ResourceChangeCategory" json:"change_category,omitempty"` // 变更分类：枚举【ResourceChangeCategory】
 	ResourceVersion         string                    `protobuf:"bytes,13,opt,name=resource_version,json=resourceVersion,proto3" json:"resource_version,omitempty"`                                             // 本次观测资源版本
 	PreviousResourceVersion string                    `protobuf:"bytes,14,opt,name=previous_resource_version,json=previousResourceVersion,proto3" json:"previous_resource_version,omitempty"`                   // 已观测的前一资源版本
 	ChangedFields           string                    `protobuf:"bytes,15,opt,name=changed_fields,json=changedFields,proto3" json:"changed_fields,omitempty"`                                                   // 变更字段路径数组
 	FieldDiffs              string                    `protobuf:"bytes,16,opt,name=field_diffs,json=fieldDiffs,proto3" json:"field_diffs,omitempty"`                                                            // 经过筛选及脱敏的字段差异
-	HealthStatus            v1.HealthStatus           `protobuf:"varint,17,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 变更后的健康状态：枚举【HealthStatus】
+	HealthStatus            commonv1.HealthStatus           `protobuf:"varint,17,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 变更后的健康状态：枚举【HealthStatus】
 	Reason                  string                    `protobuf:"bytes,18,opt,name=reason,proto3" json:"reason,omitempty"`                                                                                      // 变更原因编码
 	ObservedAt              string                    `protobuf:"bytes,19,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                                            // 变更观测时间
 	CreatedAt               string                    `protobuf:"bytes,20,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                                               // 创建时间
@@ -153,18 +153,18 @@ func (x *ResourceChange) GetName() string {
 	return ""
 }
 
-func (x *ResourceChange) GetChangeType() v1.ResourceChangeType {
+func (x *ResourceChange) GetChangeType() commonv1.ResourceChangeType {
 	if x != nil {
 		return x.ChangeType
 	}
-	return v1.ResourceChangeType(0)
+	return commonv1.ResourceChangeType(0)
 }
 
-func (x *ResourceChange) GetChangeCategory() v1.ResourceChangeCategory {
+func (x *ResourceChange) GetChangeCategory() commonv1.ResourceChangeCategory {
 	if x != nil {
 		return x.ChangeCategory
 	}
-	return v1.ResourceChangeCategory(0)
+	return commonv1.ResourceChangeCategory(0)
 }
 
 func (x *ResourceChange) GetResourceVersion() string {
@@ -195,11 +195,11 @@ func (x *ResourceChange) GetFieldDiffs() string {
 	return ""
 }
 
-func (x *ResourceChange) GetHealthStatus() v1.HealthStatus {
+func (x *ResourceChange) GetHealthStatus() commonv1.HealthStatus {
 	if x != nil {
 		return x.HealthStatus
 	}
-	return v1.HealthStatus(0)
+	return commonv1.HealthStatus(0)
 }
 
 func (x *ResourceChange) GetReason() string {
@@ -527,9 +527,9 @@ var file_manager_admin_v1_resource_change_proto_goTypes = []any{
 	(*PageResourceChangeRequest)(nil),  // 1: manager.admin.v1.PageResourceChangeRequest
 	(*PageResourceChangeResponse)(nil), // 2: manager.admin.v1.PageResourceChangeResponse
 	(*GetResourceChangeRequest)(nil),   // 3: manager.admin.v1.GetResourceChangeRequest
-	(v1.ResourceChangeType)(0),         // 4: manager.common.v1.ResourceChangeType
-	(v1.ResourceChangeCategory)(0),     // 5: manager.common.v1.ResourceChangeCategory
-	(v1.HealthStatus)(0),               // 6: manager.common.v1.HealthStatus
+	(commonv1.ResourceChangeType)(0),         // 4: manager.common.v1.ResourceChangeType
+	(commonv1.ResourceChangeCategory)(0),     // 5: manager.common.v1.ResourceChangeCategory
+	(commonv1.HealthStatus)(0),               // 6: manager.common.v1.HealthStatus
 }
 var file_manager_admin_v1_resource_change_proto_depIdxs = []int32{
 	4, // 0: manager.admin.v1.ResourceChange.change_type:type_name -> manager.common.v1.ResourceChangeType

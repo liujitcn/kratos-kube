@@ -12,7 +12,7 @@ import (
 	"github.com/liujitcn/kratos-core/errorsx"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/biz/datasource"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kube-kit/metrics"
 	"gorm.io/gen/field"
 )
@@ -20,20 +20,20 @@ import (
 // MetricsCase 提供已授权集群的数据源指标查询。
 type MetricsCase struct {
 	*biz.BaseCase
-	clusterCredentialRepo *gendata.ClusterCredentialRepository
-	clusterDataSourceRepo *gendata.ClusterDataSourceRepository
-	clusterInfoRepo       *gendata.ClusterInfoRepository
-	resourceInfoRepo      *gendata.ResourceInfoRepository
+	clusterCredentialRepo *data.ClusterCredentialRepository
+	clusterDataSourceRepo *data.ClusterDataSourceRepository
+	clusterInfoRepo       *data.ClusterInfoRepository
+	resourceInfoRepo      *data.ResourceInfoRepository
 	resource              *ResourceInfoCase
 }
 
 // NewMetricsCase 创建指标查询业务。
 func NewMetricsCase(
 	baseCase *biz.BaseCase,
-	clusterCredentialRepo *gendata.ClusterCredentialRepository,
-	clusterDataSourceRepo *gendata.ClusterDataSourceRepository,
-	clusterInfoRepo *gendata.ClusterInfoRepository,
-	resourceInfoRepo *gendata.ResourceInfoRepository,
+	clusterCredentialRepo *data.ClusterCredentialRepository,
+	clusterDataSourceRepo *data.ClusterDataSourceRepository,
+	clusterInfoRepo *data.ClusterInfoRepository,
+	resourceInfoRepo *data.ResourceInfoRepository,
 	resource *ResourceInfoCase,
 ) *MetricsCase {
 	return &MetricsCase{

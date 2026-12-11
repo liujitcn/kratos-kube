@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -42,12 +42,12 @@ type AlertRecord struct {
 	Kind            string                 `protobuf:"bytes,11,opt,name=kind,proto3" json:"kind,omitempty"`                                                // 关联资源类型
 	Namespace       string                 `protobuf:"bytes,12,opt,name=namespace,proto3" json:"namespace,omitempty"`                                      // 关联资源命名空间
 	Name            string                 `protobuf:"bytes,13,opt,name=name,proto3" json:"name,omitempty"`                                                // 关联资源名称
-	Severity        v1.Severity            `protobuf:"varint,14,opt,name=severity,proto3,enum=manager.common.v1.Severity" json:"severity,omitempty"`       // 严重程度：枚举【Severity】
+	Severity        commonv1.Severity            `protobuf:"varint,14,opt,name=severity,proto3,enum=manager.common.v1.Severity" json:"severity,omitempty"`       // 严重程度：枚举【Severity】
 	Title           string                 `protobuf:"bytes,15,opt,name=title,proto3" json:"title,omitempty"`                                              // 告警标题
 	Reason          string                 `protobuf:"bytes,16,opt,name=reason,proto3" json:"reason,omitempty"`                                            // 告警原因
 	Message         string                 `protobuf:"bytes,17,opt,name=message,proto3" json:"message,omitempty"`                                          // 脱敏后的告警内容
 	Evidence        string                 `protobuf:"bytes,18,opt,name=evidence,proto3" json:"evidence,omitempty"`                                        // 允许持久化的告警证据及关联事件ID
-	Status          v1.AlertStatus         `protobuf:"varint,19,opt,name=status,proto3,enum=manager.common.v1.AlertStatus" json:"status,omitempty"`        // 告警状态：枚举【AlertStatus】
+	Status          commonv1.AlertStatus         `protobuf:"varint,19,opt,name=status,proto3,enum=manager.common.v1.AlertStatus" json:"status,omitempty"`        // 告警状态：枚举【AlertStatus】
 	AcknowledgedBy  string                 `protobuf:"bytes,20,opt,name=acknowledged_by,json=acknowledgedBy,proto3" json:"acknowledged_by,omitempty"`      // 最近确认人ID
 	AcknowledgedAt  string                 `protobuf:"bytes,21,opt,name=acknowledged_at,json=acknowledgedAt,proto3" json:"acknowledged_at,omitempty"`      // 最近确认时间
 	FirstObservedAt string                 `protobuf:"bytes,22,opt,name=first_observed_at,json=firstObservedAt,proto3" json:"first_observed_at,omitempty"` // 本轮首次满足条件时间
@@ -181,11 +181,11 @@ func (x *AlertRecord) GetName() string {
 	return ""
 }
 
-func (x *AlertRecord) GetSeverity() v1.Severity {
+func (x *AlertRecord) GetSeverity() commonv1.Severity {
 	if x != nil {
 		return x.Severity
 	}
-	return v1.Severity(0)
+	return commonv1.Severity(0)
 }
 
 func (x *AlertRecord) GetTitle() string {
@@ -216,11 +216,11 @@ func (x *AlertRecord) GetEvidence() string {
 	return ""
 }
 
-func (x *AlertRecord) GetStatus() v1.AlertStatus {
+func (x *AlertRecord) GetStatus() commonv1.AlertStatus {
 	if x != nil {
 		return x.Status
 	}
-	return v1.AlertStatus(0)
+	return commonv1.AlertStatus(0)
 }
 
 func (x *AlertRecord) GetAcknowledgedBy() string {
@@ -610,8 +610,8 @@ var file_manager_admin_v1_alert_record_proto_goTypes = []any{
 	(*PageAlertRecordRequest)(nil),  // 1: manager.admin.v1.PageAlertRecordRequest
 	(*PageAlertRecordResponse)(nil), // 2: manager.admin.v1.PageAlertRecordResponse
 	(*GetAlertRecordRequest)(nil),   // 3: manager.admin.v1.GetAlertRecordRequest
-	(v1.Severity)(0),                // 4: manager.common.v1.Severity
-	(v1.AlertStatus)(0),             // 5: manager.common.v1.AlertStatus
+	(commonv1.Severity)(0),                // 4: manager.common.v1.Severity
+	(commonv1.AlertStatus)(0),             // 5: manager.common.v1.AlertStatus
 }
 var file_manager_admin_v1_alert_record_proto_depIdxs = []int32{
 	4, // 0: manager.admin.v1.AlertRecord.severity:type_name -> manager.common.v1.Severity

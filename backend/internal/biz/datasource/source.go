@@ -11,7 +11,7 @@ import (
 	"github.com/liujitcn/gorm-kit/repository"
 	"github.com/liujitcn/kratos-kit/sdk"
 	"github.com/liujitcn/kratos-kit/secretcrypto"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 )
 
@@ -29,7 +29,7 @@ type Client struct {
 }
 
 // Open 校验服务地址并按所属项目加载数据源认证信息。
-func (s Source) Open(ctx context.Context, repo *gendata.ClusterCredentialRepository) (Client, error) {
+func (s Source) Open(ctx context.Context, repo *data.ClusterCredentialRepository) (Client, error) {
 	endpoint, err := url.Parse(s.Endpoint)
 	if err != nil || endpoint.Hostname() == "" || endpoint.User != nil || endpoint.RawQuery != "" || endpoint.Fragment != "" || (endpoint.Scheme != "https" && endpoint.Scheme != "http") {
 		return Client{}, fmt.Errorf("数据源服务地址无效")

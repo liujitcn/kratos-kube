@@ -1,16 +1,15 @@
-// Package kratoskube 提供当前项目的 Core、Admin 和业务模块依赖注入集合。
 package kratoskube
 
 import (
 	"github.com/google/wire"
-	adminbackend "github.com/liujitcn/kratos-admin/backend"
+	"github.com/liujitcn/kratos-admin/backend"
 	"github.com/liujitcn/kratos-admin/backend/pkg/projectaccess"
 	kratoscore "github.com/liujitcn/kratos-core"
-	corebiz "github.com/liujitcn/kratos-core/biz"
-	corejob "github.com/liujitcn/kratos-core/job"
-	coremodule "github.com/liujitcn/kratos-core/module"
-	corequeue "github.com/liujitcn/kratos-core/queue"
-	coresse "github.com/liujitcn/kratos-core/sse"
+	"github.com/liujitcn/kratos-core/biz"
+	"github.com/liujitcn/kratos-core/job"
+	"github.com/liujitcn/kratos-core/module"
+	"github.com/liujitcn/kratos-core/queue"
+	"github.com/liujitcn/kratos-core/sse"
 	"github.com/liujitcn/kratos-kit/database/gorm"
 	"github.com/liujitcn/kratos-kit/transport/cron"
 	projectModule "github.com/liujitcn/kratos-kube/backend/internal/module"
@@ -20,7 +19,7 @@ import (
 // ProviderSet 提供当前项目独立应用所需的 Core、Admin 和业务模块依赖。
 var ProviderSet = wire.NewSet(
 	kratoscore.ProviderSet,
-	adminbackend.ProviderSet,
+	backend.ProviderSet,
 	hostProviderSet,
 )
 
@@ -35,37 +34,37 @@ var hostProviderSet = wire.NewSet(
 )
 
 // ProvideResources 在业务模块内部创建项目资源，并合并 Admin 的静态资源。
-func ProvideResources(adminResources adminbackend.AdminResources) coremodule.Resources {
+func ProvideResources(adminResources backend.AdminResources) module.Resources {
 	projectResources := projectModule.NewModuleResources()
-	resources := make(coremodule.Resources, 0, len(adminResources)+len(projectResources))
-	resources = append(resources, coremodule.Resources(adminResources)...)
+	resources := make(module.Resources, 0, len(adminResources)+len(projectResources))
+	resources = append(resources, module.Resources(adminResources)...)
 	resources = append(resources, projectResources...)
 	return resources
 }
 
 // ProvideModules 在业务根包内完成项目模块构造，并合并 Admin 的协议模块。
-func ProvideModules(adminModules adminbackend.AdminModules, baseCase *corebiz.BaseCase, databases map[string]*gorm.Client) (coremodule.Modules, func(), error) {
+func ProvideModules(adminModules backend.AdminModules, baseCase *biz.BaseCase, databases map[string]*gorm.Client) (module.Modules, func(), error) {
 	projectModules, cleanup, err := projectModule.BuildModules(baseCase, databases)
 	if err != nil {
 		return nil, nil, err
 	}
-	modules := make(coremodule.Modules, 0, len(adminModules)+len(projectModules))
-	modules = append(modules, coremodule.Modules(adminModules)...)
+	modules := make(module.Modules, 0, len(adminModules)+len(projectModules))
+	modules = append(modules, module.Modules(adminModules)...)
 	modules = append(modules, projectModules...)
 	return modules, cleanup, nil
 }
 
 // ProvideTasks 合并底座和业务定时任务。
-func ProvideTasks(adminTasks adminbackend.AdminTasks, databases map[string]*gorm.Client) corejob.Tasks {
-	return append(corejob.Tasks(adminTasks), &cron.Task{Name: task.MonitorTaskName, Exec: task.NewMonitorTask(databases)})
+func ProvideTasks(adminTasks backend.AdminTasks, databases map[string]*gorm.Client) job.Tasks {
+	return append(job.Tasks(adminTasks), &cron.Task{Name: task.MonitorTaskName, Exec: task.NewMonitorTask(databases)})
 }
 
 // ProvideStreams 将 Admin SSE 流转换为 Core 流集合。
-func ProvideStreams(adminStreams adminbackend.AdminStreams) coresse.Streams {
-	return coresse.Streams(adminStreams)
+func ProvideStreams(adminStreams backend.AdminStreams) sse.Streams {
+	return sse.Streams(adminStreams)
 }
 
 // ProvideConsumers 将 Admin 队列消费者转换为 Core 消费者集合。
-func ProvideConsumers(adminConsumers adminbackend.AdminConsumers) corequeue.Consumers {
-	return corequeue.Consumers(adminConsumers)
+func ProvideConsumers(adminConsumers backend.AdminConsumers) queue.Consumers {
+	return queue.Consumers(adminConsumers)
 }

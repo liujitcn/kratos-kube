@@ -5,22 +5,22 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 )
 
 // ResourceEventCase 提供resource_event业务查询。
 type ResourceEventCase struct {
 	*biz.BaseCase
-	clusterInfoRepo   *gendata.ClusterInfoRepository
-	resourceEventRepo *gendata.ResourceEventRepository
+	clusterInfoRepo   *data.ClusterInfoRepository
+	resourceEventRepo *data.ResourceEventRepository
 }
 
 // NewResourceEventCase 创建业务查询。
 func NewResourceEventCase(
 	baseCase *biz.BaseCase,
-	clusterInfoRepo *gendata.ClusterInfoRepository,
-	resourceEventRepo *gendata.ResourceEventRepository,
+	clusterInfoRepo *data.ClusterInfoRepository,
+	resourceEventRepo *data.ResourceEventRepository,
 ) *ResourceEventCase {
 	return &ResourceEventCase{
 		BaseCase:          baseCase,

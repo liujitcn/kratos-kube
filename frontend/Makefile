@@ -13,8 +13,7 @@
 	run run-all run-h5 run-mp-weixin run-admin run-uni-app run-uni-app-h5 run-uni-app-mp-weixin run-taro-app run-taro-app-h5 run-taro-app-mp-weixin \
 	check check-admin check-uni-app check-taro-app \
 	build build-all build-h5 build-mp-weixin build-admin build-uni-app build-uni-app-h5 build-uni-app-mp-weixin build-taro-app build-taro-app-h5 build-taro-app-mp-weixin build-package \
-	package package-admin package-uni-app package-taro-app \
-	publish publish-only publish-admin publish-uni-app publish-taro-app
+	package package-admin package-uni-app package-taro-app
 
 # ===== 执行参数 =====
 
@@ -45,15 +44,9 @@ TS_PROTO_BIN ?= $(or \
 )
 TS_PROTO_BIN_DIR := $(dir $(TS_PROTO_BIN))
 
-# ===== npm 发布参数 =====
+# ===== npm 打包参数 =====
 
-NPM_REGISTRY ?= https://registry.npmjs.org/
-NPM_ACCESS ?= public
-NPM_TAG ?= latest
 NPM_PACK_DEST ?= dist/npm
-NPM_SKIP_GIT_CHECKS ?= true
-
-NPM_PUBLISH_ENV := NPM_REGISTRY="$(NPM_REGISTRY)" NPM_ACCESS="$(NPM_ACCESS)" NPM_TAG="$(NPM_TAG)" NPM_SKIP_GIT_CHECKS="$(NPM_SKIP_GIT_CHECKS)"
 
 # ===== 依赖安装 =====
 
@@ -335,32 +328,6 @@ package:
 	@$(MAKE) package-taro-app
 	@echo "==> 全部前端 npm 包生成完成"
 
-# ===== npm 发布 =====
-
-# 检查、打包并发布管理后台 npm 包
-publish-admin:
-	@$(MAKE) package-admin
-	@$(NPM_PUBLISH_ENV) bash scripts/publish_packages.sh $(addprefix admin/packages/modules/,$(BUSINESS_MODULES))
-
-# 检查、打包并发布 uni-app npm 包
-publish-uni-app:
-	@$(MAKE) package-uni-app
-	@$(NPM_PUBLISH_ENV) bash scripts/publish_packages.sh $(addprefix uni-app/packages/modules/,$(BUSINESS_MODULES))
-
-# 检查、打包并发布 Taro npm 包
-publish-taro-app:
-	@$(MAKE) package-taro-app
-	@$(NPM_PUBLISH_ENV) bash scripts/publish_packages.sh $(addprefix taro-app/packages/modules/,$(BUSINESS_MODULES))
-
-# 发布已经检查并构建的全部 npm 包
-publish-only:
-	@$(NPM_PUBLISH_ENV) bash scripts/publish_packages.sh $(addprefix admin/packages/modules/,$(BUSINESS_MODULES)) $(addprefix uni-app/packages/modules/,$(BUSINESS_MODULES)) $(addprefix taro-app/packages/modules/,$(BUSINESS_MODULES))
-
-# 按打包、发布的顺序发布全部 npm 包
-publish:
-	@$(MAKE) package
-	@$(MAKE) publish-only
-
 # ===== 帮助 =====
 
 # 查看常用流程、全部目标及可覆盖参数
@@ -373,7 +340,6 @@ help:
 	@echo "  make ts                            生成三个前端的 TypeScript RPC"
 	@echo "  make build                        构建管理端、uni-app、Taro 的 H5 + 微信小程序"
 	@echo "  make package                      检查并生成 业务 npm 包"
-	@echo "  make publish                      打包并发布 业务 npm 包"
 	@echo ""
 	@echo "可用目标:"
 	@awk '/^[a-zA-Z\-_0-9]+:/ { \
@@ -390,11 +356,7 @@ help:
 	@printf "  %-24s %s\n" "PNPM" "pnpm 命令，当前: $(PNPM)"
 	@printf "  %-24s %s\n" "CI" "是否使用 CI 模式，当前: $(CI)"
 	@printf "  %-24s %s\n" "API_DIR" "Backend Proto 目录，当前: $(API_DIR)"
-	@printf "  %-24s %s\n" "NPM_REGISTRY" "npm registry，当前: $(NPM_REGISTRY)"
-	@printf "  %-24s %s\n" "NPM_ACCESS" "npm 访问级别，当前: $(NPM_ACCESS)"
-	@printf "  %-24s %s\n" "NPM_TAG" "npm dist-tag，当前: $(NPM_TAG)"
 	@printf "  %-24s %s\n" "NPM_PACK_DEST" "pnpm pack 输出目录，当前: $(NPM_PACK_DEST)"
-	@printf "  %-24s %s\n" "NPM_SKIP_GIT_CHECKS" "发布时跳过 pnpm Git 检查，当前: $(NPM_SKIP_GIT_CHECKS)"
 	@echo ""
 	@echo "示例:"
 	@echo "  make run-admin"
@@ -403,6 +365,5 @@ help:
 	@echo "  make run-uni-app"
 	@echo "  make run-uni-app-h5"
 	@echo "  make check-taro-app"
-	@echo "  make publish NPM_REGISTRY=https://registry.npmjs.org/ NPM_TAG=next"
 
 .DEFAULT_GOAL := help

@@ -5,22 +5,22 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 )
 
 // AlertRecordCase 提供alert_record业务查询。
 type AlertRecordCase struct {
 	*biz.BaseCase
-	alertRecordRepo *gendata.AlertRecordRepository
-	clusterInfoRepo *gendata.ClusterInfoRepository
+	alertRecordRepo *data.AlertRecordRepository
+	clusterInfoRepo *data.ClusterInfoRepository
 }
 
 // NewAlertRecordCase 创建业务查询。
 func NewAlertRecordCase(
 	baseCase *biz.BaseCase,
-	alertRecordRepo *gendata.AlertRecordRepository,
-	clusterInfoRepo *gendata.ClusterInfoRepository,
+	alertRecordRepo *data.AlertRecordRepository,
+	clusterInfoRepo *data.ClusterInfoRepository,
 ) *AlertRecordCase {
 	return &AlertRecordCase{
 		BaseCase:        baseCase,

@@ -14,7 +14,7 @@ import (
 	"github.com/liujitcn/kube-kit/events"
 	"github.com/liujitcn/kube-kit/inventory"
 	"github.com/liujitcn/kube-kit/upgrade"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/util/version"
@@ -152,7 +152,7 @@ func (s *MonitorTask) AssessCluster(ctx context.Context, clusterID int64, target
 	if !slices.ContainsFunc(objects, func(object *unstructured.Unstructured) bool { return string(object.GetUID()) == targetUID }) {
 		return report, fmt.Errorf("诊断目标已移除或当前不可读")
 	}
-	var observedEvents []corev1.Event
+	var observedEvents []v1.Event
 	observedEvents, err = events.List(ctx, kube.Kubernetes, namespace, "", false, 1000)
 	if err != nil {
 		report.Coverage["events"] = "Unavailable"

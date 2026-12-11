@@ -13,7 +13,7 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-kit/auth/authn/engine"
-	authdata "github.com/liujitcn/kratos-kit/auth/data"
+	"github.com/liujitcn/kratos-kit/auth/data"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/app"
@@ -99,7 +99,7 @@ func TestCapacityRecommendationsMySQL(t *testing.T) {
 	}
 	repos, _ := testutil.NewRepositories(t, db)
 	status := NewClusterStatusCase(&biz.BaseCase{}, repos.ClusterCredential, repos.ClusterDataSource, repos.ClusterInfo, repos.ClusterStatus, repos.ResourceInfo)
-	identity := &authdata.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", RoleCode: "test", TenantProjects: []authdata.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
+	identity := &data.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", RoleCode: "test", TenantProjects: []data.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
 	ctx := engine.ContextWithAuthClaims(t.Context(), identity.MakeAuthClaims())
 	var response *adminv1.GetCapacityRecommendationsResponse
 	response, err = status.GetCapacityRecommendations(ctx, &adminv1.GetCapacityRecommendationsRequest{ClusterId: "199", Namespace: "default"})
@@ -131,7 +131,7 @@ func TestCapacityRecommendationsMySQL(t *testing.T) {
 			}
 		}
 	}
-	identity.TenantProjects = []authdata.TenantProjectScope{{TenantId: 22, ProjectId: []int64{42}}}
+	identity.TenantProjects = []data.TenantProjectScope{{TenantId: 22, ProjectId: []int64{42}}}
 	ctx = engine.ContextWithAuthClaims(context.Background(), identity.MakeAuthClaims())
 	if _, err = status.GetCapacityRecommendations(ctx, &adminv1.GetCapacityRecommendationsRequest{ClusterId: "199"}); err == nil {
 		t.Fatal("其他租户不应查询目标集群的容量建议")

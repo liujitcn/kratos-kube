@@ -8,9 +8,9 @@
       <el-button v-if="BUTTONS['kube:application:save']" @click="openForm(true)">{{ label('import_yaml') }}</el-button>
     </el-space>
     <el-table :data="applications" border height="100%">
+      <el-table-column :label="label('project')" min-width="160"><template #default="{ row }">{{ scope.label(row) }}</template></el-table-column>
       <el-table-column prop="name" :label="label('name')" min-width="160" />
       <el-table-column prop="code" :label="label('code')" min-width="130" />
-      <el-table-column :label="label('project')" min-width="160"><template #default="{ row }">{{ scope.label(row) }}</template></el-table-column>
       <el-table-column :label="label('source')" min-width="110"><template #default="{row}">{{ label(`source_${row.source}`) }}</template></el-table-column>
       <el-table-column prop="latest_version" :label="label('latest_version')" min-width="110" />
       <el-table-column prop="deployment_count" :label="label('deployments')" width="110" />

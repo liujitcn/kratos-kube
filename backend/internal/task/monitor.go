@@ -16,7 +16,7 @@ import (
 	"github.com/liujitcn/kube-kit/metrics"
 	"github.com/liujitcn/kube-kit/topology"
 	"gorm.io/gorm"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	discoveryv1 "k8s.io/api/discovery/v1"
 	storagev1 "k8s.io/api/storage/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
@@ -207,7 +207,7 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 	}
 	status["capabilities"] = string(capabilityJSON)
 	usage := map[string]metrics.Usage{}
-	var pods []corev1.Pod
+	var pods []v1.Pod
 	podsObserved := false
 	for _, collection := range snapshot.Collections {
 		if collection.Selection.Resource.Kind != "Pod" || collection.Err != nil {
@@ -215,10 +215,10 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 		}
 		podsObserved = true
 		if pods == nil {
-			pods = []corev1.Pod{}
+			pods = []v1.Pod{}
 		}
 		for _, obj := range collection.Items {
-			var pod corev1.Pod
+			var pod v1.Pod
 			err = runtime.DefaultUnstructuredConverter.FromUnstructured(obj.Object, &pod)
 			if err != nil {
 				return err
@@ -246,11 +246,11 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 			endpoints = append(endpoints, endpoint)
 		}
 	}
-	observation := resourceObservation{usage: usage, pods: pods, restarts: workloadRestarts(pods, owners), endpoints: endpoints, owners: owners, related: related, volumes: map[string]*corev1.PersistentVolume{}, classes: map[string]*storagev1.StorageClass{}}
+	observation := resourceObservation{usage: usage, pods: pods, restarts: workloadRestarts(pods, owners), endpoints: endpoints, owners: owners, related: related, volumes: map[string]*v1.PersistentVolume{}, classes: map[string]*storagev1.StorageClass{}}
 	for _, obj := range objects {
 		switch obj.GroupVersionKind().Group + "/" + obj.GetKind() {
 		case "/PersistentVolume":
-			volume := &corev1.PersistentVolume{}
+			volume := &v1.PersistentVolume{}
 			err = runtime.DefaultUnstructuredConverter.FromUnstructured(obj.Object, volume)
 			if err != nil {
 				return err
@@ -287,7 +287,7 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 				cpuCapacity += cpu
 				memCapacity += memory
 				if podsObserved {
-					var node corev1.Node
+					var node v1.Node
 					err = runtime.DefaultUnstructuredConverter.FromUnstructured(obj.Object, &node)
 					if err != nil {
 						return err
@@ -325,7 +325,7 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 	if podsObserved {
 		pending := 0
 		for _, pod := range pods {
-			if pod.Status.Phase == corev1.PodPending && pod.Spec.NodeName == "" {
+			if pod.Status.Phase == v1.PodPending && pod.Spec.NodeName == "" {
 				pending++
 			}
 		}

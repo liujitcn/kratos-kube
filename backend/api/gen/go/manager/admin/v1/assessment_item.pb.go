@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -41,8 +41,8 @@ type AssessmentItem struct {
 	Name          string                 `protobuf:"bytes,10,opt,name=name,proto3" json:"name,omitempty"`                                              // 问题资源名称
 	CheckCode     string                 `protobuf:"bytes,11,opt,name=check_code,json=checkCode,proto3" json:"check_code,omitempty"`                   // 检查项编码
 	Category      string                 `protobuf:"bytes,12,opt,name=category,proto3" json:"category,omitempty"`                                      // 检查项分类
-	Severity      v1.Severity            `protobuf:"varint,13,opt,name=severity,proto3,enum=manager.common.v1.Severity" json:"severity,omitempty"`     // 严重程度：枚举【Severity】
-	Result        v1.AssessmentResult    `protobuf:"varint,14,opt,name=result,proto3,enum=manager.common.v1.AssessmentResult" json:"result,omitempty"` // 检查结果：枚举【AssessmentResult】
+	Severity      commonv1.Severity            `protobuf:"varint,13,opt,name=severity,proto3,enum=manager.common.v1.Severity" json:"severity,omitempty"`     // 严重程度：枚举【Severity】
+	Result        commonv1.AssessmentResult    `protobuf:"varint,14,opt,name=result,proto3,enum=manager.common.v1.AssessmentResult" json:"result,omitempty"` // 检查结果：枚举【AssessmentResult】
 	Message       string                 `protobuf:"bytes,15,opt,name=message,proto3" json:"message,omitempty"`                                        // 脱敏后的检查结论
 	Evidence      string                 `protobuf:"bytes,16,opt,name=evidence,proto3" json:"evidence,omitempty"`                                      // 诊断证据、关联事件及变更记录
 	CreatedAt     string                 `protobuf:"bytes,17,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                   // 创建时间
@@ -164,18 +164,18 @@ func (x *AssessmentItem) GetCategory() string {
 	return ""
 }
 
-func (x *AssessmentItem) GetSeverity() v1.Severity {
+func (x *AssessmentItem) GetSeverity() commonv1.Severity {
 	if x != nil {
 		return x.Severity
 	}
-	return v1.Severity(0)
+	return commonv1.Severity(0)
 }
 
-func (x *AssessmentItem) GetResult() v1.AssessmentResult {
+func (x *AssessmentItem) GetResult() commonv1.AssessmentResult {
 	if x != nil {
 		return x.Result
 	}
-	return v1.AssessmentResult(0)
+	return commonv1.AssessmentResult(0)
 }
 
 func (x *AssessmentItem) GetMessage() string {
@@ -497,8 +497,8 @@ var file_manager_admin_v1_assessment_item_proto_goTypes = []any{
 	(*PageAssessmentItemRequest)(nil),  // 1: manager.admin.v1.PageAssessmentItemRequest
 	(*PageAssessmentItemResponse)(nil), // 2: manager.admin.v1.PageAssessmentItemResponse
 	(*GetAssessmentItemRequest)(nil),   // 3: manager.admin.v1.GetAssessmentItemRequest
-	(v1.Severity)(0),                   // 4: manager.common.v1.Severity
-	(v1.AssessmentResult)(0),           // 5: manager.common.v1.AssessmentResult
+	(commonv1.Severity)(0),                   // 4: manager.common.v1.Severity
+	(commonv1.AssessmentResult)(0),           // 5: manager.common.v1.AssessmentResult
 }
 var file_manager_admin_v1_assessment_item_proto_depIdxs = []int32{
 	4, // 0: manager.admin.v1.AssessmentItem.severity:type_name -> manager.common.v1.Severity

@@ -4,18 +4,18 @@ import (
 	"github.com/go-kratos/kratos/v3/transport/http"
 	"github.com/liujitcn/kratos-kit/transport/mcp"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
-	service "github.com/liujitcn/kratos-kube/backend/internal/service/manager/app/v1"
+	"github.com/liujitcn/kratos-kube/backend/internal/service/manager/app/v1"
 	"google.golang.org/grpc"
 )
 
 // Services 汇总当前业务应用端的服务实现。
 type Services struct {
-	ClusterInfo    *service.ClusterInfoService
-	ResourceInfo   *service.ResourceInfoService
-	ResourceEvent  *service.ResourceEventService
-	ResourceChange *service.ResourceChangeService
-	AlertRecord    *service.AlertRecordService
-	Metrics        *service.MetricsService
+	ClusterInfo    *v1.ClusterInfoService
+	ResourceInfo   *v1.ResourceInfoService
+	ResourceEvent  *v1.ResourceEventService
+	ResourceChange *v1.ResourceChangeService
+	AlertRecord    *v1.AlertRecordService
+	Metrics        *v1.MetricsService
 }
 
 // RegisterGRPC 注册当前业务应用端的 gRPC 服务。

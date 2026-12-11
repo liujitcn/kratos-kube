@@ -96,14 +96,13 @@ const columns = computed<ColumnProps[]>(() => {
     prop: field, label: fieldLabel(field), render: scope => enumLabel(props.config.title,field,scope.row[field]) ?? display(scope.row[field]), minWidth: field.endsWith("_at") ? 180 : 135, showOverflowTooltip: true,
     search: columnSearch(field, index),
   }));
-  const ownerIndex = props.config.fields.findIndex(field => ownerFields.includes(field));
   const renderSearch = (search: { searchParam: Record<string, unknown> }) => h(ClusterScopeSelect, {
     scope, project: true,
     modelValue: String(search.searchParam.tenant_project_tree_value || ""),
     "onUpdate:modelValue": value => { search.searchParam.tenant_project_tree_value = value; },
   });
   renderSearch.inheritAttrs = false;
-  list.splice(ownerIndex < 0 ? 1 : ownerIndex, 0, {
+  list.unshift({
     prop: "project_id", label: scope.scopeLabel.value, minWidth: scope.isDefaultTenant.value ? 220 : 160, showOverflowTooltip: true,
     render: ({ row }) => scope.label(row),
     search: scopeSearch.value ? { key: "tenant_project_tree_value", order: 1, render: renderSearch } : undefined,

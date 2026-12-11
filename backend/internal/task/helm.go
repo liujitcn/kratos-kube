@@ -9,7 +9,7 @@ import (
 
 	"github.com/liujitcn/kube-kit/helm"
 	"github.com/liujitcn/kube-kit/inventory"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
@@ -76,7 +76,7 @@ func readHelm(ctx context.Context, kube kubernetes.Interface, config *rest.Confi
 		status := map[string]any{"phase": item.Status, "revision": version, "history": history[key]}
 		// 只读取已发现的最新发布记录。没有读取权限时仍保留状态和版本历史。
 		if metadataContext.Err() == nil && record.Name == fmt.Sprintf("sh.helm.release.v1.%s.v%d", item.Name, item.Version) {
-			var secret *corev1.Secret
+			var secret *v1.Secret
 			secret, err = kube.CoreV1().Secrets(item.Namespace).Get(metadataContext, record.Name, metav1.GetOptions{})
 			if err == nil && secret.UID == record.UID && secret.ResourceVersion == record.ResourceVersion {
 				var fields map[string]any

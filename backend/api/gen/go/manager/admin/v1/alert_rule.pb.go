@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v11 "github.com/liujitcn/kratos-core/api/gen/go/common/v1"
+	"github.com/liujitcn/kratos-core/api/gen/go/common/v1"
 	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -46,7 +46,7 @@ type AlertRule struct {
 	MessageCategoryId  string                 `protobuf:"bytes,13,opt,name=message_category_id,json=messageCategoryId,proto3" json:"message_category_id,omitempty"`                 // 底座消息分类ID
 	NotificationConfig string                 `protobuf:"bytes,14,opt,name=notification_config,json=notificationConfig,proto3" json:"notification_config,omitempty"`                // 通知接收主体、通知阶段及策略
 	Remark             string                 `protobuf:"bytes,15,opt,name=remark,proto3" json:"remark,omitempty"`                                                                  // 备注
-	Status             v11.Status             `protobuf:"varint,16,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                           // 状态：枚举【Status】
+	Status             commonv1.Status             `protobuf:"varint,16,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                           // 状态：枚举【Status】
 	CreatedBy          string                 `protobuf:"bytes,17,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`                                           // 创建人ID
 	UpdatedBy          string                 `protobuf:"bytes,18,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`                                           // 更新人ID
 	CreatedAt          string                 `protobuf:"bytes,19,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                           // 创建时间
@@ -191,11 +191,11 @@ func (x *AlertRule) GetRemark() string {
 	return ""
 }
 
-func (x *AlertRule) GetStatus() v11.Status {
+func (x *AlertRule) GetStatus() commonv1.Status {
 	if x != nil {
 		return x.Status
 	}
-	return v11.Status(0)
+	return commonv1.Status(0)
 }
 
 func (x *AlertRule) GetCreatedBy() string {
@@ -405,7 +405,7 @@ type SaveAlertRuleRequest struct {
 	MessageCategoryId  string                 `protobuf:"bytes,13,opt,name=message_category_id,json=messageCategoryId,proto3" json:"message_category_id,omitempty"`                 // 底座消息分类ID
 	NotificationConfig string                 `protobuf:"bytes,14,opt,name=notification_config,json=notificationConfig,proto3" json:"notification_config,omitempty"`                // 通知接收主体、通知阶段及策略
 	Remark             string                 `protobuf:"bytes,15,opt,name=remark,proto3" json:"remark,omitempty"`                                                                  // 备注
-	Status             v11.Status             `protobuf:"varint,16,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                           // 状态：枚举【Status】
+	Status             commonv1.Status             `protobuf:"varint,16,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                           // 状态：枚举【Status】
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -545,11 +545,11 @@ func (x *SaveAlertRuleRequest) GetRemark() string {
 	return ""
 }
 
-func (x *SaveAlertRuleRequest) GetStatus() v11.Status {
+func (x *SaveAlertRuleRequest) GetStatus() commonv1.Status {
 	if x != nil {
 		return x.Status
 	}
-	return v11.Status(0)
+	return commonv1.Status(0)
 }
 
 // 查询告警规则请求。
@@ -780,7 +780,7 @@ var file_manager_admin_v1_alert_rule_proto_goTypes = []any{
 	(*DeleteAlertRuleRequest)(nil), // 5: manager.admin.v1.DeleteAlertRuleRequest
 	(v1.AlertSignalType)(0),        // 6: manager.common.v1.AlertSignalType
 	(v1.Severity)(0),               // 7: manager.common.v1.Severity
-	(v11.Status)(0),                // 8: common.v1.Status
+	(commonv1.Status)(0),                // 8: common.v1.Status
 	(*emptypb.Empty)(nil),          // 9: google.protobuf.Empty
 }
 var file_manager_admin_v1_alert_rule_proto_depIdxs = []int32{

@@ -11,7 +11,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/watch"
 	"k8s.io/client-go/dynamic"
@@ -44,7 +44,7 @@ func (s *MonitorTask) watchResourceCollection(ctx context.Context, cluster clust
 		startWatch = plan.metadata.Resource(selection.GVR).Namespace(collection.selection.Namespace).Watch
 	}
 	for ctx.Err() == nil {
-		stream, err := startWatch(ctx, metav1.ListOptions{ResourceVersion: version, AllowWatchBookmarks: true})
+		stream, err := startWatch(ctx, v1.ListOptions{ResourceVersion: version, AllowWatchBookmarks: true})
 		if err != nil {
 			return s.interruptCollection(ctx, cluster, selection, version, err)
 		}
@@ -79,7 +79,7 @@ func (s *MonitorTask) consumeResourceWatch(ctx context.Context, cluster clusterR
 			switch value := event.Object.(type) {
 			case *unstructured.Unstructured:
 				obj = value
-			case *metav1.PartialObjectMetadata:
+			case *v1.PartialObjectMetadata:
 				obj = resourceMetadataObject(selection, value)
 			}
 			if obj == nil || obj.GetResourceVersion() == "" {

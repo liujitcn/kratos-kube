@@ -5,22 +5,22 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 )
 
 // AssessmentItemCase 提供assessment_item业务查询。
 type AssessmentItemCase struct {
 	*biz.BaseCase
-	assessmentItemRepo *gendata.AssessmentItemRepository
-	clusterInfoRepo    *gendata.ClusterInfoRepository
+	assessmentItemRepo *data.AssessmentItemRepository
+	clusterInfoRepo    *data.ClusterInfoRepository
 }
 
 // NewAssessmentItemCase 创建业务查询。
 func NewAssessmentItemCase(
 	baseCase *biz.BaseCase,
-	assessmentItemRepo *gendata.AssessmentItemRepository,
-	clusterInfoRepo *gendata.ClusterInfoRepository,
+	assessmentItemRepo *data.AssessmentItemRepository,
+	clusterInfoRepo *data.ClusterInfoRepository,
 ) *AssessmentItemCase {
 	return &AssessmentItemCase{
 		BaseCase:           baseCase,

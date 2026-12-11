@@ -5,22 +5,22 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 )
 
 // ResourceChangeCase 提供resource_change的授权查询业务。
 type ResourceChangeCase struct {
 	*biz.BaseCase
-	clusterInfoRepo    *gendata.ClusterInfoRepository
-	resourceChangeRepo *gendata.ResourceChangeRepository
+	clusterInfoRepo    *data.ClusterInfoRepository
+	resourceChangeRepo *data.ResourceChangeRepository
 	resource           *ResourceInfoCase
 }
 
 // NewResourceChangeCase 创建resource_change查询业务。
 func NewResourceChangeCase(
 	baseCase *biz.BaseCase,
-	clusterInfoRepo *gendata.ClusterInfoRepository,
-	resourceChangeRepo *gendata.ResourceChangeRepository,
+	clusterInfoRepo *data.ClusterInfoRepository,
+	resourceChangeRepo *data.ResourceChangeRepository,
 	resource *ResourceInfoCase,
 ) *ResourceChangeCase {
 	return &ResourceChangeCase{

@@ -14,7 +14,7 @@ import (
 
 	"github.com/liujitcn/kube-kit/client"
 	"github.com/liujitcn/kube-kit/helm"
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	utilyaml "k8s.io/apimachinery/pkg/util/yaml"
@@ -51,7 +51,7 @@ func readHelmDetail(ctx context.Context, kube *client.Client, config *rest.Confi
 		return ResourceManifest{}, fmt.Errorf("Helm 发布历史不可用")
 	}
 	version := history[0].Version
-	var secret *corev1.Secret
+	var secret *v1.Secret
 	secret, err = kube.Kubernetes.CoreV1().Secrets(target.Namespace).Get(ctx, fmt.Sprintf("sh.helm.release.v1.%s.v%d", target.Name, version), metav1.GetOptions{})
 	if err != nil {
 		return ResourceManifest{}, fmt.Errorf("Helm 发布记录不可用")
@@ -60,7 +60,7 @@ func readHelmDetail(ctx context.Context, kube *client.Client, config *rest.Confi
 }
 
 // helmDetailProjection 将 Helm 存储记录转换为脱敏展示内容，并校验记录与发布身份一致。
-func helmDetailProjection(secret *corev1.Secret, target ManifestTarget, version int) (ResourceManifest, error) {
+func helmDetailProjection(secret *v1.Secret, target ManifestTarget, version int) (ResourceManifest, error) {
 	release, err := decodeHelmRelease(secret, target, version)
 	if err != nil {
 		return ResourceManifest{}, err
@@ -100,7 +100,7 @@ func helmDetailProjection(secret *corev1.Secret, target ManifestTarget, version 
 }
 
 // helmReleaseMetadata 返回允许展示的 Chart 名称和版本，过滤其他发布内容。
-func helmReleaseMetadata(secret *corev1.Secret, target ManifestTarget, version int) (map[string]any, error) {
+func helmReleaseMetadata(secret *v1.Secret, target ManifestTarget, version int) (map[string]any, error) {
 	release, err := decodeHelmRelease(secret, target, version)
 	if err != nil {
 		return nil, err
@@ -116,10 +116,10 @@ func helmReleaseMetadata(secret *corev1.Secret, target ManifestTarget, version i
 }
 
 // decodeHelmRelease 验证发布身份并限制存储记录解码及解压大小。
-func decodeHelmRelease(secret *corev1.Secret, target ManifestTarget, version int) (helmReleaseRecord, error) {
+func decodeHelmRelease(secret *v1.Secret, target ManifestTarget, version int) (helmReleaseRecord, error) {
 	const limit = 16 << 20
 	encoded := secret.Data["release"]
-	if secret.Type != corev1.SecretType("helm.sh/release.v1") || secret.Namespace != target.Namespace || secret.Labels["owner"] != "helm" || secret.Labels["name"] != target.Name || secret.Labels["version"] != fmt.Sprint(version) || len(encoded) == 0 || len(encoded) > limit {
+	if secret.Type != v1.SecretType("helm.sh/release.v1") || secret.Namespace != target.Namespace || secret.Labels["owner"] != "helm" || secret.Labels["name"] != target.Name || secret.Labels["version"] != fmt.Sprint(version) || len(encoded) == 0 || len(encoded) > limit {
 		return helmReleaseRecord{}, fmt.Errorf("Helm 发布记录身份或大小无效")
 	}
 	data, err := base64.StdEncoding.DecodeString(string(encoded))

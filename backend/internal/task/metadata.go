@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/liujitcn/kube-kit/inventory"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/client-go/metadata"
@@ -14,7 +14,7 @@ import (
 // readResourceMetadata 仅读取资源身份及版本，不采集配置内容或任意注解。
 func readResourceMetadata(ctx context.Context, reader metadata.Interface, selection inventory.Selection) inventory.Collection {
 	result := inventory.Collection{Selection: selection}
-	options := metav1.ListOptions{Limit: 250}
+	options := v1.ListOptions{Limit: 250}
 	var observedVersion string
 	for {
 		page, err := reader.Resource(selection.Resource.GVR).Namespace("").List(ctx, options)
@@ -44,7 +44,7 @@ func readResourceMetadata(ctx context.Context, reader metadata.Interface, select
 }
 
 // resourceMetadataObject 将元数据读取及监听事件统一为安全的资源投影对象。
-func resourceMetadataObject(resource inventory.Resource, item *metav1.PartialObjectMetadata) *unstructured.Unstructured {
+func resourceMetadataObject(resource inventory.Resource, item *v1.PartialObjectMetadata) *unstructured.Unstructured {
 	obj := &unstructured.Unstructured{}
 	obj.SetAPIVersion(resource.GVR.GroupVersion().String())
 	obj.SetKind(resource.Kind)

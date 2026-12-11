@@ -5,22 +5,22 @@ import (
 
 	"github.com/liujitcn/kratos-core/biz"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 )
 
 // ResourceEventCase 提供resource_event的授权查询业务。
 type ResourceEventCase struct {
 	*biz.BaseCase
-	clusterInfoRepo   *gendata.ClusterInfoRepository
-	resourceEventRepo *gendata.ResourceEventRepository
+	clusterInfoRepo   *data.ClusterInfoRepository
+	resourceEventRepo *data.ResourceEventRepository
 	resource          *ResourceInfoCase
 }
 
 // NewResourceEventCase 创建resource_event查询业务。
 func NewResourceEventCase(
 	baseCase *biz.BaseCase,
-	clusterInfoRepo *gendata.ClusterInfoRepository,
-	resourceEventRepo *gendata.ResourceEventRepository,
+	clusterInfoRepo *data.ClusterInfoRepository,
+	resourceEventRepo *data.ResourceEventRepository,
 	resource *ResourceInfoCase,
 ) *ResourceEventCase {
 	return &ResourceEventCase{

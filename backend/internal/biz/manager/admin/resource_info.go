@@ -6,7 +6,7 @@ import (
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-core/errorsx"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 	"github.com/liujitcn/kratos-kube/backend/internal/task"
 	"gorm.io/gen/field"
@@ -15,16 +15,16 @@ import (
 // ResourceInfoCase 提供resource_info业务查询。
 type ResourceInfoCase struct {
 	*biz.BaseCase
-	clusterInfoRepo  *gendata.ClusterInfoRepository
-	resourceInfoRepo *gendata.ResourceInfoRepository
+	clusterInfoRepo  *data.ClusterInfoRepository
+	resourceInfoRepo *data.ResourceInfoRepository
 	monitor          *task.MonitorTask
 }
 
 // NewResourceInfoCase 创建业务查询。
 func NewResourceInfoCase(
 	baseCase *biz.BaseCase,
-	clusterInfoRepo *gendata.ClusterInfoRepository,
-	resourceInfoRepo *gendata.ResourceInfoRepository,
+	clusterInfoRepo *data.ClusterInfoRepository,
+	resourceInfoRepo *data.ResourceInfoRepository,
 	monitor *task.MonitorTask,
 ) *ResourceInfoCase {
 	return &ResourceInfoCase{

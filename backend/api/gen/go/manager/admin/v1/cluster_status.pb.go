@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -32,8 +32,8 @@ type ClusterStatus struct {
 	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                              // 集群运行状态ID
 	TenantId         string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                                  // 租户ID
 	ClusterId        string                 `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                               // 集群ID
-	ConnectionStatus v1.ConnectionStatus    `protobuf:"varint,4,opt,name=connection_status,json=connectionStatus,proto3,enum=manager.common.v1.ConnectionStatus" json:"connection_status,omitempty"` // 连接状态：枚举【ConnectionStatus】
-	HealthStatus     v1.HealthStatus        `protobuf:"varint,5,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 集群健康状态：枚举【HealthStatus】
+	ConnectionStatus commonv1.ConnectionStatus    `protobuf:"varint,4,opt,name=connection_status,json=connectionStatus,proto3,enum=manager.common.v1.ConnectionStatus" json:"connection_status,omitempty"` // 连接状态：枚举【ConnectionStatus】
+	HealthStatus     commonv1.HealthStatus        `protobuf:"varint,5,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 集群健康状态：枚举【HealthStatus】
 	KubeVersion      string                 `protobuf:"bytes,6,opt,name=kube_version,json=kubeVersion,proto3" json:"kube_version,omitempty"`                                                         // Kubernetes版本
 	Platform         string                 `protobuf:"bytes,7,opt,name=platform,proto3" json:"platform,omitempty"`                                                                                  // 集群平台
 	Capabilities     string                 `protobuf:"bytes,8,opt,name=capabilities,proto3" json:"capabilities,omitempty"`                                                                          // 已发现集成能力及其可用状态
@@ -99,18 +99,18 @@ func (x *ClusterStatus) GetClusterId() string {
 	return ""
 }
 
-func (x *ClusterStatus) GetConnectionStatus() v1.ConnectionStatus {
+func (x *ClusterStatus) GetConnectionStatus() commonv1.ConnectionStatus {
 	if x != nil {
 		return x.ConnectionStatus
 	}
-	return v1.ConnectionStatus(0)
+	return commonv1.ConnectionStatus(0)
 }
 
-func (x *ClusterStatus) GetHealthStatus() v1.HealthStatus {
+func (x *ClusterStatus) GetHealthStatus() commonv1.HealthStatus {
 	if x != nil {
 		return x.HealthStatus
 	}
-	return v1.HealthStatus(0)
+	return commonv1.HealthStatus(0)
 }
 
 func (x *ClusterStatus) GetKubeVersion() string {
@@ -667,8 +667,8 @@ var file_manager_admin_v1_cluster_status_proto_goTypes = []any{
 	(*CapacityRecommendation)(nil),             // 4: manager.admin.v1.CapacityRecommendation
 	(*GetCapacityRecommendationsResponse)(nil), // 5: manager.admin.v1.GetCapacityRecommendationsResponse
 	(*GetClusterStatusRequest)(nil),            // 6: manager.admin.v1.GetClusterStatusRequest
-	(v1.ConnectionStatus)(0),                   // 7: manager.common.v1.ConnectionStatus
-	(v1.HealthStatus)(0),                       // 8: manager.common.v1.HealthStatus
+	(commonv1.ConnectionStatus)(0),                   // 7: manager.common.v1.ConnectionStatus
+	(commonv1.HealthStatus)(0),                       // 8: manager.common.v1.HealthStatus
 }
 var file_manager_admin_v1_cluster_status_proto_depIdxs = []int32{
 	7, // 0: manager.admin.v1.ClusterStatus.connection_status:type_name -> manager.common.v1.ConnectionStatus

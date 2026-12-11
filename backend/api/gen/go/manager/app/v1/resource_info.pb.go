@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -327,7 +327,7 @@ type ResourceOverview struct {
 	Namespace              string                 `protobuf:"bytes,4,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                // 命名空间
 	Kind                   string                 `protobuf:"bytes,5,opt,name=kind,proto3" json:"kind,omitempty"`                                                                          // Kubernetes资源类型
 	Name                   string                 `protobuf:"bytes,6,opt,name=name,proto3" json:"name,omitempty"`                                                                          // 名称
-	HealthStatus           v1.HealthStatus        `protobuf:"varint,7,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"` // 健康状态
+	HealthStatus           commonv1.HealthStatus        `protobuf:"varint,7,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"` // 健康状态
 	Reason                 string                 `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`                                                                      // 资源健康、事件或告警原因编码
 	ObservedAt             string                 `protobuf:"bytes,9,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                            // 最近观测时间
 	ResourceUid            string                 `protobuf:"bytes,10,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                        // Kubernetes资源UID
@@ -450,11 +450,11 @@ func (x *ResourceOverview) GetName() string {
 	return ""
 }
 
-func (x *ResourceOverview) GetHealthStatus() v1.HealthStatus {
+func (x *ResourceOverview) GetHealthStatus() commonv1.HealthStatus {
 	if x != nil {
 		return x.HealthStatus
 	}
-	return v1.HealthStatus(0)
+	return commonv1.HealthStatus(0)
 }
 
 func (x *ResourceOverview) GetReason() string {
@@ -1021,7 +1021,7 @@ var file_manager_app_v1_resource_info_proto_goTypes = []any{
 	(*ResourceOverview)(nil),     // 4: manager.app.v1.ResourceOverview
 	(*ListResourceResponse)(nil), // 5: manager.app.v1.ListResourceResponse
 	(*GetResourceResponse)(nil),  // 6: manager.app.v1.GetResourceResponse
-	(v1.HealthStatus)(0),         // 7: manager.common.v1.HealthStatus
+	(commonv1.HealthStatus)(0),         // 7: manager.common.v1.HealthStatus
 }
 var file_manager_app_v1_resource_info_proto_depIdxs = []int32{
 	7, // 0: manager.app.v1.ResourceOverview.health_status:type_name -> manager.common.v1.HealthStatus

@@ -12,14 +12,14 @@ import (
 	"time"
 
 	"github.com/liujitcn/kratos-core/errorsx"
-	authdata "github.com/liujitcn/kratos-kit/auth/data"
+	"github.com/liujitcn/kratos-kit/auth/data"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 	"github.com/liujitcn/kratos-kube/backend/internal/task"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-	k8syaml "k8s.io/apimachinery/pkg/util/yaml"
+	"k8s.io/apimachinery/pkg/util/yaml"
 )
 
 // applicationExternalRef 保存外部交付来源的稳定资源身份。
@@ -42,7 +42,7 @@ func (s *ClusterServiceDeliveryCase) RegisterDiscoveredClusterService(ctx contex
 	if err != nil {
 		return nil, err
 	}
-	var identity *authdata.UserTokenPayload
+	var identity *data.UserTokenPayload
 	var tenant, project int64
 	identity, tenant, project, err = authorizeProject(ctx, s.BaseCase, s.platform, cluster.TenantId, cluster.ProjectId)
 	if err != nil {
@@ -222,7 +222,7 @@ func applicationExternal(source string) bool {
 // externalSnapshotResources 将脱敏后的多资源投影拆分保存，保留外部资源的命名空间。
 func externalSnapshotResources(row *adminv1.ResourceInfo, manifest, source, revision string) ([]*unstructured.Unstructured, error) {
 	var objects []*unstructured.Unstructured
-	decoder := k8syaml.NewYAMLOrJSONDecoder(strings.NewReader(manifest), 4096)
+	decoder := yaml.NewYAMLOrJSONDecoder(strings.NewReader(manifest), 4096)
 	var err error
 	for {
 		obj := &unstructured.Unstructured{}

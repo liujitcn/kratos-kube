@@ -1,7 +1,7 @@
 <!-- prettier-ignore -->
 # @manager/admin-module
 
-The Manager business module for the admin app in `admin`. APIs, RPCs, pages, and business components are maintained together in this package, which can be published to npm and composed into different hosts.
+The Manager business module for the admin app in `admin`. APIs, RPCs, pages, and business components are maintained together in this package, which can be composed into different hosts locally.
 
 ## Files and directories
 
@@ -30,10 +30,10 @@ packages/modules/manager
 | `src/api/<proto-path>/*.ts` | Request wrappers matching the full Proto path and service filename. |
 | `src/rpc/README.md` | Describes this module's RPC generation directory and public package subpath. |
 | `src/views/index/index.vue` | Starter page included in the template. |
-| `package.json` | Declares dependencies, module entry, API/RPC subpaths, and npm publish settings. |
+| `package.json` | Declares dependencies, module entry, API/RPC subpaths. |
 | `README.md` | Documents this business module's files and integration workflow. |
 | `tsconfig.json` | Development-time type-check configuration. |
-| `tsconfig.package.json` | Generates declaration files for npm publishing. |
+| `tsconfig.package.json` | Generates declaration files for local packaging. |
 
 ## Development guidelines
 

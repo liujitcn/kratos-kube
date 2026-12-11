@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v11 "github.com/liujitcn/kratos-core/api/gen/go/common/v1"
+	"github.com/liujitcn/kratos-core/api/gen/go/common/v1"
 	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -45,7 +45,7 @@ type ClusterDataSource struct {
 	ConnectionStatus  v1.ConnectionStatus    `protobuf:"varint,12,opt,name=connection_status,json=connectionStatus,proto3,enum=manager.common.v1.ConnectionStatus" json:"connection_status,omitempty"`     // 连接状态：枚举【ConnectionStatus】
 	LastCheckedAt     string                 `protobuf:"bytes,13,opt,name=last_checked_at,json=lastCheckedAt,proto3" json:"last_checked_at,omitempty"`                                                     // 最后检查时间
 	ErrorMessage      string                 `protobuf:"bytes,14,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                                                          // 最近错误摘要
-	Status            v11.Status             `protobuf:"varint,15,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                                                   // 状态：枚举【Status】
+	Status            commonv1.Status             `protobuf:"varint,15,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                                                   // 状态：枚举【Status】
 	CreatedBy         string                 `protobuf:"bytes,16,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`                                                                   // 创建人ID
 	UpdatedBy         string                 `protobuf:"bytes,17,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`                                                                   // 更新人ID
 	CreatedAt         string                 `protobuf:"bytes,18,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                                                   // 创建时间
@@ -183,11 +183,11 @@ func (x *ClusterDataSource) GetErrorMessage() string {
 	return ""
 }
 
-func (x *ClusterDataSource) GetStatus() v11.Status {
+func (x *ClusterDataSource) GetStatus() commonv1.Status {
 	if x != nil {
 		return x.Status
 	}
-	return v11.Status(0)
+	return commonv1.Status(0)
 }
 
 func (x *ClusterDataSource) GetCreatedBy() string {
@@ -384,7 +384,7 @@ type SaveClusterDataSourceRequest struct {
 	ClusterLabel      string                 `protobuf:"bytes,8,opt,name=cluster_label,json=clusterLabel,proto3" json:"cluster_label,omitempty"`                                                           // 共享数据源集群标签名
 	ClusterLabelValue string                 `protobuf:"bytes,9,opt,name=cluster_label_value,json=clusterLabelValue,proto3" json:"cluster_label_value,omitempty"`                                          // 共享数据源集群标签值
 	Config            string                 `protobuf:"bytes,10,opt,name=config,proto3" json:"config,omitempty"`                                                                                          // 数据源非敏感扩展配置
-	Status            v11.Status             `protobuf:"varint,11,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                                                   // 状态：枚举【Status】
+	Status            commonv1.Status             `protobuf:"varint,11,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                                                   // 状态：枚举【Status】
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -489,11 +489,11 @@ func (x *SaveClusterDataSourceRequest) GetConfig() string {
 	return ""
 }
 
-func (x *SaveClusterDataSourceRequest) GetStatus() v11.Status {
+func (x *SaveClusterDataSourceRequest) GetStatus() commonv1.Status {
 	if x != nil {
 		return x.Status
 	}
-	return v11.Status(0)
+	return commonv1.Status(0)
 }
 
 // 集群成本查询请求参数
@@ -1042,7 +1042,7 @@ var file_manager_admin_v1_cluster_data_source_proto_goTypes = []any{
 	(v1.DataSourceType)(0),                 // 10: manager.common.v1.DataSourceType
 	(v1.DataSourceScopeType)(0),            // 11: manager.common.v1.DataSourceScopeType
 	(v1.ConnectionStatus)(0),               // 12: manager.common.v1.ConnectionStatus
-	(v11.Status)(0),                        // 13: common.v1.Status
+	(commonv1.Status)(0),                        // 13: common.v1.Status
 	(*emptypb.Empty)(nil),                  // 14: google.protobuf.Empty
 }
 var file_manager_admin_v1_cluster_data_source_proto_depIdxs = []int32{

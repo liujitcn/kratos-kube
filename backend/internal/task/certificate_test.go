@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	corev1 "k8s.io/api/core/v1"
+	"k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/client-go/kubernetes/fake"
@@ -30,9 +30,9 @@ func TestTLSSummary(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	secret := corev1.Secret{Type: corev1.SecretTypeTLS, Data: map[string][]byte{corev1.TLSCertKey: pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: raw}), corev1.TLSPrivateKeyKey: []byte("private-data")}}
+	secret := v1.Secret{Type: v1.SecretTypeTLS, Data: map[string][]byte{v1.TLSCertKey: pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: raw}), v1.TLSPrivateKeyKey: []byte("private-data")}}
 	summary := tlsSummary(&secret)
-	expected := map[string]any{"type": string(corev1.SecretTypeTLS), "key_count": 2, "certificate_not_before": template.NotBefore.Format(time.RFC3339), "certificate_not_after": template.NotAfter.Format(time.RFC3339), "dns_names": template.DNSNames}
+	expected := map[string]any{"type": string(v1.SecretTypeTLS), "key_count": 2, "certificate_not_before": template.NotBefore.Format(time.RFC3339), "certificate_not_after": template.NotAfter.Format(time.RFC3339), "dns_names": template.DNSNames}
 	if !reflect.DeepEqual(summary, expected) {
 		t.Fatalf("证书摘要错误: %#v", summary)
 	}

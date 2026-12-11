@@ -3,12 +3,12 @@ package admin
 import (
 	"testing"
 
-	authdata "github.com/liujitcn/kratos-kit/auth/data"
+	"github.com/liujitcn/kratos-kit/auth/data"
 )
 
 // TestProjectPermission 验证访问声明限定到正确的租户和项目。
 func TestProjectPermission(t *testing.T) {
-	identity := &authdata.UserTokenPayload{UserId: 1, TenantId: 21, TenantProjects: []authdata.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}, {TenantId: 22, ProjectId: []int64{0}}}}
+	identity := &data.UserTokenPayload{UserId: 1, TenantId: 21, TenantProjects: []data.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}, {TenantId: 22, ProjectId: []int64{0}}}}
 	for _, tc := range []struct {
 		tenant, project int64
 		want            bool

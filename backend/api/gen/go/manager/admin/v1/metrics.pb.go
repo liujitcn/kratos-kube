@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -90,7 +90,7 @@ func (x *GetMetricTrendRequest) GetResourceId() string {
 // 管理端指标趋势查询响应。
 type GetMetricTrendResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Series        []*v1.MetricTrend      `protobuf:"bytes,1,rep,name=series,proto3" json:"series,omitempty"` // 指标趋势序列
+	Series        []*appv1.MetricTrend      `protobuf:"bytes,1,rep,name=series,proto3" json:"series,omitempty"` // 指标趋势序列
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -125,7 +125,7 @@ func (*GetMetricTrendResponse) Descriptor() ([]byte, []int) {
 	return file_manager_admin_v1_metrics_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GetMetricTrendResponse) GetSeries() []*v1.MetricTrend {
+func (x *GetMetricTrendResponse) GetSeries() []*appv1.MetricTrend {
 	if x != nil {
 		return x.Series
 	}
@@ -168,7 +168,7 @@ var file_manager_admin_v1_metrics_proto_msgTypes = make([]protoimpl.MessageInfo,
 var file_manager_admin_v1_metrics_proto_goTypes = []any{
 	(*GetMetricTrendRequest)(nil),  // 0: manager.admin.v1.GetMetricTrendRequest
 	(*GetMetricTrendResponse)(nil), // 1: manager.admin.v1.GetMetricTrendResponse
-	(*v1.MetricTrend)(nil),         // 2: manager.app.v1.MetricTrend
+	(*appv1.MetricTrend)(nil),         // 2: manager.app.v1.MetricTrend
 }
 var file_manager_admin_v1_metrics_proto_depIdxs = []int32{
 	2, // 0: manager.admin.v1.GetMetricTrendResponse.series:type_name -> manager.app.v1.MetricTrend

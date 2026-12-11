@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -35,7 +35,7 @@ type ListAlertRequest struct {
 	Kind          string                 `protobuf:"bytes,4,opt,name=kind,proto3" json:"kind,omitempty"`                                                // Kubernetes资源类型
 	Keyword       string                 `protobuf:"bytes,5,opt,name=keyword,proto3" json:"keyword,omitempty"`                                          // 名称搜索关键词
 	ResourceUid   string                 `protobuf:"bytes,6,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`               // Kubernetes资源UID
-	Severity      *v1.Severity           `protobuf:"varint,7,opt,name=severity,proto3,enum=manager.common.v1.Severity,oneof" json:"severity,omitempty"` // 告警严重级别，仅告警列表查询使用
+	Severity      *commonv1.Severity           `protobuf:"varint,7,opt,name=severity,proto3,enum=manager.common.v1.Severity,oneof" json:"severity,omitempty"` // 告警严重级别，仅告警列表查询使用
 	PageNum       int64                  `protobuf:"varint,101,opt,name=page_num,json=pageNum,proto3" json:"page_num,omitempty"`                        // 当前页码
 	PageSize      int64                  `protobuf:"varint,102,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`                     // 每页行数
 	unknownFields protoimpl.UnknownFields
@@ -114,11 +114,11 @@ func (x *ListAlertRequest) GetResourceUid() string {
 	return ""
 }
 
-func (x *ListAlertRequest) GetSeverity() v1.Severity {
+func (x *ListAlertRequest) GetSeverity() commonv1.Severity {
 	if x != nil && x.Severity != nil {
 		return *x.Severity
 	}
-	return v1.Severity(0)
+	return commonv1.Severity(0)
 }
 
 func (x *ListAlertRequest) GetPageNum() int64 {
@@ -201,7 +201,7 @@ type AlertOverview struct {
 	ObservedAt    string                 `protobuf:"bytes,8,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`             // 最近观测时间
 	ResourceUid   string                 `protobuf:"bytes,9,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`          // Kubernetes资源UID
 	Message       string                 `protobuf:"bytes,10,opt,name=message,proto3" json:"message,omitempty"`                                    // 脱敏后的观测或告警描述
-	Severity      v1.Severity            `protobuf:"varint,11,opt,name=severity,proto3,enum=manager.common.v1.Severity" json:"severity,omitempty"` // 告警严重级别
+	Severity      commonv1.Severity            `protobuf:"varint,11,opt,name=severity,proto3,enum=manager.common.v1.Severity" json:"severity,omitempty"` // 告警严重级别
 	Status        int32                  `protobuf:"varint,12,opt,name=status,proto3" json:"status,omitempty"`                                     // 事件、变更或告警业务状态枚举值
 	ResourceName  string                 `protobuf:"bytes,13,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`      // 关联资源名称
 	ApiGroup      string                 `protobuf:"bytes,14,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                  // Kubernetes API组，核心组为空
@@ -310,11 +310,11 @@ func (x *AlertOverview) GetMessage() string {
 	return ""
 }
 
-func (x *AlertOverview) GetSeverity() v1.Severity {
+func (x *AlertOverview) GetSeverity() commonv1.Severity {
 	if x != nil {
 		return x.Severity
 	}
-	return v1.Severity(0)
+	return commonv1.Severity(0)
 }
 
 func (x *AlertOverview) GetStatus() int32 {
@@ -522,7 +522,7 @@ var file_manager_app_v1_alert_record_proto_goTypes = []any{
 	(*AlertOverview)(nil),     // 2: manager.app.v1.AlertOverview
 	(*ListAlertResponse)(nil), // 3: manager.app.v1.ListAlertResponse
 	(*GetAlertResponse)(nil),  // 4: manager.app.v1.GetAlertResponse
-	(v1.Severity)(0),          // 5: manager.common.v1.Severity
+	(commonv1.Severity)(0),          // 5: manager.common.v1.Severity
 }
 var file_manager_app_v1_alert_record_proto_depIdxs = []int32{
 	5, // 0: manager.app.v1.ListAlertRequest.severity:type_name -> manager.common.v1.Severity

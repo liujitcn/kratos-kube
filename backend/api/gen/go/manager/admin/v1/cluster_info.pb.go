@@ -13,8 +13,8 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	v11 "github.com/liujitcn/kratos-core/api/gen/go/common/v1"
-	v12 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
+	"github.com/liujitcn/kratos-core/api/gen/go/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
 	v1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -163,7 +163,7 @@ type ClusterInfo struct {
 	ChangeRetentionDays int32                  `protobuf:"varint,15,opt,name=change_retention_days,json=changeRetentionDays,proto3" json:"change_retention_days,omitempty"`    // 变更保留天数
 	Remark              string                 `protobuf:"bytes,16,opt,name=remark,proto3" json:"remark,omitempty"`                                                            // 备注
 	Sort                int32                  `protobuf:"varint,17,opt,name=sort,proto3" json:"sort,omitempty"`                                                               // 排序
-	Status              v11.Status             `protobuf:"varint,18,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                     // 状态：枚举【Status】
+	Status              commonv1.Status             `protobuf:"varint,18,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                     // 状态：枚举【Status】
 	CreatedBy           string                 `protobuf:"bytes,19,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`                                     // 创建人ID
 	UpdatedBy           string                 `protobuf:"bytes,20,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`                                     // 更新人ID
 	CreatedAt           string                 `protobuf:"bytes,21,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                     // 创建时间
@@ -322,11 +322,11 @@ func (x *ClusterInfo) GetSort() int32 {
 	return 0
 }
 
-func (x *ClusterInfo) GetStatus() v11.Status {
+func (x *ClusterInfo) GetStatus() commonv1.Status {
 	if x != nil {
 		return x.Status
 	}
-	return v11.Status(0)
+	return commonv1.Status(0)
 }
 
 func (x *ClusterInfo) GetCreatedBy() string {
@@ -462,7 +462,7 @@ type PageClusterInfoResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ClusterInfos  []*ClusterInfo         `protobuf:"bytes,1,rep,name=cluster_infos,json=clusterInfos,proto3" json:"cluster_infos,omitempty"` // 当前页记录
 	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`                                  // 符合查询条件的记录总数
-	Overviews     []*v12.ClusterOverview `protobuf:"bytes,3,rep,name=overviews,proto3" json:"overviews,omitempty"`                           // 当前页集群的监控概况
+	Overviews     []*appv1.ClusterOverview `protobuf:"bytes,3,rep,name=overviews,proto3" json:"overviews,omitempty"`                           // 当前页集群的监控概况
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -511,7 +511,7 @@ func (x *PageClusterInfoResponse) GetTotal() int64 {
 	return 0
 }
 
-func (x *PageClusterInfoResponse) GetOverviews() []*v12.ClusterOverview {
+func (x *PageClusterInfoResponse) GetOverviews() []*appv1.ClusterOverview {
 	if x != nil {
 		return x.Overviews
 	}
@@ -536,7 +536,7 @@ type SaveClusterInfoRequest struct {
 	ChangeRetentionDays int32                  `protobuf:"varint,13,opt,name=change_retention_days,json=changeRetentionDays,proto3" json:"change_retention_days,omitempty"`    // 变更保留天数
 	Remark              string                 `protobuf:"bytes,14,opt,name=remark,proto3" json:"remark,omitempty"`                                                            // 备注
 	Sort                int32                  `protobuf:"varint,15,opt,name=sort,proto3" json:"sort,omitempty"`                                                               // 排序，0表示默认顺序
-	Status              v11.Status             `protobuf:"varint,16,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                     // 状态：枚举【Status】
+	Status              commonv1.Status             `protobuf:"varint,16,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`                                     // 状态：枚举【Status】
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -676,11 +676,11 @@ func (x *SaveClusterInfoRequest) GetSort() int32 {
 	return 0
 }
 
-func (x *SaveClusterInfoRequest) GetStatus() v11.Status {
+func (x *SaveClusterInfoRequest) GetStatus() commonv1.Status {
 	if x != nil {
 		return x.Status
 	}
-	return v11.Status(0)
+	return commonv1.Status(0)
 }
 
 // 集群连接测试响应
@@ -837,7 +837,7 @@ func (x *ListClusterOverviewRequest) GetClusterId() string {
 // 集群监控总览响应。
 type ListClusterOverviewResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Clusters      []*v12.ClusterOverview `protobuf:"bytes,1,rep,name=clusters,proto3" json:"clusters,omitempty"` // 已授权集群概况列表
+	Clusters      []*appv1.ClusterOverview `protobuf:"bytes,1,rep,name=clusters,proto3" json:"clusters,omitempty"` // 已授权集群概况列表
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -872,7 +872,7 @@ func (*ListClusterOverviewResponse) Descriptor() ([]byte, []int) {
 	return file_manager_admin_v1_cluster_info_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *ListClusterOverviewResponse) GetClusters() []*v12.ClusterOverview {
+func (x *ListClusterOverviewResponse) GetClusters() []*appv1.ClusterOverview {
 	if x != nil {
 		return x.Clusters
 	}
@@ -1180,8 +1180,8 @@ var file_manager_admin_v1_cluster_info_proto_goTypes = []any{
 	(*DeleteClusterInfoRequest)(nil),      // 11: manager.admin.v1.DeleteClusterInfoRequest
 	(*TestClusterConnectionRequest)(nil),  // 12: manager.admin.v1.TestClusterConnectionRequest
 	(v1.ClusterAuthType)(0),               // 13: manager.common.v1.ClusterAuthType
-	(v11.Status)(0),                       // 14: common.v1.Status
-	(*v12.ClusterOverview)(nil),           // 15: manager.app.v1.ClusterOverview
+	(commonv1.Status)(0),                       // 14: common.v1.Status
+	(*appv1.ClusterOverview)(nil),           // 15: manager.app.v1.ClusterOverview
 	(v1.ConnectionStatus)(0),              // 16: manager.common.v1.ConnectionStatus
 	(*emptypb.Empty)(nil),                 // 17: google.protobuf.Empty
 }
