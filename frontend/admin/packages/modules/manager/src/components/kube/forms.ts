@@ -23,6 +23,7 @@ export const clusterCredentialForm = {
   fields: [
     ...ownership, input("name", "凭据名称"),
     select("credential_type", "凭据类型", [{value: 1, label: "Kubeconfig"}, {value: 2, label: "监控服务认证"}]),
+    { prop: "kubeconfig_command", label: "获取命令", component: "slot", visible: model => model.credential_type === 1 },
     {...text("credential_content_secret", "凭据内容"), props: { rows: 8, placeholder: "manager.kube.credential_keep_placeholder", autocomplete: "off" }},
     text("remark", "备注"), status,
   ] as ProFormField[],

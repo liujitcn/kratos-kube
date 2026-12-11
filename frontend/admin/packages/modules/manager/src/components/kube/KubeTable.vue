@@ -10,7 +10,14 @@
       </el-descriptions>
     </el-dialog>
     <ManifestCreate v-if="config.manifestAction && manifestVisible" v-model="manifestVisible" :title="t(config.manifestAction.label)" @created="table?.getTableList()" />
-    <FormDialog v-if="config.edit" v-model="formVisible" :title="t(form.id ? 'common.action.edit' : 'common.action.create')" width="720px" :model="form" :fields="formFields" @confirm="submit" />
+    <FormDialog v-if="config.edit" v-model="formVisible" :title="t(form.id ? 'common.action.edit' : 'common.action.create')" width="720px" :model="form" :fields="formFields" @confirm="submit">
+      <template #kubeconfig_command>
+        <div class="kubeconfig-hint">
+          <code>kubectl config view --minify --flatten --raw</code>
+          <div>{{ t('manager.kube.kubeconfig_command_hint') }}</div>
+        </div>
+      </template>
+    </FormDialog>
   </div>
 </template>
 
@@ -160,4 +167,21 @@ async function remove(id: string) {
 
 <style scoped>
 .detail-value { margin: 0; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; }
+.kubeconfig-hint {
+  box-sizing: border-box;
+  padding: 8px 12px;
+  width: 100%;
+  border-radius: var(--el-border-radius-base);
+  background: var(--el-fill-color-light);
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.kubeconfig-hint code {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--el-text-color-primary);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 </style>

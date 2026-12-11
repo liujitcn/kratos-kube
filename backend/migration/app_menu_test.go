@@ -24,3 +24,24 @@ func TestMobileMenuNames(t *testing.T) {
 		}
 	}
 }
+
+// TestClusterOperationMenuMigration 验证集群管理独立菜单、子页面及接入配置按钮授权。
+func TestClusterOperationMenuMigration(t *testing.T) {
+	data, err := fs.ReadFile(Assets(), "v0.0.1/mysql/tenant_cluster_operations.up.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, required := range []string{
+		"`parent_id` = 0, `sort` = 31", "WHERE `id` = 20050000", "`sort` = 32", "WHERE `id` = 80300000",
+		"`parent_id` = 20050100, `type` = 3, `path` = 'kube:cluster:connection'",
+		"`parent_id` = 20050000, `type` = 2, `path` = 'kube/namespaces'",
+		"`parent_id` = 20050000, `type` = 2, `path` = 'kube/nodes'",
+		"(80201040, 20050000, 2, 'kube/cluster-status'", "'manager/kube/clusters/index'",
+		"80201011, 80201012, 80201013, 80201021, 80201022, 80201031, 80201032",
+		"JSON_ARRAY_APPEND(`menus`, '$', 20050000)", "WHERE `id` = 80200000",
+	} {
+		if !strings.Contains(string(data), required) {
+			t.Errorf("集群操作权限迁移缺少 %s", required)
+		}
+	}
+}
