@@ -16,6 +16,6 @@
     "build": "pnpm pack --pack-destination ../../../dist/npm"
   },
   "dependencies": {
-    "@liujitcn/kratos-uni-app-core": "^0.1.26"
+    "@liujitcn/kratos-uni-app-core": "^0.1.29"
   }
 }

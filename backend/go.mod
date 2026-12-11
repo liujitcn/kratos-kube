@@ -11,8 +11,8 @@ require (
 	github.com/google/gnostic v0.7.1
 	github.com/google/wire v0.7.0
 	github.com/liujitcn/gorm-kit v0.0.42
-	github.com/liujitcn/kratos-admin/backend v0.1.26
-	github.com/liujitcn/kratos-admin/backend/api v0.1.26
+	github.com/liujitcn/kratos-admin/backend v0.1.29
+	github.com/liujitcn/kratos-admin/backend/api v0.1.29
 	github.com/liujitcn/kratos-core v0.0.58
 	github.com/liujitcn/kratos-core/api v0.0.8
 	github.com/liujitcn/kratos-kit v0.1.2

@@ -10,8 +10,8 @@
     "type:check": "vue-tsc --noEmit --skipLibCheck"
   },
   "dependencies": {
-    "@liujitcn/kratos-admin-core": "^0.1.26",
-    "@liujitcn/kratos-admin-system": "^0.1.26",
+    "@liujitcn/kratos-admin-core": "^0.1.29",
+    "@liujitcn/kratos-admin-system": "^0.1.29",
     "@manager/admin-module": "workspace:*"
   }
 }

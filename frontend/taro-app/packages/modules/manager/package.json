@@ -24,7 +24,7 @@
     "tsc": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@liujitcn/kratos-taro-app-core": "^0.1.26",
+    "@liujitcn/kratos-taro-app-core": "^0.1.29",
     "@tarojs/components": "4.2.1",
     "@tarojs/taro": "4.2.1",
     "react": "18.3.1"
