@@ -2,4 +2,4 @@ type: file
 scope: default
 root_version: v1
 file:
-  path: data/root.key
+  path: /Users/liujun/Documents/certs/root.key

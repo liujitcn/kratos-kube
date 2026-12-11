@@ -1,101 +1,87 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
 # Binaries for programs and plugins
 *.exe
 *.exe~
 *.dll
 *.so
 *.dylib
-
-# Test binary, built with `go test -c`
 *.test
-
-# Code coverage profiles and other test artifacts
 *.out
-coverage.html
-coverage.txt
-coverage.xml
-*.coverprofile
-profile.cov
+*.app
 
-# Dependency directories (remove the comment below to include it)
-# vendor/
+# Go build output
+bin/
+dist/
 
-# Go workspace file
-go.work
-go.work.sum
+# Go coverage
+*.cover
+coverage.out
+cover.out
 
-# env file
-.env
+# Dependency directories (optional if using Go Modules)
+vendor/
+node_modules/
 
-# Editor/IDE
+# Logs
+*.log
+logs/
+
+# Docker runtime data
+docker-compose/doris/log/
+docker-compose/doris/data/
+docker-compose/seatunnel/data/
+docker-compose/cloud-scp/data/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# IDE files
 .idea/
 .vscode/
+*.swp
+*.swo
 
-docs/prototype/
+# macOS
+.DS_Store
 
+# Linux
+*~
+
+# Windows
+Thumbs.db
+
+# Test binary
+*.test
+
+# Go cache
+.gocache/
+
+# Delve debugger
+__debug_bin
 
 # Local config
 *_local.yaml
-/backend/configs/data.local.yaml
 .codex-output/
 web/
 service_tmp/
 /backend/web/
 /backend/api/proto/common
 
-node_modules/
 .pnpm-store/
 .turbo/
 .workbuddy/
-/docs/superpowers/*
-!/docs/superpowers/plans/
-/docs/superpowers/plans/*
-!/docs/superpowers/plans/2026-12-10-application-delivery.md
+superpowers
 /.audit/
 /gui-test-screenshots/
 /backend/data/
 /.zcode/
 .local
-/.superpowers/
-/docs/test-reports/
-/docs/ui-redesign/
+.superpowers
+test-reports
+ui-redesign
 .mimosa
+.openidea
+prototype
+database
 
-# kratos-admin 项目模板规则
-*.app
-bin/
-!frontend/taro-app/packages/cli/bin/
-!frontend/taro-app/packages/cli/bin/kratos-taro-app.mjs
-dist/
-*.cover
-coverage.out
-cover.out
-vendor/
-*.log
-logs/
-tmp/
-temp/
-*.tmp
-*.swp
-*.swo
-.DS_Store
-*~
-Thumbs.db
-.gocache/
-__debug_bin
-certs/
-/backend/logs/
-/backend/backups/
-/backend/codegen/
-/backend/legacy-data/
-/backend/runtime/
-/backend/configs/root.key
-/backend/root.key
-/gorse/data/
-*.tgz
-
-__pycache__/
-*.pyc
-/.openidea/

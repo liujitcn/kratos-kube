@@ -8,7 +8,7 @@ data:
         enable_trace: false
         max_idle_connections: 25
         max_open_connections: 25
-        source: root:password@tcp(127.0.0.1:3306)/kratos_kube?charset=utf8mb4&parseTime=True&loc=Local&timeout=1000ms
+        source: root:112233@tcp(127.0.0.1:3306)/kratos_kube?charset=utf8mb4&parseTime=True&loc=Local&timeout=1000ms
     redis:
         addr:
             - 127.0.0.1:6379
