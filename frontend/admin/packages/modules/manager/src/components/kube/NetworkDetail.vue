@@ -4,27 +4,36 @@
       {{ Array.isArray(summary[key]) ? summary[key].join(', ') : (summary[key] ?? '—') }}
     </el-descriptions-item>
   </el-descriptions>
-  <el-table v-if="ports.length" :data="ports" border class="section">
-    <el-table-column prop="name" :label="t('manager.kube.field.name')" />
-    <el-table-column prop="port" :label="t('manager.kube.field.ports')" />
-    <el-table-column prop="protocol" :label="t('manager.kube.network.protocol')" />
-    <el-table-column v-if="row.kind === 'Service'" prop="target_port" :label="t('manager.kube.network.target_port')" />
-  </el-table>
-  <el-table v-if="row.kind === 'EndpointSlice'" :data="endpoints" border class="section">
-    <el-table-column prop="name" :label="t('manager.kube.field.name')" />
-    <el-table-column :label="t('manager.kube.field.addresses')"><template #default="{row: endpoint}">{{ endpoint.addresses?.join(', ') }}</template></el-table-column>
-    <el-table-column prop="status" :label="t('manager.kube.field.status')" />
-  </el-table>
-  <el-table v-if="row.kind === 'Gateway'" :data="listeners" border class="section">
-    <el-table-column prop="name" :label="t('manager.kube.field.name')" />
-    <el-table-column prop="host" :label="t('manager.kube.field.hosts')" />
-    <el-table-column prop="port" :label="t('manager.kube.field.ports')" />
-    <el-table-column prop="protocol" :label="t('manager.kube.network.protocol')" />
-    <el-table-column prop="attached_routes" :label="t('manager.kube.network.attached_routes')" />
-  </el-table>
+  <div v-if="ports.length" class="no-card kube-inline-table section">
+    <ProTable row-key="" :data="ports" :pagination="false" :tool-button="false" :columns="[
+      { prop: 'name', label: t('manager.kube.field.name') },
+      { prop: 'port', label: t('manager.kube.field.ports') },
+      { prop: 'protocol', label: t('manager.kube.network.protocol') },
+      ...(row.kind === 'Service' ? [{ prop: 'target_port', label: t('manager.kube.network.target_port') }] : [])
+    ]" />
+  </div>
+  <div v-if="row.kind === 'EndpointSlice'" class="no-card kube-inline-table section">
+    <ProTable row-key="" :data="endpoints" :pagination="false" :tool-button="false" :columns="[
+      { prop: 'name', label: t('manager.kube.field.name') },
+      { prop: 'addresses', label: t('manager.kube.field.addresses') },
+      { prop: 'status', label: t('manager.kube.field.status') }
+    ]">
+      <template #addresses="{row: endpoint}">{{ endpoint.addresses?.join(', ') }}</template>
+    </ProTable>
+  </div>
+  <div v-if="row.kind === 'Gateway'" class="no-card kube-inline-table section">
+    <ProTable row-key="" :data="listeners" :pagination="false" :tool-button="false" :columns="[
+      { prop: 'name', label: t('manager.kube.field.name') },
+      { prop: 'host', label: t('manager.kube.field.hosts') },
+      { prop: 'port', label: t('manager.kube.field.ports') },
+      { prop: 'protocol', label: t('manager.kube.network.protocol') },
+      { prop: 'attached_routes', label: t('manager.kube.network.attached_routes') }
+    ]" />
+  </div>
   <div v-if="row.kind === 'Service'" class="detail-table section"><KubeTable :config="endpointConfig" /></div>
 </template>
 <script setup lang="ts">
+import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { computed } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import KubeTable from './KubeTable.vue';

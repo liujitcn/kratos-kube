@@ -16,18 +16,22 @@
       <div v-if="active === 'pods'" class="detail-table"><KubeTable :config="podConfig" /></div>
     </el-tab-pane>
     <el-tab-pane v-if="(row.kind === 'Node' && row.api_group === '')" :label="t('manager.kube.tab.node_conditions')" name="conditions" lazy>
-      <el-table :data="conditions" border>
-        <el-table-column prop="type" :label="t('manager.kube.field.kind')" />
-        <el-table-column prop="status" :label="t('manager.kube.field.status')" />
-        <el-table-column prop="reason" :label="t('manager.kube.field.health_reason')" />
-      </el-table>
+      <div class="no-card kube-inline-table">
+        <ProTable row-key="" :data="conditions" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'type', label: t('manager.kube.field.kind') },
+          { prop: 'status', label: t('manager.kube.field.status') },
+          { prop: 'reason', label: t('manager.kube.field.health_reason') }
+        ]" />
+      </div>
     </el-tab-pane>
     <el-tab-pane v-if="(row.kind === 'Node' && row.api_group === '')" :label="t('manager.kube.tab.node_taints')" name="taints" lazy>
-      <el-table :data="taints" border>
-        <el-table-column prop="key" :label="t('manager.kube.node.key')" />
-        <el-table-column prop="value" :label="t('manager.kube.node.value')" />
-        <el-table-column prop="effect" :label="t('manager.kube.node.effect')" />
-      </el-table>
+      <div class="no-card kube-inline-table">
+        <ProTable row-key="" :data="taints" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'key', label: t('manager.kube.node.key') },
+          { prop: 'value', label: t('manager.kube.node.value') },
+          { prop: 'effect', label: t('manager.kube.node.effect') }
+        ]" />
+      </div>
     </el-tab-pane>
     <el-tab-pane v-if="Number(row.category) === 4" :label="t('manager.kube.tab.network_detail')" name="network" lazy>
       <NetworkDetail v-if="active === 'network'" :row="row" :summary="summary" />
@@ -58,21 +62,25 @@
       </el-space>
     </el-tab-pane>
     <el-tab-pane v-if="deliveryResource" :label="t(isGitOps ? 'manager.kube.tab.sync_history' : 'manager.kube.tab.version_history')" name="deliveryHistory" lazy>
-      <el-table v-if="Array.isArray(summary.version_history)" :data="summary.version_history" border>
-        <el-table-column prop="version" :label="t('manager.kube.field.revision')" />
-        <el-table-column prop="status" :label="t('manager.kube.field.status')" />
-        <el-table-column prop="created_at" :label="t('manager.kube.field.created_at')" />
-      </el-table>
+      <div v-if="Array.isArray(summary.version_history)" class="no-card kube-inline-table">
+        <ProTable row-key="" :data="summary.version_history" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'version', label: t('manager.kube.field.revision') },
+          { prop: 'status', label: t('manager.kube.field.status') },
+          { prop: 'created_at', label: t('manager.kube.field.created_at') }
+        ]" />
+      </div>
       <el-empty v-else :description="t('manager.kube.delivery_unobserved')" />
     </el-tab-pane>
     <el-tab-pane v-if="isGitOps" :label="t('manager.kube.tab.drift')" name="drift" lazy>
-      <el-table v-if="Array.isArray(summary.drifted_resources)" :data="summary.drifted_resources" border>
-        <el-table-column prop="group" :label="t('manager.kube.field.api_group')" />
-        <el-table-column prop="kind" :label="t('manager.kube.field.kind')" />
-        <el-table-column prop="namespace" :label="t('manager.kube.field.namespace')" />
-        <el-table-column prop="name" :label="t('manager.kube.field.name')" />
-        <el-table-column prop="status" :label="t('manager.kube.field.status')" />
-      </el-table>
+      <div v-if="Array.isArray(summary.drifted_resources)" class="no-card kube-inline-table">
+        <ProTable row-key="" :data="summary.drifted_resources" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'group', label: t('manager.kube.field.api_group') },
+          { prop: 'kind', label: t('manager.kube.field.kind') },
+          { prop: 'namespace', label: t('manager.kube.field.namespace') },
+          { prop: 'name', label: t('manager.kube.field.name') },
+          { prop: 'status', label: t('manager.kube.field.status') }
+        ]" />
+      </div>
       <el-empty v-else :description="t('manager.kube.delivery_unobserved')" />
     </el-tab-pane>
     <el-tab-pane :label="t('manager.kube.tab.related')" name="related" lazy>
@@ -101,6 +109,7 @@
   </el-tabs>
 </template>
 <script setup lang="ts">
+import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { computed, ref } from 'vue';
 import { ElMessageBox } from 'element-plus';
 import { operationRecordService } from '../../api/manager/admin/v1/operation_record';

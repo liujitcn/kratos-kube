@@ -1,17 +1,20 @@
 <template>
-  <el-table :data="rows" border>
-    <el-table-column prop="resource" :label="t('manager.kube.field.kind')" />
-    <el-table-column prop="allocatable" :label="t('manager.kube.node.allocatable')" />
-    <el-table-column prop="requested" :label="t('manager.kube.node.requested')" />
-    <el-table-column prop="limit" :label="t('manager.kube.node.limit')" />
-    <el-table-column prop="used" :label="t('manager.kube.node.used')" />
-  </el-table>
+  <div class="no-card kube-inline-table">
+    <ProTable row-key="" :data="rows" :pagination="false" :tool-button="false" :columns="[
+      { prop: 'resource', label: t('manager.kube.field.kind') },
+      { prop: 'allocatable', label: t('manager.kube.node.allocatable') },
+      { prop: 'requested', label: t('manager.kube.node.requested') },
+      { prop: 'limit', label: t('manager.kube.node.limit') },
+      { prop: 'used', label: t('manager.kube.node.used') }
+    ]" />
+  </div>
   <el-descriptions :column="2" border>
     <el-descriptions-item :label="t('manager.kube.field.node_pod_capacity')">{{ summary.pod_count ?? '—' }}/{{ summary.pod_capacity ?? '—' }}</el-descriptions-item>
     <el-descriptions-item :label="t('manager.kube.field.schedulable')">{{ typeof summary.schedulable === 'boolean' ? t(`manager.kube.scheduling.${summary.schedulable}`) : '—' }}</el-descriptions-item>
   </el-descriptions>
 </template>
 <script setup lang="ts">
+import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { computed } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 const props = defineProps<{ summary: Record<string, unknown> }>();

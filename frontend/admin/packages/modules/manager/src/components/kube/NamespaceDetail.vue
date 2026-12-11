@@ -1,12 +1,17 @@
 <template>
-  <el-table :data="items" v-loading="loading" border>
-    <el-table-column prop="api_group" :label="t('manager.kube.field.api_group')" />
-    <el-table-column prop="kind" :label="t('manager.kube.field.kind')" />
-    <el-table-column prop="count" :label="t('manager.kube.field.resource_count')" />
-  </el-table>
+  <div v-loading="loading">
+    <div class="no-card kube-inline-table">
+      <ProTable row-key="" :data="items" :pagination="false" :tool-button="false" :columns="[
+      { prop: 'api_group', label: t('manager.kube.field.api_group') },
+      { prop: 'kind', label: t('manager.kube.field.kind') },
+      { prop: 'count', label: t('manager.kube.field.resource_count') }
+    ]" />
+    </div>
+  </div>
   <div class="detail-table"><KubeTable :config="config" /></div>
 </template>
 <script setup lang="ts">
+import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { computed, onMounted, ref } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { resourceInfoService } from '../../api/manager/admin/v1/resource_info';

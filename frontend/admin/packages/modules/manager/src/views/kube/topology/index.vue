@@ -1,9 +1,13 @@
 <template>
   <el-card shadow="never" v-loading="loading" class="topology-card">
-    <ClusterScopeSelect v-model="clusterId" :scope="scope" style="width: 250px; margin-right: 12px" @change="changeCluster" />
-    <el-select v-model="selected" filterable remote :remote-method="find" :placeholder="t('manager.kube.field.name')" @change="loadRelated">
-      <el-option v-for="item in candidates" :key="item.id" :value="item.id" :label="`${scope.label(item)} / ${item.namespace || '—'} / ${item.kind} ${item.name}`" />
-    </el-select>
+    <SearchForm :columns="[{ prop: 'cluster', label: scope.scopeLabel.value }, { prop: 'resource', label: t('manager.kube.field.name') }]" :search-col="2" :search="() => {}" :reset="() => {}" :show-operation="false">
+      <template #cluster><ClusterScopeSelect v-model="clusterId" :scope="scope" @change="changeCluster" /></template>
+      <template #resource>
+        <el-select v-model="selected" filterable remote :remote-method="find" :placeholder="t('manager.kube.field.name')" @change="loadRelated">
+          <el-option v-for="item in candidates" :key="item.id" :value="item.id" :label="`${scope.label(item)} / ${item.namespace || '—'} / ${item.kind} ${item.name}`" />
+        </el-select>
+      </template>
+    </SearchForm>
     <el-empty v-if="!root" />
     <div v-else class="topology">
       <div class="node root" @click="open(root)"><strong>{{ root.kind }}</strong><span>{{ root.name }}</span><small>{{ root.namespace || '—' }}</small></div>
@@ -20,6 +24,7 @@
   </el-card>
 </template>
 <script setup lang="ts">
+import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import { onMounted, ref } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { resourceInfoService } from '../../../api/manager/admin/v1/resource_info';

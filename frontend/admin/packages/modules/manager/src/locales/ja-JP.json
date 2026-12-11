@@ -161,6 +161,7 @@
   "manager.kube.run_assessment": "アップグレード評価を実行",
   "manager.kube.tab.diagnosis": "リソース診断",
   "manager.kube.run_diagnosis": "診断を実行",
+  "manager.kube.cost_period": "集計期間",
   "manager.kube.cost_month": "今月",
   "manager.kube.cost_total": "総コスト",
   "manager.kube.cost_daily": "日平均コスト",

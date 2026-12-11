@@ -1,46 +1,62 @@
 <template>
   <div class="capacity-page" v-loading="loading">
-    <el-card shadow="never">
-      <el-space wrap>
-        <ClusterScopeSelect v-model="clusterId" :scope="scope" :allowed-ids="rows.map(row => row.id)" style="width: 250px" @change="loadRecommendations" />
-        <el-button @click="load">{{ t('manager.kube.refresh') }}</el-button>
-      </el-space>
-    </el-card>
+    <SearchForm :columns="[{ prop: 'cluster', label: scope.scopeLabel.value }]" :search-col="2" :search="load" :reset="resetSearch">
+      <template #cluster><ClusterScopeSelect v-model="clusterId" :scope="scope" :allowed-ids="rows.map(row => row.id)" @change="loadRecommendations" /></template>
+    </SearchForm>
     <div class="capacity-stats">
       <el-card shadow="never"><el-statistic :title="t('manager.kube.cpu_capacity')" :value="statistic('cpu_allocatable_millicores', 1000)" /></el-card>
       <el-card shadow="never"><el-statistic :title="t('manager.kube.pending_pod_count')" :value="statistic('pending_pod_count', 1)" /></el-card>
       <el-card shadow="never"><el-statistic :title="t('manager.kube.capacity_warning_count')" :value="warnings" /></el-card>
     </div>
     <el-card shadow="never">
-      <el-table :data="visibleRows" border>
-        <el-table-column :label="scope.scopeLabel.value" min-width="180"><template #default="{row}">{{ scope.label({ cluster_id: row.id }) }}</template></el-table-column>
-        <el-table-column :label="t('manager.kube.cpu_capacity')"><template #default="{row}">{{ number(row.summary.cpu_allocatable_millicores, 1000) }}</template></el-table-column>
-        <el-table-column :label="t('manager.kube.cpu_requested')"><template #default="{row}"><UsageValue :value="row.summary.cpu_request_percent" /></template></el-table-column>
-        <el-table-column :label="t('manager.kube.cpu_usage')"><template #default="{row}"><UsageValue :value="row.summary.cpu_usage_percent" /></template></el-table-column>
-        <el-table-column :label="t('manager.kube.memory_capacity')"><template #default="{row}">{{ number(row.summary.memory_allocatable_bytes, 1024 ** 3) }}</template></el-table-column>
-        <el-table-column :label="t('manager.kube.memory_requested')"><template #default="{row}"><UsageValue :value="row.summary.memory_request_percent" /></template></el-table-column>
-        <el-table-column :label="t('manager.kube.memory_usage')"><template #default="{row}"><UsageValue :value="row.summary.memory_usage_percent" /></template></el-table-column>
-        <el-table-column :label="t('manager.kube.field.last_synced_at')" prop="synced" />
-        <el-table-column :label="t('manager.kube.field.status')"><template #default="{row}"><el-button link type="primary" @click="selectCluster(row.id)">{{ t('manager.kube.capacity_recommendations') }}</el-button></template></el-table-column>
-      </el-table>
+      <div class="no-card kube-inline-table">
+        <ProTable row-key="" :data="visibleRows" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'project_id', label: scope.scopeLabel.value, minWidth: 180 },
+          { prop: 'cpu_capacity', label: t('manager.kube.cpu_capacity') },
+          { prop: 'cpu_requested', label: t('manager.kube.cpu_requested') },
+          { prop: 'cpu_usage', label: t('manager.kube.cpu_usage') },
+          { prop: 'memory_capacity', label: t('manager.kube.memory_capacity') },
+          { prop: 'memory_requested', label: t('manager.kube.memory_requested') },
+          { prop: 'memory_usage', label: t('manager.kube.memory_usage') },
+          { prop: 'synced', label: t('manager.kube.field.last_synced_at') },
+          { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
+            { label: t('manager.kube.capacity_recommendations'), type: 'primary', link: true, onClick: ({ row }) => selectCluster(row.id) }
+          ] }
+        ]">
+          <template #project_id="{row}">{{ scope.label({ cluster_id: row.id }) }}</template>
+          <template #cpu_capacity="{row}">{{ number(row.summary.cpu_allocatable_millicores, 1000) }}</template>
+          <template #cpu_requested="{row}"><UsageValue :value="row.summary.cpu_request_percent" /></template>
+          <template #cpu_usage="{row}"><UsageValue :value="row.summary.cpu_usage_percent" /></template>
+          <template #memory_capacity="{row}">{{ number(row.summary.memory_allocatable_bytes, 1024 ** 3) }}</template>
+          <template #memory_requested="{row}"><UsageValue :value="row.summary.memory_request_percent" /></template>
+          <template #memory_usage="{row}"><UsageValue :value="row.summary.memory_usage_percent" /></template>
+        </ProTable>
+      </div>
     </el-card>
     <el-card shadow="never" v-loading="recommendationLoading">
       <template #header>{{ t('manager.kube.capacity_recommendations') }}</template>
       <el-alert :title="t('manager.kube.capacity_recommendation_basis')" type="info" :closable="false" />
       <el-empty v-if="!clusterId" :description="t('manager.kube.capacity_select_cluster')" />
       <el-empty v-else-if="!recommendations?.available" :description="t('manager.kube.no_metrics')" />
-      <el-table v-else :data="recommendations.items" border>
-        <el-table-column prop="namespace" :label="t('manager.kube.field.namespace')" />
-        <el-table-column prop="workload_name" :label="t('manager.kube.field.name')" />
-        <el-table-column prop="workload_kind" :label="t('manager.kube.field.kind')" />
-        <el-table-column prop="resource" :label="t('manager.kube.field.category')" />
-        <el-table-column :label="t('manager.kube.capacity_current_request')"><template #default="{row}">{{ requestValue(row.resource, row.current_request) }}</template></el-table-column>
-        <el-table-column :label="t('manager.kube.capacity_suggested_request')"><template #default="{row}">{{ requestValue(row.resource, row.suggested_request) }}</template></el-table-column>
-      </el-table>
+      <div v-else class="no-card kube-inline-table">
+        <ProTable row-key="" :data="recommendations.items" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'namespace', label: t('manager.kube.field.namespace') },
+          { prop: 'workload_name', label: t('manager.kube.field.name') },
+          { prop: 'workload_kind', label: t('manager.kube.field.kind') },
+          { prop: 'resource', label: t('manager.kube.field.category') },
+          { prop: 'capacity_current_request', label: t('manager.kube.capacity_current_request') },
+          { prop: 'capacity_suggested_request', label: t('manager.kube.capacity_suggested_request') }
+        ]">
+          <template #capacity_current_request="{row}">{{ requestValue(row.resource, row.current_request) }}</template>
+          <template #capacity_suggested_request="{row}">{{ requestValue(row.resource, row.suggested_request) }}</template>
+        </ProTable>
+      </div>
     </el-card>
   </div>
 </template>
 <script setup lang="ts">
+import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
+import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
 import { useClusterScope } from '../../../components/kube/cluster-scope';
 import { computed, onMounted, ref } from 'vue';
@@ -81,6 +97,10 @@ async function loadRecommendations() {
   } finally {
     if (current === generation) recommendationLoading.value = false;
   }
+}
+function resetSearch() {
+  clusterId.value = "";
+  void load();
 }
 async function load() {
   loading.value = true;

@@ -10,13 +10,20 @@
         <el-button @click="resourceFormVisible = true">{{ label('add_resource') }}</el-button>
         <el-text type="info">{{ label('secret_retained') }}</el-text>
       </el-space>
-      <el-table :data="resources" border>
-        <el-table-column prop="kind" :label="label('kind')" min-width="150" />
-        <el-table-column prop="name" :label="label('name')" min-width="150" />
-        <el-table-column prop="api_version" label="API Version" min-width="130" />
-        <el-table-column :label="label('status')" width="120"><template #default="{ row }"><el-tag v-if="row.sensitive" type="warning">Secret</el-tag><el-tag v-else :type="row.changed ? 'warning' : 'info'">{{ label(row.changed ? 'modified' : 'retained') }}</el-tag></template></el-table-column>
-        <el-table-column :label="t('common.field.action')" width="160"><template #default="{ row, $index }"><el-button link type="primary" @click="editResource($index)">YAML</el-button><el-button link type="danger" @click="resources.splice($index, 1)">{{ t('common.action.delete') }}</el-button></template></el-table-column>
-      </el-table>
+      <div class="no-card kube-inline-table">
+        <ProTable row-key="" :data="resources" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'kind', label: label('kind'), minWidth: 150 },
+          { prop: 'name', label: label('name'), minWidth: 150 },
+          { prop: 'api_version', label: 'API Version', minWidth: 130 },
+          { prop: 'status', label: label('status'), width: 120 },
+          { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
+            { label: 'YAML', type: 'primary', link: true, onClick: ({ $index }) => editResource($index) },
+            { label: t('common.action.delete'), type: 'danger', link: true, onClick: ({ $index }) => { resources.splice($index, 1) } }
+          ] }
+        ]">
+          <template #status="{ row }"><el-tag v-if="row.sensitive" type="warning">Secret</el-tag><el-tag v-else :type="row.changed ? 'warning' : 'info'">{{ label(row.changed ? 'modified' : 'retained') }}</el-tag></template>
+        </ProTable>
+      </div>
     </el-form>
     <template #footer>
       <el-button @click="visible = false">{{ t('common.action.cancel') }}</el-button>
@@ -48,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import { parseAllDocuments } from 'yaml';

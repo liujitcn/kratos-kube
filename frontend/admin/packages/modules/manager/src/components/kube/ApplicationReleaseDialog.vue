@@ -7,13 +7,20 @@
       <el-form-item v-if="request.action !== 'uninstall'" :label="label('version')"><el-select v-model="request.version_id" style="width:100%"><el-option v-for="item in versions.filter(row => row.status === 2)" :key="item.id" :label="item.version" :value="item.id" /></el-select></el-form-item>
     </el-form>
     <el-alert v-if="result || preview" :type="(result || preview)?.status === 3 ? 'success' : 'warning'" :title="statusMessage" :closable="false" />
-    <el-table v-if="result || preview" :data="(result || preview)?.items || []" border>
-      <el-table-column prop="kind" :label="label('kind')" /><el-table-column prop="name" :label="label('name')" /><el-table-column prop="action" :label="label('action')" /><el-table-column prop="status" :label="label('status')" /><el-table-column prop="message" :label="label('message')" min-width="160" />
-    </el-table>
+    <div v-if="result || preview" class="no-card kube-inline-table">
+      <ProTable row-key="" :data="(result || preview)?.items || []" :pagination="false" :tool-button="false" :columns="[
+        { prop: 'kind', label: label('kind') },
+        { prop: 'name', label: label('name') },
+        { prop: 'action', label: label('action') },
+        { prop: 'status', label: label('status') },
+        { prop: 'message', label: label('message'), minWidth: 160 }
+      ]" />
+    </div>
     <template #footer><el-button :disabled="running" @click="visible=false">{{ t('common.action.close') }}</el-button><el-button v-if="!result" :loading="running" :disabled="!valid" @click="loadPreview">{{ label('preview') }}</el-button><el-button v-if="!result" type="primary" :loading="running" :disabled="preview?.status !== 3" @click="execute()">{{ label('confirm_release') }}</el-button><el-button v-if="result?.status === 2" :loading="running" @click="execute(true)">{{ label('recheck_release') }}</el-button></template>
   </el-dialog>
 </template>
 <script setup lang="ts">
+import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessageBox } from 'element-plus';
 import { t } from '@liujitcn/kratos-admin-core';

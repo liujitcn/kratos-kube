@@ -1,13 +1,16 @@
 <template>
   <div class="kube-monitor">
     <el-card shadow="never">
-      <ClusterScopeSelect v-model="clusterId" :scope="scope" :allowed-ids="clusters.map(item => item.id)" style="width: 250px" />
+      <SearchForm :columns="[{ prop: 'cluster', label: scope.scopeLabel.value }]" :search-col="2" :search="() => {}" :reset="() => {}" :show-operation="false">
+        <template #cluster><ClusterScopeSelect v-model="clusterId" :scope="scope" :allowed-ids="clusters.map(item => item.id)" /></template>
+      </SearchForm>
       <MetricTrend :cluster-id="clusterId" />
     </el-card>
     <div class="kube-monitor-table"><KubeTable :key="clusterId" :config="config" /></div>
   </div>
 </template>
 <script setup lang="ts">
+import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
 import { useClusterScope } from '../../../components/kube/cluster-scope';
 import { computed, onMounted, ref } from 'vue';

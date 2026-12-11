@@ -161,6 +161,7 @@
   "manager.kube.run_assessment": "Run upgrade assessment",
   "manager.kube.tab.diagnosis": "Resource diagnostics",
   "manager.kube.run_diagnosis": "Run diagnostics",
+  "manager.kube.cost_period": "Period",
   "manager.kube.cost_month": "This month",
   "manager.kube.cost_total": "Total cost",
   "manager.kube.cost_daily": "Daily average",

@@ -9,11 +9,15 @@
         </el-descriptions>
         <pre class="manifest">{{ mode === 'helm-values' ? manifest.helm_values_yaml : manifest.yaml }}</pre>
       </template>
-      <el-table v-if="mode === 'keys'" :data="manifest.config_keys" border class="section">
-        <el-table-column prop="key" :label="t('manager.kube.node.key')" />
-        <el-table-column prop="source" :label="t('manager.kube.field.source')" />
-        <el-table-column :label="t('manager.kube.node.value')"><template #default>••••••</template></el-table-column>
-      </el-table>
+      <div v-if="mode === 'keys'" class="no-card kube-inline-table section">
+        <ProTable row-key="" :data="manifest.config_keys" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'key', label: t('manager.kube.node.key') },
+          { prop: 'source', label: t('manager.kube.field.source') },
+          { prop: 'value', label: t('manager.kube.node.value') }
+        ]">
+          <template #value>••••••</template>
+        </ProTable>
+      </div>
       <template v-if="mode === 'schema' || mode === 'instances'">
         <el-descriptions :column="2" border class="section">
           <el-descriptions-item :label="t('manager.kube.field.api_group')">{{ manifest.resource_group }}</el-descriptions-item>
@@ -21,17 +25,20 @@
           <el-descriptions-item :label="t('manager.kube.field.scope_type')">{{ manifest.scope }}</el-descriptions-item>
           <el-descriptions-item :label="t('manager.kube.field.api_version')">{{ manifest.served_versions.join(', ') }}</el-descriptions-item>
         </el-descriptions>
-        <el-table v-if="mode === 'schema'" :data="manifest.schema_fields" border class="section">
-          <el-table-column prop="version" :label="t('manager.kube.field.api_version')" />
-          <el-table-column prop="field" :label="t('manager.kube.schema_field')" />
-          <el-table-column prop="type" :label="t('manager.kube.schema_type')" />
-        </el-table>
+        <div v-if="mode === 'schema'" class="no-card kube-inline-table section">
+          <ProTable row-key="" :data="manifest.schema_fields" :pagination="false" :tool-button="false" :columns="[
+            { prop: 'version', label: t('manager.kube.field.api_version') },
+            { prop: 'field', label: t('manager.kube.schema_field') },
+            { prop: 'type', label: t('manager.kube.schema_type') }
+          ]" />
+        </div>
         <div v-if="mode === 'instances' && manifest.resource_group && manifest.resource_kind" class="instances section"><KubeTable :key="revision" :config="instanceConfig" /></div>
       </template>
     </template>
   </section>
 </template>
 <script setup lang="ts">
+import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { computed, onMounted, ref } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { resourceInfoService } from '../../api/manager/admin/v1/resource_info';

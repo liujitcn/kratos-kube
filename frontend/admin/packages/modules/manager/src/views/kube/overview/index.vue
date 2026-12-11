@@ -1,8 +1,8 @@
 <template>
   <div v-loading="loading" class="overview-page">
-    <el-card v-if="clusters.length" shadow="never">
-      <ClusterScopeSelect v-model="clusterId" :scope="scope" :allowed-ids="clusters.map(item => item.id)" style="width: 250px" />
-    </el-card>
+    <SearchForm v-if="clusters.length" :columns="[{ prop: 'cluster', label: scope.scopeLabel.value }]" :search-col="2" :search="() => {}" :reset="() => {}" :show-operation="false">
+      <template #cluster><ClusterScopeSelect v-model="clusterId" :scope="scope" :allowed-ids="clusters.map(item => item.id)" /></template>
+    </SearchForm>
     <div class="overview-metrics">
       <el-card shadow="never"><el-statistic :title="t('manager.kube.overview_clusters')" :value="visible.length" /></el-card>
       <el-card shadow="never"><el-statistic :title="t('manager.kube.overview_nodes')" :value="sum('ready_node_count')" :suffix="` / ${sum('node_count')}`" /></el-card>
@@ -32,6 +32,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
 import { useClusterScope } from '../../../components/kube/cluster-scope';
 import { computed, onMounted, ref } from 'vue';

@@ -159,7 +159,7 @@ const columns = computed<ColumnProps[]>(() => {
     render: ({ row }) => scope.label(row),
     search: scopeSearch.value ? { key: "tenant_project_tree_value", order: 1, render: renderSearch } : undefined,
   });
-  list.push({ prop: "operation", label: t("common.field.action"), fixed: "right", minWidth: props.config.rowActions ? 280 : 184, cellType: "actions", actions: [
+  list.push({ prop: "operation", label: t("common.field.action"), fixed: "right", cellType: "actions", actions: [
     { label: t("common.action.detail"), type: "primary", link: true, onClick: async scope => { detail.value = await props.config.get(String(scope.row.id)); detailVisible.value = true; } },
     { label: t("common.action.edit"), type: "primary", link: true, hidden: () => !canEdit.value, onClick: async scope => openForm(String(scope.row.id)) },
     { label: t("common.action.delete"), type: "danger", link: true, hidden: () => !canDelete.value, onClick: async scope => remove(String(scope.row.id)) },

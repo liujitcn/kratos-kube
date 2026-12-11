@@ -1,19 +1,29 @@
 <template>
   <div class="compare-page">
     <el-card shadow="never">
-      <el-radio-group v-model="kind" @change="reset">
-        <el-radio-button value="ConfigMap">ConfigMap</el-radio-button>
-        <el-radio-button value="Service">Service</el-radio-button>
-      </el-radio-group>
+      <SearchForm :columns="[{ prop: 'kind', label: t('manager.kube.field.kind') }]" :search-col="1" :search="reset" :reset="reset" :show-operation="false">
+        <template #kind>
+          <el-radio-group v-model="kind" @change="reset">
+            <el-radio-button value="ConfigMap">ConfigMap</el-radio-button>
+            <el-radio-button value="Service">Service</el-radio-button>
+          </el-radio-group>
+        </template>
+      </SearchForm>
       <div class="selectors">
         <div v-for="(selector, index) in selectors" :key="index">
-          <ClusterScopeSelect v-model="selector.clusterId" :scope="scope" @change="changeCluster(selector)" />
-          <el-select v-model="selector.namespace" clearable filterable :placeholder="t('manager.kube.field.namespace')" @change="clearSelection(selector)">
-            <el-option v-for="namespace in selector.namespaces" :key="namespace" :label="namespace" :value="namespace" />
-          </el-select>
-          <el-select v-model="selector.id" filterable remote :remote-method="keyword => search(selector, keyword)" :loading="selector.loading" :placeholder="t(index === 0 ? 'manager.kube.compare_left' : 'manager.kube.compare_right')" @change="result = undefined" @visible-change="opened => { if (opened) search(selector, '') }">
-            <el-option v-for="item in selector.items" :key="item.id" :value="item.id" :label="`${scope.label(item)} / ${item.namespace} / ${item.name}`" />
-          </el-select>
+          <SearchForm :columns="[{ prop: 'resource', label: t(index === 0 ? 'manager.kube.compare_left' : 'manager.kube.compare_right') }]" :search-col="1" :search="() => {}" :reset="() => {}" :show-operation="false">
+            <template #resource>
+              <div class="resource-selector">
+                <ClusterScopeSelect v-model="selector.clusterId" :scope="scope" @change="changeCluster(selector)" />
+                <el-select v-model="selector.namespace" clearable filterable :placeholder="t('manager.kube.field.namespace')" @change="clearSelection(selector)">
+                  <el-option v-for="namespace in selector.namespaces" :key="namespace" :label="namespace" :value="namespace" />
+                </el-select>
+                <el-select v-model="selector.id" filterable remote :remote-method="keyword => search(selector, keyword)" :loading="selector.loading" :placeholder="t(index === 0 ? 'manager.kube.compare_left' : 'manager.kube.compare_right')" @change="result = undefined" @visible-change="opened => { if (opened) search(selector, '') }">
+                  <el-option v-for="item in selector.items" :key="item.id" :value="item.id" :label="`${scope.label(item)} / ${item.namespace} / ${item.name}`" />
+                </el-select>
+              </div>
+            </template>
+          </SearchForm>
           <el-descriptions v-if="selector.selected" :column="1" border>
             <el-descriptions-item v-for="field in ['cluster_id','namespace','name'] as const" :key="field" :label="field === 'cluster_id' ? scope.scopeLabel.value : t(`manager.kube.field.${field}`)">{{ field === 'cluster_id' ? scope.label(selector.selected) : selector.selected[field] }}</el-descriptions-item>
           </el-descriptions>
@@ -23,16 +33,24 @@
     </el-card>
     <el-card v-if="result" shadow="never">
       <template #header><el-tag :type="result.length ? 'warning' : 'success'">{{ t('manager.kube.compare_differences') }} {{ result.length }}</el-tag></template>
-      <el-table :data="result" border>
-        <el-table-column prop="field" :label="t('manager.kube.compare_field')" />
-        <el-table-column :label="t('manager.kube.compare_left')"><template #default="{row}">{{ row.left || '—' }}</template></el-table-column>
-        <el-table-column :label="t('manager.kube.compare_right')"><template #default="{row}">{{ row.right || '—' }}</template></el-table-column>
-        <el-table-column :label="t('manager.kube.field.status')"><template #default="{row}">{{ t(`manager.kube.compare_${row.change}`) }}</template></el-table-column>
-      </el-table>
+      <div class="no-card kube-inline-table">
+        <ProTable row-key="" :data="result" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'field', label: t('manager.kube.compare_field') },
+          { prop: 'compare_left', label: t('manager.kube.compare_left') },
+          { prop: 'compare_right', label: t('manager.kube.compare_right') },
+          { prop: 'status', label: t('manager.kube.field.status') }
+        ]">
+          <template #compare_left="{row}">{{ row.left || '—' }}</template>
+          <template #compare_right="{row}">{{ row.right || '—' }}</template>
+          <template #status="{row}">{{ t(`manager.kube.compare_${row.change}`) }}</template>
+        </ProTable>
+      </div>
     </el-card>
   </div>
 </template>
 <script setup lang="ts">
+import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
+import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { onMounted, reactive, ref, watch } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
@@ -111,5 +129,6 @@ async function compare() {
 <style scoped>
 .compare-page { display: flex; flex-direction: column; gap: 12px; height: 100%; overflow: auto; }
 .selectors { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 18px 0; }
-.selectors :deep(.el-select), .selectors :deep(.el-cascader) { width: 100%; margin-bottom: 10px; }
+.resource-selector { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.resource-selector :deep(.el-select), .resource-selector :deep(.el-cascader) { width: 100%; }
 </style>

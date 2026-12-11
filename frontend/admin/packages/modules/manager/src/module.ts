@@ -1,5 +1,6 @@
 import type { Component } from "vue";
 import { defineAdminModule } from "@liujitcn/kratos-admin-core";
+import "./styles/kube-table.scss";
 
 
 import { LOCALE_MESSAGES } from "./locales/generated";

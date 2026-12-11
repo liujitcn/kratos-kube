@@ -161,6 +161,7 @@
   "manager.kube.run_assessment": "执行升级评估",
   "manager.kube.tab.diagnosis": "资源诊断",
   "manager.kube.run_diagnosis": "执行诊断",
+  "manager.kube.cost_period": "统计周期",
   "manager.kube.cost_month": "本月",
   "manager.kube.cost_total": "总成本",
   "manager.kube.cost_daily": "日均成本",
