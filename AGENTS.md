@@ -1,7 +1,7 @@
 # 项目开发规则
 
-## 数据库迁移版本
-- 新增或修改迁移脚本前，必须读取 `backend/internal/const/app.go` 中的 `Version` 定义。迁移脚本所在版本目录必须为 `backend/migration/assets/v<Version>`。
-- 新增或修改通用数据库迁移脚本时，默认必须同时维护 MySQL 和 PostgreSQL 两种方言，分别放在 `backend/migration/assets/v<Version>/mysql` 和 `backend/migration/assets/v<Version>/postgres`；文件名、业务语义、表结构、初始化数据、菜单权限及国际化内容必须一致，SQL 按各自数据库方言编写。
-- 当 `Version = "0.0.1"` 时，只允许在 `v0.0.1` 目录中新增或修改迁移脚本，禁止提前创建后续版本目录。
-- 只有当项目 `Version` 更新为 `"0.0.2"` 后，才允许创建 `v0.0.2` 并在其中新增或修改迁移脚本。后续版本依此类推，保留已有历史版本的迁移脚本。
+## 数据库迁移脚本
+- 修改迁移脚本前，必须读取 `backend/internal/const/app.go` 中的 `Version`，仅修改 `backend/migration/assets/v<Version>` 下的已有脚本。保留历史版本，禁止提前创建后续版本目录。
+- 新增 SQL 必须按业务用途选择对应的原始脚本，按执行依赖顺序追加到文件末尾，先写被依赖的数据，再写引用它的数据。不得打乱已有语句顺序，不得新增迁移文件。
+- 默认数据、配置更新和国际化译文分别追加到已有的 `default_data.up.sql`、`default_data_update.up.sql` 和各语言的 `i18n.<locale>.up.sql`，各语言的翻译目标和顺序必须一致。
+- 通用迁移在 `mysql` 和 `postgres` 下均有对应脚本时，按各自方言同步追加，保持表结构、初始化数据、菜单权限、国际化内容和执行顺序一致。缺少对应脚本时不得自行补建文件。

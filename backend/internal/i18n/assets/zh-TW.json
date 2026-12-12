@@ -382,5 +382,1049 @@
   },
   "legacy.error.ffa9ba99a9a07b69": {
     "other": "新憑據無法驗證原叢集身份"
+  },
+  "manager.admin.v1.page_alert_action_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_action_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_action_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_action_request.alert_id.valid_id": {
+    "other": "告警記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_action_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_alert_action_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.create_alert_action_request.remark": {
+    "other": "新增備註必須填寫處理說明"
+  },
+  "manager.admin.v1.create_alert_action_request.alert_id.valid_id": {
+    "other": "告警 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.create_alert_action_request.remark.max_length": {
+    "other": "處理說明不能超過 1000 個字元"
+  },
+  "manager.admin.v1.get_alert_action_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_record_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_record_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_record_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_record_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.page_alert_record_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_alert_record_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_alert_record_request.status.value": {
+    "other": "業務狀態列舉值無效"
+  },
+  "manager.admin.v1.page_alert_record_request.resource_uid.max_length": {
+    "other": "Kubernetes 資源 UID 不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_alert_record_request.severity.value": {
+    "other": "告警等級值無效"
+  },
+  "manager.admin.v1.page_alert_record_request.api_group.max_length": {
+    "other": "Kubernetes API 群組不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_alert_record_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_alert_record_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.get_alert_record_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_rule_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_rule_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_rule_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_alert_rule_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.page_alert_rule_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_alert_rule_request.status.value": {
+    "other": "業務狀態列舉值無效"
+  },
+  "manager.admin.v1.page_alert_rule_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_alert_rule_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.save_alert_rule_request.id.valid_id": {
+    "other": "告警規則 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_alert_rule_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_alert_rule_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_alert_rule_request.cluster_id.valid_id": {
+    "other": "指定叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_alert_rule_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.save_alert_rule_request.code.required": {
+    "other": "告警規則編碼不能為空"
+  },
+  "manager.admin.v1.save_alert_rule_request.code.max_length": {
+    "other": "告警規則編碼不能超過 64 個字元"
+  },
+  "manager.admin.v1.save_alert_rule_request.name.required": {
+    "other": "告警規則名稱不能為空"
+  },
+  "manager.admin.v1.save_alert_rule_request.name.max_length": {
+    "other": "告警規則名稱不能超過 100 個字元"
+  },
+  "manager.admin.v1.save_alert_rule_request.condition_config.required": {
+    "other": "版本化的告警條件、資源類型和選擇器設定不能為空"
+  },
+  "manager.admin.v1.save_alert_rule_request.condition_config.max_length": {
+    "other": "告警條件設定不能超過 1048576 個字元"
+  },
+  "manager.admin.v1.save_alert_rule_request.duration_seconds.non_negative": {
+    "other": "持續符合條件的秒數不能小於 0"
+  },
+  "manager.admin.v1.save_alert_rule_request.interval_seconds.positive": {
+    "other": "評估間隔秒數必須大於 0"
+  },
+  "manager.admin.v1.save_alert_rule_request.message_category_id.valid_id": {
+    "other": "平臺訊息分類 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_alert_rule_request.notification_config.max_length": {
+    "other": "通知策略設定不能超過 1048576 個字元"
+  },
+  "manager.admin.v1.save_alert_rule_request.remark.max_length": {
+    "other": "備註不能超過 500 個字元"
+  },
+  "manager.admin.v1.get_alert_rule_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.delete_alert_rule_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_assessment_item_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_assessment_item_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_assessment_item_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_assessment_item_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.page_assessment_item_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_assessment_item_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_assessment_item_request.category.value": {
+    "other": "資源分類值無效"
+  },
+  "manager.admin.v1.page_assessment_item_request.assessment_id.valid_id": {
+    "other": "評估工作 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_assessment_item_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_assessment_item_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.get_assessment_item_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_assessment_task_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_assessment_task_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_assessment_task_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_assessment_task_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.page_assessment_task_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_assessment_task_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_assessment_task_request.status.value": {
+    "other": "業務狀態列舉值無效"
+  },
+  "manager.admin.v1.page_assessment_task_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_assessment_task_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.run_assessment_request.target": {
+    "other": "升級評估需要目標版本，資源診斷需要目標資源"
+  },
+  "manager.admin.v1.run_assessment_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.run_assessment_request.target_version.max_length": {
+    "other": "升級目標版本不能超過 64 個字元"
+  },
+  "manager.admin.v1.run_assessment_request.resource_id.valid_id": {
+    "other": "診斷目標資源索引 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.get_assessment_task_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_credential_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_credential_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_credential_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_cluster_credential_request.status.value": {
+    "other": "業務狀態列舉值無效"
+  },
+  "manager.admin.v1.page_cluster_credential_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_cluster_credential_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.save_cluster_credential_request.credential_content_secret": {
+    "other": "新增憑證必須填寫憑證內容"
+  },
+  "manager.admin.v1.save_cluster_credential_request.id.valid_id": {
+    "other": "叢集憑證 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_cluster_credential_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_cluster_credential_request.project_id.valid_id": {
+    "other": "所屬專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_cluster_credential_request.name.required": {
+    "other": "憑證名稱不能為空"
+  },
+  "manager.admin.v1.save_cluster_credential_request.name.max_length": {
+    "other": "憑證名稱不能超過 100 個字元"
+  },
+  "manager.admin.v1.save_cluster_credential_request.credential_content_secret.max_length": {
+    "other": "憑證內容不能超過 1048576 個字元"
+  },
+  "manager.admin.v1.save_cluster_credential_request.remark.max_length": {
+    "other": "備註不能超過 500 個字元"
+  },
+  "manager.admin.v1.get_cluster_credential_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.delete_cluster_credential_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.status.value": {
+    "other": "業務狀態列舉值無效"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.scope": {
+    "other": "共用資料來源必須指定叢集標籤及標籤值，專用資料來源無需設定"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.id.valid_id": {
+    "other": "叢集資料來源 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.name.required": {
+    "other": "資料來源名稱不能為空"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.name.max_length": {
+    "other": "資料來源名稱不能超過 100 個字元"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.endpoint.required": {
+    "other": "資料來源服務位址不能為空"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.endpoint.max_length": {
+    "other": "資料來源服務位址不能超過 512 個字元"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.credential_id.valid_id": {
+    "other": "存取憑證 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_label.max_length": {
+    "other": "共用資料來源叢集標籤名稱不能超過 128 個字元"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_label_value.max_length": {
+    "other": "共用資料來源叢集標籤值不能超過 253 個字元"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.config.max_length": {
+    "other": "資料來源擴充設定不能超過 1048576 個字元"
+  },
+  "manager.admin.v1.query_cluster_cost_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.query_cluster_cost_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.query_cluster_cost_request.start_time.required": {
+    "other": "成本統計開始時間（RFC3339）不能為空"
+  },
+  "manager.admin.v1.query_cluster_cost_request.end_time.required": {
+    "other": "成本統計結束時間（RFC3339）不能為空"
+  },
+  "manager.admin.v1.get_cluster_data_source_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.delete_cluster_data_source_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_info_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_info_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_info_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_info_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_cluster_info_request.status.value": {
+    "other": "業務狀態列舉值無效"
+  },
+  "manager.admin.v1.page_cluster_info_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_cluster_info_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.save_cluster_info_request.credential": {
+    "other": "使用 Kubeconfig 必須指定憑證，使用 InCluster 無需憑證"
+  },
+  "manager.admin.v1.save_cluster_info_request.id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_cluster_info_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_cluster_info_request.project_id.valid_id": {
+    "other": "所屬專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_cluster_info_request.code.required": {
+    "other": "叢集編碼不能為空"
+  },
+  "manager.admin.v1.save_cluster_info_request.code.max_length": {
+    "other": "叢集編碼不能超過 50 個字元"
+  },
+  "manager.admin.v1.save_cluster_info_request.name.required": {
+    "other": "叢集名稱不能為空"
+  },
+  "manager.admin.v1.save_cluster_info_request.name.max_length": {
+    "other": "叢集名稱不能超過 100 個字元"
+  },
+  "manager.admin.v1.save_cluster_info_request.environment.max_length": {
+    "other": "環境編碼不能超過 32 個字元"
+  },
+  "manager.admin.v1.save_cluster_info_request.region.max_length": {
+    "other": "區域不能超過 100 個字元"
+  },
+  "manager.admin.v1.save_cluster_info_request.credential_id.valid_id": {
+    "other": "憑證 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.save_cluster_info_request.context_name.max_length": {
+    "other": "Kubeconfig 上下文名稱不能超過 253 個字元"
+  },
+  "manager.admin.v1.save_cluster_info_request.labels.max_length": {
+    "other": "平臺叢集標籤不能超過 1048576 個字元"
+  },
+  "manager.admin.v1.save_cluster_info_request.event_retention_days.positive": {
+    "other": "事件保留天數必須大於 0"
+  },
+  "manager.admin.v1.save_cluster_info_request.change_retention_days.positive": {
+    "other": "變更保留天數必須大於 0"
+  },
+  "manager.admin.v1.save_cluster_info_request.remark.max_length": {
+    "other": "備註不能超過 500 個字元"
+  },
+  "manager.admin.v1.save_cluster_info_request.sort.non_negative": {
+    "other": "排序不能小於 0"
+  },
+  "manager.admin.v1.list_cluster_overview_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.get_cluster_info_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.delete_cluster_info_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.test_cluster_connection_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_status_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_status_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_status_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_cluster_status_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_cluster_status_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.capacity.cluster_id.required": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.capacity.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.get_cluster_status_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.get_metric_trend_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.get_metric_trend_request.hours.range": {
+    "other": "指標查詢時長只能為 0、1、6 或 24 小時"
+  },
+  "manager.admin.v1.get_metric_trend_request.resource_id.valid_id": {
+    "other": "資源索引 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_operation_record_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_operation_record_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_operation_record_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_operation_record_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.page_operation_record_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_operation_record_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_operation_record_request.status.value": {
+    "other": "業務狀態列舉值無效"
+  },
+  "manager.admin.v1.page_operation_record_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_operation_record_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.create_manifest_request.operation_key.pattern": {
+    "other": "操作冪等識別碼必須為 1 至 128 個字母、數字、底線或連字號"
+  },
+  "manager.admin.v1.create_manifest_request.cluster_id.valid_id": {
+    "other": "目標叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.create_manifest_request.namespace.pattern": {
+    "other": "命名空間必須為 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.create_manifest_request.manifest_content_secret.length": {
+    "other": "資源清單不能為空且不能超過 262144 個字元"
+  },
+  "manager.admin.v1.run_workload_operation_request.replicas": {
+    "other": "擴縮容必須指定副本數，滾動重新啟動無需副本數"
+  },
+  "manager.admin.v1.run_workload_operation_request.operation_key.pattern": {
+    "other": "操作冪等識別碼必須為 1 至 128 個字母、數字、底線或連字號"
+  },
+  "manager.admin.v1.run_workload_operation_request.resource_id.valid_id": {
+    "other": "資源索引 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.run_workload_operation_request.expected_version.length": {
+    "other": "確認版本不能為空且不能超過 128 個字元"
+  },
+  "manager.admin.v1.run_workload_operation_request.action.value": {
+    "other": "僅支援滾動重新啟動和擴縮容"
+  },
+  "manager.admin.v1.run_workload_operation_request.replicas.non_negative": {
+    "other": "擴縮容目標副本數不能小於 0"
+  },
+  "manager.admin.v1.get_operation_record_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_change_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_change_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_change_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_change_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.page_resource_change_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_resource_change_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_resource_change_request.resource_uid.max_length": {
+    "other": "Kubernetes 資源 UID 不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_resource_change_request.api_group.max_length": {
+    "other": "Kubernetes API 群組不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_resource_change_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_resource_change_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.get_resource_change_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_collection_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_collection_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_collection_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_collection_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.page_resource_collection_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_resource_collection_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_resource_collection_request.status.value": {
+    "other": "業務狀態列舉值無效"
+  },
+  "manager.admin.v1.page_resource_collection_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_resource_collection_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.get_resource_collection_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_event_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_event_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_event_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_event_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.page_resource_event_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_resource_event_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_resource_event_request.resource_uid.max_length": {
+    "other": "Kubernetes 資源 UID 不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_resource_event_request.api_group.max_length": {
+    "other": "Kubernetes API 群組不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_resource_event_request.event_type.value": {
+    "other": "事件類型值無效"
+  },
+  "manager.admin.v1.page_resource_event_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_resource_event_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.get_resource_event_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.option_resource_namespace_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.option_resource_namespace_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.option_resource_namespace_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_info_request.related_cluster": {
+    "other": "查詢關聯資源必須指定叢集"
+  },
+  "manager.admin.v1.page_resource_info_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_info_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_info_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_info_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.page_resource_info_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_resource_info_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_resource_info_request.category.value": {
+    "other": "資源分類值無效"
+  },
+  "manager.admin.v1.page_resource_info_request.health_statuses.value": {
+    "other": "資源健康狀態值無效"
+  },
+  "manager.admin.v1.page_resource_info_request.related_uid.max_length": {
+    "other": "關聯資源 UID 不能超過 128 個字元"
+  },
+  "manager.admin.v1.page_resource_info_request.api_group.max_length": {
+    "other": "Kubernetes API 群組不能超過 253 個字元"
+  },
+  "manager.admin.v1.page_resource_info_request.delivery_view.value": {
+    "other": "不支援的交付檢視"
+  },
+  "manager.admin.v1.page_resource_info_request.certificate_status.value": {
+    "other": "憑證狀態篩選值無效"
+  },
+  "manager.admin.v1.page_resource_info_request.node_ready.value": {
+    "other": "節點狀態篩選值無效"
+  },
+  "manager.admin.v1.page_resource_info_request.node_schedulable.value": {
+    "other": "節點狀態篩選值無效"
+  },
+  "manager.admin.v1.page_resource_info_request.application_deployment_id.valid_id": {
+    "other": "應用部署執行個體 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_resource_info_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_resource_info_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.read_pod_log_request.id.valid_id": {
+    "other": "Pod 資源索引 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.read_pod_log_request.container.pattern": {
+    "other": "容器名稱必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.admin.v1.compare_resources_request.left_id.valid_id": {
+    "other": "左側資源索引 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.compare_resources_request.right_id.valid_id": {
+    "other": "右側資源索引 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.get_resource_info_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.get_namespace_statistics_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.read_resource_manifest_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.app.v1.list_alert_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.app.v1.list_alert_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.app.v1.list_alert_request.view.value": {
+    "other": "不支援的資源或觀測查詢檢視"
+  },
+  "manager.app.v1.list_alert_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.app.v1.list_alert_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.app.v1.list_alert_request.resource_uid.max_length": {
+    "other": "Kubernetes 資源 UID 不能超過 128 個字元"
+  },
+  "manager.app.v1.list_alert_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.app.v1.list_alert_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.app.v1.get_alert_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.app.v1.get_alert_request.view.value": {
+    "other": "不支援的資源或觀測查詢檢視"
+  },
+  "manager.app.v1.list_cluster_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.app.v1.get_metric_trend_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.app.v1.get_metric_trend_request.hours.range": {
+    "other": "指標查詢時長只能為 0、1、6 或 24 小時"
+  },
+  "manager.app.v1.get_metric_trend_request.resource_id.valid_id": {
+    "other": "資源索引 ID 必須為有效正整數"
+  },
+  "manager.app.v1.list_change_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.app.v1.list_change_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.app.v1.list_change_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.app.v1.list_change_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.app.v1.list_change_request.resource_uid.max_length": {
+    "other": "Kubernetes 資源 UID 不能超過 128 個字元"
+  },
+  "manager.app.v1.list_change_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.app.v1.list_change_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.app.v1.get_change_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.app.v1.list_event_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.app.v1.list_event_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.app.v1.list_event_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.app.v1.list_event_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.app.v1.list_event_request.resource_uid.max_length": {
+    "other": "Kubernetes 資源 UID 不能超過 128 個字元"
+  },
+  "manager.app.v1.list_event_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.app.v1.list_event_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.app.v1.get_event_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.app.v1.read_pod_log_request.id.valid_id": {
+    "other": "Pod 資源索引 ID 必須為有效正整數"
+  },
+  "manager.app.v1.read_pod_log_request.container.pattern": {
+    "other": "容器名稱必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.app.v1.list_resource_request.related_cluster": {
+    "other": "查詢關聯資源必須指定叢集"
+  },
+  "manager.app.v1.list_resource_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.app.v1.list_resource_request.namespace.pattern": {
+    "other": "命名空間必須為空字串或 1 至 63 個字元的有效 DNS 標籤"
+  },
+  "manager.app.v1.list_resource_request.view.value": {
+    "other": "不支援的資源或觀測查詢檢視"
+  },
+  "manager.app.v1.list_resource_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.app.v1.list_resource_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.app.v1.list_resource_request.resource_uid.max_length": {
+    "other": "Kubernetes 資源 UID 不能超過 128 個字元"
+  },
+  "manager.app.v1.list_resource_request.related_uid.max_length": {
+    "other": "關聯資源 UID 不能超過 128 個字元"
+  },
+  "manager.app.v1.list_resource_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.app.v1.list_resource_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.app.v1.get_resource_request.id.valid_id": {
+    "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.app.v1.get_resource_request.view.value": {
+    "other": "不支援的資源或觀測查詢檢視"
+  },
+  "legacy.error.18bd33a3448a03b7": {
+    "other": "無法驗證叢集身分，請檢查 kube-system 命名空間讀取權限"
+  },
+  "legacy.error.d70fc70c0695cbc3": {
+    "other": "叢集資源收集逾時"
+  },
+  "legacy.error.4b0780a7937a5882": {
+    "other": "部分觀測工作未完成"
+  },
+  "legacy.error.7a697e865351c630": {
+    "other": "叢集連線設定無法使用"
+  },
+  "legacy.error.e2e496f9826d77fb": {
+    "other": "叢集身分驗證失敗"
+  },
+  "legacy.error.04deaab02854d977": {
+    "other": "部分 TLS 憑證觀測資料無法使用"
+  },
+  "legacy.error.df29063c1f59af44": {
+    "other": "部分範圍的資源收集未完成"
+  },
+  "legacy.error.47f3d0dac060c244": {
+    "other": "資源監聽中斷，正在等候重新同步"
+  },
+  "legacy.error.5480c78ccc4d9458": {
+    "other": "資源監聽權限不足"
+  },
+  "legacy.error.94e77914b39943b1": {
+    "other": "評估未完成，請檢查叢集連線及讀取權限"
+  },
+  "legacy.error.77095b38fae09db8": {
+    "other": "節點與控制平面版本不同，請核對升級順序。"
+  },
+  "legacy.error.b0e556f1ccc517ca": {
+    "other": "叢集已停用"
+  },
+  "legacy.error.eb1756c5a2d18c4b": {
+    "other": "資源索引已變更，請重新整理後再試"
+  },
+  "legacy.error.fdefa2c05492c4bf": {
+    "other": "叢集已停用或無法使用"
+  },
+  "legacy.error.e0f1dd3e28b2fe36": {
+    "other": "叢集用戶端無法使用"
+  },
+  "legacy.error.23f830cb2dc5ec7b": {
+    "other": "無法驗證叢集身分"
+  },
+  "legacy.error.2ef8889b43674e1b": {
+    "other": "目標命名空間無法使用"
+  },
+  "legacy.error.189d2515f987a6a0": {
+    "other": "資源類型不存在或不屬於命名空間"
+  },
+  "legacy.error.c9bb3849aa3061ee": {
+    "other": "應用資源預檢失敗"
+  },
+  "legacy.error.559da622840af337": {
+    "other": "無法讀取資源或資源屬於其他應用"
+  },
+  "legacy.error.e3f8163cb08e5daf": {
+    "other": "叢集拒絕預檢，請檢查資源設定、權限及衝突"
+  },
+  "legacy.error.2affbc1382cb40ed": {
+    "other": "資源提交失敗或無法確認結果"
+  },
+  "legacy.error.19272f0401d34e61": {
+    "other": "應用發布部分失敗或需要核對"
+  },
+  "legacy.error.9929b75fc0c8ec76": {
+    "other": "叢集已確認所有資源操作"
+  },
+  "legacy.error.9458847d94e30a69": {
+    "other": "發布執行結果未確認"
+  },
+  "legacy.error.24062f3d55b2faf9": {
+    "other": "部署目標身分無效"
+  },
+  "legacy.error.3faa87fb6c425871": {
+    "other": "發布資源重複"
+  },
+  "legacy.error.31dfe8d71fe9afb0": {
+    "other": "工作負載範本標籤格式無效"
+  },
+  "legacy.error.247aa8e11f2d4d4f": {
+    "other": "Secret stringData 格式無效"
+  },
+  "legacy.error.7371199b4e87134e": {
+    "other": "Secret data 格式無效"
+  },
+  "legacy.error.075b8dce0c4c4c55": {
+    "other": "叢集預檢失敗，請核對清單、目標命名空間及權限"
+  },
+  "legacy.error.c3d2a3fd7453fccf": {
+    "other": "叢集拒絕建立資源"
+  },
+  "legacy.error.3b289e398374a57f": {
+    "other": "無法確認叢集是否已接受建立要求，請核對實際狀態"
+  },
+  "legacy.error.5fff9a1511c715cb": {
+    "other": "建立結果需要核對"
+  },
+  "legacy.error.63ef11f7e38be6e4": {
+    "other": "叢集已接受建立要求"
+  },
+  "legacy.error.bb973a051f3defea": {
+    "other": "資源身分或版本已變更，請重新整理後再試"
+  },
+  "legacy.error.f593e1526325d716": {
+    "other": "擴縮容前資源身分或版本已變更"
+  },
+  "legacy.error.d04f66f08f845b1f": {
+    "other": "擴縮容結果需要核對"
+  },
+  "legacy.error.b9c1faf619f8b646": {
+    "other": "叢集已接受擴縮容要求"
+  },
+  "legacy.error.46f7cc0eca6be676": {
+    "other": "叢集已接受重新啟動要求"
+  },
+  "legacy.error.f703c07f11969c6f": {
+    "other": "不支援的工作負載操作"
+  },
+  "legacy.error.ac931b7340bb45b7": {
+    "other": "叢集拒絕操作，資源版本或權限可能已變更"
+  },
+  "legacy.error.8ebd4eaa47920b2b": {
+    "other": "無法確認叢集是否已接受操作，請核對實際狀態"
+  },
+  "legacy.error.aec04463864bf258": {
+    "other": "操作後的資源身分不一致"
+  },
+  "legacy.error.6c83f53475678263": {
+    "other": "條件版本必須為 1 且必須指定資源類型"
+  },
+  "legacy.error.424603703c130574": {
+    "other": "訊號類型與告警條件不符"
+  },
+  "legacy.error.f2a0bc33e2d6c806": {
+    "other": "命名空間或清單長度無效"
+  },
+  "legacy.error.e6e50d917a2dd846": {
+    "other": "無法讀取資源清單"
+  },
+  "legacy.error.3708e7487f44705b": {
+    "other": "每次只能提交一份資源清單"
+  },
+  "legacy.error.0f7c28cd570a2f79": {
+    "other": "清單 YAML 格式無效"
+  },
+  "legacy.error.561bee6598a917ec": {
+    "other": "清單資源格式無效"
+  },
+  "legacy.error.97f2a6d564debe5d": {
+    "other": "不支援目前的清單資源類型"
+  },
+  "legacy.error.49e926f9f266bbb8": {
+    "other": "清單資源身分無效，請核對名稱及命名空間"
+  },
+  "legacy.error.9344e412579878c5": {
+    "other": "建立清單不能包含伺服器端狀態"
+  },
+  "legacy.error.2bd26e935d7a8e7f": {
+    "other": "應用清單長度無效"
+  },
+  "legacy.error.c603d926091770a0": {
+    "other": "無法讀取應用清單"
+  },
+  "legacy.error.942ff01291c700fd": {
+    "other": "應用資源 YAML 格式無效"
+  },
+  "legacy.error.e00f3bc02c27fbd4": {
+    "other": "應用資源格式無效"
+  },
+  "legacy.error.063ecde1bd7b8447": {
+    "other": "不支援巢狀資源清單"
+  },
+  "legacy.error.4ddca020190d0bc7": {
+    "other": "應用資源清單格式無效"
+  },
+  "legacy.error.c7e3bce4ffa8ec72": {
+    "other": "應用資源數量無效"
+  },
+  "legacy.error.c0ef6baf00739e5d": {
+    "other": "應用資源身分無效"
+  },
+  "legacy.error.3668afead956caaf": {
+    "other": "應用清單不能包含伺服器端狀態"
+  },
+  "legacy.error.1b259545d8244e5a": {
+    "other": "應用資源命名空間不一致"
+  },
+  "legacy.error.505a15209aecf3c0": {
+    "other": "API 在 Kubernetes {{.Version}} 移除，替代版本 {{.Replacement}}。{{.Note}}"
+  },
+  "legacy.error.d06dc7e221700107": {
+    "other": "policy/v1 的空 selector 將符合命名空間內所有 Pod，請核對預期範圍"
+  },
+  "legacy.error.5c47fd04ec8ebfc4": {
+    "other": "遷移 backend.service 欄位配置，確認 pathType 與 ingressClassName"
+  },
+  "legacy.error.28cca17da0cbf498": {
+    "other": "遷移至適當的 Pod 安全准入策略"
+  },
+  "legacy.error.8b7639ce5b3b11c7": {
+    "other": "檢查結構化 schema、versions 與 conversion 設定"
+  },
+  "legacy.error.d3040735a5273f0b": {
+    "other": "檢查 metrics 的 target 欄位結構"
   }
 }

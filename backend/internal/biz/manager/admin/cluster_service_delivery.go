@@ -11,10 +11,13 @@ import (
 
 	"github.com/liujitcn/kratos-core/errorsx"
 	"github.com/liujitcn/kratos-core/server/requestmeta"
+	authdata "github.com/liujitcn/kratos-kit/auth/data"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
+	"github.com/liujitcn/kratos-kube/backend/internal/i18n"
 	"github.com/liujitcn/kratos-kube/backend/internal/task"
+	"gorm.io/gen"
 	"gorm.io/gorm"
 	"k8s.io/apimachinery/pkg/util/validation"
 )
@@ -44,8 +47,8 @@ type applicationReleaseRequest struct {
 // PreviewClusterServiceRelease 预检已授权的应用发布目标与资源差异。
 func (s *ClusterServiceDeliveryCase) PreviewClusterServiceRelease(ctx context.Context, req *adminv1.ClusterServiceReleaseRequest) (*adminv1.ClusterServiceReleaseResult, error) {
 	var prepared *applicationReleaseRequest
-	err := s.tx.Transaction(ctx, func(ctx context.Context) error {
-		var err error
+	var err error
+	err = s.tx.Transaction(ctx, func(ctx context.Context) error {
 		prepared, err = s.prepareRelease(ctx, req)
 		return err
 	})
@@ -53,7 +56,7 @@ func (s *ClusterServiceDeliveryCase) PreviewClusterServiceRelease(ctx context.Co
 		return nil, err
 	}
 	outcome := s.monitor.RunApplicationRelease(ctx, prepared.release, true)
-	return &adminv1.ClusterServiceReleaseResult{DeploymentId: applicationOptionalID(prepared.deployment.ID), Status: int32(outcome.Status), Message: outcome.Message, Items: applicationReleaseItems(outcome.Items), PlanDigest: prepared.digest, CurrentVersionId: applicationOptionalID(prepared.deployment.CurrentVersionID), DesiredVersionId: applicationOptionalID(prepared.versionID), PlanAction: req.Action}, nil
+	return &adminv1.ClusterServiceReleaseResult{DeploymentId: applicationOptionalID(prepared.deployment.ID), Status: int32(outcome.Status), Message: i18n.Localize(ctx, outcome.Message), Items: applicationReleaseItems(ctx, outcome.Items), PlanDigest: prepared.digest, CurrentVersionId: applicationOptionalID(prepared.deployment.CurrentVersionID), DesiredVersionId: applicationOptionalID(prepared.versionID), PlanAction: req.Action}, nil
 }
 
 // RunClusterServiceRelease 持久化发布意图，执行资源变更并原子更新发布记录和部署版本。
@@ -64,12 +67,16 @@ func (s *ClusterServiceDeliveryCase) RunClusterServiceRelease(ctx context.Contex
 	var prepared *applicationReleaseRequest
 	var record *models.OperationRecord
 	var result *adminv1.ClusterServiceReleaseResult
-	err := s.tx.Transaction(ctx, func(ctx context.Context) error {
-		app, identity, err := s.lockApplication(ctx, req.ClusterServiceId)
+	var err error
+	err = s.tx.Transaction(ctx, func(ctx context.Context) error {
+		var app *models.ClusterService
+		var identity *authdata.UserTokenPayload
+		app, identity, err = s.lockApplication(ctx, req.ClusterServiceId)
 		if err != nil {
 			return err
 		}
-		hash, err := applicationRequestHash(req, identity.UserId)
+		var hash string
+		hash, err = applicationRequestHash(req, identity.UserId)
 		if err != nil {
 			return err
 		}
@@ -90,7 +97,7 @@ func (s *ClusterServiceDeliveryCase) RunClusterServiceRelease(ctx context.Contex
 				}
 				record.Status, record.ErrorMessage = 6, "发布执行结果未确认"
 			}
-			result, err = applicationStoredRelease(record, deployment)
+			result, err = applicationStoredRelease(ctx, record, deployment)
 			if err == nil {
 				result.PlanDigest = req.ExpectedPlanDigest
 			}
@@ -157,7 +164,7 @@ func (s *ClusterServiceDeliveryCase) completeRelease(ctx context.Context, prepar
 	} else if outcome.Status == 6 {
 		status = 5
 	}
-	result := &adminv1.ClusterServiceReleaseResult{DeploymentId: strconv.FormatInt(deployment.ID, 10), OperationId: strconv.FormatInt(record.ID, 10), Status: int32(outcome.Status), Message: outcome.Message, Items: applicationReleaseItems(outcome.Items), PlanDigest: prepared.digest, CurrentVersionId: applicationOptionalID(currentVersion), DesiredVersionId: applicationOptionalID(prepared.versionID), PlanAction: record.Action}
+	result := &adminv1.ClusterServiceReleaseResult{DeploymentId: strconv.FormatInt(deployment.ID, 10), OperationId: strconv.FormatInt(record.ID, 10), Status: int32(outcome.Status), Message: i18n.Localize(ctx, outcome.Message), Items: applicationReleaseItems(ctx, outcome.Items), PlanDigest: prepared.digest, CurrentVersionId: applicationOptionalID(currentVersion), DesiredVersionId: applicationOptionalID(prepared.versionID), PlanAction: record.Action}
 	encoded, err := json.Marshal(outcome.Items)
 	if err != nil {
 		return nil, err
@@ -182,7 +189,8 @@ func (s *ClusterServiceDeliveryCase) completeRelease(ctx context.Context, prepar
 			}
 			values["managed_resources"] = string(inventory)
 		}
-		updated, err := q.WithContext(ctx).Where(q.ID.Eq(deployment.ID), q.OperationID.Eq(record.ID), q.Status.Eq(2)).Updates(values)
+		var updated gen.ResultInfo
+		updated, err = q.WithContext(ctx).Where(q.ID.Eq(deployment.ID), q.OperationID.Eq(record.ID), q.Status.Eq(2)).Updates(values)
 		if err != nil {
 			return err
 		}
@@ -340,7 +348,7 @@ func (s *ClusterServiceDeliveryCase) ListClusterServiceReleases(ctx context.Cont
 				return nil, err
 			}
 		}
-		view := &adminv1.ClusterServiceReleaseRecord{Id: strconv.FormatInt(row.ID, 10), ApplicationVersionId: applicationOptionalID(row.ApplicationVersionID), Action: row.Action, Status: row.Status, CreatedBy: strconv.FormatInt(row.CreatedBy, 10), CreatedAt: row.CreatedAt.Format(time.RFC3339Nano), ErrorMessage: row.ErrorMessage, Items: applicationReleaseItems(items)}
+		view := &adminv1.ClusterServiceReleaseRecord{Id: strconv.FormatInt(row.ID, 10), ApplicationVersionId: applicationOptionalID(row.ApplicationVersionID), Action: row.Action, Status: row.Status, CreatedBy: strconv.FormatInt(row.CreatedBy, 10), CreatedAt: row.CreatedAt.Format(time.RFC3339Nano), ErrorMessage: i18n.Localize(ctx, row.ErrorMessage), Items: applicationReleaseItems(ctx, items)}
 		if row.CompletedAt != nil {
 			view.CompletedAt = row.CompletedAt.Format(time.RFC3339Nano)
 		}
@@ -408,17 +416,17 @@ func applicationCurrentInventory(release task.ApplicationRelease) []task.Applica
 	return result
 }
 
-// applicationReleaseItems 转换逐资源操作结果。
-func applicationReleaseItems(items []task.ApplicationReleaseItem) []*adminv1.ClusterServiceReleaseItem {
+// applicationReleaseItems 按请求语言转换逐资源提示，保留操作码和状态码。
+func applicationReleaseItems(ctx context.Context, items []task.ApplicationReleaseItem) []*adminv1.ClusterServiceReleaseItem {
 	result := make([]*adminv1.ClusterServiceReleaseItem, 0, len(items))
 	for _, item := range items {
-		result = append(result, &adminv1.ClusterServiceReleaseItem{ApiVersion: item.APIVersion, Kind: item.Kind, Name: item.Name, Action: item.Action, Status: item.Status, Message: item.Message})
+		result = append(result, &adminv1.ClusterServiceReleaseItem{ApiVersion: item.APIVersion, Kind: item.Kind, Name: item.Name, Action: item.Action, Status: item.Status, Message: i18n.Localize(ctx, item.Message)})
 	}
 	return result
 }
 
 // applicationStoredRelease 从持久化操作记录恢复幂等响应。
-func applicationStoredRelease(row *models.OperationRecord, deployment *models.ClusterServiceDeployment) (*adminv1.ClusterServiceReleaseResult, error) {
+func applicationStoredRelease(ctx context.Context, row *models.OperationRecord, deployment *models.ClusterServiceDeployment) (*adminv1.ClusterServiceReleaseResult, error) {
 	var items []task.ApplicationReleaseItem
 	if row.Result != "" {
 		if err := json.Unmarshal([]byte(row.Result), &items); err != nil {
@@ -430,5 +438,5 @@ func applicationStoredRelease(row *models.OperationRecord, deployment *models.Cl
 		currentVersion = applicationOptionalID(row.ApplicationVersionID)
 		message = "全部资源操作已被集群确认"
 	}
-	return &adminv1.ClusterServiceReleaseResult{DeploymentId: strconv.FormatInt(deployment.ID, 10), OperationId: strconv.FormatInt(row.ID, 10), Status: row.Status, Message: message, Items: applicationReleaseItems(items), CurrentVersionId: currentVersion, DesiredVersionId: applicationOptionalID(row.ApplicationVersionID), PlanAction: row.Action}, nil
+	return &adminv1.ClusterServiceReleaseResult{DeploymentId: strconv.FormatInt(deployment.ID, 10), OperationId: strconv.FormatInt(row.ID, 10), Status: row.Status, Message: i18n.Localize(ctx, message), Items: applicationReleaseItems(ctx, items), CurrentVersionId: currentVersion, DesiredVersionId: applicationOptionalID(row.ApplicationVersionID), PlanAction: row.Action}, nil
 }

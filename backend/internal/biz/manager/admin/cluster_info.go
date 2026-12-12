@@ -234,7 +234,8 @@ func (s *ClusterInfoCase) TestClusterConnection(ctx context.Context, req *adminv
 	if err != nil {
 		return nil, err
 	}
-	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	var cancel context.CancelFunc
+	ctx, cancel = context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
 	var config *rest.Config
 	if row.AuthType == 1 {
@@ -268,7 +269,7 @@ func (s *ClusterInfoCase) TestClusterConnection(ctx context.Context, req *adminv
 	var uid string
 	uid, err = task.ClusterIdentity(ctx, kube)
 	if err != nil {
-		return &adminv1.TestClusterConnectionResponse{ConnectionStatus: 3, ErrorMessage: err.Error()}, nil
+		return &adminv1.TestClusterConnectionResponse{ConnectionStatus: 3, ErrorMessage: i18n.Localize(ctx, err.Error())}, nil
 	}
 	if row.ClusterUid != "" && row.ClusterUid != uid {
 		return &adminv1.TestClusterConnectionResponse{ConnectionStatus: 3, ErrorMessage: i18n.Localize(ctx, "实际集群身份不一致，请重新登记集群")}, nil
@@ -612,6 +613,9 @@ func pageRows[T any](ctx context.Context, baseCase *biz.BaseCase, dao gen.Dao, c
 	if err != nil {
 		return nil, 0, err
 	}
+	for _, row := range rows {
+		localizeRow(ctx, row)
+	}
 	return rows, total, nil
 }
 
@@ -629,5 +633,29 @@ func getRow[T any](ctx context.Context, baseCase *biz.BaseCase, dao gen.Dao, clu
 	if len(rows) == 0 {
 		return nil, errorsx.ResourceNotFound("记录不存在或无访问权限")
 	}
+	localizeRow(ctx, rows[0])
 	return rows[0], nil
+}
+
+// localizeRow 只翻译平台写入的提示字段，不处理集群事件、用户备注等原始内容。
+func localizeRow(ctx context.Context, row any) {
+	switch value := row.(type) {
+	case *adminv1.ClusterStatus:
+		value.ErrorMessage = i18n.Localize(ctx, value.ErrorMessage)
+	case *adminv1.ClusterDataSource:
+		value.ErrorMessage = i18n.Localize(ctx, value.ErrorMessage)
+	case *adminv1.ResourceCollection:
+		value.ErrorMessage = i18n.Localize(ctx, value.ErrorMessage)
+	case *adminv1.AssessmentTask:
+		value.ErrorMessage = i18n.Localize(ctx, value.ErrorMessage)
+	case *adminv1.AssessmentItem:
+		if value.CheckCode == "REMOVED_API" {
+			value.Message = i18n.LocalizeRemovedAPI(ctx, value.Message)
+		} else if value.CheckCode == "NODE_VERSION_SKEW" {
+			value.Message = i18n.Localize(ctx, value.Message)
+		}
+	case *adminv1.OperationRecord:
+		value.ErrorMessage = i18n.Localize(ctx, value.ErrorMessage)
+		value.Result = localizeOperationResult(ctx, value.Result)
+	}
 }

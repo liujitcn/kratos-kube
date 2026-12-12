@@ -382,5 +382,1049 @@
   },
   "legacy.error.ffa9ba99a9a07b69": {
     "other": "The new credentials cannot verify the existing cluster identity"
+  },
+  "manager.admin.v1.page_alert_action_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_action_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_action_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_action_request.alert_id.valid_id": {
+    "other": "The alert record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_action_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_alert_action_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.create_alert_action_request.remark": {
+    "other": "An action note is required when adding a remark"
+  },
+  "manager.admin.v1.create_alert_action_request.alert_id.valid_id": {
+    "other": "The alert ID must be a positive integer"
+  },
+  "manager.admin.v1.create_alert_action_request.remark.max_length": {
+    "other": "The action note cannot exceed 1000 characters"
+  },
+  "manager.admin.v1.get_alert_action_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_record_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_record_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_record_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_record_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.page_alert_record_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_alert_record_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_alert_record_request.status.value": {
+    "other": "Invalid business status"
+  },
+  "manager.admin.v1.page_alert_record_request.resource_uid.max_length": {
+    "other": "The Kubernetes resource UID cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_alert_record_request.severity.value": {
+    "other": "Invalid alert severity"
+  },
+  "manager.admin.v1.page_alert_record_request.api_group.max_length": {
+    "other": "The Kubernetes API group cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_alert_record_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_alert_record_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.get_alert_record_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_rule_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_rule_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_rule_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_alert_rule_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.page_alert_rule_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_alert_rule_request.status.value": {
+    "other": "Invalid business status"
+  },
+  "manager.admin.v1.page_alert_rule_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_alert_rule_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.save_alert_rule_request.id.valid_id": {
+    "other": "The alert rule ID must be a positive integer"
+  },
+  "manager.admin.v1.save_alert_rule_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.save_alert_rule_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.save_alert_rule_request.cluster_id.valid_id": {
+    "other": "The specified cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.save_alert_rule_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.save_alert_rule_request.code.required": {
+    "other": "The alert rule code is required"
+  },
+  "manager.admin.v1.save_alert_rule_request.code.max_length": {
+    "other": "The alert rule code cannot exceed 64 characters"
+  },
+  "manager.admin.v1.save_alert_rule_request.name.required": {
+    "other": "The alert rule name is required"
+  },
+  "manager.admin.v1.save_alert_rule_request.name.max_length": {
+    "other": "The alert rule name cannot exceed 100 characters"
+  },
+  "manager.admin.v1.save_alert_rule_request.condition_config.required": {
+    "other": "Versioned alert conditions, resource kind and selector configuration are required"
+  },
+  "manager.admin.v1.save_alert_rule_request.condition_config.max_length": {
+    "other": "The alert condition configuration cannot exceed 1048576 characters"
+  },
+  "manager.admin.v1.save_alert_rule_request.duration_seconds.non_negative": {
+    "other": "The condition duration cannot be negative"
+  },
+  "manager.admin.v1.save_alert_rule_request.interval_seconds.positive": {
+    "other": "The evaluation interval must be greater than zero seconds"
+  },
+  "manager.admin.v1.save_alert_rule_request.message_category_id.valid_id": {
+    "other": "The platform message category ID must be a positive integer"
+  },
+  "manager.admin.v1.save_alert_rule_request.notification_config.max_length": {
+    "other": "The notification policy cannot exceed 1048576 characters"
+  },
+  "manager.admin.v1.save_alert_rule_request.remark.max_length": {
+    "other": "Remarks cannot exceed 500 characters"
+  },
+  "manager.admin.v1.get_alert_rule_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.delete_alert_rule_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_assessment_item_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_assessment_item_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_assessment_item_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_assessment_item_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.page_assessment_item_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_assessment_item_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_assessment_item_request.category.value": {
+    "other": "Invalid resource category"
+  },
+  "manager.admin.v1.page_assessment_item_request.assessment_id.valid_id": {
+    "other": "The assessment task ID must be a positive integer"
+  },
+  "manager.admin.v1.page_assessment_item_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_assessment_item_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.get_assessment_item_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_assessment_task_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_assessment_task_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_assessment_task_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_assessment_task_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.page_assessment_task_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_assessment_task_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_assessment_task_request.status.value": {
+    "other": "Invalid business status"
+  },
+  "manager.admin.v1.page_assessment_task_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_assessment_task_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.run_assessment_request.target": {
+    "other": "Specify a target version for upgrade assessments or a target resource for diagnostics"
+  },
+  "manager.admin.v1.run_assessment_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.run_assessment_request.target_version.max_length": {
+    "other": "The target upgrade version cannot exceed 64 characters"
+  },
+  "manager.admin.v1.run_assessment_request.resource_id.valid_id": {
+    "other": "The diagnostic target resource index ID must be a positive integer"
+  },
+  "manager.admin.v1.get_assessment_task_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_credential_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_credential_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_credential_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_cluster_credential_request.status.value": {
+    "other": "Invalid business status"
+  },
+  "manager.admin.v1.page_cluster_credential_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_cluster_credential_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.save_cluster_credential_request.credential_content_secret": {
+    "other": "Credential content is required for new credentials"
+  },
+  "manager.admin.v1.save_cluster_credential_request.id.valid_id": {
+    "other": "The cluster credential ID must be a positive integer"
+  },
+  "manager.admin.v1.save_cluster_credential_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.save_cluster_credential_request.project_id.valid_id": {
+    "other": "The owning project ID must be a positive integer"
+  },
+  "manager.admin.v1.save_cluster_credential_request.name.required": {
+    "other": "The credential name is required"
+  },
+  "manager.admin.v1.save_cluster_credential_request.name.max_length": {
+    "other": "The credential name cannot exceed 100 characters"
+  },
+  "manager.admin.v1.save_cluster_credential_request.credential_content_secret.max_length": {
+    "other": "Credential content cannot exceed 1048576 characters"
+  },
+  "manager.admin.v1.save_cluster_credential_request.remark.max_length": {
+    "other": "Remarks cannot exceed 500 characters"
+  },
+  "manager.admin.v1.get_cluster_credential_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.delete_cluster_credential_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.status.value": {
+    "other": "Invalid business status"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.scope": {
+    "other": "Specify a cluster label and value only for shared data sources"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.id.valid_id": {
+    "other": "The cluster data source ID must be a positive integer"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.name.required": {
+    "other": "The data source name is required"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.name.max_length": {
+    "other": "The data source name cannot exceed 100 characters"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.endpoint.required": {
+    "other": "The data source endpoint is required"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.endpoint.max_length": {
+    "other": "The data source endpoint cannot exceed 512 characters"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.credential_id.valid_id": {
+    "other": "The access credential ID must be a positive integer"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_label.max_length": {
+    "other": "The shared data source cluster label name cannot exceed 128 characters"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_label_value.max_length": {
+    "other": "The shared data source cluster label value cannot exceed 253 characters"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.config.max_length": {
+    "other": "The extended data source configuration cannot exceed 1048576 characters"
+  },
+  "manager.admin.v1.query_cluster_cost_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.query_cluster_cost_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.query_cluster_cost_request.start_time.required": {
+    "other": "The cost report start time (RFC3339) is required"
+  },
+  "manager.admin.v1.query_cluster_cost_request.end_time.required": {
+    "other": "The cost report end time (RFC3339) is required"
+  },
+  "manager.admin.v1.get_cluster_data_source_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.delete_cluster_data_source_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_info_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_info_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_info_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_info_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_cluster_info_request.status.value": {
+    "other": "Invalid business status"
+  },
+  "manager.admin.v1.page_cluster_info_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_cluster_info_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.save_cluster_info_request.credential": {
+    "other": "Credentials are required for Kubeconfig and must be omitted for InCluster"
+  },
+  "manager.admin.v1.save_cluster_info_request.id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.save_cluster_info_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.save_cluster_info_request.project_id.valid_id": {
+    "other": "The owning project ID must be a positive integer"
+  },
+  "manager.admin.v1.save_cluster_info_request.code.required": {
+    "other": "The cluster code is required"
+  },
+  "manager.admin.v1.save_cluster_info_request.code.max_length": {
+    "other": "The cluster code cannot exceed 50 characters"
+  },
+  "manager.admin.v1.save_cluster_info_request.name.required": {
+    "other": "The cluster name is required"
+  },
+  "manager.admin.v1.save_cluster_info_request.name.max_length": {
+    "other": "The cluster name cannot exceed 100 characters"
+  },
+  "manager.admin.v1.save_cluster_info_request.environment.max_length": {
+    "other": "The environment code cannot exceed 32 characters"
+  },
+  "manager.admin.v1.save_cluster_info_request.region.max_length": {
+    "other": "The region cannot exceed 100 characters"
+  },
+  "manager.admin.v1.save_cluster_info_request.credential_id.valid_id": {
+    "other": "The credential ID must be a positive integer"
+  },
+  "manager.admin.v1.save_cluster_info_request.context_name.max_length": {
+    "other": "The Kubeconfig context name cannot exceed 253 characters"
+  },
+  "manager.admin.v1.save_cluster_info_request.labels.max_length": {
+    "other": "Platform cluster labels cannot exceed 1048576 characters"
+  },
+  "manager.admin.v1.save_cluster_info_request.event_retention_days.positive": {
+    "other": "Event retention must be greater than zero days"
+  },
+  "manager.admin.v1.save_cluster_info_request.change_retention_days.positive": {
+    "other": "Change retention must be greater than zero days"
+  },
+  "manager.admin.v1.save_cluster_info_request.remark.max_length": {
+    "other": "Remarks cannot exceed 500 characters"
+  },
+  "manager.admin.v1.save_cluster_info_request.sort.non_negative": {
+    "other": "The sort order cannot be negative"
+  },
+  "manager.admin.v1.list_cluster_overview_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.get_cluster_info_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.delete_cluster_info_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.test_cluster_connection_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_status_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_status_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_status_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_cluster_status_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_cluster_status_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.capacity.cluster_id.required": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.capacity.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.get_cluster_status_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.get_metric_trend_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.get_metric_trend_request.hours.range": {
+    "other": "The metrics query duration must be 0, 1, 6 or 24 hours"
+  },
+  "manager.admin.v1.get_metric_trend_request.resource_id.valid_id": {
+    "other": "The resource index ID must be a positive integer"
+  },
+  "manager.admin.v1.page_operation_record_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_operation_record_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_operation_record_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_operation_record_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.page_operation_record_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_operation_record_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_operation_record_request.status.value": {
+    "other": "Invalid business status"
+  },
+  "manager.admin.v1.page_operation_record_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_operation_record_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.create_manifest_request.operation_key.pattern": {
+    "other": "The idempotency key must contain 1 to 128 letters, digits, underscores or hyphens"
+  },
+  "manager.admin.v1.create_manifest_request.cluster_id.valid_id": {
+    "other": "The target cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.create_manifest_request.namespace.pattern": {
+    "other": "The namespace must be a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.create_manifest_request.manifest_content_secret.length": {
+    "other": "The resource manifest is required and cannot exceed 262144 characters"
+  },
+  "manager.admin.v1.run_workload_operation_request.replicas": {
+    "other": "Specify a replica count for scaling only, not for rolling restarts"
+  },
+  "manager.admin.v1.run_workload_operation_request.operation_key.pattern": {
+    "other": "The idempotency key must contain 1 to 128 letters, digits, underscores or hyphens"
+  },
+  "manager.admin.v1.run_workload_operation_request.resource_id.valid_id": {
+    "other": "The resource index ID must be a positive integer"
+  },
+  "manager.admin.v1.run_workload_operation_request.expected_version.length": {
+    "other": "The confirmed version is required and cannot exceed 128 characters"
+  },
+  "manager.admin.v1.run_workload_operation_request.action.value": {
+    "other": "Only rolling restarts and scaling are supported"
+  },
+  "manager.admin.v1.run_workload_operation_request.replicas.non_negative": {
+    "other": "The target replica count cannot be negative"
+  },
+  "manager.admin.v1.get_operation_record_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_change_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_change_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_change_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_change_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.page_resource_change_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_resource_change_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_resource_change_request.resource_uid.max_length": {
+    "other": "The Kubernetes resource UID cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_resource_change_request.api_group.max_length": {
+    "other": "The Kubernetes API group cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_resource_change_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_resource_change_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.get_resource_change_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_collection_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_collection_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_collection_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_collection_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.page_resource_collection_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_resource_collection_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_resource_collection_request.status.value": {
+    "other": "Invalid business status"
+  },
+  "manager.admin.v1.page_resource_collection_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_resource_collection_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.get_resource_collection_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_event_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_event_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_event_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_event_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.page_resource_event_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_resource_event_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_resource_event_request.resource_uid.max_length": {
+    "other": "The Kubernetes resource UID cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_resource_event_request.api_group.max_length": {
+    "other": "The Kubernetes API group cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_resource_event_request.event_type.value": {
+    "other": "Invalid event type"
+  },
+  "manager.admin.v1.page_resource_event_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_resource_event_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.get_resource_event_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.option_resource_namespace_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.option_resource_namespace_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.option_resource_namespace_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_info_request.related_cluster": {
+    "other": "Specify a cluster to query related resources"
+  },
+  "manager.admin.v1.page_resource_info_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_info_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_info_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_info_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.page_resource_info_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_resource_info_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_resource_info_request.category.value": {
+    "other": "Invalid resource category"
+  },
+  "manager.admin.v1.page_resource_info_request.health_statuses.value": {
+    "other": "Invalid resource health status"
+  },
+  "manager.admin.v1.page_resource_info_request.related_uid.max_length": {
+    "other": "The related resource UID cannot exceed 128 characters"
+  },
+  "manager.admin.v1.page_resource_info_request.api_group.max_length": {
+    "other": "The Kubernetes API group cannot exceed 253 characters"
+  },
+  "manager.admin.v1.page_resource_info_request.delivery_view.value": {
+    "other": "Unsupported delivery view"
+  },
+  "manager.admin.v1.page_resource_info_request.certificate_status.value": {
+    "other": "Invalid certificate status filter"
+  },
+  "manager.admin.v1.page_resource_info_request.node_ready.value": {
+    "other": "Invalid node status filter"
+  },
+  "manager.admin.v1.page_resource_info_request.node_schedulable.value": {
+    "other": "Invalid node status filter"
+  },
+  "manager.admin.v1.page_resource_info_request.application_deployment_id.valid_id": {
+    "other": "The application deployment ID must be a positive integer"
+  },
+  "manager.admin.v1.page_resource_info_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_resource_info_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.read_pod_log_request.id.valid_id": {
+    "other": "The Pod resource index ID must be a positive integer"
+  },
+  "manager.admin.v1.read_pod_log_request.container.pattern": {
+    "other": "The container name must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.admin.v1.compare_resources_request.left_id.valid_id": {
+    "other": "The left resource index ID must be a positive integer"
+  },
+  "manager.admin.v1.compare_resources_request.right_id.valid_id": {
+    "other": "The right resource index ID must be a positive integer"
+  },
+  "manager.admin.v1.get_resource_info_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.get_namespace_statistics_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.admin.v1.read_resource_manifest_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.app.v1.list_alert_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.app.v1.list_alert_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.app.v1.list_alert_request.view.value": {
+    "other": "Unsupported resource or monitoring view"
+  },
+  "manager.app.v1.list_alert_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.app.v1.list_alert_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.app.v1.list_alert_request.resource_uid.max_length": {
+    "other": "The Kubernetes resource UID cannot exceed 128 characters"
+  },
+  "manager.app.v1.list_alert_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.app.v1.list_alert_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.app.v1.get_alert_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.app.v1.get_alert_request.view.value": {
+    "other": "Unsupported resource or monitoring view"
+  },
+  "manager.app.v1.list_cluster_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.app.v1.get_metric_trend_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.app.v1.get_metric_trend_request.hours.range": {
+    "other": "The metrics query duration must be 0, 1, 6 or 24 hours"
+  },
+  "manager.app.v1.get_metric_trend_request.resource_id.valid_id": {
+    "other": "The resource index ID must be a positive integer"
+  },
+  "manager.app.v1.list_change_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.app.v1.list_change_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.app.v1.list_change_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.app.v1.list_change_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.app.v1.list_change_request.resource_uid.max_length": {
+    "other": "The Kubernetes resource UID cannot exceed 128 characters"
+  },
+  "manager.app.v1.list_change_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.app.v1.list_change_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.app.v1.get_change_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.app.v1.list_event_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.app.v1.list_event_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.app.v1.list_event_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.app.v1.list_event_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.app.v1.list_event_request.resource_uid.max_length": {
+    "other": "The Kubernetes resource UID cannot exceed 128 characters"
+  },
+  "manager.app.v1.list_event_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.app.v1.list_event_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.app.v1.get_event_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.app.v1.read_pod_log_request.id.valid_id": {
+    "other": "The Pod resource index ID must be a positive integer"
+  },
+  "manager.app.v1.read_pod_log_request.container.pattern": {
+    "other": "The container name must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.app.v1.list_resource_request.related_cluster": {
+    "other": "Specify a cluster to query related resources"
+  },
+  "manager.app.v1.list_resource_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.app.v1.list_resource_request.namespace.pattern": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.app.v1.list_resource_request.view.value": {
+    "other": "Unsupported resource or monitoring view"
+  },
+  "manager.app.v1.list_resource_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.app.v1.list_resource_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.app.v1.list_resource_request.resource_uid.max_length": {
+    "other": "The Kubernetes resource UID cannot exceed 128 characters"
+  },
+  "manager.app.v1.list_resource_request.related_uid.max_length": {
+    "other": "The related resource UID cannot exceed 128 characters"
+  },
+  "manager.app.v1.list_resource_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.app.v1.list_resource_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.app.v1.get_resource_request.id.valid_id": {
+    "other": "The record ID must be a positive integer"
+  },
+  "manager.app.v1.get_resource_request.view.value": {
+    "other": "Unsupported resource or monitoring view"
+  },
+  "legacy.error.18bd33a3448a03b7": {
+    "other": "Cannot verify cluster identity. Check read access to the kube-system namespace."
+  },
+  "legacy.error.d70fc70c0695cbc3": {
+    "other": "Cluster resource collection timed out"
+  },
+  "legacy.error.4b0780a7937a5882": {
+    "other": "Some monitoring tasks did not finish"
+  },
+  "legacy.error.7a697e865351c630": {
+    "other": "Cluster connection settings are unavailable"
+  },
+  "legacy.error.e2e496f9826d77fb": {
+    "other": "Cluster identity verification failed"
+  },
+  "legacy.error.04deaab02854d977": {
+    "other": "Some TLS certificate observations are unavailable"
+  },
+  "legacy.error.df29063c1f59af44": {
+    "other": "Resource collection is incomplete for some scopes"
+  },
+  "legacy.error.47f3d0dac060c244": {
+    "other": "Resource watch interrupted. Waiting to resync."
+  },
+  "legacy.error.5480c78ccc4d9458": {
+    "other": "Insufficient permission to watch resources"
+  },
+  "legacy.error.94e77914b39943b1": {
+    "other": "Assessment incomplete. Check the cluster connection and read permissions."
+  },
+  "legacy.error.77095b38fae09db8": {
+    "other": "Node and control plane versions differ. Check the upgrade order."
+  },
+  "legacy.error.b0e556f1ccc517ca": {
+    "other": "The cluster is disabled"
+  },
+  "legacy.error.eb1756c5a2d18c4b": {
+    "other": "The resource index changed. Refresh and try again."
+  },
+  "legacy.error.fdefa2c05492c4bf": {
+    "other": "The cluster is disabled or unavailable"
+  },
+  "legacy.error.e0f1dd3e28b2fe36": {
+    "other": "The cluster client is unavailable"
+  },
+  "legacy.error.23f830cb2dc5ec7b": {
+    "other": "Cannot verify cluster identity"
+  },
+  "legacy.error.2ef8889b43674e1b": {
+    "other": "The target namespace is unavailable"
+  },
+  "legacy.error.189d2515f987a6a0": {
+    "other": "The resource kind does not exist or is not namespaced"
+  },
+  "legacy.error.c9bb3849aa3061ee": {
+    "other": "Application resource preflight failed"
+  },
+  "legacy.error.559da622840af337": {
+    "other": "The resource is unreadable or belongs to another application"
+  },
+  "legacy.error.e3f8163cb08e5daf": {
+    "other": "The cluster rejected the preflight. Check resource settings, permissions and conflicts."
+  },
+  "legacy.error.2affbc1382cb40ed": {
+    "other": "Resource submission failed or could not be confirmed"
+  },
+  "legacy.error.19272f0401d34e61": {
+    "other": "The application release partially failed or needs verification"
+  },
+  "legacy.error.9929b75fc0c8ec76": {
+    "other": "The cluster confirmed all resource operations"
+  },
+  "legacy.error.9458847d94e30a69": {
+    "other": "The release result is unconfirmed"
+  },
+  "legacy.error.24062f3d55b2faf9": {
+    "other": "Invalid deployment target identity"
+  },
+  "legacy.error.3faa87fb6c425871": {
+    "other": "Duplicate resource in the release"
+  },
+  "legacy.error.31dfe8d71fe9afb0": {
+    "other": "Invalid workload template label format"
+  },
+  "legacy.error.247aa8e11f2d4d4f": {
+    "other": "Invalid Secret stringData format"
+  },
+  "legacy.error.7371199b4e87134e": {
+    "other": "Invalid Secret data format"
+  },
+  "legacy.error.075b8dce0c4c4c55": {
+    "other": "Cluster preflight failed. Check the manifest, target namespace and permissions."
+  },
+  "legacy.error.c3d2a3fd7453fccf": {
+    "other": "The cluster rejected resource creation"
+  },
+  "legacy.error.3b289e398374a57f": {
+    "other": "Cannot confirm the creation request. Check the actual resource state."
+  },
+  "legacy.error.5fff9a1511c715cb": {
+    "other": "Verify the creation result"
+  },
+  "legacy.error.63ef11f7e38be6e4": {
+    "other": "The cluster accepted the creation request"
+  },
+  "legacy.error.bb973a051f3defea": {
+    "other": "The resource identity or version changed. Refresh and try again."
+  },
+  "legacy.error.f593e1526325d716": {
+    "other": "The resource identity or version changed before scaling"
+  },
+  "legacy.error.d04f66f08f845b1f": {
+    "other": "Verify the scaling result"
+  },
+  "legacy.error.b9c1faf619f8b646": {
+    "other": "The cluster accepted the scaling request"
+  },
+  "legacy.error.46f7cc0eca6be676": {
+    "other": "The cluster accepted the restart request"
+  },
+  "legacy.error.f703c07f11969c6f": {
+    "other": "Unsupported workload operation"
+  },
+  "legacy.error.ac931b7340bb45b7": {
+    "other": "The cluster rejected the operation. The resource version or permissions may have changed."
+  },
+  "legacy.error.8ebd4eaa47920b2b": {
+    "other": "Cannot confirm the operation. Check the actual resource state."
+  },
+  "legacy.error.aec04463864bf258": {
+    "other": "Resource identity mismatch after the operation"
+  },
+  "legacy.error.6c83f53475678263": {
+    "other": "Condition version must be 1 and a resource kind is required"
+  },
+  "legacy.error.424603703c130574": {
+    "other": "The signal type does not match the alert condition"
+  },
+  "legacy.error.f2a0bc33e2d6c806": {
+    "other": "Invalid namespace or manifest length"
+  },
+  "legacy.error.e6e50d917a2dd846": {
+    "other": "Cannot read the resource manifest"
+  },
+  "legacy.error.3708e7487f44705b": {
+    "other": "Submit only one resource manifest at a time"
+  },
+  "legacy.error.0f7c28cd570a2f79": {
+    "other": "Invalid manifest YAML"
+  },
+  "legacy.error.561bee6598a917ec": {
+    "other": "Invalid manifest resource format"
+  },
+  "legacy.error.97f2a6d564debe5d": {
+    "other": "Unsupported manifest resource kind"
+  },
+  "legacy.error.49e926f9f266bbb8": {
+    "other": "Invalid manifest resource identity. Check the name and namespace."
+  },
+  "legacy.error.9344e412579878c5": {
+    "other": "A creation manifest cannot contain server-side status"
+  },
+  "legacy.error.2bd26e935d7a8e7f": {
+    "other": "Invalid application manifest length"
+  },
+  "legacy.error.c603d926091770a0": {
+    "other": "Cannot read the application manifest"
+  },
+  "legacy.error.942ff01291c700fd": {
+    "other": "Invalid application resource YAML"
+  },
+  "legacy.error.e00f3bc02c27fbd4": {
+    "other": "Invalid application resource format"
+  },
+  "legacy.error.063ecde1bd7b8447": {
+    "other": "Nested resource lists are not supported"
+  },
+  "legacy.error.4ddca020190d0bc7": {
+    "other": "Invalid application resource list format"
+  },
+  "legacy.error.c7e3bce4ffa8ec72": {
+    "other": "Invalid application resource count"
+  },
+  "legacy.error.c0ef6baf00739e5d": {
+    "other": "Invalid application resource identity"
+  },
+  "legacy.error.3668afead956caaf": {
+    "other": "An application manifest cannot contain server-side status"
+  },
+  "legacy.error.1b259545d8244e5a": {
+    "other": "Application resource namespaces do not match"
+  },
+  "legacy.error.505a15209aecf3c0": {
+    "other": "API removed in Kubernetes {{.Version}}. Replacement: {{.Replacement}}.{{if .Note}} {{.Note}}{{end}}"
+  },
+  "legacy.error.d06dc7e221700107": {
+    "other": "An empty selector in policy/v1 matches every Pod in the namespace. Check the intended scope."
+  },
+  "legacy.error.5c47fd04ec8ebfc4": {
+    "other": "Migrate the backend.service fields and check pathType and ingressClassName."
+  },
+  "legacy.error.28cca17da0cbf498": {
+    "other": "Migrate to an appropriate Pod Security Admission policy."
+  },
+  "legacy.error.8b7639ce5b3b11c7": {
+    "other": "Check the structural schema, versions and conversion settings."
+  },
+  "legacy.error.d3040735a5273f0b": {
+    "other": "Check the target field structure in metrics."
   }
 }

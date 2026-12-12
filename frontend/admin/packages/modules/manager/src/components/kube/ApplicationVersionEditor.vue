@@ -14,7 +14,7 @@
         <ProTable row-key="" :data="resources" :pagination="false" :tool-button="false" :columns="[
           { prop: 'kind', label: label('kind'), minWidth: 150 },
           { prop: 'name', label: label('name'), minWidth: 150 },
-          { prop: 'api_version', label: 'API Version', minWidth: 130 },
+          { prop: 'api_version', label: label('api_version'), minWidth: 130 },
           { prop: 'status', label: label('status'), width: 120 },
           { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
             { label: 'YAML', type: 'primary', link: true, onClick: ({ $index }) => editResource($index) },

@@ -382,5 +382,1049 @@
   },
   "legacy.error.ffa9ba99a9a07b69": {
     "other": "新凭据无法验证原集群身份"
+  },
+  "manager.admin.v1.page_alert_action_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_action_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_action_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_action_request.alert_id.valid_id": {
+    "other": "告警记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_action_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_alert_action_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.create_alert_action_request.remark": {
+    "other": "备注操作必须填写处理说明"
+  },
+  "manager.admin.v1.create_alert_action_request.alert_id.valid_id": {
+    "other": "告警ID必须为有效正整数"
+  },
+  "manager.admin.v1.create_alert_action_request.remark.max_length": {
+    "other": "处理说明不能超过1000个字符"
+  },
+  "manager.admin.v1.get_alert_action_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_record_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_record_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_record_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_record_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.page_alert_record_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_alert_record_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_alert_record_request.status.value": {
+    "other": "业务状态枚举值无效"
+  },
+  "manager.admin.v1.page_alert_record_request.resource_uid.max_length": {
+    "other": "Kubernetes资源UID不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_alert_record_request.severity.value": {
+    "other": "告警级别值无效"
+  },
+  "manager.admin.v1.page_alert_record_request.api_group.max_length": {
+    "other": "Kubernetes API组不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_alert_record_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_alert_record_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.get_alert_record_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_rule_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_rule_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_rule_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_alert_rule_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.page_alert_rule_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_alert_rule_request.status.value": {
+    "other": "业务状态枚举值无效"
+  },
+  "manager.admin.v1.page_alert_rule_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_alert_rule_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.save_alert_rule_request.id.valid_id": {
+    "other": "告警规则ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_alert_rule_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_alert_rule_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_alert_rule_request.cluster_id.valid_id": {
+    "other": "指定集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_alert_rule_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.save_alert_rule_request.code.required": {
+    "other": "告警规则编码不能为空"
+  },
+  "manager.admin.v1.save_alert_rule_request.code.max_length": {
+    "other": "告警规则编码不能超过 64 个字符"
+  },
+  "manager.admin.v1.save_alert_rule_request.name.required": {
+    "other": "告警规则名称不能为空"
+  },
+  "manager.admin.v1.save_alert_rule_request.name.max_length": {
+    "other": "告警规则名称不能超过 100 个字符"
+  },
+  "manager.admin.v1.save_alert_rule_request.condition_config.required": {
+    "other": "版本化的告警条件、资源类型和选择器配置不能为空"
+  },
+  "manager.admin.v1.save_alert_rule_request.condition_config.max_length": {
+    "other": "告警条件配置不能超过 1048576 个字符"
+  },
+  "manager.admin.v1.save_alert_rule_request.duration_seconds.non_negative": {
+    "other": "持续满足条件秒数不能小于0"
+  },
+  "manager.admin.v1.save_alert_rule_request.interval_seconds.positive": {
+    "other": "评估间隔秒数必须大于0"
+  },
+  "manager.admin.v1.save_alert_rule_request.message_category_id.valid_id": {
+    "other": "底座消息分类ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_alert_rule_request.notification_config.max_length": {
+    "other": "通知策略配置不能超过 1048576 个字符"
+  },
+  "manager.admin.v1.save_alert_rule_request.remark.max_length": {
+    "other": "备注不能超过 500 个字符"
+  },
+  "manager.admin.v1.get_alert_rule_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.delete_alert_rule_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_assessment_item_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_assessment_item_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_assessment_item_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_assessment_item_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.page_assessment_item_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_assessment_item_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_assessment_item_request.category.value": {
+    "other": "资源分类值无效"
+  },
+  "manager.admin.v1.page_assessment_item_request.assessment_id.valid_id": {
+    "other": "评估任务ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_assessment_item_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_assessment_item_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.get_assessment_item_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_assessment_task_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_assessment_task_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_assessment_task_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_assessment_task_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.page_assessment_task_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_assessment_task_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_assessment_task_request.status.value": {
+    "other": "业务状态枚举值无效"
+  },
+  "manager.admin.v1.page_assessment_task_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_assessment_task_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.run_assessment_request.target": {
+    "other": "升级评估需要目标版本，资源诊断需要目标资源"
+  },
+  "manager.admin.v1.run_assessment_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.run_assessment_request.target_version.max_length": {
+    "other": "升级目标版本不能超过64个字符"
+  },
+  "manager.admin.v1.run_assessment_request.resource_id.valid_id": {
+    "other": "资源诊断目标资源索引ID必须为有效正整数"
+  },
+  "manager.admin.v1.get_assessment_task_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_credential_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_credential_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_credential_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_cluster_credential_request.status.value": {
+    "other": "业务状态枚举值无效"
+  },
+  "manager.admin.v1.page_cluster_credential_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_cluster_credential_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.save_cluster_credential_request.credential_content_secret": {
+    "other": "新增凭据必须填写凭据内容"
+  },
+  "manager.admin.v1.save_cluster_credential_request.id.valid_id": {
+    "other": "集群凭据ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_cluster_credential_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_cluster_credential_request.project_id.valid_id": {
+    "other": "所属项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_cluster_credential_request.name.required": {
+    "other": "凭据名称不能为空"
+  },
+  "manager.admin.v1.save_cluster_credential_request.name.max_length": {
+    "other": "凭据名称不能超过 100 个字符"
+  },
+  "manager.admin.v1.save_cluster_credential_request.credential_content_secret.max_length": {
+    "other": "凭据内容不能超过 1048576 个字符"
+  },
+  "manager.admin.v1.save_cluster_credential_request.remark.max_length": {
+    "other": "备注不能超过 500 个字符"
+  },
+  "manager.admin.v1.get_cluster_credential_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.delete_cluster_credential_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.status.value": {
+    "other": "业务状态枚举值无效"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.scope": {
+    "other": "共享数据源必须指定集群标签及标签值，专用数据源无需配置"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.id.valid_id": {
+    "other": "集群数据源ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.name.required": {
+    "other": "数据源名称不能为空"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.name.max_length": {
+    "other": "数据源名称不能超过 100 个字符"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.endpoint.required": {
+    "other": "数据源服务地址不能为空"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.endpoint.max_length": {
+    "other": "数据源服务地址不能超过 512 个字符"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.credential_id.valid_id": {
+    "other": "访问凭据ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_label.max_length": {
+    "other": "共享数据源集群标签名不能超过 128 个字符"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_label_value.max_length": {
+    "other": "共享数据源集群标签值不能超过 253 个字符"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.config.max_length": {
+    "other": "数据源扩展配置不能超过 1048576 个字符"
+  },
+  "manager.admin.v1.query_cluster_cost_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.query_cluster_cost_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.query_cluster_cost_request.start_time.required": {
+    "other": "成本统计起始时间（RFC3339）不能为空"
+  },
+  "manager.admin.v1.query_cluster_cost_request.end_time.required": {
+    "other": "成本统计结束时间（RFC3339）不能为空"
+  },
+  "manager.admin.v1.get_cluster_data_source_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.delete_cluster_data_source_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_info_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_info_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_info_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_info_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_cluster_info_request.status.value": {
+    "other": "业务状态枚举值无效"
+  },
+  "manager.admin.v1.page_cluster_info_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_cluster_info_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.save_cluster_info_request.credential": {
+    "other": "Kubeconfig接入必须指定凭据，InCluster接入无需凭据"
+  },
+  "manager.admin.v1.save_cluster_info_request.id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_cluster_info_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_cluster_info_request.project_id.valid_id": {
+    "other": "所属项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_cluster_info_request.code.required": {
+    "other": "集群编码不能为空"
+  },
+  "manager.admin.v1.save_cluster_info_request.code.max_length": {
+    "other": "集群编码不能超过 50 个字符"
+  },
+  "manager.admin.v1.save_cluster_info_request.name.required": {
+    "other": "集群名称不能为空"
+  },
+  "manager.admin.v1.save_cluster_info_request.name.max_length": {
+    "other": "集群名称不能超过 100 个字符"
+  },
+  "manager.admin.v1.save_cluster_info_request.environment.max_length": {
+    "other": "环境编码不能超过 32 个字符"
+  },
+  "manager.admin.v1.save_cluster_info_request.region.max_length": {
+    "other": "区域不能超过 100 个字符"
+  },
+  "manager.admin.v1.save_cluster_info_request.credential_id.valid_id": {
+    "other": "凭据ID必须为有效正整数"
+  },
+  "manager.admin.v1.save_cluster_info_request.context_name.max_length": {
+    "other": "Kubeconfig上下文名称不能超过 253 个字符"
+  },
+  "manager.admin.v1.save_cluster_info_request.labels.max_length": {
+    "other": "平台集群标签不能超过 1048576 个字符"
+  },
+  "manager.admin.v1.save_cluster_info_request.event_retention_days.positive": {
+    "other": "事件保留天数必须大于0"
+  },
+  "manager.admin.v1.save_cluster_info_request.change_retention_days.positive": {
+    "other": "变更保留天数必须大于0"
+  },
+  "manager.admin.v1.save_cluster_info_request.remark.max_length": {
+    "other": "备注不能超过 500 个字符"
+  },
+  "manager.admin.v1.save_cluster_info_request.sort.non_negative": {
+    "other": "排序不能小于0"
+  },
+  "manager.admin.v1.list_cluster_overview_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.get_cluster_info_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.delete_cluster_info_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.test_cluster_connection_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_status_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_status_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_status_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_cluster_status_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_cluster_status_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.capacity.cluster_id.required": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.capacity.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.get_cluster_status_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.get_metric_trend_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.get_metric_trend_request.hours.range": {
+    "other": "指标查询时长只能为0、1、6或24小时"
+  },
+  "manager.admin.v1.get_metric_trend_request.resource_id.valid_id": {
+    "other": "资源索引ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_operation_record_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_operation_record_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_operation_record_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_operation_record_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.page_operation_record_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_operation_record_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_operation_record_request.status.value": {
+    "other": "业务状态枚举值无效"
+  },
+  "manager.admin.v1.page_operation_record_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_operation_record_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.create_manifest_request.operation_key.pattern": {
+    "other": "操作幂等标识必须为1至128位字母、数字、下划线或连字符"
+  },
+  "manager.admin.v1.create_manifest_request.cluster_id.valid_id": {
+    "other": "目标集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.create_manifest_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签"
+  },
+  "manager.admin.v1.create_manifest_request.manifest_content_secret.length": {
+    "other": "资源清单不能为空且不能超过262144个字符"
+  },
+  "manager.admin.v1.run_workload_operation_request.replicas": {
+    "other": "扩缩容必须指定副本数，滚动重启无需副本数"
+  },
+  "manager.admin.v1.run_workload_operation_request.operation_key.pattern": {
+    "other": "操作幂等标识必须为1至128位字母、数字、下划线或连字符"
+  },
+  "manager.admin.v1.run_workload_operation_request.resource_id.valid_id": {
+    "other": "资源索引ID必须为有效正整数"
+  },
+  "manager.admin.v1.run_workload_operation_request.expected_version.length": {
+    "other": "确认版本不能为空且不能超过128个字符"
+  },
+  "manager.admin.v1.run_workload_operation_request.action.value": {
+    "other": "仅支持滚动重启和扩缩容"
+  },
+  "manager.admin.v1.run_workload_operation_request.replicas.non_negative": {
+    "other": "扩缩容目标副本数不能小于0"
+  },
+  "manager.admin.v1.get_operation_record_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_change_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_change_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_change_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_change_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.page_resource_change_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_resource_change_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_resource_change_request.resource_uid.max_length": {
+    "other": "Kubernetes资源UID不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_resource_change_request.api_group.max_length": {
+    "other": "Kubernetes API组不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_resource_change_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_resource_change_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.get_resource_change_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_collection_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_collection_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_collection_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_collection_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.page_resource_collection_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_resource_collection_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_resource_collection_request.status.value": {
+    "other": "业务状态枚举值无效"
+  },
+  "manager.admin.v1.page_resource_collection_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_resource_collection_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.get_resource_collection_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_event_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_event_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_event_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_event_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.page_resource_event_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_resource_event_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_resource_event_request.resource_uid.max_length": {
+    "other": "Kubernetes资源UID不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_resource_event_request.api_group.max_length": {
+    "other": "Kubernetes API组不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_resource_event_request.event_type.value": {
+    "other": "事件类型值无效"
+  },
+  "manager.admin.v1.page_resource_event_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_resource_event_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.get_resource_event_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.option_resource_namespace_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.option_resource_namespace_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.option_resource_namespace_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_info_request.related_cluster": {
+    "other": "关联资源查询必须指定集群"
+  },
+  "manager.admin.v1.page_resource_info_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_info_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_info_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_info_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.page_resource_info_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_resource_info_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_resource_info_request.category.value": {
+    "other": "资源分类值无效"
+  },
+  "manager.admin.v1.page_resource_info_request.health_statuses.value": {
+    "other": "资源健康状态值无效"
+  },
+  "manager.admin.v1.page_resource_info_request.related_uid.max_length": {
+    "other": "关联资源UID不能超过 128 个字符"
+  },
+  "manager.admin.v1.page_resource_info_request.api_group.max_length": {
+    "other": "Kubernetes API组不能超过 253 个字符"
+  },
+  "manager.admin.v1.page_resource_info_request.delivery_view.value": {
+    "other": "不支持的交付视图"
+  },
+  "manager.admin.v1.page_resource_info_request.certificate_status.value": {
+    "other": "证书状态筛选值无效"
+  },
+  "manager.admin.v1.page_resource_info_request.node_ready.value": {
+    "other": "节点状态筛选值无效"
+  },
+  "manager.admin.v1.page_resource_info_request.node_schedulable.value": {
+    "other": "节点状态筛选值无效"
+  },
+  "manager.admin.v1.page_resource_info_request.application_deployment_id.valid_id": {
+    "other": "应用部署实例ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_resource_info_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_resource_info_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.read_pod_log_request.id.valid_id": {
+    "other": "Pod资源索引ID必须为有效正整数"
+  },
+  "manager.admin.v1.read_pod_log_request.container.pattern": {
+    "other": "容器名称必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.compare_resources_request.left_id.valid_id": {
+    "other": "左侧资源索引ID必须为有效正整数"
+  },
+  "manager.admin.v1.compare_resources_request.right_id.valid_id": {
+    "other": "右侧资源索引ID必须为有效正整数"
+  },
+  "manager.admin.v1.get_resource_info_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.get_namespace_statistics_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.admin.v1.read_resource_manifest_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.app.v1.list_alert_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.app.v1.list_alert_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.app.v1.list_alert_request.view.value": {
+    "other": "不支持的资源或观测查询视图"
+  },
+  "manager.app.v1.list_alert_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.app.v1.list_alert_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.app.v1.list_alert_request.resource_uid.max_length": {
+    "other": "Kubernetes资源UID不能超过 128 个字符"
+  },
+  "manager.app.v1.list_alert_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.app.v1.list_alert_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.app.v1.get_alert_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.app.v1.get_alert_request.view.value": {
+    "other": "不支持的资源或观测查询视图"
+  },
+  "manager.app.v1.list_cluster_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.app.v1.get_metric_trend_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.app.v1.get_metric_trend_request.hours.range": {
+    "other": "指标查询时长只能为0、1、6或24小时"
+  },
+  "manager.app.v1.get_metric_trend_request.resource_id.valid_id": {
+    "other": "资源索引ID必须为有效正整数"
+  },
+  "manager.app.v1.list_change_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.app.v1.list_change_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.app.v1.list_change_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.app.v1.list_change_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.app.v1.list_change_request.resource_uid.max_length": {
+    "other": "Kubernetes资源UID不能超过 128 个字符"
+  },
+  "manager.app.v1.list_change_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.app.v1.list_change_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.app.v1.get_change_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.app.v1.list_event_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.app.v1.list_event_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.app.v1.list_event_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.app.v1.list_event_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.app.v1.list_event_request.resource_uid.max_length": {
+    "other": "Kubernetes资源UID不能超过 128 个字符"
+  },
+  "manager.app.v1.list_event_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.app.v1.list_event_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.app.v1.get_event_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.app.v1.read_pod_log_request.id.valid_id": {
+    "other": "Pod资源索引ID必须为有效正整数"
+  },
+  "manager.app.v1.read_pod_log_request.container.pattern": {
+    "other": "容器名称必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.app.v1.list_resource_request.related_cluster": {
+    "other": "关联资源查询必须指定集群"
+  },
+  "manager.app.v1.list_resource_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.app.v1.list_resource_request.namespace.pattern": {
+    "other": "命名空间必须为1至63位有效DNS标签或空字符串"
+  },
+  "manager.app.v1.list_resource_request.view.value": {
+    "other": "不支持的资源或观测查询视图"
+  },
+  "manager.app.v1.list_resource_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.app.v1.list_resource_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.app.v1.list_resource_request.resource_uid.max_length": {
+    "other": "Kubernetes资源UID不能超过 128 个字符"
+  },
+  "manager.app.v1.list_resource_request.related_uid.max_length": {
+    "other": "关联资源UID不能超过 128 个字符"
+  },
+  "manager.app.v1.list_resource_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.app.v1.list_resource_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.app.v1.get_resource_request.id.valid_id": {
+    "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.app.v1.get_resource_request.view.value": {
+    "other": "不支持的资源或观测查询视图"
+  },
+  "legacy.error.18bd33a3448a03b7": {
+    "other": "无法验证集群身份，请检查 kube-system 命名空间读取权限"
+  },
+  "legacy.error.d70fc70c0695cbc3": {
+    "other": "集群资源采集超时"
+  },
+  "legacy.error.4b0780a7937a5882": {
+    "other": "部分观测任务未完成"
+  },
+  "legacy.error.7a697e865351c630": {
+    "other": "集群连接配置不可用"
+  },
+  "legacy.error.e2e496f9826d77fb": {
+    "other": "集群身份验证失败"
+  },
+  "legacy.error.04deaab02854d977": {
+    "other": "TLS 证书部分观测不可用"
+  },
+  "legacy.error.df29063c1f59af44": {
+    "other": "存在未完成的资源采集范围"
+  },
+  "legacy.error.47f3d0dac060c244": {
+    "other": "资源监听中断，等待重新同步"
+  },
+  "legacy.error.5480c78ccc4d9458": {
+    "other": "资源监听权限不足"
+  },
+  "legacy.error.94e77914b39943b1": {
+    "other": "评估未完成，请检查集群连接及读取权限"
+  },
+  "legacy.error.77095b38fae09db8": {
+    "other": "节点版本与控制面版本存在差异，请核对升级顺序。"
+  },
+  "legacy.error.b0e556f1ccc517ca": {
+    "other": "集群已停用"
+  },
+  "legacy.error.eb1756c5a2d18c4b": {
+    "other": "资源索引已变化，请刷新后重试"
+  },
+  "legacy.error.fdefa2c05492c4bf": {
+    "other": "集群已停用或不可用"
+  },
+  "legacy.error.e0f1dd3e28b2fe36": {
+    "other": "集群客户端不可用"
+  },
+  "legacy.error.23f830cb2dc5ec7b": {
+    "other": "无法验证集群身份"
+  },
+  "legacy.error.2ef8889b43674e1b": {
+    "other": "目标命名空间不可用"
+  },
+  "legacy.error.189d2515f987a6a0": {
+    "other": "资源类型不存在或不属于命名空间"
+  },
+  "legacy.error.c9bb3849aa3061ee": {
+    "other": "应用资源预检失败"
+  },
+  "legacy.error.559da622840af337": {
+    "other": "无法读取资源或资源属于其他应用"
+  },
+  "legacy.error.e3f8163cb08e5daf": {
+    "other": "集群拒绝预检，请检查资源配置、权限及冲突"
+  },
+  "legacy.error.2affbc1382cb40ed": {
+    "other": "资源提交失败或结果无法确认"
+  },
+  "legacy.error.19272f0401d34e61": {
+    "other": "应用发布部分失败或需要核对"
+  },
+  "legacy.error.9929b75fc0c8ec76": {
+    "other": "全部资源操作已被集群确认"
+  },
+  "legacy.error.9458847d94e30a69": {
+    "other": "发布执行结果未确认"
+  },
+  "legacy.error.24062f3d55b2faf9": {
+    "other": "部署目标身份无效"
+  },
+  "legacy.error.3faa87fb6c425871": {
+    "other": "重复发布资源"
+  },
+  "legacy.error.31dfe8d71fe9afb0": {
+    "other": "工作负载模板标签格式无效"
+  },
+  "legacy.error.247aa8e11f2d4d4f": {
+    "other": "Secret stringData 格式无效"
+  },
+  "legacy.error.7371199b4e87134e": {
+    "other": "Secret data 格式无效"
+  },
+  "legacy.error.075b8dce0c4c4c55": {
+    "other": "集群预校验失败，请核对清单、目标命名空间及权限"
+  },
+  "legacy.error.c3d2a3fd7453fccf": {
+    "other": "集群拒绝资源创建"
+  },
+  "legacy.error.3b289e398374a57f": {
+    "other": "无法确认集群是否已接受创建，请核对实际状态"
+  },
+  "legacy.error.5fff9a1511c715cb": {
+    "other": "创建结果需要核对"
+  },
+  "legacy.error.63ef11f7e38be6e4": {
+    "other": "创建请求已被集群接受"
+  },
+  "legacy.error.bb973a051f3defea": {
+    "other": "资源身份或版本已变化，请刷新后重试"
+  },
+  "legacy.error.f593e1526325d716": {
+    "other": "扩缩容前资源身份或版本已变化"
+  },
+  "legacy.error.d04f66f08f845b1f": {
+    "other": "扩缩容结果需要核对"
+  },
+  "legacy.error.b9c1faf619f8b646": {
+    "other": "扩缩容请求已被集群接受"
+  },
+  "legacy.error.46f7cc0eca6be676": {
+    "other": "restart 请求已被集群接受"
+  },
+  "legacy.error.f703c07f11969c6f": {
+    "other": "不支持的工作负载操作"
+  },
+  "legacy.error.ac931b7340bb45b7": {
+    "other": "集群拒绝操作，资源版本或权限可能已变化"
+  },
+  "legacy.error.8ebd4eaa47920b2b": {
+    "other": "无法确认集群是否已接受操作，请核对实际状态"
+  },
+  "legacy.error.aec04463864bf258": {
+    "other": "操作后的资源身份不一致"
+  },
+  "legacy.error.6c83f53475678263": {
+    "other": "条件版本必须为1且必须指定资源类型"
+  },
+  "legacy.error.424603703c130574": {
+    "other": "信号类型与告警条件不匹配"
+  },
+  "legacy.error.f2a0bc33e2d6c806": {
+    "other": "命名空间或清单长度无效"
+  },
+  "legacy.error.e6e50d917a2dd846": {
+    "other": "无法读取资源清单"
+  },
+  "legacy.error.3708e7487f44705b": {
+    "other": "每次只能提交一个资源清单"
+  },
+  "legacy.error.0f7c28cd570a2f79": {
+    "other": "清单 YAML 格式无效"
+  },
+  "legacy.error.561bee6598a917ec": {
+    "other": "清单资源格式无效"
+  },
+  "legacy.error.97f2a6d564debe5d": {
+    "other": "当前清单资源类型不受支持"
+  },
+  "legacy.error.49e926f9f266bbb8": {
+    "other": "清单资源身份无效，请核对名称及命名空间"
+  },
+  "legacy.error.9344e412579878c5": {
+    "other": "创建清单不能包含服务端状态"
+  },
+  "legacy.error.2bd26e935d7a8e7f": {
+    "other": "应用清单长度无效"
+  },
+  "legacy.error.c603d926091770a0": {
+    "other": "无法读取应用清单"
+  },
+  "legacy.error.942ff01291c700fd": {
+    "other": "应用资源 YAML 格式无效"
+  },
+  "legacy.error.e00f3bc02c27fbd4": {
+    "other": "应用资源格式无效"
+  },
+  "legacy.error.063ecde1bd7b8447": {
+    "other": "不支持嵌套资源列表"
+  },
+  "legacy.error.4ddca020190d0bc7": {
+    "other": "应用资源列表格式无效"
+  },
+  "legacy.error.c7e3bce4ffa8ec72": {
+    "other": "应用资源数量无效"
+  },
+  "legacy.error.c0ef6baf00739e5d": {
+    "other": "应用资源身份无效"
+  },
+  "legacy.error.3668afead956caaf": {
+    "other": "应用清单不能包含服务端状态"
+  },
+  "legacy.error.1b259545d8244e5a": {
+    "other": "应用资源命名空间不一致"
+  },
+  "legacy.error.505a15209aecf3c0": {
+    "other": "API 在 Kubernetes {{.Version}} 移除，替代版本 {{.Replacement}}。{{.Note}}"
+  },
+  "legacy.error.d06dc7e221700107": {
+    "other": "policy/v1 的空 selector 将匹配命名空间内所有 Pod，请核对预期选择范围"
+  },
+  "legacy.error.5c47fd04ec8ebfc4": {
+    "other": "迁移 backend.service 字段布局，确认 pathType 与 ingressClassName"
+  },
+  "legacy.error.28cca17da0cbf498": {
+    "other": "迁移到适当的 Pod 安全准入策略"
+  },
+  "legacy.error.8b7639ce5b3b11c7": {
+    "other": "检查结构化 schema、versions 与 conversion 配置"
+  },
+  "legacy.error.d3040735a5273f0b": {
+    "other": "检查 metrics 的 target 字段结构"
   }
 }

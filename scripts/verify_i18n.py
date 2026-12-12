@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import sys
@@ -15,10 +14,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from generate_locale_drafts import i18n_record, parse_primary_i18n_sources  # noqa: E402
+from generate_locale_drafts import SQL_DIR, i18n_record, parse_primary_i18n_sources  # noqa: E402
 from sync_locales import (  # noqa: E402
     DEFAULT_LOCALE,
     LOCALE_DIRECTORIES,
+    legacy_message_key,
     locale_files,
     validate_locale_sets,
 )
@@ -34,6 +34,7 @@ OPENAPI_CJK_PATTERN = re.compile(r"[一-龥]")
 OPENAPI_JA_UNTRANSLATED_TERMS = ("出库", "入库", "集群", "数据源", "资源", "节点", "命名空间", "监控", "变更", "凭据", "触发", "确认", "时")
 TRADITIONAL_UNTRANSLATED_TERMS = ("首页", "集群", "资源", "节点", "状态", "监控", "变更", "凭据", "数据源", "命名空间")
 SQL_SOURCE_LOCALE = "zh-CN"
+PLATFORM_IDS = (1120, 1200, 1210)
 SOURCE_LOCALE = DEFAULT_LOCALE
 
 
@@ -103,16 +104,25 @@ def verify_code_references() -> None:
     for name, directory in LOCALE_DIRECTORIES.items():
         messages = json.loads((directory / f"{DEFAULT_LOCALE}.json").read_text(encoding="utf-8"))
         if name == "backend":
-            for path in (ROOT / "backend/internal/biz").rglob("*.go"):
+            for path in (ROOT / "backend/internal").rglob("*.go"):
+                if path.relative_to(ROOT / "backend/internal").parts[0] not in {"biz", "task"}:
+                    continue
                 if path.name.endswith("_test.go"):
                     continue
                 text = path.read_text(encoding="utf-8")
-                for match in re.finditer(r'(?:errorsx\.(?:InvalidArgument|Unauthenticated|PermissionDenied|ResourceNotFound|Conflict|RateLimited|Internal)\(|i18n\.Localize\(ctx,\s*)"([^"\n]+)"', text):
+                prefixes = [
+                    r'errorsx\.(?:InvalidArgument|Unauthenticated|PermissionDenied|ResourceNotFound|Conflict|RateLimited|Internal)\(',
+                    r'i18n\.Localize\(\w+,', r'\bMessage:', r'\.Message\s*=', r'\["error_message"\]\s*=',
+                    r'"error_message":', r'\bstatus, message\s*:?=\s*\d+,',
+                ]
+                if path.name in {"manifest_operation.go", "application_manifest.go", "condition.go"}:
+                    prefixes.append(r'fmt\.Errorf\(')
+                for match in re.finditer(r'(?:' + '|'.join(prefixes) + r')\s*"([^"\n]+)"', text):
                     source = match.group(1)
                     if not OPENAPI_CJK_PATTERN.search(source):
                         continue
-                    key = "legacy.error." + hashlib.sha256(source.encode()).hexdigest()[:16]
-                    if key not in messages:
+                    key = legacy_message_key(source)
+                    if messages.get(key, {}).get("other") != source:
                         missing.append(f"{path.relative_to(ROOT)}: {source}")
             continue
         for path in directory.parent.rglob("*"):
@@ -120,12 +130,21 @@ def verify_code_references() -> None:
                 part in {"rpc", "locales"} for part in path.relative_to(directory.parent).parts
             ):
                 continue
-            for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-                for match in re.finditer(r"\b(t|translate)\(\s*['\"]([^'\"]+)['\"]\s*\)", line):
-                    method, key = match.groups()
-                    if method == "translate" and not name.startswith("admin-"):
-                        key = f"kube.{key}"
-                    if key.startswith(("manager.", "kube.")) and key not in messages:
+            text = path.read_text(encoding="utf-8")
+            for line_number, line in enumerate(text.splitlines(), 1):
+                keys = re.findall(r'''['"]((?:manager|kube)\.[\w.]+)['"]''', line)
+                if name.startswith("admin-"):
+                    if 't(`manager.kube.application.${key}`)' in text:
+                        keys.extend("manager.kube.application." + key for key in re.findall(r'''\blabel\(\s*['"](\w+)['"]''', line))
+                    for fields in re.findall(r'''\bfields:\s*\[([\w'",\s]+)\]''', line):
+                        keys.extend("manager.kube.field." + key for key in re.findall(r'''['"](\w+)['"]''', fields))
+                    if path.name == "enums.ts" and "const values:" in line:
+                        for group, maximum in re.findall(r'(\w+):\s*(\d+)', line):
+                            keys.extend(f"manager.kube.enum.{group}.{index}" for index in range(int(maximum) + 1))
+                else:
+                    keys.extend("kube." + key for key in re.findall(r'''\btranslate\(\s*['"](\w+)['"]''', line))
+                for key in keys:
+                    if not messages.get(key):
                         missing.append(f"{path.relative_to(ROOT)}:{line_number}: {key}")
     if missing:
         raise VerificationError("业务代码缺少国际化词条: " + "; ".join(missing))
@@ -142,8 +161,8 @@ def verify_sql(locales: list[str], source_locale: str) -> None:
             raise VerificationError(f"SQL 文件名不是 i18n.<locale>.up.sql: {path}")
         groups.setdefault(path.parent, {})[match.group("locale")] = path
 
-    if not groups:
-        return
+    if SQL_DIR not in groups:
+        raise VerificationError(f"缺少国际化初始化脚本: {SQL_DIR}")
 
     covered_locales: set[str] = set()
     covered_keys: set[tuple[str, int]] = set()
@@ -163,14 +182,31 @@ def verify_sql(locales: list[str], source_locale: str) -> None:
         default_data = directory / "default_data.up.sql"
         if default_data.exists() and source_locale in files:
             source_names = {(key, target_id): name for key, target_id, _, name in parse_sql_records(files[source_locale])}
-            for key, value in parse_primary_i18n_sources(default_data).items():
-                if key[0] != "base_config.value" and value and source_names.get(key) != value:
+            sources = parse_primary_i18n_sources(default_data)
+            updates = directory / "default_data_update.up.sql"
+            if updates.exists():
+                sources.update(parse_primary_i18n_sources(updates))
+                text = updates.read_text(encoding="utf-8")
+                for value, target_id in re.findall(r"UPDATE `base_config` SET `value` = '((?:''|[^'])*)'.*? WHERE `id` = (\d+)", text):
+                    key = ("base_config.value", int(target_id))
+                    if key in source_names or key[1] in PLATFORM_IDS:
+                        sources[key] = value.replace("''", "'")
+            if directory == SQL_DIR:
+                for target_id in PLATFORM_IDS:
+                    if not sources.get(("base_config.value", target_id)):
+                        raise VerificationError(f"{updates} 缺少平台标题: {target_id}")
+            for key, value in sources.items():
+                if value and source_names.get(key) != value:
                     raise VerificationError(f"{files[source_locale]} 缺少或存在不一致的源译文: {key}")
         for locale, path in sorted(files.items()):
             records = parse_sql_records(path)
             keys = {(item[0], item[1]) for item in records}
             if len(keys) != len(records):
                 raise VerificationError(f"SQL 翻译记录重复: {path}")
+            if directory == SQL_DIR:
+                titles = [value for key, target_id, _, value in records if key == "base_config.value" and target_id in PLATFORM_IDS]
+                if len(titles) != len(PLATFORM_IDS) or len(set(titles)) != 1:
+                    raise VerificationError(f"{path} 系统名称和移动端主副标题缺失或不一致")
             if keys != reference_keys:
                 missing_keys = sorted(reference_keys - keys)
                 extra_keys = sorted(keys - reference_keys)

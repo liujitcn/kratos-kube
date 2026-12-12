@@ -1,0 +1,21 @@
+<template>
+  <ProTable row-key="" :data="items" :pagination="false" :tool-button="false" :columns="[
+    { prop: 'kind', label: t('manager.kube.application.kind') },
+    { prop: 'name', label: t('manager.kube.application.name') },
+    { prop: 'action', label: t('manager.kube.application.action') },
+    { prop: 'status', label: t('manager.kube.application.status') },
+    { prop: 'message', label: t('manager.kube.application.message'), minWidth: 160 }
+  ]">
+    <template #action="{ row }">{{ enumLabel('release_item', 'action', row.action) }}</template>
+    <template #status="{ row }">{{ enumLabel('release_item', 'status', row.status) }}</template>
+  </ProTable>
+</template>
+
+<script setup lang="ts">
+import { t } from '@liujitcn/kratos-admin-core';
+import ProTable from '@liujitcn/kratos-admin-core/components/ProTable';
+import type { ClusterServiceReleaseItem } from '../../rpc/manager/admin/v1/cluster_service';
+import { enumLabel } from './enums';
+
+defineProps<{ items: ClusterServiceReleaseItem[] }>();
+</script>

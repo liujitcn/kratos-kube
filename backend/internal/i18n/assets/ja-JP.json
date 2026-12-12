@@ -382,5 +382,1049 @@
   },
   "legacy.error.ffa9ba99a9a07b69": {
     "other": "新しい認証情報で既存のクラスター ID を確認できません"
+  },
+  "manager.admin.v1.page_alert_action_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_action_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_action_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_action_request.alert_id.valid_id": {
+    "other": "アラートレコード ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_action_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_alert_action_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.create_alert_action_request.remark": {
+    "other": "備考を追加するには対応内容を入力してください"
+  },
+  "manager.admin.v1.create_alert_action_request.alert_id.valid_id": {
+    "other": "アラート ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.create_alert_action_request.remark.max_length": {
+    "other": "対応内容は1000文字以内で指定してください"
+  },
+  "manager.admin.v1.get_alert_action_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_record_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_record_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_record_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_record_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.page_alert_record_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_alert_record_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_alert_record_request.status.value": {
+    "other": "業務ステータスの値が無効です"
+  },
+  "manager.admin.v1.page_alert_record_request.resource_uid.max_length": {
+    "other": "Kubernetes リソースの UID は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_alert_record_request.severity.value": {
+    "other": "アラートの重要度が無効です"
+  },
+  "manager.admin.v1.page_alert_record_request.api_group.max_length": {
+    "other": "Kubernetes API グループは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_alert_record_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_alert_record_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.get_alert_record_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_rule_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_rule_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_rule_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_alert_rule_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.page_alert_rule_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_alert_rule_request.status.value": {
+    "other": "業務ステータスの値が無効です"
+  },
+  "manager.admin.v1.page_alert_rule_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_alert_rule_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.id.valid_id": {
+    "other": "アラートルール ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.cluster_id.valid_id": {
+    "other": "指定するクラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.code.required": {
+    "other": "アラートルールコードを入力してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.code.max_length": {
+    "other": "アラートルールコードは64文字以内で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.name.required": {
+    "other": "アラートルール名を入力してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.name.max_length": {
+    "other": "アラートルール名は100文字以内で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.condition_config.required": {
+    "other": "バージョン付きのアラート条件、リソースの種類、セレクターの設定が必要です"
+  },
+  "manager.admin.v1.save_alert_rule_request.condition_config.max_length": {
+    "other": "アラート条件の設定は1048576文字以内で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.duration_seconds.non_negative": {
+    "other": "条件の継続秒数は0以上で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.interval_seconds.positive": {
+    "other": "評価間隔は0秒より大きい値にしてください"
+  },
+  "manager.admin.v1.save_alert_rule_request.message_category_id.valid_id": {
+    "other": "プラットフォームのメッセージカテゴリー ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.notification_config.max_length": {
+    "other": "通知ポリシーの設定は1048576文字以内で指定してください"
+  },
+  "manager.admin.v1.save_alert_rule_request.remark.max_length": {
+    "other": "備考は500文字以内で指定してください"
+  },
+  "manager.admin.v1.get_alert_rule_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.delete_alert_rule_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_assessment_item_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_assessment_item_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_assessment_item_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_assessment_item_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.page_assessment_item_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_assessment_item_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_assessment_item_request.category.value": {
+    "other": "リソースカテゴリーが無効です"
+  },
+  "manager.admin.v1.page_assessment_item_request.assessment_id.valid_id": {
+    "other": "評価タスク ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_assessment_item_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_assessment_item_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.get_assessment_item_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_assessment_task_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_assessment_task_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_assessment_task_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_assessment_task_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.page_assessment_task_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_assessment_task_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_assessment_task_request.status.value": {
+    "other": "業務ステータスの値が無効です"
+  },
+  "manager.admin.v1.page_assessment_task_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_assessment_task_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.run_assessment_request.target": {
+    "other": "アップグレード評価には対象バージョン、リソース診断には対象リソースが必要です"
+  },
+  "manager.admin.v1.run_assessment_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.run_assessment_request.target_version.max_length": {
+    "other": "アップグレード先のバージョンは64文字以内で指定してください"
+  },
+  "manager.admin.v1.run_assessment_request.resource_id.valid_id": {
+    "other": "診断対象リソースのインデックス ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.get_assessment_task_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_credential_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_credential_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_credential_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_cluster_credential_request.status.value": {
+    "other": "業務ステータスの値が無効です"
+  },
+  "manager.admin.v1.page_cluster_credential_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_cluster_credential_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.save_cluster_credential_request.credential_content_secret": {
+    "other": "認証情報を追加するには内容を入力してください"
+  },
+  "manager.admin.v1.save_cluster_credential_request.id.valid_id": {
+    "other": "クラスター認証情報 ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_cluster_credential_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_cluster_credential_request.project_id.valid_id": {
+    "other": "所属プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_cluster_credential_request.name.required": {
+    "other": "認証情報名を入力してください"
+  },
+  "manager.admin.v1.save_cluster_credential_request.name.max_length": {
+    "other": "認証情報名は100文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_credential_request.credential_content_secret.max_length": {
+    "other": "認証情報の内容は1048576文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_credential_request.remark.max_length": {
+    "other": "備考は500文字以内で指定してください"
+  },
+  "manager.admin.v1.get_cluster_credential_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.delete_cluster_credential_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.status.value": {
+    "other": "業務ステータスの値が無効です"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_cluster_data_source_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.scope": {
+    "other": "共有データソースの場合のみ、クラスターラベルと値を指定してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.id.valid_id": {
+    "other": "クラスターデータソース ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.name.required": {
+    "other": "データソース名を入力してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.name.max_length": {
+    "other": "データソース名は100文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.endpoint.required": {
+    "other": "データソースのエンドポイントを入力してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.endpoint.max_length": {
+    "other": "データソースのエンドポイントは512文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.credential_id.valid_id": {
+    "other": "アクセス認証情報 ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_label.max_length": {
+    "other": "共有データソースのクラスターラベル名は128文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.cluster_label_value.max_length": {
+    "other": "共有データソースのクラスターラベル値は253文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_data_source_request.config.max_length": {
+    "other": "データソースの拡張設定は1048576文字以内で指定してください"
+  },
+  "manager.admin.v1.query_cluster_cost_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.query_cluster_cost_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.query_cluster_cost_request.start_time.required": {
+    "other": "コスト集計の開始日時（RFC3339）を入力してください"
+  },
+  "manager.admin.v1.query_cluster_cost_request.end_time.required": {
+    "other": "コスト集計の終了日時（RFC3339）を入力してください"
+  },
+  "manager.admin.v1.get_cluster_data_source_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.delete_cluster_data_source_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_info_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_info_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_info_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_info_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_cluster_info_request.status.value": {
+    "other": "業務ステータスの値が無効です"
+  },
+  "manager.admin.v1.page_cluster_info_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_cluster_info_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.credential": {
+    "other": "Kubeconfig では認証情報が必須です。InCluster では指定しないでください"
+  },
+  "manager.admin.v1.save_cluster_info_request.id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.project_id.valid_id": {
+    "other": "所属プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.code.required": {
+    "other": "クラスターコードを入力してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.code.max_length": {
+    "other": "クラスターコードは50文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.name.required": {
+    "other": "クラスター名を入力してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.name.max_length": {
+    "other": "クラスター名は100文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.environment.max_length": {
+    "other": "環境コードは32文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.region.max_length": {
+    "other": "リージョンは100文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.credential_id.valid_id": {
+    "other": "認証情報 ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.context_name.max_length": {
+    "other": "Kubeconfig のコンテキスト名は253文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.labels.max_length": {
+    "other": "プラットフォームのクラスターラベルは1048576文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.event_retention_days.positive": {
+    "other": "イベントの保持日数は0より大きい値にしてください"
+  },
+  "manager.admin.v1.save_cluster_info_request.change_retention_days.positive": {
+    "other": "変更履歴の保持日数は0より大きい値にしてください"
+  },
+  "manager.admin.v1.save_cluster_info_request.remark.max_length": {
+    "other": "備考は500文字以内で指定してください"
+  },
+  "manager.admin.v1.save_cluster_info_request.sort.non_negative": {
+    "other": "表示順は0以上で指定してください"
+  },
+  "manager.admin.v1.list_cluster_overview_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.get_cluster_info_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.delete_cluster_info_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.test_cluster_connection_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_status_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_status_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_status_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_cluster_status_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_cluster_status_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.capacity.cluster_id.required": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.capacity.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.get_cluster_status_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.get_metric_trend_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.get_metric_trend_request.hours.range": {
+    "other": "メトリクスの照会期間は0、1、6、24時間のいずれかを指定してください"
+  },
+  "manager.admin.v1.get_metric_trend_request.resource_id.valid_id": {
+    "other": "リソースのインデックス ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_operation_record_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_operation_record_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_operation_record_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_operation_record_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.page_operation_record_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_operation_record_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_operation_record_request.status.value": {
+    "other": "業務ステータスの値が無効です"
+  },
+  "manager.admin.v1.page_operation_record_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_operation_record_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.create_manifest_request.operation_key.pattern": {
+    "other": "冪等性キーは英数字、アンダースコア、ハイフンの1～128文字で指定してください"
+  },
+  "manager.admin.v1.create_manifest_request.cluster_id.valid_id": {
+    "other": "対象クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.create_manifest_request.namespace.pattern": {
+    "other": "名前空間には1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.create_manifest_request.manifest_content_secret.length": {
+    "other": "リソースマニフェストは必須で、262144文字以内で指定してください"
+  },
+  "manager.admin.v1.run_workload_operation_request.replicas": {
+    "other": "レプリカ数はスケーリングの場合のみ指定し、ローリング再起動では指定しないでください"
+  },
+  "manager.admin.v1.run_workload_operation_request.operation_key.pattern": {
+    "other": "冪等性キーは英数字、アンダースコア、ハイフンの1～128文字で指定してください"
+  },
+  "manager.admin.v1.run_workload_operation_request.resource_id.valid_id": {
+    "other": "リソースのインデックス ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.run_workload_operation_request.expected_version.length": {
+    "other": "確認済みバージョンは必須で、128文字以内で指定してください"
+  },
+  "manager.admin.v1.run_workload_operation_request.action.value": {
+    "other": "ローリング再起動とスケーリングのみサポートしています"
+  },
+  "manager.admin.v1.run_workload_operation_request.replicas.non_negative": {
+    "other": "目標レプリカ数は0以上で指定してください"
+  },
+  "manager.admin.v1.get_operation_record_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_change_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_change_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_change_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_change_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.page_resource_change_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_change_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_change_request.resource_uid.max_length": {
+    "other": "Kubernetes リソースの UID は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_change_request.api_group.max_length": {
+    "other": "Kubernetes API グループは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_change_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_resource_change_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.get_resource_change_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_collection_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_collection_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_collection_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_collection_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.page_resource_collection_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_collection_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_collection_request.status.value": {
+    "other": "業務ステータスの値が無効です"
+  },
+  "manager.admin.v1.page_resource_collection_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_resource_collection_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.get_resource_collection_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_event_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_event_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_event_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_event_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.page_resource_event_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_event_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_event_request.resource_uid.max_length": {
+    "other": "Kubernetes リソースの UID は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_event_request.api_group.max_length": {
+    "other": "Kubernetes API グループは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_event_request.event_type.value": {
+    "other": "イベントの種類が無効です"
+  },
+  "manager.admin.v1.page_resource_event_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_resource_event_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.get_resource_event_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.option_resource_namespace_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.option_resource_namespace_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.option_resource_namespace_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.related_cluster": {
+    "other": "関連リソースを検索するにはクラスターを指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.category.value": {
+    "other": "リソースカテゴリーが無効です"
+  },
+  "manager.admin.v1.page_resource_info_request.health_statuses.value": {
+    "other": "リソースの正常性ステータスが無効です"
+  },
+  "manager.admin.v1.page_resource_info_request.related_uid.max_length": {
+    "other": "関連リソースの UID は128文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.api_group.max_length": {
+    "other": "Kubernetes API グループは253文字以内で指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.delivery_view.value": {
+    "other": "サポートされていないデリバリービューです"
+  },
+  "manager.admin.v1.page_resource_info_request.certificate_status.value": {
+    "other": "証明書の状態フィルターが無効です"
+  },
+  "manager.admin.v1.page_resource_info_request.node_ready.value": {
+    "other": "ノードの状態フィルターが無効です"
+  },
+  "manager.admin.v1.page_resource_info_request.node_schedulable.value": {
+    "other": "ノードの状態フィルターが無効です"
+  },
+  "manager.admin.v1.page_resource_info_request.application_deployment_id.valid_id": {
+    "other": "アプリケーションのデプロイ ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_resource_info_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.read_pod_log_request.id.valid_id": {
+    "other": "Pod リソースのインデックス ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.read_pod_log_request.container.pattern": {
+    "other": "コンテナ名は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.admin.v1.compare_resources_request.left_id.valid_id": {
+    "other": "左側のリソースのインデックス ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.compare_resources_request.right_id.valid_id": {
+    "other": "右側のリソースのインデックス ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.get_resource_info_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.get_namespace_statistics_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.read_resource_manifest_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.app.v1.list_alert_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.app.v1.list_alert_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.app.v1.list_alert_request.view.value": {
+    "other": "サポートされていないリソースまたは監視ビューです"
+  },
+  "manager.app.v1.list_alert_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.app.v1.list_alert_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.app.v1.list_alert_request.resource_uid.max_length": {
+    "other": "Kubernetes リソースの UID は128文字以内で指定してください"
+  },
+  "manager.app.v1.list_alert_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.app.v1.list_alert_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.app.v1.get_alert_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.app.v1.get_alert_request.view.value": {
+    "other": "サポートされていないリソースまたは監視ビューです"
+  },
+  "manager.app.v1.list_cluster_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.app.v1.get_metric_trend_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.app.v1.get_metric_trend_request.hours.range": {
+    "other": "メトリクスの照会期間は0、1、6、24時間のいずれかを指定してください"
+  },
+  "manager.app.v1.get_metric_trend_request.resource_id.valid_id": {
+    "other": "リソースのインデックス ID は正の整数で指定してください"
+  },
+  "manager.app.v1.list_change_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.app.v1.list_change_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.app.v1.list_change_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.app.v1.list_change_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.app.v1.list_change_request.resource_uid.max_length": {
+    "other": "Kubernetes リソースの UID は128文字以内で指定してください"
+  },
+  "manager.app.v1.list_change_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.app.v1.list_change_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.app.v1.get_change_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.app.v1.list_event_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.app.v1.list_event_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.app.v1.list_event_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.app.v1.list_event_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.app.v1.list_event_request.resource_uid.max_length": {
+    "other": "Kubernetes リソースの UID は128文字以内で指定してください"
+  },
+  "manager.app.v1.list_event_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.app.v1.list_event_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.app.v1.get_event_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.app.v1.read_pod_log_request.id.valid_id": {
+    "other": "Pod リソースのインデックス ID は正の整数で指定してください"
+  },
+  "manager.app.v1.read_pod_log_request.container.pattern": {
+    "other": "コンテナ名は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.app.v1.list_resource_request.related_cluster": {
+    "other": "関連リソースを検索するにはクラスターを指定してください"
+  },
+  "manager.app.v1.list_resource_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.app.v1.list_resource_request.namespace.pattern": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.app.v1.list_resource_request.view.value": {
+    "other": "サポートされていないリソースまたは監視ビューです"
+  },
+  "manager.app.v1.list_resource_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.app.v1.list_resource_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.app.v1.list_resource_request.resource_uid.max_length": {
+    "other": "Kubernetes リソースの UID は128文字以内で指定してください"
+  },
+  "manager.app.v1.list_resource_request.related_uid.max_length": {
+    "other": "関連リソースの UID は128文字以内で指定してください"
+  },
+  "manager.app.v1.list_resource_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.app.v1.list_resource_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.app.v1.get_resource_request.id.valid_id": {
+    "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.app.v1.get_resource_request.view.value": {
+    "other": "サポートされていないリソースまたは監視ビューです"
+  },
+  "legacy.error.18bd33a3448a03b7": {
+    "other": "クラスターの識別情報を確認できません。kube-system 名前空間の読み取り権限を確認してください"
+  },
+  "legacy.error.d70fc70c0695cbc3": {
+    "other": "クラスターのリソース収集がタイムアウトしました"
+  },
+  "legacy.error.4b0780a7937a5882": {
+    "other": "一部の監視タスクが完了しませんでした"
+  },
+  "legacy.error.7a697e865351c630": {
+    "other": "クラスターの接続設定を利用できません"
+  },
+  "legacy.error.e2e496f9826d77fb": {
+    "other": "クラスターの識別情報を確認できませんでした"
+  },
+  "legacy.error.04deaab02854d977": {
+    "other": "一部の TLS 証明書の監視情報を取得できません"
+  },
+  "legacy.error.df29063c1f59af44": {
+    "other": "一部の範囲でリソース収集が完了していません"
+  },
+  "legacy.error.47f3d0dac060c244": {
+    "other": "リソースの監視が中断されました。再同期を待っています"
+  },
+  "legacy.error.5480c78ccc4d9458": {
+    "other": "リソースを監視する権限がありません"
+  },
+  "legacy.error.94e77914b39943b1": {
+    "other": "評価が未完了です。クラスター接続と読み取り権限を確認してください"
+  },
+  "legacy.error.77095b38fae09db8": {
+    "other": "ノードとコントロールプレーンのバージョンが異なります。アップグレードの順序を確認してください。"
+  },
+  "legacy.error.b0e556f1ccc517ca": {
+    "other": "クラスターは無効です"
+  },
+  "legacy.error.eb1756c5a2d18c4b": {
+    "other": "リソースのインデックスが変更されました。更新してから再試行してください"
+  },
+  "legacy.error.fdefa2c05492c4bf": {
+    "other": "クラスターが無効か、利用できません"
+  },
+  "legacy.error.e0f1dd3e28b2fe36": {
+    "other": "クラスタークライアントを利用できません"
+  },
+  "legacy.error.23f830cb2dc5ec7b": {
+    "other": "クラスターの識別情報を確認できません"
+  },
+  "legacy.error.2ef8889b43674e1b": {
+    "other": "対象の名前空間を利用できません"
+  },
+  "legacy.error.189d2515f987a6a0": {
+    "other": "リソースの種類が存在しないか、名前空間に属していません"
+  },
+  "legacy.error.c9bb3849aa3061ee": {
+    "other": "アプリケーションリソースの事前チェックに失敗しました"
+  },
+  "legacy.error.559da622840af337": {
+    "other": "リソースを読み取れないか、別のアプリケーションに属しています"
+  },
+  "legacy.error.e3f8163cb08e5daf": {
+    "other": "クラスターが事前チェックを拒否しました。リソース設定、権限、競合を確認してください"
+  },
+  "legacy.error.2affbc1382cb40ed": {
+    "other": "リソースの送信に失敗したか、結果を確認できません"
+  },
+  "legacy.error.19272f0401d34e61": {
+    "other": "アプリケーションのリリースが一部失敗したか、確認が必要です"
+  },
+  "legacy.error.9929b75fc0c8ec76": {
+    "other": "クラスターがすべてのリソース操作を確認しました"
+  },
+  "legacy.error.9458847d94e30a69": {
+    "other": "リリース結果が未確認です"
+  },
+  "legacy.error.24062f3d55b2faf9": {
+    "other": "デプロイ先の識別情報が無効です"
+  },
+  "legacy.error.3faa87fb6c425871": {
+    "other": "リリース内のリソースが重複しています"
+  },
+  "legacy.error.31dfe8d71fe9afb0": {
+    "other": "ワークロードテンプレートのラベル形式が無効です"
+  },
+  "legacy.error.247aa8e11f2d4d4f": {
+    "other": "Secret の stringData 形式が無効です"
+  },
+  "legacy.error.7371199b4e87134e": {
+    "other": "Secret の data 形式が無効です"
+  },
+  "legacy.error.075b8dce0c4c4c55": {
+    "other": "事前チェックに失敗しました。マニフェスト、対象の名前空間、権限を確認してください"
+  },
+  "legacy.error.c3d2a3fd7453fccf": {
+    "other": "クラスターがリソースの作成を拒否しました"
+  },
+  "legacy.error.3b289e398374a57f": {
+    "other": "作成要求の受理を確認できません。実際の状態を確認してください"
+  },
+  "legacy.error.5fff9a1511c715cb": {
+    "other": "作成結果を確認してください"
+  },
+  "legacy.error.63ef11f7e38be6e4": {
+    "other": "クラスターが作成要求を受理しました"
+  },
+  "legacy.error.bb973a051f3defea": {
+    "other": "リソースの識別情報またはバージョンが変更されました。更新してから再試行してください"
+  },
+  "legacy.error.f593e1526325d716": {
+    "other": "スケーリング前にリソースの識別情報またはバージョンが変更されました"
+  },
+  "legacy.error.d04f66f08f845b1f": {
+    "other": "スケーリング結果を確認してください"
+  },
+  "legacy.error.b9c1faf619f8b646": {
+    "other": "クラスターがスケーリング要求を受理しました"
+  },
+  "legacy.error.46f7cc0eca6be676": {
+    "other": "クラスターが再起動要求を受理しました"
+  },
+  "legacy.error.f703c07f11969c6f": {
+    "other": "サポートされていないワークロード操作です"
+  },
+  "legacy.error.ac931b7340bb45b7": {
+    "other": "クラスターが操作を拒否しました。リソースのバージョンまたは権限が変更された可能性があります"
+  },
+  "legacy.error.8ebd4eaa47920b2b": {
+    "other": "操作の受理を確認できません。実際の状態を確認してください"
+  },
+  "legacy.error.aec04463864bf258": {
+    "other": "操作後のリソースの識別情報が一致しません"
+  },
+  "legacy.error.6c83f53475678263": {
+    "other": "条件のバージョンを1にして、リソースの種類を指定してください"
+  },
+  "legacy.error.424603703c130574": {
+    "other": "シグナルの種類がアラート条件と一致しません"
+  },
+  "legacy.error.f2a0bc33e2d6c806": {
+    "other": "名前空間またはマニフェストの長さが無効です"
+  },
+  "legacy.error.e6e50d917a2dd846": {
+    "other": "リソースマニフェストを読み取れません"
+  },
+  "legacy.error.3708e7487f44705b": {
+    "other": "リソースマニフェストは一度に1件ずつ送信してください"
+  },
+  "legacy.error.0f7c28cd570a2f79": {
+    "other": "マニフェストの YAML 形式が無効です"
+  },
+  "legacy.error.561bee6598a917ec": {
+    "other": "マニフェストのリソース形式が無効です"
+  },
+  "legacy.error.97f2a6d564debe5d": {
+    "other": "マニフェストのリソースの種類がサポートされていません"
+  },
+  "legacy.error.49e926f9f266bbb8": {
+    "other": "リソースの識別情報が無効です。名前と名前空間を確認してください"
+  },
+  "legacy.error.9344e412579878c5": {
+    "other": "作成用マニフェストにはサーバー側の状態を含めないでください"
+  },
+  "legacy.error.2bd26e935d7a8e7f": {
+    "other": "アプリケーションマニフェストの長さが無効です"
+  },
+  "legacy.error.c603d926091770a0": {
+    "other": "アプリケーションマニフェストを読み取れません"
+  },
+  "legacy.error.942ff01291c700fd": {
+    "other": "アプリケーションリソースの YAML 形式が無効です"
+  },
+  "legacy.error.e00f3bc02c27fbd4": {
+    "other": "アプリケーションリソースの形式が無効です"
+  },
+  "legacy.error.063ecde1bd7b8447": {
+    "other": "リソースリストの入れ子はサポートされていません"
+  },
+  "legacy.error.4ddca020190d0bc7": {
+    "other": "アプリケーションリソース一覧の形式が無効です"
+  },
+  "legacy.error.c7e3bce4ffa8ec72": {
+    "other": "アプリケーションのリソース数が無効です"
+  },
+  "legacy.error.c0ef6baf00739e5d": {
+    "other": "アプリケーションリソースの識別情報が無効です"
+  },
+  "legacy.error.3668afead956caaf": {
+    "other": "アプリケーションマニフェストにはサーバー側の状態を含めないでください"
+  },
+  "legacy.error.1b259545d8244e5a": {
+    "other": "アプリケーションリソースの名前空間が一致しません"
+  },
+  "legacy.error.505a15209aecf3c0": {
+    "other": "Kubernetes {{.Version}} で API が削除されました。代替バージョン：{{.Replacement}}。{{.Note}}"
+  },
+  "legacy.error.d06dc7e221700107": {
+    "other": "policy/v1 の空の selector は名前空間内のすべての Pod に一致します。対象範囲を確認してください"
+  },
+  "legacy.error.5c47fd04ec8ebfc4": {
+    "other": "backend.service のフィールド構成を移行し、pathType と ingressClassName を確認してください"
+  },
+  "legacy.error.28cca17da0cbf498": {
+    "other": "適切な Pod セキュリティアドミッションポリシーに移行してください"
+  },
+  "legacy.error.8b7639ce5b3b11c7": {
+    "other": "構造化スキーマ、versions、conversion の設定を確認してください"
+  },
+  "legacy.error.d3040735a5273f0b": {
+    "other": "metrics の target フィールドの構造を確認してください"
   }
 }

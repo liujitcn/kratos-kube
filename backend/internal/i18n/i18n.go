@@ -4,6 +4,7 @@ import (
 	"context"
 	"embed"
 	"io/fs"
+	"strings"
 	"sync"
 
 	"github.com/liujitcn/kratos-core/biz"
@@ -33,5 +34,31 @@ var catalog = sync.OnceValue(func() *i18n.I18n {
 
 // Localize 根据请求语言翻译业务响应中的固定文案。
 func Localize(ctx context.Context, message string) string {
+	if message == "" {
+		return ""
+	}
 	return catalog().Localize(biz.LocaleFromContext(ctx), "zh-CN", errorsx.MessageKey(message), nil, message)
+}
+
+// LocalizeRemovedAPI 从已保存的升级评估中提取版本和迁移说明，不改写未知格式。
+func LocalizeRemovedAPI(ctx context.Context, message string) string {
+	text, ok := strings.CutPrefix(message, "API 在 Kubernetes ")
+	if !ok {
+		return message
+	}
+	version, details, found := strings.Cut(text, " 移除，替代版本 ")
+	if !found || version == "" {
+		return message
+	}
+	replacement, note, separated := strings.Cut(details, "。")
+	if !separated {
+		return message
+	}
+	if replacement == "" {
+		replacement = "—"
+	}
+	const source = "API 在 Kubernetes {{.Version}} 移除，替代版本 {{.Replacement}}。{{.Note}}"
+	return catalog().Localize(biz.LocaleFromContext(ctx), "zh-CN", errorsx.MessageKey(source), map[string]any{
+		"Version": version, "Replacement": replacement, "Note": Localize(ctx, note),
+	}, message)
 }

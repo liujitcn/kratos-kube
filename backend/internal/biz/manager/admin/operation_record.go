@@ -9,6 +9,7 @@ import (
 	"regexp"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/go-sql-driver/mysql"
@@ -20,6 +21,7 @@ import (
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
+	"github.com/liujitcn/kratos-kube/backend/internal/i18n"
 	"github.com/liujitcn/kratos-kube/backend/internal/task"
 	"gorm.io/gen"
 	"gorm.io/gen/field"
@@ -241,6 +243,7 @@ func (s *OperationRecordCase) runRecordedOperation(ctx context.Context, tenantID
 		if len(records) == 0 || records[0].RequestHash != hash {
 			return nil, errorsx.InvalidArgument("操作标识已被使用")
 		}
+		localizeRow(ctx, records[0])
 		return records[0], nil
 	}
 	var id string
@@ -270,4 +273,46 @@ func (s *OperationRecordCase) runRecordedOperation(ctx context.Context, tenantID
 		return nil, err
 	}
 	return s.GetOperationRecord(saveCtx, &adminv1.GetOperationRecordRequest{Id: id})
+}
+
+// localizeOperationResult 兼容单次操作对象和应用发布数组，仅翻译消息，旧格式原样返回。
+func localizeOperationResult(ctx context.Context, result string) string {
+	if !strings.Contains(result, `"message"`) {
+		return result
+	}
+	decoder := json.NewDecoder(strings.NewReader(result))
+	decoder.UseNumber()
+	var raw any
+	err := decoder.Decode(&raw)
+	if err != nil || !json.Valid([]byte(result)) {
+		return result
+	}
+	items, isList := raw.([]any)
+	if !isList {
+		items = []any{raw}
+	}
+	changed := false
+	for _, item := range items {
+		fields, isObject := item.(map[string]any)
+		if !isObject {
+			continue
+		}
+		message, isText := fields["message"].(string)
+		if !isText {
+			continue
+		}
+		if translated := i18n.Localize(ctx, message); translated != message {
+			fields["message"] = translated
+			changed = true
+		}
+	}
+	if !changed {
+		return result
+	}
+	var encoded []byte
+	encoded, err = json.Marshal(raw)
+	if err != nil {
+		return result
+	}
+	return string(encoded)
 }

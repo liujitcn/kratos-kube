@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -33,6 +34,23 @@ CODEGEN_MESSAGE_PREFIX = "system.code.gen."
 COMMON_MESSAGE_PREFIX = "common."
 MIGRATION_VERSION_PATTERN = re.compile(r"^v\d+\.\d+\.\d+$")
 LOCALE_CODE_PATTERN = re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$")
+
+
+def legacy_message_key(source: str) -> str:
+    """按 Core 的 errorsx.MessageKey 计算固定文案的兼容键。"""
+    return "legacy.error." + hashlib.sha256(source.encode()).hexdigest()[:16]
+
+
+def validate_backend_sources(messages: dict[str, dict[str, str]]) -> None:
+    """直接核对默认语言包与 Proto 自定义校验规则、业务消息键。"""
+    for proto in sorted((ROOT / "backend/api/proto/manager").rglob("*.proto")):
+        text = proto.read_text(encoding="utf-8")
+        for key, source in re.findall(r'\bid:\s*"(manager\.[^"]+)"\s+message:\s*"([^"]+)"', text):
+            if messages.get(key, {}).get("other") != source:
+                raise ValueError(f"{proto.relative_to(ROOT)} 校验提示缺失或与 {DEFAULT_LOCALE} 不一致: {key}: {source}")
+    for key, message in messages.items():
+        if key.startswith("legacy.error.") and key != legacy_message_key(message["other"]):
+            raise ValueError(f"{DEFAULT_LOCALE} 业务消息键与源文不一致: {key}: {message['other']}")
 
 
 def locale_files(directory: Path) -> dict[str, Path]:
@@ -68,7 +86,8 @@ def message_placeholders(value: object) -> list[str]:
         value = value.get("other", "")
     if not isinstance(value, str):
         return []
-    return sorted(re.findall(r"\{([A-Za-z0-9_]+)\}", value))
+    placeholders = re.findall(r"(?<!\{)\{([A-Za-z0-9_]+)\}(?!\})", value)
+    return sorted(placeholders + re.findall(r"\{\{\s*\.([A-Za-z0-9_]+)\s*\}\}", value))
 
 
 def validate_locale_sets(file_sets: dict[str, dict[str, Path]]) -> list[str]:
@@ -87,6 +106,11 @@ def validate_locale_sets(file_sets: dict[str, dict[str, Path]]) -> list[str]:
             if required_message_keys(messages) != reference_keys:
                 raise ValueError(f"{name}/{locale} 与 {DEFAULT_LOCALE} 的语言键集合不一致")
             for key in reference_keys:
+                if name == "backend":
+                    message = messages[key]
+                    value = message.get("other") if isinstance(message, dict) else None
+                    if not isinstance(value, str) or not value.strip():
+                        raise ValueError(f"{path} 缺少有效的 other 译文: {key}")
                 expected_placeholders = message_placeholders(reference[key])
                 actual_placeholders = message_placeholders(messages[key])
                 if actual_placeholders != expected_placeholders:
@@ -98,6 +122,7 @@ def validate_locale_sets(file_sets: dict[str, dict[str, Path]]) -> list[str]:
         locale: json.loads(path.read_text(encoding="utf-8"))
         for locale, path in file_sets["backend"].items()
     }
+    validate_backend_sources(backend_messages[DEFAULT_LOCALE])
     codegen_keys = sorted(key for key in backend_messages[DEFAULT_LOCALE] if key.startswith(CODEGEN_MESSAGE_PREFIX))
     for locale, messages in backend_messages.items():
         actual_keys = sorted(key for key in messages if key.startswith(CODEGEN_MESSAGE_PREFIX))

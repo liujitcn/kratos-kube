@@ -8,19 +8,13 @@
     </el-form>
     <el-alert v-if="result || preview" :type="(result || preview)?.status === 3 ? 'success' : 'warning'" :title="statusMessage" :closable="false" />
     <div v-if="result || preview" class="no-card kube-inline-table">
-      <ProTable row-key="" :data="(result || preview)?.items || []" :pagination="false" :tool-button="false" :columns="[
-        { prop: 'kind', label: label('kind') },
-        { prop: 'name', label: label('name') },
-        { prop: 'action', label: label('action') },
-        { prop: 'status', label: label('status') },
-        { prop: 'message', label: label('message'), minWidth: 160 }
-      ]" />
+      <ApplicationReleaseItems :items="(result || preview)?.items || []" />
     </div>
     <template #footer><el-button :disabled="running" @click="visible=false">{{ t('common.action.close') }}</el-button><el-button v-if="!result" :loading="running" :disabled="!valid" @click="loadPreview">{{ label('preview') }}</el-button><el-button v-if="!result" type="primary" :loading="running" :disabled="preview?.status !== 3" @click="execute()">{{ label('confirm_release') }}</el-button><el-button v-if="result?.status === 2" :loading="running" @click="execute(true)">{{ label('recheck_release') }}</el-button></template>
   </el-dialog>
 </template>
 <script setup lang="ts">
-import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
+import ApplicationReleaseItems from './ApplicationReleaseItems.vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessageBox } from 'element-plus';
 import { t } from '@liujitcn/kratos-admin-core';

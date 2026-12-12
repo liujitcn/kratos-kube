@@ -552,5 +552,10 @@
   "manager.kube.application.source_helm": "Helm",
   "manager.kube.application.source_gitops": "GitOps",
   "manager.kube.application.source_observed": "Discovered resource",
-  "manager.kube.application.recheck_release": "Check release result"
+  "manager.kube.application.recheck_release": "Check release result",
+  "manager.kube.application.api_version": "API version",
+  "manager.kube.application.resource_create": "Create",
+  "manager.kube.application.resource_apply": "Apply configuration",
+  "manager.kube.application.resource_delete": "Delete",
+  "manager.kube.application.resource_skip": "Skip"
 }

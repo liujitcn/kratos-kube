@@ -2,10 +2,10 @@
 SET NAMES utf8mb4;
 
 INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1100, 'zh-CN', 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1120, 'zh-CN', 'Kratos Kube 管理平台') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1120, 'zh-CN', '云原生集群管理平台') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1140, 'zh-CN', 'Kratos Kube') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1200, 'zh-CN', 'Kratos Kube') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1210, 'zh-CN', 'Kubernetes 集群运维管理') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1200, 'zh-CN', '云原生集群管理平台') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1210, 'zh-CN', '云原生集群管理平台') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1230, 'zh-CN', '<h2>Kratos Kube 隐私政策</h2><p>感谢您使用 Kratos Kube。我们重视并保护您的个人信息，仅在提供账号登录、集群运维和告警通知所必需的范围内处理相关信息。</p><h3>一、信息使用</h3><p>我们会按照法律法规和本协议约定使用您的信息，不会将其用于无关目的。</p><h3>二、您的权利</h3><p>您可以依法查询、更正、删除个人信息，或通过应用内公布的渠道联系我们。</p>') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1240, 'zh-CN', '<h2>Kratos Kube 服务条款</h2><p>欢迎使用 Kratos Kube。使用本应用前，请您阅读并理解本协议。您开始使用应用服务，即表示同意遵守本协议及相关规则。</p><h3>一、服务使用</h3><p>请您依法、合规并按照页面提示使用各项功能，不得利用本应用从事违法或损害他人权益的活动。</p><h3>二、协议变更</h3><p>我们会根据业务和法律法规变化更新本协议，并在应用内向您展示更新后的内容。</p>') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1901, 'zh-CN', '集群资源观测');

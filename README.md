@@ -36,6 +36,14 @@ make -C frontend check
 
 具体配置位于 `backend/configs`。生产环境应替换示例密钥、数据库和缓存连接信息。
 
+## 国际化
+
+管理端、UniApp 和 Taro 共用 `zh-CN`、`en-US`、`ja-JP`、`zh-TW` 四种语言。请求通过 `Accept-Language` 选择语言，集群观测、评估及操作结果中的平台提示在返回时翻译，审计原文和外部事件不随查看者的语言改写。
+
+- 后端文案直接维护在 `backend/internal/i18n/assets/*.json` 的 `other` 字段中。自定义 Proto 校验提示使用规则 ID 作为键，`zh-CN` 文案须与规则的 `message` 一致。固定业务提示使用 `errorsx.MessageKey` 根据中文原文生成的键。
+- 前端业务文案维护在各端 `packages/modules/manager/src/locales/*.json`。执行 `make i18n-sync` 同步前端注册文件，不会改写后端 JSON。再执行 `make i18n-check i18n-verify` 校验语言包、Proto 规则、业务代码和初始化译文。OpenAPI 契约或文案变化时另执行 `make i18n-openapi`。
+- 系统名称、移动端主副标题（`1120`、`1200`、`1210`）的默认值和译文直接维护在 `backend/migration/assets/v0.0.1/mysql` 下的 `default_data_update.up.sql` 和 `i18n.<locale>.up.sql` 中。已执行该版本的数据库不会自动重放，更新前请核对自定义值，只执行需要更新的语句。
+
 ## 版本发布
 
 ```bash

@@ -552,5 +552,10 @@
   "manager.kube.application.source_helm": "Helm",
   "manager.kube.application.source_gitops": "GitOps",
   "manager.kube.application.source_observed": "検出されたリソース",
-  "manager.kube.application.recheck_release": "リリース結果を確認"
+  "manager.kube.application.recheck_release": "リリース結果を確認",
+  "manager.kube.application.api_version": "API バージョン",
+  "manager.kube.application.resource_create": "作成",
+  "manager.kube.application.resource_apply": "設定を適用",
+  "manager.kube.application.resource_delete": "削除",
+  "manager.kube.application.resource_skip": "スキップ"
 }

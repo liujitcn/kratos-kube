@@ -24,7 +24,7 @@
             <ProTable row-key="" :data="importPreview" :pagination="false" :tool-button="false" :columns="[
               { prop: 'kind', label: label('kind') },
               { prop: 'name', label: label('name') },
-              { prop: 'api_version', label: 'API Version' }
+              { prop: 'api_version', label: label('api_version') }
             ]" />
           </div>
         </template>
@@ -56,7 +56,7 @@
             <ProTable row-key="" :data="filteredResources" :pagination="false" :tool-button="false" :columns="[
               { prop: 'kind', label: label('kind'), width: 180 },
               { prop: 'name', label: label('name') },
-              { prop: 'api_version', label: 'API Version' },
+              { prop: 'api_version', label: label('api_version') },
               { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
                 { label: 'YAML', type: 'primary', link: true, onClick: ({ row }) => showYaml(row.manifest) }
               ] }
@@ -139,7 +139,7 @@
               ] }
             ]">
               <template #version="{ row }">{{ versionName(row.application_version_id) }}</template>
-              <template #action="{ row }">{{ label(row.action) }}</template>
+              <template #action="{ row }">{{ enumLabel('operation_record', 'action', row.action) }}</template>
               <template #status="{ row }">{{ enumLabel('operation_record','status',row.status) }}</template>
             </ProTable>
           </div>
@@ -165,13 +165,7 @@
     </ProTable>
   </div></el-dialog>
     <el-dialog v-model="historyVisible" :title="label('release_history')" width="min(850px, 95vw)"><div class="no-card kube-inline-table">
-    <ProTable row-key="" :data="releaseItems" :pagination="false" :tool-button="false" :columns="[
-      { prop: 'kind', label: label('kind') },
-      { prop: 'name', label: label('name') },
-      { prop: 'action', label: label('action') },
-      { prop: 'status', label: label('status') },
-      { prop: 'message', label: label('message') }
-    ]" />
+    <ApplicationReleaseItems :items="releaseItems" />
   </div></el-dialog>
   </div>
 </template>
@@ -195,6 +189,7 @@ import { useClusterScope } from './cluster-scope';
 import { enumLabel } from './enums';
 import ApplicationVersionEditor from './ApplicationVersionEditor.vue';
 import ApplicationReleaseDialog from './ApplicationReleaseDialog.vue';
+import ApplicationReleaseItems from './ApplicationReleaseItems.vue';
 import { clusterServiceService as api } from '../../api/manager/admin/v1/cluster_service';
 import type { ClusterService, ClusterServiceDeployment, ClusterServiceDetail, ClusterServiceReleaseItem, ClusterServiceReleaseRecord, ClusterServiceResource, ClusterServiceResourceDifference, ClusterServiceVersion, ClusterServiceVersionDetail, SaveClusterServiceRequest } from '../../rpc/manager/admin/v1/cluster_service';
 const props=defineProps<{initialApplicationId?:string}>();

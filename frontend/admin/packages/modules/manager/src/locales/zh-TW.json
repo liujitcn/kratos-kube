@@ -552,5 +552,10 @@
   "manager.kube.application.source_helm": "Helm",
   "manager.kube.application.source_gitops": "GitOps",
   "manager.kube.application.source_observed": "已發現資源",
-  "manager.kube.application.recheck_release": "查詢發布結果"
+  "manager.kube.application.recheck_release": "查詢發布結果",
+  "manager.kube.application.api_version": "API 版本",
+  "manager.kube.application.resource_create": "建立",
+  "manager.kube.application.resource_apply": "套用設定",
+  "manager.kube.application.resource_delete": "刪除",
+  "manager.kube.application.resource_skip": "略過"
 }
