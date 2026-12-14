@@ -1,5 +1,15 @@
 <template>
-  <el-dialog v-model="visible" :title="title" width="720px" :close-on-click-modal="false" :close-on-press-escape="!running" :show-close="!running">
+  <ProDrawer
+    v-model="visible"
+    :title="title"
+    :size="720"
+    class="kube-detail-drawer"
+    append-to-body
+    destroy-on-close
+    :close-on-click-modal="false"
+    :close-on-press-escape="!running"
+    :show-close="!running"
+  >
     <el-form label-position="top" :disabled="running || Boolean(result)">
       <el-form-item :label="t('manager.kube.field.cluster_id')" required>
         <el-select v-model="cluster" :loading="loading" filterable style="width:100%">
@@ -16,12 +26,12 @@
       </el-form-item>
     </el-form>
     <el-alert v-if="result" :type="result.status === 3 ? 'success' : 'warning'" :closable="false" show-icon
-      :title="enumLabel('operation_record', 'status', result.status) ?? String(result.status)" :description="result.error_message || result.id" />
+      :title="enumLabel('operation_record', 'status', result.status) ?? String(result.status)" :description="result.error_message || result.name" />
     <template #footer>
       <el-button :disabled="running" @click="visible = false">{{ result ? t('common.action.close') : t('common.action.cancel') }}</el-button>
       <el-button v-if="!result" type="primary" :loading="running" :disabled="loading || !cluster || !namespace || !manifest" @click="submit">{{ title }}</el-button>
     </template>
-  </el-dialog>
+  </ProDrawer>
 </template>
 
 <script setup lang="ts">
@@ -34,6 +44,7 @@ import { operationRecordService } from '../../api/manager/admin/v1/operation_rec
 import type { ClusterOverview } from '../../rpc/manager/app/v1/cluster_info';
 import type { CreateManifestRequest, OperationRecord } from '../../rpc/manager/admin/v1/operation_record';
 import { enumLabel } from './enums';
+import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
 
 const visible = defineModel<boolean>({ required: true });
 defineProps<{ title: string }>();
@@ -51,7 +62,7 @@ let pending: CreateManifestRequest | undefined;
 onMounted(async () => {
   try {
     const response = await clusterInfoService.ListClusterOverview({});
-    clusters.value = response.clusters;
+    clusters.value = response.clusters.filter(item => item.name);
   } finally { loading.value = false; }
 });
 
@@ -67,7 +78,7 @@ watch(cluster, async (id, _, onCleanup) => {
 
 async function submit() {
   if (!pending || pending.cluster_id !== cluster.value || pending.namespace !== namespace.value || pending.manifest_content_secret !== manifest.value) {
-    await ElMessageBox.confirm(`${clusters.value.find(item => item.id === cluster.value)?.name ?? cluster.value} / ${namespace.value}`, t('manager.kube.confirm_manifest'), { type: 'warning' });
+    await ElMessageBox.confirm([clusters.value.find(item => item.id === cluster.value)?.name, namespace.value].filter(Boolean).join(' / '), t('manager.kube.confirm_manifest'), { type: 'warning' });
     pending = { operation_key: crypto.randomUUID(), cluster_id: cluster.value, namespace: namespace.value, manifest_content_secret: manifest.value };
   }
   running.value = true;

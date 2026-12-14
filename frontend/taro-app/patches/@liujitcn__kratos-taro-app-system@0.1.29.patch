@@ -1,0 +1,75 @@
+diff --git a/src/views/pagesMember/ai/components/WorkspacePanel.tsx b/src/views/pagesMember/ai/components/WorkspacePanel.tsx
+index 762887a69c37719532229dcbd766c247e0ef9071..7f1755beeb3e7fa80505e63fb8846c192748cfc3 100644
+--- a/src/views/pagesMember/ai/components/WorkspacePanel.tsx
++++ b/src/views/pagesMember/ai/components/WorkspacePanel.tsx
+@@ -361,7 +361,7 @@ const WorkspacePanel = forwardRef<AiWorkspaceHandle, WorkspacePanelProps>(functi
+ 
+   const formatTime = (value: Parameters<typeof formatWorkspaceTime>[0], timezone?: string) =>
+     formatWorkspaceTime(value, locale, timezone)
+-  const pluginName = (id: string) => state.plugins.find((plugin) => plugin.id === id)?.name || id
++  const pluginName = (id: string) => state.plugins.find((plugin) => plugin.id === id)?.name || ''
+   const pluginIssue = (plugin: AiPlugin) => {
+     const reason = workspacePluginIssue(plugin, state.tools[plugin.id] || [])
+     return reason ? statusLabel(reason) : t('system.ai.workspace.auto_available')
+@@ -731,7 +731,7 @@ const WorkspacePanel = forwardRef<AiWorkspaceHandle, WorkspacePanelProps>(functi
+                         {tag(`connection_${connection.state}`)}
+                       </View>
+                       <Meta>
+-                        {pluginName(connection.plugin_id)} ·{' '}
++                        {pluginName(connection.plugin_id) && `${pluginName(connection.plugin_id)} · `}
+                         {statusLabel(connection.sharing === 'tenant' ? 'shared' : 'personal')}
+                       </Meta>
+                       <Meta>
+@@ -758,7 +758,7 @@ const WorkspacePanel = forwardRef<AiWorkspaceHandle, WorkspacePanelProps>(functi
+                         {tag(tool.effective_enabled ? 'enabled' : 'disabled')}
+                       </View>
+                       <Meta>
+-                        {pluginName(tool.plugin_id)} ·{' '}
++                        {pluginName(tool.plugin_id) && `${pluginName(tool.plugin_id)} · `}
+                         {t(
+                           tool.effect === 'read'
+                             ? 'system.ai.workspace.read_only'
+@@ -920,7 +920,7 @@ const WorkspacePanel = forwardRef<AiWorkspaceHandle, WorkspacePanelProps>(functi
+           ) : state.connection ? (
+             <>
+               <Meta>
+-                {pluginName(state.connection.plugin_id)} ·{' '}
++                {pluginName(state.connection.plugin_id) && `${pluginName(state.connection.plugin_id)} · `}
+                 {statusLabel(`connection_${state.connection.state}`)}
+               </Meta>
+               <Meta>
+diff --git a/src/views/pagesMember/ai/stream.ts b/src/views/pagesMember/ai/stream.ts
+index fba8c1a325ff5da681c478fb47f49277c60c2ef1..8924304c3b5ac9a5221a75b35649bd98c29be6b9 100644
+--- a/src/views/pagesMember/ai/stream.ts
++++ b/src/views/pagesMember/ai/stream.ts
+@@ -26,7 +26,7 @@ export function mergeAiToolActivity(tools: AiStreamTool[], activity: AiStreamAct
+   const tool: AiStreamTool = {
+     activityId: activity.id,
+     type: 'activity',
+-    name: activity.tool_name || previous?.name || activity.id,
++    name: activity.tool_name || previous?.name || activity.tool_title || '',
+     title: activity.tool_title || previous?.title || activity.summary || activity.phase,
+     status: activity.status,
+     input: '',
+diff --git a/src/views/pagesMember/ai/workspace.ts b/src/views/pagesMember/ai/workspace.ts
+index b6b8b35e6446a88c79d339da5e222e939269884c..c5887589c4e5fd6f473692dd6796b503042ec56a 100644
+--- a/src/views/pagesMember/ai/workspace.ts
++++ b/src/views/pagesMember/ai/workspace.ts
+@@ -84,14 +84,15 @@ export function workspaceAutomationStatus(task: AiAutomation): string {
+     : task.status
+ }
+ 
+-/** 知识库按当前可见名称展示，已不可见引用仍保留其编号。 */
++/** 知识库仅显示当前可见的名称，保留原始关联供编辑。 */
+ export function formatWorkspaceKnowledge(
+   ids: number[] | undefined,
+   options: AiKnowledgeOption[],
+ ): string {
+   return (
+     (ids || [])
+-      .map((id) => options.find((item) => item.id === id)?.name || String(id))
++      .map((id) => options.find((item) => item.id === id)?.name)
++      .filter(Boolean)
+       .join('、') || '—'
+   )
+ }

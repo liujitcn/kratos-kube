@@ -1426,5 +1426,14 @@
   },
   "legacy.error.d3040735a5273f0b": {
     "other": "Check the target field structure in metrics."
+  },
+  "legacy.error.d109518f45b089f0": {
+    "other": "The cluster credentials lack the required read permissions."
+  },
+  "legacy.error.4f6bb43a2478a276": {
+    "other": "Container not found."
+  },
+  "legacy.error.58882a3580d4df69": {
+    "other": "The cluster rejected the request. Check the container and log status."
   }
 }

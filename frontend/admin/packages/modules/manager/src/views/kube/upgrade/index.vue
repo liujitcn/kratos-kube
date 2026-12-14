@@ -7,10 +7,21 @@
         <el-button type="primary" :loading="running" :disabled="!cluster || !version" @click="run">{{ t('manager.kube.run_assessment') }}</el-button>
       </el-space>
     </el-card>
-    <el-tabs v-model="active" class="kube-tabs">
-      <el-tab-pane name="assessment_task" :label="t('manager.kube.tab.assessment_task')" lazy><KubeTable v-if="active === 'assessment_task'" :key="revision" :config="assessmentTaskTable" /></el-tab-pane>
-      <el-tab-pane name="assessment_item" :label="t('manager.kube.tab.assessment_item')" lazy><KubeTable v-if="active === 'assessment_item'" :config="items" /></el-tab-pane>
-    </el-tabs>
+    <div class="assessment-header">
+      <strong>{{ t('manager.kube.tab.assessment_task') }}</strong>
+      <el-button type="primary" link @click="openItems('')">{{ t('manager.kube.tab.assessment_item') }}</el-button>
+    </div>
+    <KubeTable :key="revision" :config="assessmentTaskTable" />
+    <ProDrawer
+      v-model="itemsVisible"
+      :title="t('manager.kube.tab.assessment_item')"
+      :size="1100"
+      class="kube-detail-drawer"
+      append-to-body
+      destroy-on-close
+    >
+      <KubeTable :key="assessmentId" class="no-card" :config="items" />
+    </ProDrawer>
   </div>
 </template>
 <script setup lang="ts">
@@ -19,6 +30,7 @@ import { ElMessage } from 'element-plus';
 import { t } from '@liujitcn/kratos-admin-core';
 import { useAuthButtons } from '@liujitcn/kratos-admin-core/auth';
 import KubeTable from '../../../components/kube/KubeTable.vue';
+import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
 import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
 import { useClusterScope } from '../../../components/kube/cluster-scope';
 import { assessmentTaskTable } from '../../../components/kube/assessment_task';
@@ -29,7 +41,7 @@ import type { ClusterInfo } from '../../../rpc/manager/admin/v1/cluster_info';
 import { pageRequest } from '../../../components/kube/types';
 defineOptions({ name: 'KubeUpgrade' });
 const { BUTTONS } = useAuthButtons();
-const active = ref('assessment_task');
+const itemsVisible = ref(false);
 const clusters = ref<ClusterInfo[]>([]);
 const cluster = ref('');
 const scope = useClusterScope();
@@ -39,13 +51,18 @@ const running = ref(false);
 const revision = ref(0);
 const assessmentId = ref('');
 const items = computed(() => ({ ...assessmentItemTable, filters: { assessment_id: assessmentId.value } }));
+/** 手动查看全部明细，执行完成时只展示本次任务的明细。 */
+function openItems(id: string) {
+  assessmentId.value = id;
+  itemsVisible.value = true;
+}
+/** 提交升级评估并在成功后展开结果。 */
 async function run() {
   running.value = true;
   try {
     const result = await assessmentTaskService.RunAssessment({ cluster_id: cluster.value, assessment_type: 1, target_version: version.value, resource_id: '' });
-    assessmentId.value = result.id;
     revision.value++;
-    if (Number(result.status) === 3) { ElMessage.success(t('common.message.success')); active.value = 'assessment_item'; }
+    if (Number(result.status) === 3) { ElMessage.success(t('common.message.success')); openItems(result.id); }
     else ElMessage.error(result.error_message);
   } finally { running.value = false; }
 }
@@ -53,6 +70,5 @@ onMounted(async () => { clusters.value = (await clusterInfoService.PageClusterIn
 </script>
 <style scoped>
 .upgrade-page { display: flex; flex-direction: column; gap: 12px; height: 100%; }
-.kube-tabs { display: flex; flex-direction: column; min-height: 0; flex: 1; }
-.kube-tabs :deep(.el-tabs__content), .kube-tabs :deep(.el-tab-pane) { flex: 1; min-height: 0; height: 100%; }
+.assessment-header { display: flex; align-items: center; justify-content: space-between; }
 </style>

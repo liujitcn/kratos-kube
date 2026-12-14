@@ -1,5 +1,4 @@
 import { defineAsyncComponent } from "vue";
-import { ElMessageBox } from "element-plus";
 import { t } from "@liujitcn/kratos-admin-core";
 import { clusterInfoService } from "../../api/manager/admin/v1/cluster_info";
 import type { TableConfig, Row } from "./types";
@@ -27,8 +26,8 @@ export const clusterInfoTable: TableConfig = {
   },
   get: async id => await clusterInfoService.GetClusterInfo({ id }) as unknown as Row,
   rowActions: [{ key: "kube:cluster-info:test", label: "manager.kube.connection_test", run: async row => {
-    const result = await clusterInfoService.TestClusterConnection({ id: row.id });
-    await ElMessageBox.alert(result.error_message || `${t("manager.kube.field.kube_version")} ${result.kube_version}`, t("manager.kube.connection_test"), { type: Number(result.connection_status) === 2 ? "success" : "error" });
+    const { connection_status, kube_version, error_message } = await clusterInfoService.TestClusterConnection({ id: row.id });
+    return { name: row.name, connection_status, kube_version, error_message };
   } }],
   edit: {
     ...clusterInfoForm,

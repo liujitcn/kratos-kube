@@ -12,7 +12,7 @@
     <el-card shadow="never">
       <template #header>{{ t('manager.kube.cost_breakdown') }}</template>
       <div class="no-card kube-inline-table">
-        <ProTable row-key="" :data="items" :pagination="false" :tool-button="false" :columns="[
+        <ProTable row-key="rowKey" :data="keyedRows(items, 'cluster_id', 'namespace')" :pagination="false" :tool-button="false" :columns="[
           { prop: 'project_id', label: scope.scopeLabel.value, minWidth: 180 },
           { prop: 'namespace', label: t('manager.kube.field.namespace'), minWidth: 150 },
           ...columns.map(column => ({ prop: column, label: t(`manager.kube.cost_${column}`), align: 'right' as const, minWidth: 110, render: ({ row }: RenderScope) => Number(row[column]).toFixed(2) }))
@@ -24,7 +24,7 @@
     <el-card shadow="never">
       <template #header>{{ t('manager.kube.cost_sources') }}</template>
       <div class="no-card kube-inline-table">
-        <ProTable row-key="" :data="sources" :pagination="false" :tool-button="false" :columns="[
+        <ProTable row-key="cluster_id" :data="sources" :pagination="false" :tool-button="false" :columns="[
           { prop: 'project_id', label: scope.scopeLabel.value, minWidth: 180 },
           { prop: 'name', label: t('manager.kube.cost_sources') },
           { prop: 'status', label: t('manager.kube.field.status') }
@@ -46,6 +46,7 @@ import type { ColumnProps, RenderScope } from "@liujitcn/kratos-admin-core/compo
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
 import { useClusterScope } from '../../../components/kube/cluster-scope';
+import { keyedRows } from '../../../components/kube/table-rows';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { clusterDataSourceService } from '../../../api/manager/admin/v1/cluster_data_source';

@@ -15,6 +15,7 @@
           </el-card>
         </div>
         <el-descriptions :column="2" border>
+          <el-descriptions-item v-if="row.credential_name" :label="t('manager.kube.field.credential_name')">{{ row.credential_name }}</el-descriptions-item>
           <el-descriptions-item v-for="field in configFields" :key="field" :label="t(`manager.kube.field.${field}`)">{{ enumLabel('cluster_info', field, row[field]) ?? (row[field] || '—') }}</el-descriptions-item>
           <el-descriptions-item v-for="field in statusFields" :key="field" :label="t(`manager.kube.field.${field}`)">{{ runtime?.[field] || '—' }}</el-descriptions-item>
           <el-descriptions-item :label="t('manager.kube.field.capabilities')" :span="2">
@@ -29,8 +30,8 @@
           <MetricTrend v-if="active === 'overview'" :cluster-id="row.id" :key="revision" />
         </el-card>
       </el-tab-pane>
-      <el-tab-pane v-for="item in tabs" :key="item.name" :name="item.name" :label="t(`manager.kube.tab.${item.label}`)" lazy>
-        <div v-if="active === item.name" class="cluster-table"><KubeTable :key="`${item.name}-${revision}`" :config="item.config" /></div>
+      <el-tab-pane v-for="item in tabs" :key="item.name" :name="item.name" :label="t(`manager.kube.tab.${item.label}`)" class="cluster-table" lazy>
+        <KubeTable v-if="active === item.name" :key="`${item.name}-${revision}`" :config="item.config" />
       </el-tab-pane>
     </el-tabs>
   </section>
@@ -68,11 +69,11 @@ const capabilities = computed<Record<string, string>>(() => {
   try { return JSON.parse(runtime.value?.capabilities || '{}') ?? {}; } catch { return {}; }
 });
 const metrics = computed(() => [
-  { title: 'node_ready', value: overview.value ? `${overview.value.ready_node_count}/${overview.value.node_count}` : '—' },
+  { title: 'node_ready', value: overview.value?.node_count == null ? '—' : `${overview.value.ready_node_count ?? 0}/${overview.value.node_count}` },
   { title: 'pod_count', value: overview.value?.pod_count ?? '—' },
   { title: 'namespace_count', value: overview.value?.namespace_count ?? '—' },
   { title: 'active_alert_count', value: overview.value?.active_alert_count ?? '—' },
-  { title: 'collection_coverage', value: overview.value ? `${overview.value.collection_synced_count}/${overview.value.collection_total_count}` : '—' },
+  { title: 'collection_coverage', value: overview.value?.collection_total_count == null ? '—' : `${overview.value.collection_synced_count ?? 0}/${overview.value.collection_total_count}` },
 ]);
 const tabs = computed(() => {
   const cluster_id = props.row.id;
@@ -107,11 +108,12 @@ onMounted(load);
 </script>
 
 <style scoped>
-.cluster-detail { max-height: 72vh; overflow: auto; }
+.cluster-detail { display: flex; flex-direction: column; height: 100%; }
+.cluster-detail > .el-tabs { flex: 1 0 auto; }
 .cluster-title h2 { margin: 0; font-size: 20px; }
 .cluster-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .metric-label { color: var(--el-text-color-secondary); margin-bottom: 8px; }
 .cluster-metrics strong { font-size: 24px; font-variant-numeric: tabular-nums; }
 .cluster-trend { margin-top: 16px; }
-.cluster-table { height: 460px; }
+.cluster-table { height: 100%; }
 </style>

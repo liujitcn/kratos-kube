@@ -2,8 +2,9 @@
   <el-tabs v-model="active">
     <el-tab-pane :label="t('manager.kube.tab.overview')" name="overview">
       <el-descriptions :column="2" border>
-        <el-descriptions-item v-for="key in ['name','kind','cluster_id','namespace','health_status','health_reason','observed_at']" :key="key" :label="t(`manager.kube.field.${key}`)">{{ enumLabel('resource_info', key, row[key]) ?? (row[key] || '—') }}</el-descriptions-item>
-        <el-descriptions-item v-for="(value, key) in overviewSummary" :key="key" :label="t(`manager.kube.field.${key}`)">{{ Array.isArray(value) || typeof value === 'object' ? JSON.stringify(value) : value }}</el-descriptions-item>
+        <el-descriptions-item v-if="scope.label(row)" :label="scope.scopeLabel.value">{{ scope.label(row) }}</el-descriptions-item>
+        <el-descriptions-item v-for="key in ['name','kind','namespace','health_status','health_reason','observed_at']" :key="key" :label="t(`manager.kube.field.${key}`)">{{ enumLabel('resource_info', key, row[key]) ?? (row[key] || '—') }}</el-descriptions-item>
+        <el-descriptions-item v-for="(value, key) in overviewSummary" :key="key" :label="t(`manager.kube.field.${key}`)">{{ displayValue(value) }}</el-descriptions-item>
       </el-descriptions>
     </el-tab-pane>
     <el-tab-pane v-if="(row.kind === 'Namespace' && row.api_group === '')" :label="t('manager.kube.tab.namespace_statistics')" name="namespace" lazy>
@@ -17,7 +18,7 @@
     </el-tab-pane>
     <el-tab-pane v-if="(row.kind === 'Node' && row.api_group === '')" :label="t('manager.kube.tab.node_conditions')" name="conditions" lazy>
       <div class="no-card kube-inline-table">
-        <ProTable row-key="" :data="conditions" :pagination="false" :tool-button="false" :columns="[
+        <ProTable row-key="type" :data="conditions" :pagination="false" :tool-button="false" :columns="[
           { prop: 'type', label: t('manager.kube.field.kind') },
           { prop: 'status', label: t('manager.kube.field.status') },
           { prop: 'reason', label: t('manager.kube.field.health_reason') }
@@ -26,7 +27,7 @@
     </el-tab-pane>
     <el-tab-pane v-if="(row.kind === 'Node' && row.api_group === '')" :label="t('manager.kube.tab.node_taints')" name="taints" lazy>
       <div class="no-card kube-inline-table">
-        <ProTable row-key="" :data="taints" :pagination="false" :tool-button="false" :columns="[
+        <ProTable row-key="rowKey" :data="keyedRows(taints, 'key', 'effect')" :pagination="false" :tool-button="false" :columns="[
           { prop: 'key', label: t('manager.kube.node.key') },
           { prop: 'value', label: t('manager.kube.node.value') },
           { prop: 'effect', label: t('manager.kube.node.effect') }
@@ -63,7 +64,7 @@
     </el-tab-pane>
     <el-tab-pane v-if="deliveryResource" :label="t(isGitOps ? 'manager.kube.tab.sync_history' : 'manager.kube.tab.version_history')" name="deliveryHistory" lazy>
       <div v-if="Array.isArray(summary.version_history)" class="no-card kube-inline-table">
-        <ProTable row-key="" :data="summary.version_history" :pagination="false" :tool-button="false" :columns="[
+        <ProTable row-key="rowKey" :data="keyedRows(summary.version_history, 'version', 'created_at')" :pagination="false" :tool-button="false" :columns="[
           { prop: 'version', label: t('manager.kube.field.revision') },
           { prop: 'status', label: t('manager.kube.field.status') },
           { prop: 'created_at', label: t('manager.kube.field.created_at') }
@@ -73,7 +74,7 @@
     </el-tab-pane>
     <el-tab-pane v-if="isGitOps" :label="t('manager.kube.tab.drift')" name="drift" lazy>
       <div v-if="Array.isArray(summary.drifted_resources)" class="no-card kube-inline-table">
-        <ProTable row-key="" :data="summary.drifted_resources" :pagination="false" :tool-button="false" :columns="[
+        <ProTable row-key="rowKey" :data="keyedRows(summary.drifted_resources, 'group', 'kind', 'namespace', 'name')" :pagination="false" :tool-button="false" :columns="[
           { prop: 'group', label: t('manager.kube.field.api_group') },
           { prop: 'kind', label: t('manager.kube.field.kind') },
           { prop: 'namespace', label: t('manager.kube.field.namespace') },
@@ -109,6 +110,7 @@
   </el-tabs>
 </template>
 <script setup lang="ts">
+import { keyedRows } from './table-rows';
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { computed, ref } from 'vue';
 import { ElMessageBox } from 'element-plus';
@@ -132,7 +134,9 @@ import { assessmentTaskService } from '../../api/manager/admin/v1/assessment_tas
 import ResourceLogs from './ResourceLogs.vue';
 import type { Row } from './types';
 import { enumLabel } from './enums';
-const props = defineProps<{ row: Row }>();
+import { displayFields, displayValue } from './display-fields';
+import type { ClusterScope } from './cluster-scope';
+const props = defineProps<{ row: Row; scope: ClusterScope }>();
 const { BUTTONS } = useAuthButtons();
 const active = ref('overview');
 const cluster = computed(() => String(props.row.cluster_id));
@@ -144,7 +148,7 @@ const deliveryResource = computed(() => isGitOps.value || isHelm.value);
 const summary = computed<Record<string, unknown>>(() => {
   try { return JSON.parse(String(props.row.summary || '{}')) ?? {}; } catch { return {}; }
 });
-const overviewSummary = computed(() => Object.fromEntries(Object.entries(summary.value).filter(([key]) => !['ancestor_uids', 'related_uids', 'conditions', 'taints', 'ports', 'endpoints', 'listeners', 'version_history', 'drifted_resources'].includes(key))));
+const overviewSummary = computed(() => Object.fromEntries(Object.entries(displayFields(summary.value)).filter(([key]) => !['conditions', 'taints', 'ports', 'endpoints', 'listeners', 'version_history', 'drifted_resources'].includes(key))));
 const conditions = computed(() => Array.isArray(summary.value.conditions) ? summary.value.conditions : []);
 const taints = computed(() => Array.isArray(summary.value.taints) ? summary.value.taints : []);
 const podConfig = computed(() => ({ ...resourceInfoTable, detailComponent: undefined, filters: { cluster_id: cluster.value, related_uid: uid.value, kind: 'Pod', category: 3 }, search: ['keyword', 'namespace'] }));
@@ -156,7 +160,8 @@ let pending: {key:string; action:'restart'|'scale'; count?:number} | undefined;
 async function operate(action:'restart'|'scale') {
   const count = action === 'scale' ? replicas.value : undefined;
   if (!pending || pending.action !== action || pending.count !== count) {
-    await ElMessageBox.confirm(`${props.row.cluster_id} / ${props.row.namespace} / ${props.row.name}${count === undefined ? '' : ` → ${count}`}`, t(`manager.kube.operation_${action}`), {type:'warning'});
+    const target = [props.scope.label(props.row), props.row.namespace, props.row.name].filter(Boolean).join(' / ');
+    await ElMessageBox.confirm(`${target}${count === undefined ? '' : ` → ${count}`}`, t(`manager.kube.operation_${action}`), {type:'warning'});
     pending = {key:crypto.randomUUID(), action, count};
   }
   operationRunning.value = true;

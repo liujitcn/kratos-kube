@@ -2,18 +2,15 @@ package task
 
 import (
 	"context"
-	"fmt"
 	"maps"
 	"slices"
 	"time"
 
-	"github.com/liujitcn/kratos-kube/backend/internal/data"
-	"github.com/liujitcn/kube-kit/client"
+	"github.com/liujitcn/kratos-core/errorsx"
 	"github.com/liujitcn/kube-kit/gitops"
-	"k8s.io/apimachinery/pkg/apis/meta/v1"
+	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"k8s.io/client-go/rest"
 	"sigs.k8s.io/yaml"
 )
 
@@ -44,25 +41,10 @@ type ResourceManifest struct {
 
 // ReadResourceManifest 读取授权资源的当前身份，脱敏配置及CRD字段结构。
 func (s *MonitorTask) ReadResourceManifest(ctx context.Context, target ManifestTarget) (ResourceManifest, error) {
-	var cluster clusterRecord
-	err := s.db.WithContext(ctx).Table("cluster_info").Where(data.ActiveProjectCondition("cluster_info")).Where("id=? AND status=1 AND deleted_at=0", target.ClusterID).Take(&cluster).Error
-	if err != nil {
-		return ResourceManifest{}, err
-	}
 	var cancel context.CancelFunc
 	ctx, cancel = context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
-	var config *rest.Config
-	config, err = s.connectionConfig(ctx, cluster)
-	if err != nil {
-		return ResourceManifest{}, fmt.Errorf("集群连接配置不可用")
-	}
-	var kube *client.Client
-	kube, err = client.New(config)
-	if err != nil {
-		return ResourceManifest{}, fmt.Errorf("集群客户端不可用")
-	}
-	err = s.verifyClusterIdentity(ctx, cluster, kube)
+	kube, config, err := s.liveReadClient(ctx, target.ClusterID)
 	if err != nil {
 		return ResourceManifest{}, err
 	}
@@ -71,8 +53,11 @@ func (s *MonitorTask) ReadResourceManifest(ctx context.Context, target ManifestT
 	}
 	var obj *unstructured.Unstructured
 	obj, err = kube.Dynamic.Resource(schema.GroupVersionResource{Group: target.Group, Version: target.Version, Resource: target.Resource}).Namespace(target.Namespace).Get(ctx, target.Name, v1.GetOptions{})
-	if err != nil || string(obj.GetUID()) != target.UID || obj.GetKind() != target.Kind {
-		return ResourceManifest{}, fmt.Errorf("资源已发生变化或无法访问")
+	if err != nil {
+		return ResourceManifest{}, clusterReadError(err)
+	}
+	if string(obj.GetUID()) != target.UID || obj.GetKind() != target.Kind {
+		return ResourceManifest{}, errorsx.Conflict("资源索引已变化，请刷新后重试")
 	}
 	var result ResourceManifest
 	result, err = manifestProjection(obj)

@@ -11,8 +11,8 @@ import {
 } from '@liujitcn/kratos-uni-app-core/vite'
 const appRoot = dirname(fileURLToPath(import.meta.url))
 const workspaceRoot = resolve(appRoot, '../..')
-const coreRoot = resolve(workspaceRoot, 'node_modules/@liujitcn/kratos-uni-app-core')
-const systemRoot = resolve(workspaceRoot, 'node_modules/@liujitcn/kratos-uni-app-system')
+const coreRoot = resolve(appRoot, 'node_modules/@liujitcn/kratos-uni-app-core')
+const systemRoot = resolve(appRoot, 'node_modules/@liujitcn/kratos-uni-app-system')
 
 function resolveHttpsOptions(env: Record<string, string>, root: string) {
   if (env.VITE_APP_HTTPS !== 'true') return undefined
@@ -42,6 +42,8 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     envDir: workspaceRoot,
     resolve: {
       preserveSymlinks: true,
+      // pnpm 可能按 peer 依赖安装多个底座实例，导航菜单、语言包和会话必须由宿主共享。
+      dedupe: ['@liujitcn/kratos-uni-app-core', 'vue', 'pinia'],
       alias: [
         { find: '@', replacement: resolve(coreRoot, 'src') },
         { find: '@system', replacement: resolve(systemRoot, 'src') },

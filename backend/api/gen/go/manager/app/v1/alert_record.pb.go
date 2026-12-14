@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -35,7 +35,7 @@ type ListAlertRequest struct {
 	Kind          string                 `protobuf:"bytes,4,opt,name=kind,proto3" json:"kind,omitempty"`                                                // Kubernetes资源类型
 	Keyword       string                 `protobuf:"bytes,5,opt,name=keyword,proto3" json:"keyword,omitempty"`                                          // 名称搜索关键词
 	ResourceUid   string                 `protobuf:"bytes,6,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`               // Kubernetes资源UID
-	Severity      *commonv1.Severity           `protobuf:"varint,7,opt,name=severity,proto3,enum=manager.common.v1.Severity,oneof" json:"severity,omitempty"` // 告警严重级别，仅告警列表查询使用
+	Severity      *commonv1.Severity     `protobuf:"varint,7,opt,name=severity,proto3,enum=manager.common.v1.Severity,oneof" json:"severity,omitempty"` // 告警严重级别，仅告警列表查询使用
 	PageNum       int64                  `protobuf:"varint,101,opt,name=page_num,json=pageNum,proto3" json:"page_num,omitempty"`                        // 当前页码
 	PageSize      int64                  `protobuf:"varint,102,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`                     // 每页行数
 	unknownFields protoimpl.UnknownFields
@@ -201,7 +201,7 @@ type AlertOverview struct {
 	ObservedAt    string                 `protobuf:"bytes,8,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`             // 最近观测时间
 	ResourceUid   string                 `protobuf:"bytes,9,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`          // Kubernetes资源UID
 	Message       string                 `protobuf:"bytes,10,opt,name=message,proto3" json:"message,omitempty"`                                    // 脱敏后的观测或告警描述
-	Severity      commonv1.Severity            `protobuf:"varint,11,opt,name=severity,proto3,enum=manager.common.v1.Severity" json:"severity,omitempty"` // 告警严重级别
+	Severity      commonv1.Severity      `protobuf:"varint,11,opt,name=severity,proto3,enum=manager.common.v1.Severity" json:"severity,omitempty"` // 告警严重级别
 	Status        int32                  `protobuf:"varint,12,opt,name=status,proto3" json:"status,omitempty"`                                     // 事件、变更或告警业务状态枚举值
 	ResourceName  string                 `protobuf:"bytes,13,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`      // 关联资源名称
 	ApiGroup      string                 `protobuf:"bytes,14,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                  // Kubernetes API组，核心组为空
@@ -497,10 +497,10 @@ const file_manager_app_v1_alert_record_proto_rawDesc = "" +
 	"\x06alerts\x18\x01 \x03(\v2\x1d.manager.app.v1.AlertOverviewB\x12\xbaG\x0f\x92\x02\f告警列表R\x06alerts\x12\"\n" +
 	"\x05total\x18\x02 \x01(\x03B\f\xbaG\t\x92\x02\x06总数R\x05total\"U\n" +
 	"\x10GetAlertResponse\x12A\n" +
-	"\x05alert\x18\x01 \x01(\v2\x1d.manager.app.v1.AlertOverviewB\f\xbaG\t\x92\x02\x06详情R\x05alert2\xf3\x01\n" +
-	"\x12AlertRecordService\x12m\n" +
-	"\tListAlert\x12 .manager.app.v1.ListAlertRequest\x1a!.manager.app.v1.ListAlertResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/v1/app/kube/alerts\x12n\n" +
-	"\bGetAlert\x12\x1f.manager.app.v1.GetAlertRequest\x1a .manager.app.v1.GetAlertResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/v1/app/kube/alert/{id}B\xc9\x01\n" +
+	"\x05alert\x18\x01 \x01(\v2\x1d.manager.app.v1.AlertOverviewB\f\xbaG\t\x92\x02\x06详情R\x05alert2\xfb\x01\n" +
+	"\x12AlertRecordService\x12q\n" +
+	"\tListAlert\x12 .manager.app.v1.ListAlertRequest\x1a!.manager.app.v1.ListAlertResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/app/kube/alerts\x12r\n" +
+	"\bGetAlert\x12\x1f.manager.app.v1.GetAlertRequest\x1a .manager.app.v1.GetAlertResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/app/kube/alert/{id}B\xc9\x01\n" +
 	"\x12com.manager.app.v1B\x10AlertRecordProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 
 var (
@@ -522,7 +522,7 @@ var file_manager_app_v1_alert_record_proto_goTypes = []any{
 	(*AlertOverview)(nil),     // 2: manager.app.v1.AlertOverview
 	(*ListAlertResponse)(nil), // 3: manager.app.v1.ListAlertResponse
 	(*GetAlertResponse)(nil),  // 4: manager.app.v1.GetAlertResponse
-	(commonv1.Severity)(0),          // 5: manager.common.v1.Severity
+	(commonv1.Severity)(0),    // 5: manager.common.v1.Severity
 }
 var file_manager_app_v1_alert_record_proto_depIdxs = []int32{
 	5, // 0: manager.app.v1.ListAlertRequest.severity:type_name -> manager.common.v1.Severity

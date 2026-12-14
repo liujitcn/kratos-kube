@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -28,24 +28,24 @@ const (
 
 // 评估检查项详情
 type AssessmentItem struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                   // 评估明细ID
-	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                       // 租户ID
-	ClusterId     string                 `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                    // 集群ID
-	AssessmentId  string                 `protobuf:"bytes,4,opt,name=assessment_id,json=assessmentId,proto3" json:"assessment_id,omitempty"`           // 评估ID
-	ResourceId    string                 `protobuf:"bytes,5,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                 // 问题资源索引ID
-	ResourceUid   string                 `protobuf:"bytes,6,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`              // 问题资源UID
-	ApiGroup      string                 `protobuf:"bytes,7,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                       // 问题资源API组
-	Kind          string                 `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`                                               // 问题资源类型
-	Namespace     string                 `protobuf:"bytes,9,opt,name=namespace,proto3" json:"namespace,omitempty"`                                     // 问题资源命名空间
-	Name          string                 `protobuf:"bytes,10,opt,name=name,proto3" json:"name,omitempty"`                                              // 问题资源名称
-	CheckCode     string                 `protobuf:"bytes,11,opt,name=check_code,json=checkCode,proto3" json:"check_code,omitempty"`                   // 检查项编码
-	Category      string                 `protobuf:"bytes,12,opt,name=category,proto3" json:"category,omitempty"`                                      // 检查项分类
-	Severity      commonv1.Severity            `protobuf:"varint,13,opt,name=severity,proto3,enum=manager.common.v1.Severity" json:"severity,omitempty"`     // 严重程度：枚举【Severity】
-	Result        commonv1.AssessmentResult    `protobuf:"varint,14,opt,name=result,proto3,enum=manager.common.v1.AssessmentResult" json:"result,omitempty"` // 检查结果：枚举【AssessmentResult】
-	Message       string                 `protobuf:"bytes,15,opt,name=message,proto3" json:"message,omitempty"`                                        // 脱敏后的检查结论
-	Evidence      string                 `protobuf:"bytes,16,opt,name=evidence,proto3" json:"evidence,omitempty"`                                      // 诊断证据、关联事件及变更记录
-	CreatedAt     string                 `protobuf:"bytes,17,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                   // 创建时间
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Id            string                    `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                   // 评估明细ID
+	TenantId      string                    `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                       // 租户ID
+	ClusterId     string                    `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                    // 集群ID
+	AssessmentId  string                    `protobuf:"bytes,4,opt,name=assessment_id,json=assessmentId,proto3" json:"assessment_id,omitempty"`           // 评估ID
+	ResourceId    string                    `protobuf:"bytes,5,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                 // 问题资源索引ID
+	ResourceUid   string                    `protobuf:"bytes,6,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`              // 问题资源UID
+	ApiGroup      string                    `protobuf:"bytes,7,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                       // 问题资源API组
+	Kind          string                    `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`                                               // 问题资源类型
+	Namespace     string                    `protobuf:"bytes,9,opt,name=namespace,proto3" json:"namespace,omitempty"`                                     // 问题资源命名空间
+	Name          string                    `protobuf:"bytes,10,opt,name=name,proto3" json:"name,omitempty"`                                              // 问题资源名称
+	CheckCode     string                    `protobuf:"bytes,11,opt,name=check_code,json=checkCode,proto3" json:"check_code,omitempty"`                   // 检查项编码
+	Category      string                    `protobuf:"bytes,12,opt,name=category,proto3" json:"category,omitempty"`                                      // 检查项分类
+	Severity      commonv1.Severity         `protobuf:"varint,13,opt,name=severity,proto3,enum=manager.common.v1.Severity" json:"severity,omitempty"`     // 严重程度：枚举【Severity】
+	Result        commonv1.AssessmentResult `protobuf:"varint,14,opt,name=result,proto3,enum=manager.common.v1.AssessmentResult" json:"result,omitempty"` // 检查结果：枚举【AssessmentResult】
+	Message       string                    `protobuf:"bytes,15,opt,name=message,proto3" json:"message,omitempty"`                                        // 脱敏后的检查结论
+	Evidence      string                    `protobuf:"bytes,16,opt,name=evidence,proto3" json:"evidence,omitempty"`                                      // 诊断证据、关联事件及变更记录
+	CreatedAt     string                    `protobuf:"bytes,17,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                   // 创建时间
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -497,8 +497,8 @@ var file_manager_admin_v1_assessment_item_proto_goTypes = []any{
 	(*PageAssessmentItemRequest)(nil),  // 1: manager.admin.v1.PageAssessmentItemRequest
 	(*PageAssessmentItemResponse)(nil), // 2: manager.admin.v1.PageAssessmentItemResponse
 	(*GetAssessmentItemRequest)(nil),   // 3: manager.admin.v1.GetAssessmentItemRequest
-	(commonv1.Severity)(0),                   // 4: manager.common.v1.Severity
-	(commonv1.AssessmentResult)(0),           // 5: manager.common.v1.AssessmentResult
+	(commonv1.Severity)(0),             // 4: manager.common.v1.Severity
+	(commonv1.AssessmentResult)(0),     // 5: manager.common.v1.AssessmentResult
 }
 var file_manager_admin_v1_assessment_item_proto_depIdxs = []int32{
 	4, // 0: manager.admin.v1.AssessmentItem.severity:type_name -> manager.common.v1.Severity

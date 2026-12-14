@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/liujitcn/kube-kit/health"
-	"k8s.io/api/discovery/v1"
+	v1 "k8s.io/api/discovery/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )

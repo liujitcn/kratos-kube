@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -73,30 +73,30 @@ func (x *ListClusterRequest) GetClusterId() string {
 
 // 集群监控概况
 type ClusterOverview struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	Id                    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                              // 集群ID
-	Code                  string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`                                                                                          // 编码
-	Name                  string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`                                                                                          // 名称
-	Environment           string                 `protobuf:"bytes,4,opt,name=environment,proto3" json:"environment,omitempty"`                                                                            // 环境编码
-	Region                string                 `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`                                                                                      // 区域
-	ConnectionStatus      commonv1.ConnectionStatus    `protobuf:"varint,6,opt,name=connection_status,json=connectionStatus,proto3,enum=manager.common.v1.ConnectionStatus" json:"connection_status,omitempty"` // 连接状态
-	HealthStatus          commonv1.HealthStatus        `protobuf:"varint,7,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 健康状态
-	KubeVersion           string                 `protobuf:"bytes,8,opt,name=kube_version,json=kubeVersion,proto3" json:"kube_version,omitempty"`                                                         // Kubernetes版本
-	NodeCount             int64                  `protobuf:"varint,9,opt,name=node_count,json=nodeCount,proto3" json:"node_count,omitempty"`                                                              // 节点总数
-	ReadyNodeCount        int64                  `protobuf:"varint,10,opt,name=ready_node_count,json=readyNodeCount,proto3" json:"ready_node_count,omitempty"`                                            // 就绪节点数
-	PodCount              int64                  `protobuf:"varint,11,opt,name=pod_count,json=podCount,proto3" json:"pod_count,omitempty"`                                                                // Pod总数
-	ActiveAlertCount      int64                  `protobuf:"varint,12,opt,name=active_alert_count,json=activeAlertCount,proto3" json:"active_alert_count,omitempty"`                                      // 活动告警数量
-	ObservedAt            string                 `protobuf:"bytes,13,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                                           // 最近观测时间
-	CpuUsagePercent       string                 `protobuf:"bytes,14,opt,name=cpu_usage_percent,json=cpuUsagePercent,proto3" json:"cpu_usage_percent,omitempty"`                                          // CPU实际使用率，百分比字符串
-	MemoryUsagePercent    string                 `protobuf:"bytes,15,opt,name=memory_usage_percent,json=memoryUsagePercent,proto3" json:"memory_usage_percent,omitempty"`                                 // 内存实际使用率，百分比字符串
-	CpuCapacityMillicores string                 `protobuf:"bytes,16,opt,name=cpu_capacity_millicores,json=cpuCapacityMillicores,proto3" json:"cpu_capacity_millicores,omitempty"`                        // CPU容量，单位毫核
-	MemoryCapacityBytes   string                 `protobuf:"bytes,17,opt,name=memory_capacity_bytes,json=memoryCapacityBytes,proto3" json:"memory_capacity_bytes,omitempty"`                              // 内存容量，单位字节
-	CpuRequestPercent     string                 `protobuf:"bytes,18,opt,name=cpu_request_percent,json=cpuRequestPercent,proto3" json:"cpu_request_percent,omitempty"`                                    // CPU请求量占容量比例，百分比字符串
-	MemoryRequestPercent  string                 `protobuf:"bytes,19,opt,name=memory_request_percent,json=memoryRequestPercent,proto3" json:"memory_request_percent,omitempty"`                           // 内存请求量占容量比例，百分比字符串
-	AuthType              commonv1.ClusterAuthType     `protobuf:"varint,20,opt,name=auth_type,json=authType,proto3,enum=manager.common.v1.ClusterAuthType" json:"auth_type,omitempty"`                         // 集群接入方式
-	NamespaceCount        int64                  `protobuf:"varint,21,opt,name=namespace_count,json=namespaceCount,proto3" json:"namespace_count,omitempty"`                                              // 已观测命名空间数量
-	CollectionTotalCount  int64                  `protobuf:"varint,22,opt,name=collection_total_count,json=collectionTotalCount,proto3" json:"collection_total_count,omitempty"`                          // 已登记资源采集范围总数
-	CollectionSyncedCount int64                  `protobuf:"varint,23,opt,name=collection_synced_count,json=collectionSyncedCount,proto3" json:"collection_synced_count,omitempty"`                       // 最近状态为已同步的采集范围数量
+	state                 protoimpl.MessageState    `protogen:"open.v1"`
+	Id                    string                    `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                              // 集群ID
+	Code                  string                    `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`                                                                                          // 编码
+	Name                  string                    `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`                                                                                          // 名称
+	Environment           string                    `protobuf:"bytes,4,opt,name=environment,proto3" json:"environment,omitempty"`                                                                            // 环境编码
+	Region                string                    `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`                                                                                      // 区域
+	ConnectionStatus      commonv1.ConnectionStatus `protobuf:"varint,6,opt,name=connection_status,json=connectionStatus,proto3,enum=manager.common.v1.ConnectionStatus" json:"connection_status,omitempty"` // 连接状态
+	HealthStatus          commonv1.HealthStatus     `protobuf:"varint,7,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 健康状态
+	KubeVersion           string                    `protobuf:"bytes,8,opt,name=kube_version,json=kubeVersion,proto3" json:"kube_version,omitempty"`                                                         // Kubernetes版本
+	NodeCount             int64                     `protobuf:"varint,9,opt,name=node_count,json=nodeCount,proto3" json:"node_count,omitempty"`                                                              // 节点总数
+	ReadyNodeCount        int64                     `protobuf:"varint,10,opt,name=ready_node_count,json=readyNodeCount,proto3" json:"ready_node_count,omitempty"`                                            // 就绪节点数
+	PodCount              int64                     `protobuf:"varint,11,opt,name=pod_count,json=podCount,proto3" json:"pod_count,omitempty"`                                                                // Pod总数
+	ActiveAlertCount      int64                     `protobuf:"varint,12,opt,name=active_alert_count,json=activeAlertCount,proto3" json:"active_alert_count,omitempty"`                                      // 活动告警数量
+	ObservedAt            string                    `protobuf:"bytes,13,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                                           // 最近观测时间
+	CpuUsagePercent       string                    `protobuf:"bytes,14,opt,name=cpu_usage_percent,json=cpuUsagePercent,proto3" json:"cpu_usage_percent,omitempty"`                                          // CPU实际使用率，百分比字符串
+	MemoryUsagePercent    string                    `protobuf:"bytes,15,opt,name=memory_usage_percent,json=memoryUsagePercent,proto3" json:"memory_usage_percent,omitempty"`                                 // 内存实际使用率，百分比字符串
+	CpuCapacityMillicores string                    `protobuf:"bytes,16,opt,name=cpu_capacity_millicores,json=cpuCapacityMillicores,proto3" json:"cpu_capacity_millicores,omitempty"`                        // CPU容量，单位毫核
+	MemoryCapacityBytes   string                    `protobuf:"bytes,17,opt,name=memory_capacity_bytes,json=memoryCapacityBytes,proto3" json:"memory_capacity_bytes,omitempty"`                              // 内存容量，单位字节
+	CpuRequestPercent     string                    `protobuf:"bytes,18,opt,name=cpu_request_percent,json=cpuRequestPercent,proto3" json:"cpu_request_percent,omitempty"`                                    // CPU请求量占容量比例，百分比字符串
+	MemoryRequestPercent  string                    `protobuf:"bytes,19,opt,name=memory_request_percent,json=memoryRequestPercent,proto3" json:"memory_request_percent,omitempty"`                           // 内存请求量占容量比例，百分比字符串
+	AuthType              commonv1.ClusterAuthType  `protobuf:"varint,20,opt,name=auth_type,json=authType,proto3,enum=manager.common.v1.ClusterAuthType" json:"auth_type,omitempty"`                         // 集群接入方式
+	NamespaceCount        int64                     `protobuf:"varint,21,opt,name=namespace_count,json=namespaceCount,proto3" json:"namespace_count,omitempty"`                                              // 已观测命名空间数量
+	CollectionTotalCount  int64                     `protobuf:"varint,22,opt,name=collection_total_count,json=collectionTotalCount,proto3" json:"collection_total_count,omitempty"`                          // 已登记资源采集范围总数
+	CollectionSyncedCount int64                     `protobuf:"varint,23,opt,name=collection_synced_count,json=collectionSyncedCount,proto3" json:"collection_synced_count,omitempty"`                       // 最近状态为已同步的采集范围数量
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
@@ -375,9 +375,9 @@ const file_manager_app_v1_cluster_info_proto_rawDesc = "" +
 	"\x16collection_total_count\x18\x16 \x01(\x03B'\xbaG$\x92\x02!已登记资源采集范围总数R\x14collectionTotalCount\x12k\n" +
 	"\x17collection_synced_count\x18\x17 \x01(\x03B3\xbaG0\x92\x02-最近状态为已同步的采集范围数量R\x15collectionSyncedCount\"u\n" +
 	"\x13ListClusterResponse\x12^\n" +
-	"\bclusters\x18\x01 \x03(\v2\x1f.manager.app.v1.ClusterOverviewB!\xbaG\x1e\x92\x02\x1b已授权集群概况列表R\bclusters2\x8b\x01\n" +
-	"\x12ClusterInfoService\x12u\n" +
-	"\vListCluster\x12\".manager.app.v1.ListClusterRequest\x1a#.manager.app.v1.ListClusterResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/app/kube/clustersB\xc9\x01\n" +
+	"\bclusters\x18\x01 \x03(\v2\x1f.manager.app.v1.ClusterOverviewB!\xbaG\x1e\x92\x02\x1b已授权集群概况列表R\bclusters2\x8f\x01\n" +
+	"\x12ClusterInfoService\x12y\n" +
+	"\vListCluster\x12\".manager.app.v1.ListClusterRequest\x1a#.manager.app.v1.ListClusterResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/app/kube/clustersB\xc9\x01\n" +
 	"\x12com.manager.app.v1B\x10ClusterInfoProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 
 var (
@@ -394,12 +394,12 @@ func file_manager_app_v1_cluster_info_proto_rawDescGZIP() []byte {
 
 var file_manager_app_v1_cluster_info_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_manager_app_v1_cluster_info_proto_goTypes = []any{
-	(*ListClusterRequest)(nil),  // 0: manager.app.v1.ListClusterRequest
-	(*ClusterOverview)(nil),     // 1: manager.app.v1.ClusterOverview
-	(*ListClusterResponse)(nil), // 2: manager.app.v1.ListClusterResponse
-	(commonv1.ConnectionStatus)(0),    // 3: manager.common.v1.ConnectionStatus
-	(commonv1.HealthStatus)(0),        // 4: manager.common.v1.HealthStatus
-	(commonv1.ClusterAuthType)(0),     // 5: manager.common.v1.ClusterAuthType
+	(*ListClusterRequest)(nil),     // 0: manager.app.v1.ListClusterRequest
+	(*ClusterOverview)(nil),        // 1: manager.app.v1.ClusterOverview
+	(*ListClusterResponse)(nil),    // 2: manager.app.v1.ListClusterResponse
+	(commonv1.ConnectionStatus)(0), // 3: manager.common.v1.ConnectionStatus
+	(commonv1.HealthStatus)(0),     // 4: manager.common.v1.HealthStatus
+	(commonv1.ClusterAuthType)(0),  // 5: manager.common.v1.ClusterAuthType
 }
 var file_manager_app_v1_cluster_info_proto_depIdxs = []int32{
 	3, // 0: manager.app.v1.ClusterOverview.connection_status:type_name -> manager.common.v1.ConnectionStatus

@@ -1,21 +1,19 @@
 <template>
   <div class="cluster-projects">
     <TenantProjectManager :extra-actions="actions" />
-    <el-dialog v-model="visible" :title="dialogTitle" width="min(1400px, 95vw)" destroy-on-close>
-      <div v-if="selected" class="cluster-dialog">
-        <el-tabs v-model="active" class="cluster-tabs">
-          <el-tab-pane v-for="tab in tabs" :key="tab.name" :name="tab.name" :label="t(tab.label)" lazy>
-            <template v-if="active === tab.name">
-              <div v-if="tab.name === 'data_source'" v-loading="loadingCluster" class="cluster-table">
-                <KubeTable v-if="clusterId" :config="dataSourceTable" />
-                <el-empty v-else-if="!loadingCluster" :description="t(clusterLoadFailed ? 'common.message.request_error' : 'manager.kube.cost_unconfigured')" />
-              </div>
-              <KubeTable v-else :key="`${selected.tenant_id}:${selected.project_id}:${tab.name}`" :config="tab.config" />
-            </template>
-          </el-tab-pane>
-        </el-tabs>
-      </div>
-    </el-dialog>
+    <ProDrawer v-model="visible" :title="drawerTitle" :size="1400" class="kube-detail-drawer" append-to-body destroy-on-close>
+      <el-tabs v-if="selected" v-model="active" class="cluster-tabs">
+        <el-tab-pane v-for="tab in tabs" :key="tab.name" :name="tab.name" :label="t(tab.label)" lazy>
+          <template v-if="active === tab.name">
+            <div v-if="tab.name === 'data_source'" v-loading="loadingCluster" class="cluster-table">
+              <KubeTable v-if="clusterId" :config="dataSourceTable" />
+              <el-empty v-else-if="!loadingCluster" :description="t(clusterLoadFailed ? 'common.message.request_error' : 'manager.kube.cost_unconfigured')" />
+            </div>
+            <KubeTable v-else :key="`${selected.tenant_id}:${selected.project_id}:${tab.name}`" :config="tab.config" />
+          </template>
+        </el-tab-pane>
+      </el-tabs>
+    </ProDrawer>
   </div>
 </template>
 
@@ -24,6 +22,7 @@ import { computed, ref, watch } from "vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import { useAuthButtons } from "@liujitcn/kratos-admin-core/auth";
 import { TenantProjectManager, type TenantProjectAction } from "@liujitcn/kratos-admin-system";
+import ProDrawer from "@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue";
 import KubeTable from "../../../components/kube/KubeTable.vue";
 import { clusterInfoTable } from "../../../components/kube/cluster_info";
 import { clusterCredentialTable } from "../../../components/kube/cluster_credential";
@@ -40,7 +39,7 @@ const selected = ref<{ tenant_id: string; project_id: string; name: string; code
 const clusterId = ref("");
 const loadingCluster = ref(false);
 const clusterLoadFailed = ref(false);
-const dialogTitle = computed(() => `${selected.value?.name ?? ""} · ${t("manager.kube.tab.cluster_info")}`);
+const drawerTitle = computed(() => `${selected.value?.name ?? ""} · ${t("manager.kube.tab.cluster_info")}`);
 const actions = computed<TenantProjectAction[]>(() => [{
   label: t("manager.kube.tab.cluster_info"), type: "primary", link: true,
   hidden: () => !BUTTONS.value["kube:cluster:connection"],
@@ -86,10 +85,9 @@ watch([active, selected, visible], async ([name, project, opened], _, onCleanup)
 
 <style scoped>
 .cluster-projects { height: 100%; min-height: 0; }
-.cluster-dialog { height: min(65vh, 700px); }
 .cluster-tabs { display: flex; flex-direction: column; height: 100%; }
 .cluster-tabs :deep(.el-tabs__content), .cluster-tabs :deep(.el-tab-pane), .cluster-table { flex: 1; min-height: 0; height: 100%; }
-.cluster-dialog :deep(.table-box),
-.cluster-dialog :deep(.table-main) { min-height: 0; }
-.cluster-dialog :deep(.table-search) { flex-shrink: 0; }
+.cluster-tabs :deep(.table-box),
+.cluster-tabs :deep(.table-main) { min-height: 0; }
+.cluster-tabs :deep(.table-search) { flex-shrink: 0; }
 </style>

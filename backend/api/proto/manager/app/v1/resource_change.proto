@@ -12,14 +12,14 @@ service ResourceChangeService {
   // 查询授权变更记录。
   rpc ListChange(ListChangeRequest) returns (ListChangeResponse) {
     option (google.api.http) = {
-      get: "/v1/app/kube/changes"
+      get: "/api/v1/app/kube/changes"
     };
   }
 
   // 查询授权资源变更详情
   rpc GetChange(GetChangeRequest) returns (GetChangeResponse) {
     option (google.api.http) = {
-      get: "/v1/app/kube/change/{id}"
+      get: "/api/v1/app/kube/change/{id}"
     };
   }
 }

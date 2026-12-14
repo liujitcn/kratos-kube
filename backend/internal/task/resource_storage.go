@@ -3,7 +3,7 @@ package task
 import (
 	"github.com/liujitcn/kube-kit/health"
 	"github.com/liujitcn/kube-kit/storage"
-	"k8s.io/api/core/v1"
+	v1 "k8s.io/api/core/v1"
 	storagev1 "k8s.io/api/storage/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"

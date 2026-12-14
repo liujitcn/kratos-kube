@@ -11,7 +11,7 @@
     </ProTable>
     <el-dialog v-model="formVisible" :title="label(form.id ? 'edit' : importMode ? 'import_yaml' : 'create')" width="min(820px, 95vw)" destroy-on-close>
       <el-form label-position="top" :disabled="saving">
-        <el-form-item :label="label('project')" required><el-select v-model="owner" :disabled="Boolean(form.id)" filterable style="width:100%"><el-option v-for="item in owners" :key="item.value" :label="item.label" :value="item.value" /></el-select></el-form-item>
+        <el-form-item v-if="!form.id || owners.some(item => item.value === owner)" :label="label('project')" required><el-select v-model="owner" :disabled="Boolean(form.id)" filterable style="width:100%"><el-option v-for="item in owners" :key="item.value" :label="item.label" :value="item.value" /></el-select></el-form-item>
         <el-form-item :label="label('name')" required><el-input v-model="form.name" maxlength="100" /></el-form-item>
         <el-form-item :label="label('code')" required><el-input v-model="form.code" maxlength="64" /></el-form-item>
         <el-form-item :label="label('remark')"><el-input v-model="form.remark" type="textarea" maxlength="500" /></el-form-item>
@@ -20,25 +20,41 @@
           <el-form-item :label="label('version')" required><el-input v-model="form.initial_version" /></el-form-item>
           <el-form-item label="YAML" required><input type="file" accept=".yaml,.yml,.json" @change="readFile" /><el-input v-model="form.manifest_content_secret" type="textarea" :rows="10" spellcheck="false" @input="importPreview=[]" /></el-form-item>
           <el-button :disabled="!form.manifest_content_secret" @click="previewManifest">{{ label('preview') }}</el-button>
-          <div v-if="importPreview.length" class="no-card kube-inline-table">
-            <ProTable row-key="" :data="importPreview" :pagination="false" :tool-button="false" :columns="[
-              { prop: 'kind', label: label('kind') },
-              { prop: 'name', label: label('name') },
-              { prop: 'api_version', label: label('api_version') }
-            ]" />
-          </div>
         </template>
       </el-form>
       <template #footer><el-button @click="formVisible=false">{{ t('common.action.cancel') }}</el-button><el-button type="primary" :loading="saving" :disabled="!owner || !form.name || !form.code || (importMode && (!form.initial_version || !importPreview.length))" @click="saveForm">{{ t('common.action.save') }}</el-button></template>
     </el-dialog>
-    <el-dialog v-model="detailVisible" :title="detail?.application?.name" width="min(1200px, 96vw)" destroy-on-close>
+    <ProDrawer
+      v-model="previewVisible"
+      :title="`YAML · ${label('preview')}`"
+      :size="820"
+      class="kube-detail-drawer"
+      append-to-body
+      destroy-on-close
+    >
+      <div class="no-card kube-inline-table">
+        <ProTable row-key="identity_hash" :data="importPreview" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'kind', label: label('kind') },
+          { prop: 'name', label: label('name') },
+          { prop: 'api_version', label: label('api_version') }
+        ]" />
+      </div>
+    </ProDrawer>
+    <ProDrawer
+      v-model="detailVisible"
+      :title="detail?.application?.name"
+      :size="1200"
+      class="kube-detail-drawer"
+      append-to-body
+      destroy-on-close
+    >
       <el-tabs v-if="detail?.application" v-model="active">
         <el-tab-pane :label="label('overview')" name="overview">
           <el-alert v-if="external" :title="label('external_hint')" type="info" :closable="false" />
           <el-descriptions :column="2" border>
             <el-descriptions-item :label="label('name')">{{ detail.application.name }}</el-descriptions-item><el-descriptions-item :label="label('code')">{{ detail.application.code }}</el-descriptions-item>
-            <el-descriptions-item :label="label('project')">{{ scope.label(detail.application) }}</el-descriptions-item><el-descriptions-item :label="label('latest_version')">{{ detail.application.latest_version || '—' }}</el-descriptions-item>
-            <el-descriptions-item :label="label('deployments')">{{ detail.application.deployment_count }}</el-descriptions-item><el-descriptions-item :label="label('remark')">{{ detail.application.remark }}</el-descriptions-item>
+            <el-descriptions-item v-if="scope.label(detail.application)" :label="label('project')">{{ scope.label(detail.application) }}</el-descriptions-item><el-descriptions-item :label="label('latest_version')">{{ detail.application.latest_version || '—' }}</el-descriptions-item>
+            <el-descriptions-item :label="label('deployments')">{{ detail.application.deployment_count ?? detail.deployments.length }}</el-descriptions-item><el-descriptions-item :label="label('remark')">{{ detail.application.remark }}</el-descriptions-item>
           </el-descriptions>
           <el-space class="toolbar"><el-button v-if="!external && BUTTONS['kube:application:version']" type="primary" @click="openVersionEditor()">{{ label('new_version') }}</el-button><el-button v-if="!external && BUTTONS['kube:operation:deploy']" :disabled="!published.length" @click="openRelease()">{{ label('deploy') }}</el-button></el-space>
         </el-tab-pane>
@@ -53,7 +69,7 @@
           </SearchForm>
           <el-tabs v-model="resourceCategory"><el-tab-pane v-for="item in categories" :key="item" :label="label(item)" :name="item" /></el-tabs>
           <div class="no-card kube-inline-table">
-            <ProTable row-key="" :data="filteredResources" :pagination="false" :tool-button="false" :columns="[
+            <ProTable row-key="identity_hash" :data="filteredResources" :pagination="false" :tool-button="false" :columns="[
               { prop: 'kind', label: label('kind'), width: 180 },
               { prop: 'name', label: label('name') },
               { prop: 'api_version', label: label('api_version') },
@@ -67,7 +83,7 @@
           <el-button v-if="external && BUTTONS['kube:application:version']" :loading="saving" @click="syncExternal">{{ label('sync_external') }}</el-button>
           <el-space wrap class="toolbar"><el-button v-if="!external && BUTTONS['kube:application:version']" type="primary" @click="openVersionEditor()">{{ label('new_version') }}</el-button><el-select v-model="compareFrom" :placeholder="label('source_version')" style="width:180px"><el-option v-for="item in detail.versions" :key="item.id" :label="item.version" :value="item.id" /></el-select><el-select v-model="compareTo" :placeholder="label('target_version')" style="width:180px"><el-option v-for="item in detail.versions" :key="item.id" :label="item.version" :value="item.id" /></el-select><el-button :disabled="!compareFrom || !compareTo || compareFrom === compareTo" @click="compareVersions">{{ label('compare') }}</el-button></el-space>
           <div class="no-card kube-inline-table">
-            <ProTable row-key="" :data="detail.versions" :pagination="false" :tool-button="false" :columns="[
+            <ProTable row-key="id" :data="detail.versions" :pagination="false" :tool-button="false" :columns="[
               { prop: 'version', label: label('version'), width: 140 },
               { prop: 'remark', label: label('remark') },
               { prop: 'status', label: label('status'), width: 120 },
@@ -86,7 +102,7 @@
         <el-tab-pane :label="label('deployments')" name="deployments">
           <el-space class="toolbar"><el-button v-if="!external && BUTTONS['kube:operation:deploy']" type="primary" :disabled="!published.length" @click="openRelease()">{{ label('deploy') }}</el-button></el-space>
           <div class="no-card kube-inline-table">
-            <ProTable row-key="" :data="detail.deployments" :pagination="false" :tool-button="false" :columns="[
+            <ProTable row-key="id" :data="detail.deployments" :pagination="false" :tool-button="false" :columns="[
               { prop: 'cluster', label: label('cluster') },
               { prop: 'namespace', label: label('namespace') },
               { prop: 'current_version', label: label('current_version') },
@@ -109,11 +125,11 @@
           <SearchForm :columns="[{ prop: 'deployment', label: label('deployments') }]" :search-col="2" :search="() => {}" :reset="() => {}" :show-operation="false">
             <template #deployment>
               <el-select v-model="runtimeDeploymentId" :placeholder="label('deployments')">
-                <el-option v-for="item in detail.deployments" :key="item.id" :label="`${scope.label({cluster_id:item.cluster_id})} / ${item.namespace}`" :value="item.id" />
+                <el-option v-for="item in detail.deployments" :key="item.id" :label="[scope.label(item), item.namespace].filter(Boolean).join(' / ') || '—'" :value="item.id" />
               </el-select>
             </template>
           </SearchForm>
-          <ResourceDetail v-if="active === 'runtime' && external && externalResource" :key="externalResource.id" :row="externalResource" />
+          <ResourceDetail v-if="active === 'runtime' && external && externalResource" :key="externalResource.id" :row="externalResource" :scope="scope" />
           <div v-else-if="active === 'runtime' && runtimeConfig && !external" class="runtime-table">
             <KubeTable :key="runtimeDeploymentId" :config="runtimeConfig" />
           </div>
@@ -123,19 +139,19 @@
           <SearchForm :columns="[{ prop: 'deployment', label: label('deployments') }]" :search-col="2" :search="loadHistory" :reset="() => {}" :show-operation="false">
             <template #deployment>
               <el-select v-model="historyDeployment" :placeholder="label('deployments')" @change="loadHistory">
-                <el-option v-for="item in detail.deployments" :key="item.id" :label="`${scope.label({cluster_id:item.cluster_id})} / ${item.namespace}`" :value="item.id" />
+                <el-option v-for="item in detail.deployments" :key="item.id" :label="[scope.label(item), item.namespace].filter(Boolean).join(' / ') || '—'" :value="item.id" />
               </el-select>
             </template>
           </SearchForm>
           <div class="no-card kube-inline-table toolbar">
-            <ProTable row-key="" :data="history" :pagination="false" :tool-button="false" :columns="[
+            <ProTable row-key="id" :data="history" :pagination="false" :tool-button="false" :columns="[
               { prop: 'version', label: label('version') },
               { prop: 'action', label: label('action') },
               { prop: 'status', label: label('status') },
               { prop: 'created_at', label: label('created_at'), minWidth: 180 },
               { prop: 'error_message', label: label('message') },
               { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
-                { label: t('common.action.detail'), type: 'primary', link: true, onClick: ({ row }) => { releaseItems=row.items; historyVisible=true } }
+                { label: t('common.action.detail'), type: 'primary', link: true, onClick: ({ row }) => { releaseItems=row.items ?? []; historyVisible=true } }
               ] }
             ]">
               <template #version="{ row }">{{ versionName(row.application_version_id) }}</template>
@@ -145,28 +161,48 @@
           </div>
         </el-tab-pane>
       </el-tabs>
-    </el-dialog>
-    <ApplicationVersionEditor v-if="editorVisible && detail?.application" v-model="editorVisible" :application-id="detail.application.id" :base="editorSnapshot" :edit="editingDraft" @saved="refreshDetail" />
+    </ProDrawer>
+    <ApplicationVersionEditor v-if="editorVisible && detail?.application" v-model="editorVisible" append-to-body :application-id="detail.application.id" :base="editorSnapshot" :edit="editingDraft" @saved="refreshDetail" />
     <ApplicationReleaseDialog v-if="releaseVisible && detail?.application" v-model="releaseVisible" :application-id="detail.application.id" :clusters="scope.clusters.value.filter(row=>row.tenant_id===detail?.application?.tenant_id)" :versions="detail.versions" :deployment="releaseDeployment" @released="refreshDetail" />
-    <el-dialog v-model="yamlVisible" title="YAML" width="min(900px, 95vw)"><pre class="yaml">{{ yaml }}</pre></el-dialog>
-    <el-dialog v-model="compareVisible" :title="label('compare')" width="min(1000px, 95vw)"><div class="no-card kube-inline-table">
-    <ProTable row-key="" :data="differences" :pagination="false" :tool-button="false" :columns="[
-      { prop: 'kind', label: label('kind') },
-      { prop: 'name', label: label('name') },
-      { prop: 'action', label: label('action') },
-      { prop: 'source_version', label: label('source_version') },
-      { prop: 'target_version', label: label('target_version') }
-    ]">
-      <template #kind="{row}">{{ (row.target || row.source)?.kind }}</template>
-      <template #name="{row}">{{ (row.target || row.source)?.name }}</template>
-      <template #action="{row}">{{ label(row.change) }}</template>
-      <template #source_version="{row}"><el-button v-if="row.source" link @click="showYaml(row.source.manifest)">YAML</el-button></template>
-      <template #target_version="{row}"><el-button v-if="row.target" link @click="showYaml(row.target.manifest)">YAML</el-button></template>
-    </ProTable>
-  </div></el-dialog>
-    <el-dialog v-model="historyVisible" :title="label('release_history')" width="min(850px, 95vw)"><div class="no-card kube-inline-table">
-    <ApplicationReleaseItems :items="releaseItems" />
-  </div></el-dialog>
+    <ProDrawer v-model="yamlVisible" title="YAML" :size="900" class="kube-detail-drawer" append-to-body destroy-on-close>
+      <pre class="yaml">{{ yaml }}</pre>
+    </ProDrawer>
+    <ProDrawer
+      v-model="compareVisible"
+      :title="label('compare')"
+      :size="1000"
+      class="kube-detail-drawer"
+      append-to-body
+      destroy-on-close
+    >
+      <div class="no-card kube-inline-table">
+        <ProTable row-key="identity_hash" :data="differences" :pagination="false" :tool-button="false" :columns="[
+          { prop: 'kind', label: label('kind') },
+          { prop: 'name', label: label('name') },
+          { prop: 'action', label: label('action') },
+          { prop: 'source_version', label: label('source_version') },
+          { prop: 'target_version', label: label('target_version') }
+        ]">
+          <template #kind="{row}">{{ (row.target || row.source)?.kind }}</template>
+          <template #name="{row}">{{ (row.target || row.source)?.name }}</template>
+          <template #action="{row}">{{ label(row.change) }}</template>
+          <template #source_version="{row}"><el-button v-if="row.source" link @click="showYaml(row.source.manifest)">YAML</el-button></template>
+          <template #target_version="{row}"><el-button v-if="row.target" link @click="showYaml(row.target.manifest)">YAML</el-button></template>
+        </ProTable>
+      </div>
+    </ProDrawer>
+    <ProDrawer
+      v-model="historyVisible"
+      :title="label('release_history')"
+      :size="850"
+      class="kube-detail-drawer"
+      append-to-body
+      destroy-on-close
+    >
+      <div class="no-card kube-inline-table">
+        <ApplicationReleaseItems :items="releaseItems" />
+      </div>
+    </ProDrawer>
   </div>
 </template>
 
@@ -178,8 +214,8 @@ import { computed, h, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessageBox } from 'element-plus';
 import { t } from '@liujitcn/kratos-admin-core';
 import { useAuthButtons } from '@liujitcn/kratos-admin-core/auth';
-import { useTenantScope } from '@liujitcn/kratos-admin-core/tenant';
 import ClusterScopeSelect from './ClusterScopeSelect.vue';
+import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
 import KubeTable from './KubeTable.vue';
 import { resourceInfoTable } from './resource_info';
 import ResourceDetail from './ResourceDetail.vue';
@@ -187,6 +223,7 @@ import type { Row } from './types';
 import { resourceInfoService } from '../../api/manager/admin/v1/resource_info';
 import { useClusterScope } from './cluster-scope';
 import { enumLabel } from './enums';
+import { applicationDetail } from './delivery';
 import ApplicationVersionEditor from './ApplicationVersionEditor.vue';
 import ApplicationReleaseDialog from './ApplicationReleaseDialog.vue';
 import ApplicationReleaseItems from './ApplicationReleaseItems.vue';
@@ -196,8 +233,7 @@ const props=defineProps<{initialApplicationId?:string}>();
 const label = (key: string) => t(`manager.kube.application.${key}`);
 const { BUTTONS } = useAuthButtons();
 const scope = useClusterScope();
-const tenant = useTenantScope();
-const owners = computed(() => scope.projectSelections().map(row => { const tenantId=String(row.tenant_id || tenant.currentTenantId.value || ''); const projectId=String(row.project_id); return {value:`${tenantId}:${projectId}`,label:scope.label({tenant_id:tenantId,project_id:projectId})}; }));
+const owners = computed(() => scope.projects.value.map(item => ({ value: `${item.tenant_id}:${item.project_id}`, label: item.label })));
 const owner = ref('');
 const table = ref<ProTableInstance>();
 const renderProjectSearch = ({ searchParam }: SearchRenderScope) => h(ClusterScopeSelect, {
@@ -222,6 +258,7 @@ const applicationColumns = computed<ColumnProps[]>(() => [
 const formVisible=ref(false); const importMode=ref(false); const saving=ref(false);
 const form=reactive<SaveClusterServiceRequest>({id:'',tenant_id:'',project_id:'',code:'',name:'',remark:'',status:1,initial_version:'',manifest_content_secret:''});
 const importPreview=ref<ClusterServiceResource[]>([]);
+const previewVisible = ref(false);
 const detailVisible=ref(false); const detail=ref<ClusterServiceDetail>(); const active=ref('overview');
 const external=computed(()=>['helm','gitops','observed'].includes(detail.value?.application?.source??''));
 const published=computed(()=>detail.value?.versions.filter(item=>item.status===2) ?? []);
@@ -267,11 +304,43 @@ async function requestApplications(params: { scopeValue?: string; keyword?: stri
 async function load() { await table.value?.getTableList(); }
 function openForm(importing: boolean,row?: ClusterService) { importMode.value=importing; Object.assign(form,{id:row?.id??'',tenant_id:row?.tenant_id??'',project_id:row?.project_id??'',code:row?.code??'',name:row?.name??'',remark:row?.remark??'',status:row?.status??1,initial_version:importing?'v1.0.0':'',manifest_content_secret:''}); owner.value=row?`${row.tenant_id}:${row.project_id}`:owners.value[0]?.value??''; importPreview.value=[]; formVisible.value=true; }
 async function readFile(event: Event) { const file=(event.target as HTMLInputElement).files?.[0]; if(file) { form.manifest_content_secret=await file.text(); importPreview.value=[]; } }
-async function previewManifest() { importPreview.value=(await api.PreviewClusterServiceManifest({manifest_content_secret:form.manifest_content_secret})).resources ?? []; }
+/** 仅展示当前导入内容的预览，返回后保留表单和校验结果。 */
+async function previewManifest() {
+  const manifest = form.manifest_content_secret;
+  const response = await api.PreviewClusterServiceManifest({ manifest_content_secret: manifest });
+  if (!formVisible.value || manifest !== form.manifest_content_secret) return;
+  importPreview.value = response.resources ?? [];
+  previewVisible.value = true;
+}
 async function saveForm() { const [tenantId,projectId]=owner.value.split(':'); if(!tenantId||!projectId)return; saving.value=true; try { const created=await api.SaveClusterService({...form,tenant_id:tenantId,project_id:projectId}); formVisible.value=false; await load(); await openDetail(created.id); } finally { saving.value=false; form.manifest_content_secret=''; } }
 async function remove(row:ClusterService) { await ElMessageBox.confirm(row.name,label('delete_confirm'),{type:'warning'}); await api.DeleteClusterService({id:row.id}); await load(); }
-async function openDetail(id:string) { detail.value=await api.GetClusterService({id}); active.value='overview'; resourceVersion.value=detail.value.versions[0]?.id??''; historyDeployment.value=detail.value.deployments[0]?.id??''; runtimeDeploymentId.value=historyDeployment.value; compareFrom.value='';compareTo.value=''; await loadResourceVersion(); await loadHistory();detailVisible.value=true; }
-async function refreshDetail() { const id=detail.value?.application?.id; if(id) {detail.value=await api.GetClusterService({id}); if(!resourceVersion.value) resourceVersion.value=detail.value.versions[0]?.id??''; if(!historyDeployment.value)historyDeployment.value=detail.value.deployments[0]?.id??'';if(!runtimeDeploymentId.value)runtimeDeploymentId.value=historyDeployment.value;await loadResourceVersion();await loadHistory();} await load(); }
+async function openDetail(id: string) {
+  active.value = 'overview';
+  resourceCategory.value = 'all';
+  compareFrom.value = '';
+  compareTo.value = '';
+  await loadDetail(id, false);
+  detailVisible.value = true;
+}
+async function refreshDetail() {
+  const id = detail.value?.application?.id;
+  if (id) await loadDetail(id, true);
+  await load();
+}
+async function loadDetail(id: string, keepSelection: boolean) {
+  const data = applicationDetail(await api.GetClusterService({ id }));
+  detail.value = data;
+  if (!keepSelection || !data.versions.some(item => item.id === resourceVersion.value)) {
+    resourceVersion.value = data.versions[0]?.id ?? '';
+  }
+  if (!keepSelection || !data.deployments.some(item => item.id === historyDeployment.value)) {
+    historyDeployment.value = data.deployments[0]?.id ?? '';
+  }
+  if (!keepSelection || !data.deployments.some(item => item.id === runtimeDeploymentId.value)) {
+    runtimeDeploymentId.value = historyDeployment.value;
+  }
+  await Promise.all([loadResourceVersion(), loadHistory()]);
+}
 async function loadResourceVersion() { snapshot.value=resourceVersion.value?await api.GetClusterServiceVersion({id:resourceVersion.value,expected_digest:''}):undefined; }
 async function selectVersion(id:string) { resourceVersion.value=id;await loadResourceVersion();active.value='resources'; }
 async function openVersionEditor(row?:ClusterServiceVersion,edit=false) { editorSnapshot.value=row?await api.GetClusterServiceVersion({id:row.id,expected_digest:''}):undefined;editingDraft.value=edit;editorVisible.value=true; }
@@ -285,5 +354,6 @@ function showYaml(value:string){yaml.value=value;yamlVisible.value=true;}
 function category(kind:string){if(['Deployment','StatefulSet','DaemonSet','Job','CronJob','Pod','HorizontalPodAutoscaler'].includes(kind))return 'workloads';if(['Service','Ingress','HTTPRoute','NetworkPolicy'].includes(kind))return 'network';if(['ConfigMap','Secret','ServiceAccount'].includes(kind))return 'config';if(['PersistentVolumeClaim'].includes(kind))return 'storage';return 'custom';}
 </script>
 <style scoped>
-.runtime-table{height:440px;}.applications{height:100%;display:flex;flex-direction:column;gap:12px;min-height:0;}.toolbar{margin-block:8px;}.yaml{max-height:65vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:var(--el-fill-color-light);}
+.runtime-table{height:440px;}.applications{height:100%;display:flex;flex-direction:column;gap:12px;min-height:0;}.toolbar{margin-block:8px;}
+.yaml { margin: 0; padding: 12px; white-space: pre-wrap; background: var(--el-fill-color-light); }
 </style>

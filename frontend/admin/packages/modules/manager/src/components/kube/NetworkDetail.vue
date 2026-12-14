@@ -5,7 +5,7 @@
     </el-descriptions-item>
   </el-descriptions>
   <div v-if="ports.length" class="no-card kube-inline-table section">
-    <ProTable row-key="" :data="ports" :pagination="false" :tool-button="false" :columns="[
+    <ProTable row-key="rowKey" :data="keyedRows(ports, 'name', 'port', 'protocol')" :pagination="false" :tool-button="false" :columns="[
       { prop: 'name', label: t('manager.kube.field.name') },
       { prop: 'port', label: t('manager.kube.field.ports') },
       { prop: 'protocol', label: t('manager.kube.network.protocol') },
@@ -13,7 +13,7 @@
     ]" />
   </div>
   <div v-if="row.kind === 'EndpointSlice'" class="no-card kube-inline-table section">
-    <ProTable row-key="" :data="endpoints" :pagination="false" :tool-button="false" :columns="[
+    <ProTable row-key="rowKey" :data="keyedRows(endpoints, 'name', 'addresses')" :pagination="false" :tool-button="false" :columns="[
       { prop: 'name', label: t('manager.kube.field.name') },
       { prop: 'addresses', label: t('manager.kube.field.addresses') },
       { prop: 'status', label: t('manager.kube.field.status') }
@@ -22,7 +22,7 @@
     </ProTable>
   </div>
   <div v-if="row.kind === 'Gateway'" class="no-card kube-inline-table section">
-    <ProTable row-key="" :data="listeners" :pagination="false" :tool-button="false" :columns="[
+    <ProTable row-key="name" :data="listeners" :pagination="false" :tool-button="false" :columns="[
       { prop: 'name', label: t('manager.kube.field.name') },
       { prop: 'host', label: t('manager.kube.field.hosts') },
       { prop: 'port', label: t('manager.kube.field.ports') },
@@ -38,6 +38,7 @@ import { computed } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import KubeTable from './KubeTable.vue';
 import { resourceInfoTable } from './resource_info';
+import { keyedRows } from './table-rows';
 import type { Row } from './types';
 const props = defineProps<{ row: Row; summary: Record<string, unknown> }>();
 const ports = computed(() => Array.isArray(props.summary.ports) ? props.summary.ports : []);

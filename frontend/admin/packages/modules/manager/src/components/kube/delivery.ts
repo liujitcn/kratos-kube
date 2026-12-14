@@ -1,4 +1,10 @@
+import type { ClusterServiceDetail } from '../../rpc/manager/admin/v1/cluster_service';
 import type { ResourceInfo } from '../../rpc/manager/admin/v1/resource_info';
+
+// Protobuf JSON 会省略空的重复字段，未发布或未部署的应用也需要完整列表。
+export function applicationDetail(detail: ClusterServiceDetail): ClusterServiceDetail {
+  return { ...detail, versions: detail.versions ?? [], deployments: detail.deployments ?? [] };
+}
 
 // 从已采集的资源投影提取交付列表所需的字段。
 export function deliveryFields(row: Pick<ResourceInfo, 'api_group' | 'labels' | 'summary'>) {

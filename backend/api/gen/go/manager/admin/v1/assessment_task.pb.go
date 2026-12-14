@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -28,29 +28,29 @@ const (
 
 // 评估任务详情
 type AssessmentTask struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                      // 评估ID
-	TenantId       string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                          // 租户ID
-	ClusterId      string                 `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                       // 集群ID
-	AssessmentType commonv1.AssessmentType      `protobuf:"varint,4,opt,name=assessment_type,json=assessmentType,proto3,enum=manager.common.v1.AssessmentType" json:"assessment_type,omitempty"` // 评估类型：枚举【AssessmentType】
-	ResourceId     string                 `protobuf:"bytes,5,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                                    // 诊断目标资源索引ID
-	ResourceUid    string                 `protobuf:"bytes,6,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                                 // 诊断目标资源UID
-	ApiGroup       string                 `protobuf:"bytes,7,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                                          // 诊断目标API组
-	Kind           string                 `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`                                                                                  // 诊断目标资源类型
-	Name           string                 `protobuf:"bytes,9,opt,name=name,proto3" json:"name,omitempty"`                                                                                  // 诊断目标资源名称
-	Namespace      string                 `protobuf:"bytes,10,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                       // 评估命名空间范围，NULL表示全部
-	CurrentVersion string                 `protobuf:"bytes,11,opt,name=current_version,json=currentVersion,proto3" json:"current_version,omitempty"`                                       // 评估时Kubernetes版本
-	TargetVersion  string                 `protobuf:"bytes,12,opt,name=target_version,json=targetVersion,proto3" json:"target_version,omitempty"`                                          // 升级目标版本
-	RuleVersion    string                 `protobuf:"bytes,13,opt,name=rule_version,json=ruleVersion,proto3" json:"rule_version,omitempty"`                                                // 评估规则版本
-	Coverage       string                 `protobuf:"bytes,14,opt,name=coverage,proto3" json:"coverage,omitempty"`                                                                         // 评估覆盖范围及读取结果
-	Summary        string                 `protobuf:"bytes,15,opt,name=summary,proto3" json:"summary,omitempty"`                                                                           // 评估结果统计
-	Status         commonv1.AssessmentStatus    `protobuf:"varint,16,opt,name=status,proto3,enum=manager.common.v1.AssessmentStatus" json:"status,omitempty"`                                    // 任务状态：枚举【AssessmentStatus】
-	ErrorMessage   string                 `protobuf:"bytes,17,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                                             // 错误摘要
-	CreatedBy      string                 `protobuf:"bytes,18,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`                                                      // 发起人ID
-	StartedAt      string                 `protobuf:"bytes,19,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`                                                      // 开始时间
-	CompletedAt    string                 `protobuf:"bytes,20,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`                                                // 结束时间
-	CreatedAt      string                 `protobuf:"bytes,21,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                                      // 创建时间
-	UpdatedAt      string                 `protobuf:"bytes,22,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                                                      // 更新时间
+	state          protoimpl.MessageState    `protogen:"open.v1"`
+	Id             string                    `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                      // 评估ID
+	TenantId       string                    `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                          // 租户ID
+	ClusterId      string                    `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                       // 集群ID
+	AssessmentType commonv1.AssessmentType   `protobuf:"varint,4,opt,name=assessment_type,json=assessmentType,proto3,enum=manager.common.v1.AssessmentType" json:"assessment_type,omitempty"` // 评估类型：枚举【AssessmentType】
+	ResourceId     string                    `protobuf:"bytes,5,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                                    // 诊断目标资源索引ID
+	ResourceUid    string                    `protobuf:"bytes,6,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                                 // 诊断目标资源UID
+	ApiGroup       string                    `protobuf:"bytes,7,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                                          // 诊断目标API组
+	Kind           string                    `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`                                                                                  // 诊断目标资源类型
+	Name           string                    `protobuf:"bytes,9,opt,name=name,proto3" json:"name,omitempty"`                                                                                  // 诊断目标资源名称
+	Namespace      string                    `protobuf:"bytes,10,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                       // 评估命名空间范围，NULL表示全部
+	CurrentVersion string                    `protobuf:"bytes,11,opt,name=current_version,json=currentVersion,proto3" json:"current_version,omitempty"`                                       // 评估时Kubernetes版本
+	TargetVersion  string                    `protobuf:"bytes,12,opt,name=target_version,json=targetVersion,proto3" json:"target_version,omitempty"`                                          // 升级目标版本
+	RuleVersion    string                    `protobuf:"bytes,13,opt,name=rule_version,json=ruleVersion,proto3" json:"rule_version,omitempty"`                                                // 评估规则版本
+	Coverage       string                    `protobuf:"bytes,14,opt,name=coverage,proto3" json:"coverage,omitempty"`                                                                         // 评估覆盖范围及读取结果
+	Summary        string                    `protobuf:"bytes,15,opt,name=summary,proto3" json:"summary,omitempty"`                                                                           // 评估结果统计
+	Status         commonv1.AssessmentStatus `protobuf:"varint,16,opt,name=status,proto3,enum=manager.common.v1.AssessmentStatus" json:"status,omitempty"`                                    // 任务状态：枚举【AssessmentStatus】
+	ErrorMessage   string                    `protobuf:"bytes,17,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                                             // 错误摘要
+	CreatedBy      string                    `protobuf:"bytes,18,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`                                                      // 发起人ID
+	StartedAt      string                    `protobuf:"bytes,19,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`                                                      // 开始时间
+	CompletedAt    string                    `protobuf:"bytes,20,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`                                                // 结束时间
+	CreatedAt      string                    `protobuf:"bytes,21,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                                      // 创建时间
+	UpdatedAt      string                    `protobuf:"bytes,22,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                                                      // 更新时间
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -403,11 +403,11 @@ func (x *PageAssessmentTaskResponse) GetTotal() int64 {
 
 // 执行升级评估或资源诊断请求参数
 type RunAssessmentRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	ClusterId      string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                       // 集群ID
-	AssessmentType commonv1.AssessmentType      `protobuf:"varint,2,opt,name=assessment_type,json=assessmentType,proto3,enum=manager.common.v1.AssessmentType" json:"assessment_type,omitempty"` // 评估类型，升级评估或资源诊断
-	TargetVersion  string                 `protobuf:"bytes,3,opt,name=target_version,json=targetVersion,proto3" json:"target_version,omitempty"`                                           // 升级目标Kubernetes版本，资源诊断时为空
-	ResourceId     string                 `protobuf:"bytes,4,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                                    // 资源诊断目标资源索引ID，升级评估时为空
+	state          protoimpl.MessageState  `protogen:"open.v1"`
+	ClusterId      string                  `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                       // 集群ID
+	AssessmentType commonv1.AssessmentType `protobuf:"varint,2,opt,name=assessment_type,json=assessmentType,proto3,enum=manager.common.v1.AssessmentType" json:"assessment_type,omitempty"` // 评估类型，升级评估或资源诊断
+	TargetVersion  string                  `protobuf:"bytes,3,opt,name=target_version,json=targetVersion,proto3" json:"target_version,omitempty"`                                           // 升级目标Kubernetes版本，资源诊断时为空
+	ResourceId     string                  `protobuf:"bytes,4,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                                    // 资源诊断目标资源索引ID，升级评估时为空
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -617,8 +617,8 @@ var file_manager_admin_v1_assessment_task_proto_goTypes = []any{
 	(*PageAssessmentTaskResponse)(nil), // 2: manager.admin.v1.PageAssessmentTaskResponse
 	(*RunAssessmentRequest)(nil),       // 3: manager.admin.v1.RunAssessmentRequest
 	(*GetAssessmentTaskRequest)(nil),   // 4: manager.admin.v1.GetAssessmentTaskRequest
-	(commonv1.AssessmentType)(0),             // 5: manager.common.v1.AssessmentType
-	(commonv1.AssessmentStatus)(0),           // 6: manager.common.v1.AssessmentStatus
+	(commonv1.AssessmentType)(0),       // 5: manager.common.v1.AssessmentType
+	(commonv1.AssessmentStatus)(0),     // 6: manager.common.v1.AssessmentStatus
 }
 var file_manager_admin_v1_assessment_task_proto_depIdxs = []int32{
 	5, // 0: manager.admin.v1.AssessmentTask.assessment_type:type_name -> manager.common.v1.AssessmentType

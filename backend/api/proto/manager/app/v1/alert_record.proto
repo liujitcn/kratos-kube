@@ -12,14 +12,14 @@ service AlertRecordService {
   // 查询授权告警列表。
   rpc ListAlert(ListAlertRequest) returns (ListAlertResponse) {
     option (google.api.http) = {
-      get: "/v1/app/kube/alerts"
+      get: "/api/v1/app/kube/alerts"
     };
   }
 
   // 查询授权告警记录详情
   rpc GetAlert(GetAlertRequest) returns (GetAlertResponse) {
     option (google.api.http) = {
-      get: "/v1/app/kube/alert/{id}"
+      get: "/api/v1/app/kube/alert/{id}"
     };
   }
 }

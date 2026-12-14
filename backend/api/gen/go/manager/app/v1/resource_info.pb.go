@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -327,7 +327,7 @@ type ResourceOverview struct {
 	Namespace              string                 `protobuf:"bytes,4,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                // 命名空间
 	Kind                   string                 `protobuf:"bytes,5,opt,name=kind,proto3" json:"kind,omitempty"`                                                                          // Kubernetes资源类型
 	Name                   string                 `protobuf:"bytes,6,opt,name=name,proto3" json:"name,omitempty"`                                                                          // 名称
-	HealthStatus           commonv1.HealthStatus        `protobuf:"varint,7,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"` // 健康状态
+	HealthStatus           commonv1.HealthStatus  `protobuf:"varint,7,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"` // 健康状态
 	Reason                 string                 `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`                                                                      // 资源健康、事件或告警原因编码
 	ObservedAt             string                 `protobuf:"bytes,9,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                            // 最近观测时间
 	ResourceUid            string                 `protobuf:"bytes,10,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                        // Kubernetes资源UID
@@ -992,12 +992,12 @@ const file_manager_app_v1_resource_info_proto_rawDesc = "" +
 	"\tresources\x18\x01 \x03(\v2 .manager.app.v1.ResourceOverviewB\x12\xbaG\x0f\x92\x02\f资源列表R\tresources\x12\"\n" +
 	"\x05total\x18\x02 \x01(\x03B\f\xbaG\t\x92\x02\x06总数R\x05total\"a\n" +
 	"\x13GetResourceResponse\x12J\n" +
-	"\bresource\x18\x01 \x01(\v2 .manager.app.v1.ResourceOverviewB\f\xbaG\t\x92\x02\x06详情R\bresource2\x85\x03\n" +
-	"\x13ResourceInfoService\x12y\n" +
-	"\fListResource\x12#.manager.app.v1.ListResourceRequest\x1a$.manager.app.v1.ListResourceResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/v1/app/kube/resources\x12z\n" +
-	"\vGetResource\x12\".manager.app.v1.GetResourceRequest\x1a#.manager.app.v1.GetResourceResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/v1/app/kube/resource/{id}\x12w\n" +
+	"\bresource\x18\x01 \x01(\v2 .manager.app.v1.ResourceOverviewB\f\xbaG\t\x92\x02\x06详情R\bresource2\x91\x03\n" +
+	"\x13ResourceInfoService\x12}\n" +
+	"\fListResource\x12#.manager.app.v1.ListResourceRequest\x1a$.manager.app.v1.ListResourceResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v1/app/kube/resources\x12~\n" +
+	"\vGetResource\x12\".manager.app.v1.GetResourceRequest\x1a#.manager.app.v1.GetResourceResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/app/kube/resource/{id}\x12{\n" +
 	"\n" +
-	"ReadPodLog\x12!.manager.app.v1.ReadPodLogRequest\x1a\".manager.app.v1.ReadPodLogResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/v1/app/kube/pod/{id}/logsB\xca\x01\n" +
+	"ReadPodLog\x12!.manager.app.v1.ReadPodLogRequest\x1a\".manager.app.v1.ReadPodLogResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/app/kube/pod/{id}/logsB\xca\x01\n" +
 	"\x12com.manager.app.v1B\x11ResourceInfoProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 
 var (
@@ -1021,7 +1021,7 @@ var file_manager_app_v1_resource_info_proto_goTypes = []any{
 	(*ResourceOverview)(nil),     // 4: manager.app.v1.ResourceOverview
 	(*ListResourceResponse)(nil), // 5: manager.app.v1.ListResourceResponse
 	(*GetResourceResponse)(nil),  // 6: manager.app.v1.GetResourceResponse
-	(commonv1.HealthStatus)(0),         // 7: manager.common.v1.HealthStatus
+	(commonv1.HealthStatus)(0),   // 7: manager.common.v1.HealthStatus
 }
 var file_manager_app_v1_resource_info_proto_depIdxs = []int32{
 	7, // 0: manager.app.v1.ResourceOverview.health_status:type_name -> manager.common.v1.HealthStatus

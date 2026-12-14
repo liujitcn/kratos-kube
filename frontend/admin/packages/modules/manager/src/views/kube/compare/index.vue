@@ -18,23 +18,31 @@
                 <el-select v-model="selector.namespace" clearable filterable :placeholder="t('manager.kube.field.namespace')" @change="clearSelection(selector)">
                   <el-option v-for="namespace in selector.namespaces" :key="namespace" :label="namespace" :value="namespace" />
                 </el-select>
-                <el-select v-model="selector.id" filterable remote :remote-method="keyword => search(selector, keyword)" :loading="selector.loading" :placeholder="t(index === 0 ? 'manager.kube.compare_left' : 'manager.kube.compare_right')" @change="result = undefined" @visible-change="opened => { if (opened) search(selector, '') }">
+                <el-select v-model="selector.id" filterable remote :remote-method="keyword => search(selector, keyword)" :loading="selector.loading" :placeholder="t(index === 0 ? 'manager.kube.compare_left' : 'manager.kube.compare_right')" @visible-change="opened => { if (opened) search(selector, '') }">
                   <el-option v-for="item in selector.items" :key="item.id" :value="item.id" :label="`${scope.label(item)} / ${item.namespace} / ${item.name}`" />
                 </el-select>
               </div>
             </template>
           </SearchForm>
           <el-descriptions v-if="selector.selected" :column="1" border>
-            <el-descriptions-item v-for="field in ['cluster_id','namespace','name'] as const" :key="field" :label="field === 'cluster_id' ? scope.scopeLabel.value : t(`manager.kube.field.${field}`)">{{ field === 'cluster_id' ? scope.label(selector.selected) : selector.selected[field] }}</el-descriptions-item>
+            <el-descriptions-item v-if="scope.label(selector.selected)" :label="scope.scopeLabel.value">{{ scope.label(selector.selected) }}</el-descriptions-item>
+            <el-descriptions-item v-for="field in ['namespace','name'] as const" :key="field" :label="t(`manager.kube.field.${field}`)">{{ selector.selected[field] }}</el-descriptions-item>
           </el-descriptions>
         </div>
       </div>
       <el-button type="primary" :loading="loading" :disabled="selectors.some(item => !item.id)" @click="compare">{{ t('manager.kube.compare_run') }}</el-button>
     </el-card>
-    <el-card v-if="result" shadow="never">
-      <template #header><el-tag :type="result.length ? 'warning' : 'success'">{{ t('manager.kube.compare_differences') }} {{ result.length }}</el-tag></template>
+    <ProDrawer
+      v-model="resultVisible"
+      :title="t('manager.kube.compare_differences')"
+      :size="1100"
+      class="kube-detail-drawer"
+      append-to-body
+      destroy-on-close
+    >
+      <el-tag :type="result.length ? 'warning' : 'success'">{{ t('manager.kube.compare_differences') }} {{ result.length }}</el-tag>
       <div class="no-card kube-inline-table">
-        <ProTable row-key="" :data="result" :pagination="false" :tool-button="false" :columns="[
+        <ProTable row-key="field" :data="result" :pagination="false" :tool-button="false" :columns="[
           { prop: 'field', label: t('manager.kube.compare_field') },
           { prop: 'compare_left', label: t('manager.kube.compare_left') },
           { prop: 'compare_right', label: t('manager.kube.compare_right') },
@@ -45,7 +53,7 @@
           <template #status="{row}">{{ t(`manager.kube.compare_${row.change}`) }}</template>
         </ProTable>
       </div>
-    </el-card>
+    </ProDrawer>
   </div>
 </template>
 <script setup lang="ts">
@@ -54,6 +62,7 @@ import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { onMounted, reactive, ref, watch } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
+import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
 import { useClusterScope } from '../../../components/kube/cluster-scope';
 import { resourceInfoService } from '../../../api/manager/admin/v1/resource_info';
 import { pageRequest } from '../../../components/kube/types';
@@ -73,16 +82,17 @@ interface Selector {
 const kind = ref('ConfigMap');
 const scope = useClusterScope();
 const selectors = reactive<Selector[]>([0, 1].map(() => ({clusterId:'', namespaces:[], namespaceRevision:0, id:'', items:[], loading:false, revision:0})));
-const result = ref<ResourceDifference[]>();
+const result = ref<ResourceDifference[]>([]);
+const resultVisible = ref(false);
 const loading = ref(false);
 let comparisons = 0;
+/** 清除当前侧的资源选择并使未完成的搜索失效。 */
 function clearSelection(selector: Selector) {
   selector.revision++;
   selector.id = '';
   selector.items = [];
   selector.selected = undefined;
   selector.loading = false;
-  result.value = undefined;
 }
 async function changeCluster(selector: Selector) {
   selector.namespace = undefined;
@@ -92,11 +102,11 @@ async function changeCluster(selector: Selector) {
   const response = await resourceInfoService.OptionResourceNamespace({cluster_id: selector.clusterId || ''});
   if (revision === selector.namespaceRevision) selector.namespaces = response.items ?? [];
 }
+/** 切换资源类型时取消旧的对比和选择。 */
 function reset() {
   comparisons++;
   for (const selector of selectors) clearSelection(selector);
   loading.value = false;
-  result.value = undefined;
 }
 async function search(selector: Selector, keyword: string) {
   const revision = ++selector.revision;
@@ -109,20 +119,22 @@ async function search(selector: Selector, keyword: string) {
 watch(() => selectors.map(item => item.id), () => {
   comparisons++;
   loading.value = false;
-  result.value = undefined;
   for (const selector of selectors) selector.selected = selector.items.find(item => item.id === selector.id);
 });
 onMounted(async () => {
   await scope.load();
   await Promise.all(selectors.map(changeCluster));
 });
+/** 仅在当前选择的资源对比完成后展示差异，空结果也打开抽屉。 */
 async function compare() {
   const revision = ++comparisons;
   const [left,right] = selectors;
   loading.value = true;
   try {
     const response = await resourceInfoService.CompareResources({left_id:left!.id, right_id:right!.id});
-    if (revision === comparisons) result.value = response.items ?? [];
+    if (revision !== comparisons) return;
+    result.value = response.items ?? [];
+    resultVisible.value = true;
   } finally { if (revision === comparisons) loading.value = false; }
 }
 </script>

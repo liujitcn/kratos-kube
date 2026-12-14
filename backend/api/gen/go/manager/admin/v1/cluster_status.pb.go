@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -28,22 +28,22 @@ const (
 
 // 集群状态详情
 type ClusterStatus struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                              // 集群运行状态ID
-	TenantId         string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                                  // 租户ID
-	ClusterId        string                 `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                               // 集群ID
-	ConnectionStatus commonv1.ConnectionStatus    `protobuf:"varint,4,opt,name=connection_status,json=connectionStatus,proto3,enum=manager.common.v1.ConnectionStatus" json:"connection_status,omitempty"` // 连接状态：枚举【ConnectionStatus】
-	HealthStatus     commonv1.HealthStatus        `protobuf:"varint,5,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 集群健康状态：枚举【HealthStatus】
-	KubeVersion      string                 `protobuf:"bytes,6,opt,name=kube_version,json=kubeVersion,proto3" json:"kube_version,omitempty"`                                                         // Kubernetes版本
-	Platform         string                 `protobuf:"bytes,7,opt,name=platform,proto3" json:"platform,omitempty"`                                                                                  // 集群平台
-	Capabilities     string                 `protobuf:"bytes,8,opt,name=capabilities,proto3" json:"capabilities,omitempty"`                                                                          // 已发现集成能力及其可用状态
-	Summary          string                 `protobuf:"bytes,9,opt,name=summary,proto3" json:"summary,omitempty"`                                                                                    // 最近一次有效的资源统计及各指标观测时间
-	LastCheckedAt    string                 `protobuf:"bytes,10,opt,name=last_checked_at,json=lastCheckedAt,proto3" json:"last_checked_at,omitempty"`                                                // 最后连接检查时间
-	LastConnectedAt  string                 `protobuf:"bytes,11,opt,name=last_connected_at,json=lastConnectedAt,proto3" json:"last_connected_at,omitempty"`                                          // 最近连接成功时间
-	LastSyncedAt     string                 `protobuf:"bytes,12,opt,name=last_synced_at,json=lastSyncedAt,proto3" json:"last_synced_at,omitempty"`                                                   // 最近一次完成预定采集范围的时间
-	ErrorMessage     string                 `protobuf:"bytes,13,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                                                     // 最近错误摘要
-	CreatedAt        string                 `protobuf:"bytes,14,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                                              // 创建时间
-	UpdatedAt        string                 `protobuf:"bytes,15,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                                                              // 更新时间
+	state            protoimpl.MessageState    `protogen:"open.v1"`
+	Id               string                    `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                              // 集群运行状态ID
+	TenantId         string                    `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                                  // 租户ID
+	ClusterId        string                    `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                               // 集群ID
+	ConnectionStatus commonv1.ConnectionStatus `protobuf:"varint,4,opt,name=connection_status,json=connectionStatus,proto3,enum=manager.common.v1.ConnectionStatus" json:"connection_status,omitempty"` // 连接状态：枚举【ConnectionStatus】
+	HealthStatus     commonv1.HealthStatus     `protobuf:"varint,5,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 集群健康状态：枚举【HealthStatus】
+	KubeVersion      string                    `protobuf:"bytes,6,opt,name=kube_version,json=kubeVersion,proto3" json:"kube_version,omitempty"`                                                         // Kubernetes版本
+	Platform         string                    `protobuf:"bytes,7,opt,name=platform,proto3" json:"platform,omitempty"`                                                                                  // 集群平台
+	Capabilities     string                    `protobuf:"bytes,8,opt,name=capabilities,proto3" json:"capabilities,omitempty"`                                                                          // 已发现集成能力及其可用状态
+	Summary          string                    `protobuf:"bytes,9,opt,name=summary,proto3" json:"summary,omitempty"`                                                                                    // 最近一次有效的资源统计及各指标观测时间
+	LastCheckedAt    string                    `protobuf:"bytes,10,opt,name=last_checked_at,json=lastCheckedAt,proto3" json:"last_checked_at,omitempty"`                                                // 最后连接检查时间
+	LastConnectedAt  string                    `protobuf:"bytes,11,opt,name=last_connected_at,json=lastConnectedAt,proto3" json:"last_connected_at,omitempty"`                                          // 最近连接成功时间
+	LastSyncedAt     string                    `protobuf:"bytes,12,opt,name=last_synced_at,json=lastSyncedAt,proto3" json:"last_synced_at,omitempty"`                                                   // 最近一次完成预定采集范围的时间
+	ErrorMessage     string                    `protobuf:"bytes,13,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                                                     // 最近错误摘要
+	CreatedAt        string                    `protobuf:"bytes,14,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                                              // 创建时间
+	UpdatedAt        string                    `protobuf:"bytes,15,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                                                              // 更新时间
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -667,8 +667,8 @@ var file_manager_admin_v1_cluster_status_proto_goTypes = []any{
 	(*CapacityRecommendation)(nil),             // 4: manager.admin.v1.CapacityRecommendation
 	(*GetCapacityRecommendationsResponse)(nil), // 5: manager.admin.v1.GetCapacityRecommendationsResponse
 	(*GetClusterStatusRequest)(nil),            // 6: manager.admin.v1.GetClusterStatusRequest
-	(commonv1.ConnectionStatus)(0),                   // 7: manager.common.v1.ConnectionStatus
-	(commonv1.HealthStatus)(0),                       // 8: manager.common.v1.HealthStatus
+	(commonv1.ConnectionStatus)(0),             // 7: manager.common.v1.ConnectionStatus
+	(commonv1.HealthStatus)(0),                 // 8: manager.common.v1.HealthStatus
 }
 var file_manager_admin_v1_cluster_status_proto_depIdxs = []int32{
 	7, // 0: manager.admin.v1.ClusterStatus.connection_status:type_name -> manager.common.v1.ConnectionStatus

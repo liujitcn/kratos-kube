@@ -3,7 +3,7 @@ import type { TableConfig, Row } from "./types";
 
 export const alertActionTable: TableConfig = {
   title: "alert_action",
-  fields: ["alert_id", "cluster_id", "action_type", "user_id", "remark", "occurred_at"],
+  fields: ["action_type", "cluster_id", "alert_name", "user_name", "remark", "occurred_at"],
   search: ["keyword", "cluster_id"],
   page: async request => {
     const response = await alertActionService.PageAlertAction(request);

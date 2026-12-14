@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@liujitcn/kratos-uni-app-system@0.1.29':
+    hash: cc8d4ae9b8de63b09b8c2952280ff67e2c6ab1557f42aec8f22b5e4de658764d
+    path: patches/@liujitcn__kratos-uni-app-system@0.1.29.patch
+
 importers:
 
   .:
@@ -94,7 +99,7 @@ importers:
         version: 0.1.29(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)
       '@liujitcn/kratos-uni-app-system':
         specifier: ^0.1.29
-        version: 0.1.29(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))
+        version: 0.1.29(patch_hash=cc8d4ae9b8de63b09b8c2952280ff67e2c6ab1557f42aec8f22b5e4de658764d)(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))
       '@manager/uni-app-module':
         specifier: workspace:*
         version: link:../../packages/modules/manager
@@ -5066,7 +5071,7 @@ snapshots:
       - ts-node
       - typescript
 
-  '@liujitcn/kratos-uni-app-system@0.1.29(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))':
+  '@liujitcn/kratos-uni-app-system@0.1.29(patch_hash=cc8d4ae9b8de63b09b8c2952280ff67e2c6ab1557f42aec8f22b5e4de658764d)(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))':
     dependencies:
       '@dcloudio/uni-app': 3.0.0-alpha-5030320261021002(@dcloudio/types@3.4.32)(postcss@8.5.34)(rollup@4.70.0)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))(vue@3.5.47(typescript@5.4.5))
       '@dcloudio/uni-ui': 1.5.12

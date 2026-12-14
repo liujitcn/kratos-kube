@@ -1,6 +1,6 @@
 <template>
   <div class="no-card kube-inline-table">
-    <ProTable row-key="" :data="rows" :pagination="false" :tool-button="false" :columns="[
+    <ProTable row-key="resource" :data="rows" :pagination="false" :tool-button="false" :columns="[
       { prop: 'resource', label: t('manager.kube.field.kind') },
       { prop: 'allocatable', label: t('manager.kube.node.allocatable') },
       { prop: 'requested', label: t('manager.kube.node.requested') },

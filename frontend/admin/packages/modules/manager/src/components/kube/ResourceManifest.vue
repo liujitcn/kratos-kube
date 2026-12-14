@@ -10,7 +10,7 @@
         <pre class="manifest">{{ mode === 'helm-values' ? manifest.helm_values_yaml : manifest.yaml }}</pre>
       </template>
       <div v-if="mode === 'keys'" class="no-card kube-inline-table section">
-        <ProTable row-key="" :data="manifest.config_keys" :pagination="false" :tool-button="false" :columns="[
+        <ProTable row-key="key" :data="manifest.config_keys ?? []" :pagination="false" :tool-button="false" :columns="[
           { prop: 'key', label: t('manager.kube.node.key') },
           { prop: 'source', label: t('manager.kube.field.source') },
           { prop: 'value', label: t('manager.kube.node.value') }
@@ -26,7 +26,7 @@
           <el-descriptions-item :label="t('manager.kube.field.api_version')">{{ manifest.served_versions.join(', ') }}</el-descriptions-item>
         </el-descriptions>
         <div v-if="mode === 'schema'" class="no-card kube-inline-table section">
-          <ProTable row-key="" :data="manifest.schema_fields" :pagination="false" :tool-button="false" :columns="[
+          <ProTable row-key="rowKey" :data="keyedRows(manifest.schema_fields, 'version', 'field')" :pagination="false" :tool-button="false" :columns="[
             { prop: 'version', label: t('manager.kube.field.api_version') },
             { prop: 'field', label: t('manager.kube.schema_field') },
             { prop: 'type', label: t('manager.kube.schema_type') }
@@ -45,6 +45,7 @@ import { resourceInfoService } from '../../api/manager/admin/v1/resource_info';
 import type { ReadResourceManifestResponse } from '../../rpc/manager/admin/v1/resource_info';
 import KubeTable from './KubeTable.vue';
 import { resourceInfoTable } from './resource_info';
+import { keyedRows } from './table-rows';
 import type { Row } from './types';
 const props = defineProps<{ row: Row; mode: 'yaml' | 'keys' | 'schema' | 'instances' | 'helm-values' }>();
 const manifest = ref<ReadResourceManifestResponse>();

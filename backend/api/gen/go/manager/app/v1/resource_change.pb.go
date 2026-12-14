@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -173,7 +173,7 @@ type ChangeOverview struct {
 	Namespace     string                 `protobuf:"bytes,4,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                // 命名空间
 	Kind          string                 `protobuf:"bytes,5,opt,name=kind,proto3" json:"kind,omitempty"`                                                                          // Kubernetes资源类型
 	Name          string                 `protobuf:"bytes,6,opt,name=name,proto3" json:"name,omitempty"`                                                                          // 名称
-	HealthStatus  commonv1.HealthStatus        `protobuf:"varint,7,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"` // 健康状态
+	HealthStatus  commonv1.HealthStatus  `protobuf:"varint,7,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"` // 健康状态
 	Reason        string                 `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`                                                                      // 资源健康、事件或告警原因编码
 	ObservedAt    string                 `protobuf:"bytes,9,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                            // 最近观测时间
 	ResourceUid   string                 `protobuf:"bytes,10,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                        // Kubernetes资源UID
@@ -439,11 +439,11 @@ const file_manager_app_v1_resource_change_proto_rawDesc = "" +
 	"\achanges\x18\x01 \x03(\v2\x1e.manager.app.v1.ChangeOverviewB\x12\xbaG\x0f\x92\x02\f变更列表R\achanges\x12\"\n" +
 	"\x05total\x18\x02 \x01(\x03B\f\xbaG\t\x92\x02\x06总数R\x05total\"Y\n" +
 	"\x11GetChangeResponse\x12D\n" +
-	"\x06change\x18\x01 \x01(\v2\x1e.manager.app.v1.ChangeOverviewB\f\xbaG\t\x92\x02\x06详情R\x06change2\xfe\x01\n" +
-	"\x15ResourceChangeService\x12q\n" +
+	"\x06change\x18\x01 \x01(\v2\x1e.manager.app.v1.ChangeOverviewB\f\xbaG\t\x92\x02\x06详情R\x06change2\x86\x02\n" +
+	"\x15ResourceChangeService\x12u\n" +
 	"\n" +
-	"ListChange\x12!.manager.app.v1.ListChangeRequest\x1a\".manager.app.v1.ListChangeResponse\"\x1c\x82\xd3\xe4\x93\x02\x16\x12\x14/v1/app/kube/changes\x12r\n" +
-	"\tGetChange\x12 .manager.app.v1.GetChangeRequest\x1a!.manager.app.v1.GetChangeResponse\" \x82\xd3\xe4\x93\x02\x1a\x12\x18/v1/app/kube/change/{id}B\xcc\x01\n" +
+	"ListChange\x12!.manager.app.v1.ListChangeRequest\x1a\".manager.app.v1.ListChangeResponse\" \x82\xd3\xe4\x93\x02\x1a\x12\x18/api/v1/app/kube/changes\x12v\n" +
+	"\tGetChange\x12 .manager.app.v1.GetChangeRequest\x1a!.manager.app.v1.GetChangeResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/app/kube/change/{id}B\xcc\x01\n" +
 	"\x12com.manager.app.v1B\x13ResourceChangeProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 
 var (
@@ -465,7 +465,7 @@ var file_manager_app_v1_resource_change_proto_goTypes = []any{
 	(*ChangeOverview)(nil),     // 2: manager.app.v1.ChangeOverview
 	(*ListChangeResponse)(nil), // 3: manager.app.v1.ListChangeResponse
 	(*GetChangeResponse)(nil),  // 4: manager.app.v1.GetChangeResponse
-	(commonv1.HealthStatus)(0),       // 5: manager.common.v1.HealthStatus
+	(commonv1.HealthStatus)(0), // 5: manager.common.v1.HealthStatus
 }
 var file_manager_app_v1_resource_change_proto_depIdxs = []int32{
 	5, // 0: manager.app.v1.ChangeOverview.health_status:type_name -> manager.common.v1.HealthStatus

@@ -1,0 +1,75 @@
+diff --git a/src/views/pagesMember/ai/components/WorkspacePanel.uvue b/src/views/pagesMember/ai/components/WorkspacePanel.uvue
+index e6131e2c70489f963c85d9674e54b7894c4ee395..116f9237c632a4db4d619424af80fc6b1b08615f 100644
+--- a/src/views/pagesMember/ai/components/WorkspacePanel.uvue
++++ b/src/views/pagesMember/ai/components/WorkspacePanel.uvue
+@@ -390,7 +390,7 @@ async function readFile(file: AiFile, preview: boolean) {
+ }
+ /** 插件名称缺失时仍显示其确定编号。 */
+ function pluginName(id: string) {
+-  return plugins.value.find((plugin) => plugin.id === id)?.name || id
++  return plugins.value.find((plugin) => plugin.id === id)?.name || ''
+ }
+ /** 未知服务端状态显示原值，避免把错误状态当成成功。 */
+ function statusLabel(value: string) {
+@@ -725,7 +725,7 @@ defineExpose({ goBack })
+                   statusLabel(`connection_${connection.state}`)
+                 }}</text></view
+               ><view class="ai-workspace-meta"
+-                >{{ pluginName(connection.plugin_id) }} ·
++                ><text v-if="pluginName(connection.plugin_id)">{{ pluginName(connection.plugin_id) }} · </text>
+                 {{ statusLabel(connection.sharing === 'tenant' ? 'shared' : 'personal') }}</view
+               ><view class="ai-workspace-meta"
+                 >{{ t('system.ai.workspace.authorization_scope') }}：{{
+@@ -753,7 +753,7 @@ defineExpose({ goBack })
+                   statusLabel(tool.effective_enabled ? 'enabled' : 'disabled')
+                 }}</text></view
+               ><view class="ai-workspace-meta"
+-                >{{ pluginName(tool.plugin_id) }} ·
++                ><text v-if="pluginName(tool.plugin_id)">{{ pluginName(tool.plugin_id) }} · </text>
+                 {{
+                   t(
+                     tool.effect === 'read'
+@@ -854,7 +854,7 @@ defineExpose({ goBack })
+       >
+       <template v-else-if="detailConnection"
+         ><view class="ai-workspace-meta"
+-          >{{ pluginName(detailConnection.plugin_id) }} ·
++          ><text v-if="pluginName(detailConnection.plugin_id)">{{ pluginName(detailConnection.plugin_id) }} · </text>
+           {{ statusLabel(`connection_${detailConnection.state}`) }}</view
+         ><view class="ai-workspace-meta"
+           >{{ t('system.ai.workspace.auth_type') }}：{{ detailConnection.auth_type }}</view
+diff --git a/src/views/pagesMember/ai/stream.ts b/src/views/pagesMember/ai/stream.ts
+index 8b4425e4c6f71937b7eff7254539cbb967c4bea6..66bb0e0829b0c3851bf7e0db92f17ef53ef8a8ca 100644
+--- a/src/views/pagesMember/ai/stream.ts
++++ b/src/views/pagesMember/ai/stream.ts
+@@ -29,7 +29,7 @@ export function mergeAiToolActivity(
+   const tool: AiStreamTool = {
+     activityId: activity.id,
+     type: 'activity',
+-    name: activity.tool_name || previous?.name || activity.id,
++    name: activity.tool_name || previous?.name || activity.tool_title || '',
+     title: activity.tool_title || previous?.title || activity.summary || activity.phase,
+     status: activity.status,
+     input: '',
+diff --git a/src/views/pagesMember/ai/workspace.ts b/src/views/pagesMember/ai/workspace.ts
+index b6b8b35e6446a88c79d339da5e222e939269884c..c5887589c4e5fd6f473692dd6796b503042ec56a 100644
+--- a/src/views/pagesMember/ai/workspace.ts
++++ b/src/views/pagesMember/ai/workspace.ts
+@@ -84,14 +84,15 @@ export function workspaceAutomationStatus(task: AiAutomation): string {
+     : task.status
+ }
+ 
+-/** 知识库按当前可见名称展示，已不可见引用仍保留其编号。 */
++/** 知识库仅显示当前可见的名称，保留原始关联供编辑。 */
+ export function formatWorkspaceKnowledge(
+   ids: number[] | undefined,
+   options: AiKnowledgeOption[],
+ ): string {
+   return (
+     (ids || [])
+-      .map((id) => options.find((item) => item.id === id)?.name || String(id))
++      .map((id) => options.find((item) => item.id === id)?.name)
++      .filter(Boolean)
+       .join('、') || '—'
+   )
+ }

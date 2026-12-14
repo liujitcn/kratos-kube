@@ -70,6 +70,9 @@
         "CVE-2025-71329",
         "CVE-2026-39243"
       ]
+    },
+    "patchedDependencies": {
+      "@liujitcn/kratos-taro-app-system@0.1.29": "patches/@liujitcn__kratos-taro-app-system@0.1.29.patch"
     }
   }
 }

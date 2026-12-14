@@ -1,5 +1,5 @@
 <template>
-  <ProTable row-key="" :data="items" :pagination="false" :tool-button="false" :columns="[
+  <ProTable row-key="rowKey" :data="keyedRows(items, 'api_version', 'kind', 'name')" :pagination="false" :tool-button="false" :columns="[
     { prop: 'kind', label: t('manager.kube.application.kind') },
     { prop: 'name', label: t('manager.kube.application.name') },
     { prop: 'action', label: t('manager.kube.application.action') },
@@ -16,6 +16,7 @@ import { t } from '@liujitcn/kratos-admin-core';
 import ProTable from '@liujitcn/kratos-admin-core/components/ProTable';
 import type { ClusterServiceReleaseItem } from '../../rpc/manager/admin/v1/cluster_service';
 import { enumLabel } from './enums';
+import { keyedRows } from './table-rows';
 
 defineProps<{ items: ClusterServiceReleaseItem[] }>();
 </script>

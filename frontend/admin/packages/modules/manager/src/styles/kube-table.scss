@@ -3,3 +3,10 @@
   height: auto;
   min-height: 0;
 }
+
+@media (width <= 768px) {
+  .kube-detail-drawer .el-descriptions__table.is-bordered > tbody > tr {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+  }
+}

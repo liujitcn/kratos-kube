@@ -1,7 +1,17 @@
 <template>
-  <el-dialog v-model="visible" :title="label('release')" width="min(850px, 95vw)" :close-on-click-modal="false" :show-close="!running">
+  <ProDrawer
+    v-model="visible"
+    :title="label('release')"
+    :size="850"
+    class="kube-detail-drawer"
+    append-to-body
+    destroy-on-close
+    :close-on-click-modal="false"
+    :close-on-press-escape="!running"
+    :show-close="!running"
+  >
     <el-form label-position="top" :disabled="running || Boolean(result)">
-      <el-form-item :label="label('cluster')"><el-select v-model="request.cluster_id" :disabled="Boolean(deployment)" filterable style="width:100%"><el-option v-for="item in clusters" :key="item.id" :label="item.name" :value="item.id" /></el-select></el-form-item>
+      <el-form-item v-if="!deployment || clusters.some(item => item.id === request.cluster_id && item.name)" :label="label('cluster')"><el-select v-model="request.cluster_id" :disabled="Boolean(deployment)" filterable style="width:100%"><el-option v-for="item in clusters.filter(row => row.name)" :key="item.id" :label="item.name" :value="item.id" /></el-select></el-form-item>
       <el-form-item :label="label('namespace')"><el-select v-model="request.namespace" :disabled="Boolean(deployment)" filterable style="width:100%"><el-option v-for="item in namespaces" :key="item" :label="item" :value="item" /></el-select></el-form-item>
       <el-form-item :label="label('action')"><el-select v-model="request.action" style="width:100%"><el-option v-for="item in actions" :key="item" :label="label(item)" :value="item" /></el-select></el-form-item>
       <el-form-item v-if="request.action !== 'uninstall'" :label="label('version')"><el-select v-model="request.version_id" style="width:100%"><el-option v-for="item in versions.filter(row => row.status === 2)" :key="item.id" :label="item.version" :value="item.id" /></el-select></el-form-item>
@@ -11,10 +21,11 @@
       <ApplicationReleaseItems :items="(result || preview)?.items || []" />
     </div>
     <template #footer><el-button :disabled="running" @click="visible=false">{{ t('common.action.close') }}</el-button><el-button v-if="!result" :loading="running" :disabled="!valid" @click="loadPreview">{{ label('preview') }}</el-button><el-button v-if="!result" type="primary" :loading="running" :disabled="preview?.status !== 3" @click="execute()">{{ label('confirm_release') }}</el-button><el-button v-if="result?.status === 2" :loading="running" @click="execute(true)">{{ label('recheck_release') }}</el-button></template>
-  </el-dialog>
+  </ProDrawer>
 </template>
 <script setup lang="ts">
 import ApplicationReleaseItems from './ApplicationReleaseItems.vue';
+import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessageBox } from 'element-plus';
 import { t } from '@liujitcn/kratos-admin-core';

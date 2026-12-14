@@ -1757,7 +1757,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.admin.v1.GetNamespaceStatisticsResponse'
-    /v1/app/kube/alert/{id}:
+    /api/v1/app/kube/alert/{id}:
         get:
             tags:
                 - AlertRecordService
@@ -1780,7 +1780,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.GetAlertResponse'
-    /v1/app/kube/alerts:
+    /api/v1/app/kube/alerts:
         get:
             tags:
                 - AlertRecordService
@@ -1836,7 +1836,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.ListAlertResponse'
-    /v1/app/kube/change/{id}:
+    /api/v1/app/kube/change/{id}:
         get:
             tags:
                 - ResourceChangeService
@@ -1855,7 +1855,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.GetChangeResponse'
-    /v1/app/kube/changes:
+    /api/v1/app/kube/changes:
         get:
             tags:
                 - ResourceChangeService
@@ -1897,7 +1897,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.ListChangeResponse'
-    /v1/app/kube/clusters:
+    /api/v1/app/kube/clusters:
         get:
             tags:
                 - ClusterInfoService
@@ -1915,7 +1915,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.ListClusterResponse'
-    /v1/app/kube/event/{id}:
+    /api/v1/app/kube/event/{id}:
         get:
             tags:
                 - ResourceEventService
@@ -1934,7 +1934,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.GetEventResponse'
-    /v1/app/kube/events:
+    /api/v1/app/kube/events:
         get:
             tags:
                 - ResourceEventService
@@ -1976,7 +1976,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.ListEventResponse'
-    /v1/app/kube/metrics/trend:
+    /api/v1/app/kube/metrics/trend:
         get:
             tags:
                 - MetricsService
@@ -2003,7 +2003,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.GetMetricTrendResponse'
-    /v1/app/kube/pod/{id}/logs:
+    /api/v1/app/kube/pod/{id}/logs:
         get:
             tags:
                 - ResourceInfoService
@@ -2030,7 +2030,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.ReadPodLogResponse'
-    /v1/app/kube/resource/{id}:
+    /api/v1/app/kube/resource/{id}:
         get:
             tags:
                 - ResourceInfoService
@@ -2053,7 +2053,7 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.GetResourceResponse'
-    /v1/app/kube/resources:
+    /api/v1/app/kube/resources:
         get:
             tags:
                 - ResourceInfoService

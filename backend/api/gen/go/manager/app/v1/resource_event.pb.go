@@ -439,10 +439,10 @@ const file_manager_app_v1_resource_event_proto_rawDesc = "" +
 	"\x06events\x18\x01 \x03(\v2\x1d.manager.app.v1.EventOverviewB\x12\xbaG\x0f\x92\x02\f事件列表R\x06events\x12\"\n" +
 	"\x05total\x18\x02 \x01(\x03B\f\xbaG\t\x92\x02\x06总数R\x05total\"U\n" +
 	"\x10GetEventResponse\x12A\n" +
-	"\x05event\x18\x01 \x01(\v2\x1d.manager.app.v1.EventOverviewB\f\xbaG\t\x92\x02\x06详情R\x05event2\xf5\x01\n" +
-	"\x14ResourceEventService\x12m\n" +
-	"\tListEvent\x12 .manager.app.v1.ListEventRequest\x1a!.manager.app.v1.ListEventResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/v1/app/kube/events\x12n\n" +
-	"\bGetEvent\x12\x1f.manager.app.v1.GetEventRequest\x1a .manager.app.v1.GetEventResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/v1/app/kube/event/{id}B\xcb\x01\n" +
+	"\x05event\x18\x01 \x01(\v2\x1d.manager.app.v1.EventOverviewB\f\xbaG\t\x92\x02\x06详情R\x05event2\xfd\x01\n" +
+	"\x14ResourceEventService\x12q\n" +
+	"\tListEvent\x12 .manager.app.v1.ListEventRequest\x1a!.manager.app.v1.ListEventResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/app/kube/events\x12r\n" +
+	"\bGetEvent\x12\x1f.manager.app.v1.GetEventRequest\x1a .manager.app.v1.GetEventResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/app/kube/event/{id}B\xcb\x01\n" +
 	"\x12com.manager.app.v1B\x12ResourceEventProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 
 var (

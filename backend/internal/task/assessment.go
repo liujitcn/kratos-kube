@@ -14,7 +14,7 @@ import (
 	"github.com/liujitcn/kube-kit/events"
 	"github.com/liujitcn/kube-kit/inventory"
 	"github.com/liujitcn/kube-kit/upgrade"
-	"k8s.io/api/core/v1"
+	v1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/util/version"

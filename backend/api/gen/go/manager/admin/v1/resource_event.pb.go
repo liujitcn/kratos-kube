@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -28,29 +28,29 @@ const (
 
 // 资源事件详情
 type ResourceEvent struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                           // 事件ID
-	TenantId            string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                               // 租户ID
-	ClusterId           string                 `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                            // 集群ID
-	EventUid            string                 `protobuf:"bytes,4,opt,name=event_uid,json=eventUid,proto3" json:"event_uid,omitempty"`                                               // Kubernetes事件UID
-	EventNamespace      string                 `protobuf:"bytes,5,opt,name=event_namespace,json=eventNamespace,proto3" json:"event_namespace,omitempty"`                             // 事件对象所在命名空间
-	ResourceId          string                 `protobuf:"bytes,6,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                         // 已匹配的资源索引ID
-	ResourceUid         string                 `protobuf:"bytes,7,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                      // 事件关联资源UID
-	ApiGroup            string                 `protobuf:"bytes,8,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                               // 关联资源API组
-	Kind                string                 `protobuf:"bytes,9,opt,name=kind,proto3" json:"kind,omitempty"`                                                                       // 关联资源类型
-	Namespace           string                 `protobuf:"bytes,10,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                            // 关联资源命名空间
-	Name                string                 `protobuf:"bytes,11,opt,name=name,proto3" json:"name,omitempty"`                                                                      // 关联资源名称
-	EventType           commonv1.ResourceEventType   `protobuf:"varint,12,opt,name=event_type,json=eventType,proto3,enum=manager.common.v1.ResourceEventType" json:"event_type,omitempty"` // 事件类型：枚举【ResourceEventType】
-	Reason              string                 `protobuf:"bytes,13,opt,name=reason,proto3" json:"reason,omitempty"`                                                                  // 事件原因
-	Message             string                 `protobuf:"bytes,14,opt,name=message,proto3" json:"message,omitempty"`                                                                // 脱敏后的事件消息
-	ReportingController string                 `protobuf:"bytes,15,opt,name=reporting_controller,json=reportingController,proto3" json:"reporting_controller,omitempty"`             // 事件上报组件
-	ReportingInstance   string                 `protobuf:"bytes,16,opt,name=reporting_instance,json=reportingInstance,proto3" json:"reporting_instance,omitempty"`                   // 事件上报实例
-	EventCount          int64                  `protobuf:"varint,17,opt,name=event_count,json=eventCount,proto3" json:"event_count,omitempty"`                                       // 累计出现次数
-	FirstOccurredAt     string                 `protobuf:"bytes,18,opt,name=first_occurred_at,json=firstOccurredAt,proto3" json:"first_occurred_at,omitempty"`                       // 首次发生时间
-	LastOccurredAt      string                 `protobuf:"bytes,19,opt,name=last_occurred_at,json=lastOccurredAt,proto3" json:"last_occurred_at,omitempty"`                          // 最后发生时间
-	ObservedAt          string                 `protobuf:"bytes,20,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                        // 事件观测时间
-	CreatedAt           string                 `protobuf:"bytes,21,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                           // 创建时间
-	UpdatedAt           string                 `protobuf:"bytes,22,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                                           // 更新时间
+	state               protoimpl.MessageState     `protogen:"open.v1"`
+	Id                  string                     `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                           // 事件ID
+	TenantId            string                     `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                               // 租户ID
+	ClusterId           string                     `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                            // 集群ID
+	EventUid            string                     `protobuf:"bytes,4,opt,name=event_uid,json=eventUid,proto3" json:"event_uid,omitempty"`                                               // Kubernetes事件UID
+	EventNamespace      string                     `protobuf:"bytes,5,opt,name=event_namespace,json=eventNamespace,proto3" json:"event_namespace,omitempty"`                             // 事件对象所在命名空间
+	ResourceId          string                     `protobuf:"bytes,6,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                         // 已匹配的资源索引ID
+	ResourceUid         string                     `protobuf:"bytes,7,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                      // 事件关联资源UID
+	ApiGroup            string                     `protobuf:"bytes,8,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                               // 关联资源API组
+	Kind                string                     `protobuf:"bytes,9,opt,name=kind,proto3" json:"kind,omitempty"`                                                                       // 关联资源类型
+	Namespace           string                     `protobuf:"bytes,10,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                            // 关联资源命名空间
+	Name                string                     `protobuf:"bytes,11,opt,name=name,proto3" json:"name,omitempty"`                                                                      // 关联资源名称
+	EventType           commonv1.ResourceEventType `protobuf:"varint,12,opt,name=event_type,json=eventType,proto3,enum=manager.common.v1.ResourceEventType" json:"event_type,omitempty"` // 事件类型：枚举【ResourceEventType】
+	Reason              string                     `protobuf:"bytes,13,opt,name=reason,proto3" json:"reason,omitempty"`                                                                  // 事件原因
+	Message             string                     `protobuf:"bytes,14,opt,name=message,proto3" json:"message,omitempty"`                                                                // 脱敏后的事件消息
+	ReportingController string                     `protobuf:"bytes,15,opt,name=reporting_controller,json=reportingController,proto3" json:"reporting_controller,omitempty"`             // 事件上报组件
+	ReportingInstance   string                     `protobuf:"bytes,16,opt,name=reporting_instance,json=reportingInstance,proto3" json:"reporting_instance,omitempty"`                   // 事件上报实例
+	EventCount          int64                      `protobuf:"varint,17,opt,name=event_count,json=eventCount,proto3" json:"event_count,omitempty"`                                       // 累计出现次数
+	FirstOccurredAt     string                     `protobuf:"bytes,18,opt,name=first_occurred_at,json=firstOccurredAt,proto3" json:"first_occurred_at,omitempty"`                       // 首次发生时间
+	LastOccurredAt      string                     `protobuf:"bytes,19,opt,name=last_occurred_at,json=lastOccurredAt,proto3" json:"last_occurred_at,omitempty"`                          // 最后发生时间
+	ObservedAt          string                     `protobuf:"bytes,20,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                        // 事件观测时间
+	CreatedAt           string                     `protobuf:"bytes,21,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                           // 创建时间
+	UpdatedAt           string                     `protobuf:"bytes,22,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                                           // 更新时间
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -557,7 +557,7 @@ var file_manager_admin_v1_resource_event_proto_goTypes = []any{
 	(*PageResourceEventRequest)(nil),  // 1: manager.admin.v1.PageResourceEventRequest
 	(*PageResourceEventResponse)(nil), // 2: manager.admin.v1.PageResourceEventResponse
 	(*GetResourceEventRequest)(nil),   // 3: manager.admin.v1.GetResourceEventRequest
-	(commonv1.ResourceEventType)(0),         // 4: manager.common.v1.ResourceEventType
+	(commonv1.ResourceEventType)(0),   // 4: manager.common.v1.ResourceEventType
 }
 var file_manager_admin_v1_resource_event_proto_depIdxs = []int32{
 	4, // 0: manager.admin.v1.ResourceEvent.event_type:type_name -> manager.common.v1.ResourceEventType

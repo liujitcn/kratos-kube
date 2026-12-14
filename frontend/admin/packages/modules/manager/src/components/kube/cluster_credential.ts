@@ -1,7 +1,7 @@
 import { clusterCredentialService } from "../../api/manager/admin/v1/cluster_credential";
 import type { TableConfig, Row } from "./types";
 import type { SaveClusterCredentialRequest } from "../../rpc/manager/admin/v1/cluster_credential";
-import { clusterCredentialForm } from "./forms";
+import { clusterCredentialForm, clusterCredentialPayload } from "./forms";
 
 export const clusterCredentialTable: TableConfig = {
   title: "cluster_credential",
@@ -15,7 +15,7 @@ export const clusterCredentialTable: TableConfig = {
   edit: {
     ...clusterCredentialForm,
     permission: "kube:cluster-credential",
-    save: data => clusterCredentialService.SaveClusterCredential(data as unknown as SaveClusterCredentialRequest),
+    save: data => clusterCredentialService.SaveClusterCredential(clusterCredentialPayload(data) as unknown as SaveClusterCredentialRequest),
     remove: id => clusterCredentialService.DeleteClusterCredential({ id }),
   },
 };

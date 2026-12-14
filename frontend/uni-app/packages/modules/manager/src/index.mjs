@@ -3,7 +3,8 @@ import { LOCALE_MESSAGES } from './locales/generated.mjs'
 
 /** manager 业务模块，注册本地页面与语言资源。 */
 export default defineKratosAppModule({
-  name: '@manager/uni-app-module',
+  // 底座依据运行时模块名校验语言键前缀，与 npm 包名无关。
+  name: 'kube',
   pages: {
     'pages/kube/home/index': { style: { navigationStyle: 'custom', navigationBarTitleText: '' } },
     'pages/kube/clusters/index': {

@@ -1426,5 +1426,14 @@
   },
   "legacy.error.d3040735a5273f0b": {
     "other": "检查 metrics 的 target 字段结构"
+  },
+  "legacy.error.d109518f45b089f0": {
+    "other": "集群凭据没有所需的读取权限"
+  },
+  "legacy.error.4f6bb43a2478a276": {
+    "other": "容器不存在"
+  },
+  "legacy.error.58882a3580d4df69": {
+    "other": "集群拒绝读取，请检查容器和日志状态"
   }
 }

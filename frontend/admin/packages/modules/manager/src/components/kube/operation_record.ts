@@ -3,7 +3,7 @@ import type { TableConfig, Row } from "./types";
 
 export const operationRecordTable: TableConfig = {
   title: "operation_record",
-  fields: ["name", "kind", "cluster_id", "namespace", "action", "status", "created_by", "started_at", "completed_at"],
+  fields: ["name", "kind", "cluster_id", "namespace", "action", "status", "created_by_name", "started_at", "completed_at"],
   search: ["keyword", "cluster_id", "namespace", "kind"],
   page: async request => {
     const response = await operationRecordService.PageOperationRecord(request);

@@ -9,7 +9,7 @@ import (
 
 	"github.com/liujitcn/kube-kit/helm"
 	"github.com/liujitcn/kube-kit/inventory"
-	"k8s.io/api/core/v1"
+	v1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"

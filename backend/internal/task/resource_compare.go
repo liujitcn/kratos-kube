@@ -8,12 +8,10 @@ import (
 	"reflect"
 	"slices"
 
-	"github.com/liujitcn/kratos-kube/backend/internal/data"
-	"github.com/liujitcn/kube-kit/client"
-	"k8s.io/apimachinery/pkg/apis/meta/v1"
+	"github.com/liujitcn/kratos-core/errorsx"
+	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"k8s.io/client-go/rest"
 )
 
 // CompareTarget 记录已授权的活动资源身份。
@@ -46,22 +44,7 @@ func (s *MonitorTask) CompareResources(ctx context.Context, left, right CompareT
 
 // readCompareResource 获取受限的资源类型并检查实际集群和资源身份。
 func (s *MonitorTask) readCompareResource(ctx context.Context, target CompareTarget) (*unstructured.Unstructured, error) {
-	var cluster clusterRecord
-	err := s.db.WithContext(ctx).Table("cluster_info").Where(data.ActiveProjectCondition("cluster_info")).Where("id=? AND status=1 AND deleted_at=0", target.ClusterID).Take(&cluster).Error
-	if err != nil {
-		return nil, err
-	}
-	var config *rest.Config
-	config, err = s.connectionConfig(ctx, cluster)
-	if err != nil {
-		return nil, fmt.Errorf("集群连接配置不可用")
-	}
-	var kube *client.Client
-	kube, err = client.New(config)
-	if err != nil {
-		return nil, fmt.Errorf("集群客户端不可用")
-	}
-	err = s.verifyClusterIdentity(ctx, cluster, kube)
+	kube, _, err := s.liveReadClient(ctx, target.ClusterID)
 	if err != nil {
 		return nil, err
 	}
@@ -71,8 +54,11 @@ func (s *MonitorTask) readCompareResource(ctx context.Context, target CompareTar
 	}
 	var obj *unstructured.Unstructured
 	obj, err = kube.Dynamic.Resource(schema.GroupVersionResource{Version: "v1", Resource: resourceName}).Namespace(target.Namespace).Get(ctx, target.Name, v1.GetOptions{})
-	if err != nil || string(obj.GetUID()) != target.UID {
-		return nil, fmt.Errorf("对比资源已发生变化或无法访问")
+	if err != nil {
+		return nil, clusterReadError(err)
+	}
+	if string(obj.GetUID()) != target.UID {
+		return nil, errorsx.Conflict("资源索引已变化，请刷新后重试")
 	}
 	return obj, nil
 }

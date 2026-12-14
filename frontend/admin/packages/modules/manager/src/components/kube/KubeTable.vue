@@ -1,18 +1,36 @@
 <template>
   <div class="table-box">
     <ProTable ref="table" row-key="id" :columns="columns" :header-actions="actions" :request-api="load" />
-    <el-dialog v-model="detailVisible" :title="t('common.action.detail')"  :width="config.detailComponent ? '1100px' : '840px'" destroy-on-close>
-      <component v-if="detail && config.detailComponent" :is="config.detailComponent" :row="detail" />
-      <el-descriptions v-else-if="detail" :column="2" border>
-        <el-descriptions-item v-for="(value, key) in detail" :key="key" :label="fieldLabel(String(key))">
-          <pre class="detail-value">{{ enumLabel(config.title, String(key), value) ?? display(value) }}</pre>
+    <ProDrawer
+      v-model="detailVisible"
+      :title="t(actionResult?.label ?? 'common.action.detail')"
+      :size="actionResult ? 650 : config.detailComponent ? 1100 : 840"
+      class="kube-detail-drawer"
+      append-to-body
+      destroy-on-close
+      @closed="actionResult = undefined"
+    >
+      <component v-if="!actionResult && detail && config.detailComponent" :is="config.detailComponent" :row="detail" v-bind="config.title === 'resource_info' ? { scope } : {}" />
+      <el-descriptions v-else :column="actionResult ? 1 : 2" border>
+        <el-descriptions-item v-if="detailScope" :label="scope.scopeLabel.value">{{ detailScope }}</el-descriptions-item>
+        <el-descriptions-item v-for="(value, key) in detailFields" :key="key" :label="fieldLabel(String(key))">
+          <pre class="detail-value">{{ enumLabel(config.title, String(key), value) ?? displayValue(value) }}</pre>
         </el-descriptions-item>
       </el-descriptions>
-    </el-dialog>
+    </ProDrawer>
     <ManifestCreate v-if="config.manifestAction && manifestVisible" v-model="manifestVisible" :title="t(config.manifestAction.label)" @created="table?.getTableList()" />
-    <FormDialog v-if="config.edit" v-model="formVisible" :title="t(form.id ? 'common.action.edit' : 'common.action.create')" width="720px" :model="form" :fields="formFields" :confirm-loading="saving" @confirm="submit">
+    <FormDialog
+      v-if="config.edit" v-model="formVisible" :title="t(form.id ? 'common.action.edit' : 'common.action.create')"
+      class="adaptive-dialog" width="min(960px, 95vw)" style="height: auto; max-height: calc(100dvh - 32px)"
+      body-class="kube-edit-body" :label-width="config.title === 'cluster_credential' ? '10em' : '12em'"
+      :label-position="narrowForm ? 'top' : 'right'" append-to-body align-center destroy-on-close
+      :model="form" :fields="formFields" :confirm-loading="saving" @confirm="submit" @closed="clearForm"
+    >
       <template #submit_error>
         <el-alert :title="submitError" type="error" :closable="false" show-icon />
+      </template>
+      <template #notification_config>
+        <AlertNotification v-model="notification" :tenant-id="String(form.tenant_id || '')" />
       </template>
       <template #kubeconfig_command>
         <div class="kubeconfig-hint">
@@ -36,8 +54,12 @@ import type { ColumnProps, EnumProps, HeaderActionProps, ProTableInstance, Searc
 import type { KubePageFilters } from "./types";
 import { pageRequest, type Row, type TableConfig } from "./types";
 import { enumLabel, enumOptions } from "./enums";
+import ProDrawer from "@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue";
 import ManifestCreate from "./ManifestCreate.vue";
 import ClusterScopeSelect from "./ClusterScopeSelect.vue";
+import { displayFields, displayValue, isIdentifier } from "./display-fields";
+import AlertNotification from "./AlertNotification.vue";
+import { messageCategoryOptions, withDetailNames, withUserNames } from "../../api/manager/admin/v1/display_names";
 import { useClusterScope } from "./cluster-scope";
 import { resourceInfoService } from "../../api/manager/admin/v1/resource_info";
 import { clusterCredentialService } from "../../api/manager/admin/v1/cluster_credential";
@@ -70,12 +92,41 @@ watch([namespaceScope, namespaceSearch], async ([selection, enabled], [previousS
 }, { immediate: true, flush: "sync" });
 
 const detail = ref<Row>();
+const actionResult = ref<{ label: string; fields: Record<string, unknown> }>();
+const detailScope = computed(() => !actionResult.value && detail.value ? scope.label(detail.value) : "");
+const detailFields = computed(() => displayFields(actionResult.value?.fields ?? detail.value ?? {}));
+const pageRows = ref<Row[]>([]);
+const hasScopeName = computed(() => pageRows.value.some(row => scope.label(row)));
 const detailVisible = ref(false);
 const formVisible = ref(false);
+const narrowForm = ref(false);
+watch(formVisible, (opened, _, onCleanup) => {
+  if (!opened) return;
+  const screen = window.matchMedia("(max-width: 767px)");
+  const updateLayout = () => { narrowForm.value = screen.matches; };
+  updateLayout();
+  screen.addEventListener("change", updateLayout);
+  onCleanup(() => screen.removeEventListener("change", updateLayout));
+});
 const manifestVisible = ref(false);
 const form = reactive<Record<string, unknown>>({});
 const saving = ref(false);
 const submitError = ref("");
+const notification = computed({
+  get: () => String(form.notification_config || ""),
+  set: value => { form.notification_config = value; },
+});
+const categoryOptions = ref<ProFormOption[]>([]);
+watch(formVisible, async (opened, _, onCleanup) => {
+  categoryOptions.value = [];
+  if (!opened || props.config.title !== "alert_rule") return;
+  let cancelled = false;
+  onCleanup(() => { cancelled = true; });
+  try {
+    const options = await messageCategoryOptions();
+    if (!cancelled) categoryOptions.value = options;
+  } catch { /* 请求层已展示错误，保留原分类。 */ }
+});
 const credentialOptions = ref<ProFormOption[]>([]);
 const credentialLoading = ref(false);
 const hasCredential = computed(() => props.config.edit?.fields.some(field => field.prop === "credential_id"));
@@ -100,7 +151,7 @@ watch([formVisible, hasCredential, credentialOwner], async ([opened, enabled, ow
       const result = await clusterCredentialService.PageClusterCredential({ ...owner, keyword: "", status: 1, page_num: page, page_size: 100 });
       if (cancelled) return;
       const rows = result.cluster_credentials ?? [];
-      options.push(...rows.filter(row => Number(row.credential_type) === type).map(row => ({ value: row.id, label: row.name })));
+      options.push(...rows.filter(row => row.name && Number(row.credential_type) === type).map(row => ({ value: row.id, label: row.name })));
       if (rows.length < 100 || page * 100 >= Number(result.total ?? 0)) break;
     }
     credentialOptions.value = options;
@@ -109,13 +160,50 @@ watch([formVisible, hasCredential, credentialOwner], async ([opened, enabled, ow
 });
 const canEdit = computed(() => Boolean(props.config.edit && BUTTONS.value[`${props.config.edit.permission}:save`]));
 const canDelete = computed(() => Boolean(props.config.edit && BUTTONS.value[`${props.config.edit.permission}:delete`]));
+/** 切换授权范围时只保留同一租户下的接收人。 */
+function changeProject(value: string) {
+  const project = scope.projects.value.find(item => item.project_id === value);
+  if (project?.tenant_id !== form.tenant_id) form.notification_config = "";
+  form.tenant_id = project?.tenant_id || "";
+  form.cluster_id = "";
+}
+const relationOptions = computed<Record<string, ProFormOption[]>>(() => ({
+  project_id: scope.projects.value.map(item => ({ value: item.project_id, label: item.label })),
+  cluster_id: scope.clusters.value
+    .filter(item => item.name && (!("project_id" in form) || (item.tenant_id === form.tenant_id && item.project_id === form.project_id)))
+    .map(item => ({ value: item.id, label: item.name })),
+  credential_id: credentialOptions.value,
+  message_category_id: categoryOptions.value,
+}));
 const formFields = computed<ProFormField[]>(() => {
   const fields = (props.config.edit?.fields ?? []).map(field => {
     const result = { ...field, label: fieldLabel(field.prop) };
-    if (field.prop === "credential_content_secret") result.props = { ...field.props, placeholder: t("manager.kube.credential_keep_placeholder") };
-    if (field.prop === "credential_id") {
-      result.options = credentialOptions.value;
-      result.props = { ...field.props, loading: credentialLoading.value };
+    if (field.prop === "credential_content_secret") {
+      result.props = {
+        ...field.props,
+        placeholderText: t(form.id ? "manager.kube.credential_keep_placeholder" : "manager.kube.kubeconfig_placeholder"),
+        lineLabel: t("manager.kube.yaml_line_unit"),
+      };
+      result.rules = [{ required: !form.id, message: t("manager.kube.kubeconfig_placeholder") }];
+    } else if (field.prop === "monitor_token") {
+      result.props = { placeholder: t(form.id ? "manager.kube.credential_keep_placeholder" : "manager.kube.monitor_token_placeholder") };
+      result.rules = [{ required: !form.id, pattern: /^(?:\{.*\}|(?:Bearer\s+)?[^\s{}]+)$/i, message: t("manager.kube.monitor_token_placeholder"), trigger: "blur" }];
+    } else if (field.prop === "monitor_username" || field.prop === "monitor_password") {
+      if (form.id) result.props = { ...field.props, placeholder: t("manager.kube.credential_keep_placeholder") };
+      const other = field.prop === "monitor_username" ? form.monitor_password : form.monitor_username;
+      result.rules = [{ required: !form.id || Boolean(other), message: t("common.validation.required_input", { field: result.label }), trigger: "blur" }];
+    } else if (field.prop in relationOptions.value) {
+      const options = relationOptions.value[field.prop];
+      const project = field.prop === "project_id";
+      const current = form[field.prop];
+      // 异步选项未就绪或关联已失效时，避免选择框将模型值直接作为文案。
+      result.visible = model => (field.visible?.(model) ?? true) && (!current || options.some(item => item.value === current));
+      result.options = options;
+      result.props = { ...field.props, filterable: true, clearable: !project, valueOnClear: "",
+        ...(project ? { disabled: Boolean(form.id), onChange: changeProject } : {}),
+        ...(field.prop === "credential_id" ? { loading: credentialLoading.value } : {}),
+      };
+      if (project) result.rules = [{ required: true, message: t("common.validation.required_select", { field: result.label }) }];
     } else if (Array.isArray(field.options) && enumOptions(props.config.title, field.prop)) {
       result.options = field.options.map(option => ({ ...option, label: enumLabel(props.config.title, field.prop, option.value) ?? option.label }));
     }
@@ -125,15 +213,6 @@ const formFields = computed<ProFormField[]>(() => {
   return fields;
 });
 function fieldLabel(key: string) { return t(`manager.kube.field.${key}`); }
-function display(value: unknown) {
-  if (value == null || value === "") return "—";
-  if (typeof value === "object") return JSON.stringify(value, null, 2);
-  if (typeof value === "string" && (value.startsWith("{") || value.startsWith("["))) {
-    try { return JSON.stringify(JSON.parse(value), null, 2); } catch { return value; }
-  }
-  return String(value);
-}
-
 function columnSearch(field: string, index: number): SearchProps | undefined {
   if (field === "namespace" && props.config.search?.includes(field)) {
     return namespaceSearch.value ? { el: "select", enum: namespaceOptions.value, props: { filterable: true, allowCreate: true, defaultFirstOption: true, valueOnClear: undefined } } : undefined;
@@ -142,10 +221,9 @@ function columnSearch(field: string, index: number): SearchProps | undefined {
 }
 
 const columns = computed<ColumnProps[]>(() => {
-  const ownerFields = ["tenant_id", "project_id", "cluster_id"];
-  const fields = props.config.fields.filter(field => !ownerFields.includes(field));
+  const fields = props.config.fields.filter(field => !isIdentifier(field) && (!field.endsWith("_name") || pageRows.value.some(row => row[field])));
   const list: ColumnProps[] = fields.map((field, index) => ({
-    prop: field, label: fieldLabel(field), render: scope => enumLabel(props.config.title,field,scope.row[field]) ?? display(scope.row[field]), minWidth: field.endsWith("_at") ? 180 : 135, showOverflowTooltip: true,
+    prop: field, label: fieldLabel(field), render: scope => enumLabel(props.config.title,field,scope.row[field]) ?? displayValue(scope.row[field]), minWidth: field.endsWith("_at") ? 180 : 135, showOverflowTooltip: true,
     search: columnSearch(field, index),
   }));
   const renderSearch = (search: { searchParam: Record<string, unknown> }) => h(ClusterScopeSelect, {
@@ -155,19 +233,24 @@ const columns = computed<ColumnProps[]>(() => {
   });
   renderSearch.inheritAttrs = false;
   list.unshift({
-    prop: "project_id", label: scope.scopeLabel.value, minWidth: scope.isDefaultTenant.value ? 220 : 160, showOverflowTooltip: true,
-    render: ({ row }) => scope.label(row),
+    prop: "scope_name", label: scope.scopeLabel.value, isShow: hasScopeName.value, isSetting: hasScopeName.value,
+    minWidth: scope.isDefaultTenant.value ? 220 : 160, showOverflowTooltip: true,
+    render: ({ row }) => scope.label(row) || "—",
     search: scopeSearch.value ? { key: "tenant_project_tree_value", order: 1, render: renderSearch } : undefined,
   });
   list.push({ prop: "operation", label: t("common.field.action"), fixed: "right", cellType: "actions", actions: [
-    { label: t("common.action.detail"), type: "primary", link: true, onClick: async scope => { detail.value = await props.config.get(String(scope.row.id)); detailVisible.value = true; } },
+    { label: t("common.action.detail"), type: "primary", link: true, onClick: scope => openDetail(String(scope.row.id)) },
     { label: t("common.action.edit"), type: "primary", link: true, hidden: () => !canEdit.value, onClick: async scope => openForm(String(scope.row.id)) },
     { label: t("common.action.delete"), type: "danger", link: true, hidden: () => !canDelete.value, onClick: async scope => remove(String(scope.row.id)) },
     ...(props.config.rowActions ?? []).map<NonNullable<ColumnProps["actions"]>[number]>(action => ({
       label: t(action.label), type: "primary" as const, link: true,
       hidden: scope => !BUTTONS.value[action.key] || (action.visible ? !action.visible(scope.row as Row) : false),
       onClick: async scope => {
-        await action.run(scope.row as Row);
+        const fields = await action.run(scope.row as Row);
+        if (fields) {
+          actionResult.value = { label: action.label, fields };
+          detailVisible.value = true;
+        }
         table.value?.getTableList();
       },
     })),
@@ -187,14 +270,26 @@ async function load(params: Partial<KubePageFilters> & { tenant_project_tree_val
   const selection = scope.normalize(tenant_project_tree_value);
   if (namespaceSearch.value && search.namespace === "") delete search.namespace;
   const response = await props.config.page(pageRequest({ ...search, ...selection, ...props.config.filters }));
-  return { data: { list: response.items, total: response.total } };
+  const list = await withUserNames(response.items, props.config.fields);
+  pageRows.value = list;
+  return { data: { list, total: response.total } };
+}
+/** 详情按需补全关联名称，编辑、操作始终读取原始记录。 */
+async function openDetail(id: string) {
+  const row = await props.config.get(id);
+  detail.value = props.config.title === "resource_info" ? row : await withDetailNames(row);
+  actionResult.value = undefined;
+  detailVisible.value = true;
+}
+function clearForm() {
+  Object.keys(form).forEach(key => delete form[key]);
 }
 async function openForm(id?: string) {
   const edit = props.config.edit;
   if (!edit) return;
   const row = id ? (edit.prepare ? edit.prepare(await props.config.get(id)) : await props.config.get(id)) : {};
   submitError.value = "";
-  Object.keys(form).forEach(key => delete form[key]);
+  clearForm();
   for (const [key, value] of Object.entries(edit.defaults)) form[key] = key in row ? row[key as keyof typeof row] : value;
   formVisible.value = true;
 }
@@ -211,7 +306,6 @@ async function submit() {
     submitError.value = error instanceof Error && error.message ? error.message : t("common.message.system_error");
   } finally {
     saving.value = false;
-    if (!formVisible.value && "credential_content_secret" in form) form.credential_content_secret = "";
   }
 }
 async function remove(id: string) {
@@ -223,16 +317,27 @@ async function remove(id: string) {
 </script>
 
 <style scoped>
-.detail-value { margin: 0; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; }
+:global(.kube-edit-body .pro-form .el-form-item__label) {
+  height: auto;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.detail-value {
+  max-width: 100%;
+  margin: 0;
+  font-family: inherit;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
 .kubeconfig-hint {
   box-sizing: border-box;
-  padding: 8px 12px;
   width: 100%;
-  border-radius: var(--el-border-radius-base);
-  background: var(--el-fill-color-light);
-  color: var(--el-text-color-secondary);
+  padding: 8px 12px;
   font-size: 12px;
   line-height: 1.6;
+  color: var(--el-text-color-secondary);
+  background: var(--el-fill-color-light);
+  border-radius: var(--el-border-radius-base);
 }
 .kubeconfig-hint code {
   display: block;

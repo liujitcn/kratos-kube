@@ -72,3 +72,6 @@ INSERT IGNORE INTO `base_job` (`id`,`name`,`invoke_target`,`args`,`cron_expressi
 
 -- base_message_category
 INSERT IGNORE INTO `base_message_category` (`id`,`code`,`name`,`icon`,`color`,`sort`,`default_priority`,`retention_days`,`allow_archive`,`allow_delete`,`inbox_enabled`,`provider_id`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (1901,'KUBE_ALERT','告警消息','Bell','#e5484d',90,2,180,1,1,1,'[]',1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
+
+-- 代码生成目标对应宿主实际存在的 manager 模块。
+INSERT IGNORE INTO `base_dict_item` (`id`,`dict_id`,`value`,`label`,`tag_type`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (12802,1280,'manager','集群管理','',2,1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);

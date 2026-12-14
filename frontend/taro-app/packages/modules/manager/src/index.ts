@@ -4,7 +4,8 @@ import { LOCALE_MESSAGES } from './locales/generated'
 
 /** manager 业务模块。 */
 export const managerModule = defineKratosTaroModule({
-  name: '@manager/taro-app-module',
+  // 底座依据运行时模块名校验语言键前缀，与 npm 包名无关。
+  name: 'kube',
   pages: managerPages,
   views: {
     HOME: 'pages/kube/home/index',

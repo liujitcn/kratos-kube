@@ -3,7 +3,8 @@ package main
 import (
 	"context"
 
-	"github.com/liujitcn/kratos-kit/api/gen/go/config/v1"
+	"github.com/go-kratos/kratos/v3/log"
+	configv1 "github.com/liujitcn/kratos-kit/api/gen/go/config/v1"
 	"github.com/liujitcn/kratos-kit/bootstrap"
 	_const "github.com/liujitcn/kratos-kube/backend/internal/const"
 
@@ -25,6 +26,7 @@ func main() {
 	)
 	err := bootstrap.RunApp(ctx, NewApp)
 	if err != nil {
+		log.Error("服务启动失败", "error", err)
 		panic(err)
 	}
 }

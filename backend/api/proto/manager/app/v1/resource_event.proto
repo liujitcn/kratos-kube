@@ -11,14 +11,14 @@ service ResourceEventService {
   // 查询授权事件列表。
   rpc ListEvent(ListEventRequest) returns (ListEventResponse) {
     option (google.api.http) = {
-      get: "/v1/app/kube/events"
+      get: "/api/v1/app/kube/events"
     };
   }
 
   // 查询授权资源事件详情
   rpc GetEvent(GetEventRequest) returns (GetEventResponse) {
     option (google.api.http) = {
-      get: "/v1/app/kube/event/{id}"
+      get: "/api/v1/app/kube/event/{id}"
     };
   }
 }

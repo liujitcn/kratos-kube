@@ -1,7 +1,7 @@
 <!-- prettier-ignore -->
 # @manager/admin-app
 
-The admin host for `admin`. This private package contains no business logic. It combines `@liujitcn/kratos-admin-system`, custom modules (`@manager/admin-module`), and any selected additional modules.
+The admin host for `admin`. This private package contains no business logic. It combines `@liujitcn/kratos-admin-system`, `@liujitcn/kratos-admin-bi`, `@liujitcn/kratos-admin-rag`, and the local `@manager/admin-module`.
 
 ## Files and directories
 
@@ -42,6 +42,8 @@ apps/admin
 ## Module composition
 
 `src/module-manifest.ts` is the only source of host module configuration. Each manifest entry declares its npm package, runtime loader, and optional pre-bundled dependencies. `src/modules.ts` loads and default-exports all modules, while `vite.config.ts` derives module scanning settings from the manifest. To add or remove a module, update the host dependency and this manifest.
+
+The knowledge base uses `/base/ai-knowledge`. The BI workbench and query pages use `/bi/workbench` and `/bi/query`. The separate `/ai/bi-assistant` route also requires `ai_enabled` in the Admin site configuration. The backend sets this flag when an assistant model is available. Without the flag, the router redirects this route to `/404`.
 
 Registration order only affects explicit `staticViews` replacements: a later module replaces an earlier module's matching static view key. Ordinary business pages are isolated by `<module>/<view>` and cannot replace pages in other modules by sharing a name.
 

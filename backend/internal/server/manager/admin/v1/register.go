@@ -4,7 +4,7 @@ import (
 	"github.com/go-kratos/kratos/v3/transport/http"
 	"github.com/liujitcn/kratos-kit/transport/mcp"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
-	"github.com/liujitcn/kratos-kube/backend/internal/service/manager/admin/v1"
+	v1 "github.com/liujitcn/kratos-kube/backend/internal/service/manager/admin/v1"
 	"google.golang.org/grpc"
 )
 

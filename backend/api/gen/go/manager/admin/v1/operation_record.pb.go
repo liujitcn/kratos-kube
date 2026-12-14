@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -28,34 +28,34 @@ const (
 
 // 运维操作记录详情
 type OperationRecord struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                               // 运维操作ID
-	TenantId        string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                   // 租户ID
-	ClusterId       string                 `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                // 集群ID
-	OperationKey    string                 `protobuf:"bytes,4,opt,name=operation_key,json=operationKey,proto3" json:"operation_key,omitempty"`                                       // 操作幂等标识
-	RequestHash     string                 `protobuf:"bytes,5,opt,name=request_hash,json=requestHash,proto3" json:"request_hash,omitempty"`                                          // 操作请求摘要SHA-256
-	RequestId       string                 `protobuf:"bytes,6,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`                                                // 请求ID
-	TraceId         string                 `protobuf:"bytes,7,opt,name=trace_id,json=traceId,proto3" json:"trace_id,omitempty"`                                                      // 链路追踪ID
-	OperationLogId  string                 `protobuf:"bytes,8,opt,name=operation_log_id,json=operationLogId,proto3" json:"operation_log_id,omitempty"`                               // 底座操作日志ID
+	state           protoimpl.MessageState       `protogen:"open.v1"`
+	Id              string                       `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                               // 运维操作ID
+	TenantId        string                       `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                   // 租户ID
+	ClusterId       string                       `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                // 集群ID
+	OperationKey    string                       `protobuf:"bytes,4,opt,name=operation_key,json=operationKey,proto3" json:"operation_key,omitempty"`                                       // 操作幂等标识
+	RequestHash     string                       `protobuf:"bytes,5,opt,name=request_hash,json=requestHash,proto3" json:"request_hash,omitempty"`                                          // 操作请求摘要SHA-256
+	RequestId       string                       `protobuf:"bytes,6,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`                                                // 请求ID
+	TraceId         string                       `protobuf:"bytes,7,opt,name=trace_id,json=traceId,proto3" json:"trace_id,omitempty"`                                                      // 链路追踪ID
+	OperationLogId  string                       `protobuf:"bytes,8,opt,name=operation_log_id,json=operationLogId,proto3" json:"operation_log_id,omitempty"`                               // 底座操作日志ID
 	TargetType      commonv1.OperationTargetType `protobuf:"varint,9,opt,name=target_type,json=targetType,proto3,enum=manager.common.v1.OperationTargetType" json:"target_type,omitempty"` // 目标类型：枚举【OperationTargetType】
-	ResourceId      string                 `protobuf:"bytes,10,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                            // 资源索引ID
-	ResourceUid     string                 `protobuf:"bytes,11,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                         // 操作目标资源UID
-	ApiGroup        string                 `protobuf:"bytes,12,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                                  // 目标API组
-	Kind            string                 `protobuf:"bytes,13,opt,name=kind,proto3" json:"kind,omitempty"`                                                                          // 目标资源类型
-	Namespace       string                 `protobuf:"bytes,14,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                // 操作目标命名空间
-	Name            string                 `protobuf:"bytes,15,opt,name=name,proto3" json:"name,omitempty"`                                                                          // 操作目标名称
-	Action          string                 `protobuf:"bytes,16,opt,name=action,proto3" json:"action,omitempty"`                                                                      // 运维动作编码
-	ExpectedVersion string                 `protobuf:"bytes,17,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`                             // 请求确认时的资源或交付版本
-	Params          string                 `protobuf:"bytes,18,opt,name=params,proto3" json:"params,omitempty"`                                                                      // 脱敏后的操作参数摘要
-	Result          string                 `protobuf:"bytes,19,opt,name=result,proto3" json:"result,omitempty"`                                                                      // 脱敏后的操作结果及各子资源结果摘要
-	ErrorMessage    string                 `protobuf:"bytes,20,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                                      // 错误摘要
+	ResourceId      string                       `protobuf:"bytes,10,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                            // 资源索引ID
+	ResourceUid     string                       `protobuf:"bytes,11,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                         // 操作目标资源UID
+	ApiGroup        string                       `protobuf:"bytes,12,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                                  // 目标API组
+	Kind            string                       `protobuf:"bytes,13,opt,name=kind,proto3" json:"kind,omitempty"`                                                                          // 目标资源类型
+	Namespace       string                       `protobuf:"bytes,14,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                // 操作目标命名空间
+	Name            string                       `protobuf:"bytes,15,opt,name=name,proto3" json:"name,omitempty"`                                                                          // 操作目标名称
+	Action          string                       `protobuf:"bytes,16,opt,name=action,proto3" json:"action,omitempty"`                                                                      // 运维动作编码
+	ExpectedVersion string                       `protobuf:"bytes,17,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`                             // 请求确认时的资源或交付版本
+	Params          string                       `protobuf:"bytes,18,opt,name=params,proto3" json:"params,omitempty"`                                                                      // 脱敏后的操作参数摘要
+	Result          string                       `protobuf:"bytes,19,opt,name=result,proto3" json:"result,omitempty"`                                                                      // 脱敏后的操作结果及各子资源结果摘要
+	ErrorMessage    string                       `protobuf:"bytes,20,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                                      // 错误摘要
 	Status          commonv1.OperationStatus     `protobuf:"varint,21,opt,name=status,proto3,enum=manager.common.v1.OperationStatus" json:"status,omitempty"`                              // 操作状态：枚举【OperationStatus】
-	CreatedBy       string                 `protobuf:"bytes,22,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`                                               // 发起人ID
-	UpdatedBy       string                 `protobuf:"bytes,23,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`                                               // 更新人ID
-	StartedAt       string                 `protobuf:"bytes,24,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`                                               // 开始执行时间
-	CompletedAt     string                 `protobuf:"bytes,25,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`                                         // 执行终结时间
-	CreatedAt       string                 `protobuf:"bytes,26,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                               // 创建时间
-	UpdatedAt       string                 `protobuf:"bytes,27,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                                               // 更新时间
+	CreatedBy       string                       `protobuf:"bytes,22,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`                                               // 发起人ID
+	UpdatedBy       string                       `protobuf:"bytes,23,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`                                               // 更新人ID
+	StartedAt       string                       `protobuf:"bytes,24,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`                                               // 开始执行时间
+	CompletedAt     string                       `protobuf:"bytes,25,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`                                         // 执行终结时间
+	CreatedAt       string                       `protobuf:"bytes,26,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                               // 创建时间
+	UpdatedAt       string                       `protobuf:"bytes,27,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                                               // 更新时间
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -756,8 +756,8 @@ var file_manager_admin_v1_operation_record_proto_goTypes = []any{
 	(*CreateManifestRequest)(nil),       // 3: manager.admin.v1.CreateManifestRequest
 	(*RunWorkloadOperationRequest)(nil), // 4: manager.admin.v1.RunWorkloadOperationRequest
 	(*GetOperationRecordRequest)(nil),   // 5: manager.admin.v1.GetOperationRecordRequest
-	(commonv1.OperationTargetType)(0),         // 6: manager.common.v1.OperationTargetType
-	(commonv1.OperationStatus)(0),             // 7: manager.common.v1.OperationStatus
+	(commonv1.OperationTargetType)(0),   // 6: manager.common.v1.OperationTargetType
+	(commonv1.OperationStatus)(0),       // 7: manager.common.v1.OperationStatus
 }
 var file_manager_admin_v1_operation_record_proto_depIdxs = []int32{
 	6, // 0: manager.admin.v1.OperationRecord.target_type:type_name -> manager.common.v1.OperationTargetType

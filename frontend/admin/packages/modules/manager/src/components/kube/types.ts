@@ -36,7 +36,8 @@ export interface TableConfig {
     key: string;
     label: string;
     visible?: (row: Row) => boolean;
-    run: (row: Row) => Promise<unknown>;
+    /** 返回需要在详情抽屉展示的字段，普通操作无需返回。 */
+    run: (row: Row) => Promise<Record<string, unknown> | void>;
   }[];
   manifestAction?: { key: string; label: string };
   edit?: {

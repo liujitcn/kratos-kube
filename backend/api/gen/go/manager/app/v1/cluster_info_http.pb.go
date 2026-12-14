@@ -27,7 +27,7 @@ type ClusterInfoServiceHTTPServer interface {
 
 func RegisterClusterInfoServiceHTTPServer(s *http.Server, srv ClusterInfoServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/v1/app/kube/clusters", _ClusterInfoService_ListCluster0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/kube/clusters", _ClusterInfoService_ListCluster0_HTTP_Handler(srv))
 }
 
 func _ClusterInfoService_ListCluster0_HTTP_Handler(srv ClusterInfoServiceHTTPServer) func(ctx http.Context) error {
@@ -65,7 +65,7 @@ func NewClusterInfoServiceHTTPClient(client *http.Client) ClusterInfoServiceHTTP
 // ListCluster 查询授权集群概况。
 func (c *ClusterInfoServiceHTTPClientImpl) ListCluster(ctx context.Context, in *ListClusterRequest, opts ...http.CallOption) (*ListClusterResponse, error) {
 	var out ListClusterResponse
-	pattern := "/v1/app/kube/clusters"
+	pattern := "/api/v1/app/kube/clusters"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

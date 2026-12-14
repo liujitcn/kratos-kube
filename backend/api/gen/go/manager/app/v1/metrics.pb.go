@@ -277,9 +277,9 @@ const file_manager_app_v1_metrics_proto_rawDesc = "" +
 	"\x06metric\x18\x03 \x01(\tB\x12\xbaG\x0f\x92\x02\f指标编码R\x06metric\x12\\\n" +
 	"\x06points\x18\x04 \x03(\v2\x1b.manager.app.v1.MetricPointB'\xbaG$\x92\x02!按时间排列的指标采样点R\x06points\"g\n" +
 	"\x16GetMetricTrendResponse\x12M\n" +
-	"\x06series\x18\x01 \x03(\v2\x1b.manager.app.v1.MetricTrendB\x18\xbaG\x15\x92\x02\x12指标趋势序列R\x06series2\x96\x01\n" +
-	"\x0eMetricsService\x12\x83\x01\n" +
-	"\x0eGetMetricTrend\x12%.manager.app.v1.GetMetricTrendRequest\x1a&.manager.app.v1.GetMetricTrendResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/v1/app/kube/metrics/trendB\xc5\x01\n" +
+	"\x06series\x18\x01 \x03(\v2\x1b.manager.app.v1.MetricTrendB\x18\xbaG\x15\x92\x02\x12指标趋势序列R\x06series2\x9a\x01\n" +
+	"\x0eMetricsService\x12\x87\x01\n" +
+	"\x0eGetMetricTrend\x12%.manager.app.v1.GetMetricTrendRequest\x1a&.manager.app.v1.GetMetricTrendResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/app/kube/metrics/trendB\xc5\x01\n" +
 	"\x12com.manager.app.v1B\fMetricsProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 
 var (

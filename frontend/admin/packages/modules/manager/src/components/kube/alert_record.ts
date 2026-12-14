@@ -6,7 +6,7 @@ import type { TableConfig, Row } from "./types";
 
 export const alertRecordTable: TableConfig = {
   title: "alert_record",
-  fields: ["title", "name", "cluster_id", "namespace", "severity", "status", "reason", "acknowledged_by", "last_observed_at"],
+  fields: ["title", "name", "cluster_id", "namespace", "severity", "status", "reason", "acknowledged_by_name", "last_observed_at"],
   search: ["keyword", "cluster_id", "namespace"],
   page: async request => {
     const response = await alertRecordService.PageAlertRecord(request);

@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -28,27 +28,27 @@ const (
 
 // 资源变更详情
 type ResourceChange struct {
-	state                   protoimpl.MessageState    `protogen:"open.v1"`
-	Id                      string                    `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                               // 资源变更ID
-	TenantId                string                    `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                                   // 租户ID
-	ClusterId               string                    `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                                // 集群ID
-	ResourceId              string                    `protobuf:"bytes,4,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                                             // 资源索引ID
-	ResourceUid             string                    `protobuf:"bytes,5,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                                          // 资源UID
-	ApiGroup                string                    `protobuf:"bytes,6,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                                                   // 资源API组
-	ApiVersion              string                    `protobuf:"bytes,7,opt,name=api_version,json=apiVersion,proto3" json:"api_version,omitempty"`                                                             // 观测API版本
-	Kind                    string                    `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`                                                                                           // 资源类型
-	Namespace               string                    `protobuf:"bytes,9,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                                 // 资源命名空间
-	Name                    string                    `protobuf:"bytes,10,opt,name=name,proto3" json:"name,omitempty"`                                                                                          // 资源名称
+	state                   protoimpl.MessageState          `protogen:"open.v1"`
+	Id                      string                          `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                               // 资源变更ID
+	TenantId                string                          `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                                   // 租户ID
+	ClusterId               string                          `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                                // 集群ID
+	ResourceId              string                          `protobuf:"bytes,4,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`                                                             // 资源索引ID
+	ResourceUid             string                          `protobuf:"bytes,5,opt,name=resource_uid,json=resourceUid,proto3" json:"resource_uid,omitempty"`                                                          // 资源UID
+	ApiGroup                string                          `protobuf:"bytes,6,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                                                   // 资源API组
+	ApiVersion              string                          `protobuf:"bytes,7,opt,name=api_version,json=apiVersion,proto3" json:"api_version,omitempty"`                                                             // 观测API版本
+	Kind                    string                          `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`                                                                                           // 资源类型
+	Namespace               string                          `protobuf:"bytes,9,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                                 // 资源命名空间
+	Name                    string                          `protobuf:"bytes,10,opt,name=name,proto3" json:"name,omitempty"`                                                                                          // 资源名称
 	ChangeType              commonv1.ResourceChangeType     `protobuf:"varint,11,opt,name=change_type,json=changeType,proto3,enum=manager.common.v1.ResourceChangeType" json:"change_type,omitempty"`                 // 变更类型：枚举【ResourceChangeType】
 	ChangeCategory          commonv1.ResourceChangeCategory `protobuf:"varint,12,opt,name=change_category,json=changeCategory,proto3,enum=manager.common.v1.ResourceChangeCategory" json:"change_category,omitempty"` // 变更分类：枚举【ResourceChangeCategory】
-	ResourceVersion         string                    `protobuf:"bytes,13,opt,name=resource_version,json=resourceVersion,proto3" json:"resource_version,omitempty"`                                             // 本次观测资源版本
-	PreviousResourceVersion string                    `protobuf:"bytes,14,opt,name=previous_resource_version,json=previousResourceVersion,proto3" json:"previous_resource_version,omitempty"`                   // 已观测的前一资源版本
-	ChangedFields           string                    `protobuf:"bytes,15,opt,name=changed_fields,json=changedFields,proto3" json:"changed_fields,omitempty"`                                                   // 变更字段路径数组
-	FieldDiffs              string                    `protobuf:"bytes,16,opt,name=field_diffs,json=fieldDiffs,proto3" json:"field_diffs,omitempty"`                                                            // 经过筛选及脱敏的字段差异
+	ResourceVersion         string                          `protobuf:"bytes,13,opt,name=resource_version,json=resourceVersion,proto3" json:"resource_version,omitempty"`                                             // 本次观测资源版本
+	PreviousResourceVersion string                          `protobuf:"bytes,14,opt,name=previous_resource_version,json=previousResourceVersion,proto3" json:"previous_resource_version,omitempty"`                   // 已观测的前一资源版本
+	ChangedFields           string                          `protobuf:"bytes,15,opt,name=changed_fields,json=changedFields,proto3" json:"changed_fields,omitempty"`                                                   // 变更字段路径数组
+	FieldDiffs              string                          `protobuf:"bytes,16,opt,name=field_diffs,json=fieldDiffs,proto3" json:"field_diffs,omitempty"`                                                            // 经过筛选及脱敏的字段差异
 	HealthStatus            commonv1.HealthStatus           `protobuf:"varint,17,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"`                 // 变更后的健康状态：枚举【HealthStatus】
-	Reason                  string                    `protobuf:"bytes,18,opt,name=reason,proto3" json:"reason,omitempty"`                                                                                      // 变更原因编码
-	ObservedAt              string                    `protobuf:"bytes,19,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                                            // 变更观测时间
-	CreatedAt               string                    `protobuf:"bytes,20,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                                               // 创建时间
+	Reason                  string                          `protobuf:"bytes,18,opt,name=reason,proto3" json:"reason,omitempty"`                                                                                      // 变更原因编码
+	ObservedAt              string                          `protobuf:"bytes,19,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                                            // 变更观测时间
+	CreatedAt               string                          `protobuf:"bytes,20,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                                               // 创建时间
 	unknownFields           protoimpl.UnknownFields
 	sizeCache               protoimpl.SizeCache
 }
@@ -523,13 +523,13 @@ func file_manager_admin_v1_resource_change_proto_rawDescGZIP() []byte {
 
 var file_manager_admin_v1_resource_change_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_manager_admin_v1_resource_change_proto_goTypes = []any{
-	(*ResourceChange)(nil),             // 0: manager.admin.v1.ResourceChange
-	(*PageResourceChangeRequest)(nil),  // 1: manager.admin.v1.PageResourceChangeRequest
-	(*PageResourceChangeResponse)(nil), // 2: manager.admin.v1.PageResourceChangeResponse
-	(*GetResourceChangeRequest)(nil),   // 3: manager.admin.v1.GetResourceChangeRequest
-	(commonv1.ResourceChangeType)(0),         // 4: manager.common.v1.ResourceChangeType
-	(commonv1.ResourceChangeCategory)(0),     // 5: manager.common.v1.ResourceChangeCategory
-	(commonv1.HealthStatus)(0),               // 6: manager.common.v1.HealthStatus
+	(*ResourceChange)(nil),               // 0: manager.admin.v1.ResourceChange
+	(*PageResourceChangeRequest)(nil),    // 1: manager.admin.v1.PageResourceChangeRequest
+	(*PageResourceChangeResponse)(nil),   // 2: manager.admin.v1.PageResourceChangeResponse
+	(*GetResourceChangeRequest)(nil),     // 3: manager.admin.v1.GetResourceChangeRequest
+	(commonv1.ResourceChangeType)(0),     // 4: manager.common.v1.ResourceChangeType
+	(commonv1.ResourceChangeCategory)(0), // 5: manager.common.v1.ResourceChangeCategory
+	(commonv1.HealthStatus)(0),           // 6: manager.common.v1.HealthStatus
 }
 var file_manager_admin_v1_resource_change_proto_depIdxs = []int32{
 	4, // 0: manager.admin.v1.ResourceChange.change_type:type_name -> manager.common.v1.ResourceChangeType

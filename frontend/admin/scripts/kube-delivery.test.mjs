@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { deliveryFields } from '../packages/modules/manager/src/components/kube/delivery.ts';
+import { applicationDetail, deliveryFields } from '../packages/modules/manager/src/components/kube/delivery.ts';
+
+test('应用详情兼容服务端省略空的版本与部署列表', () => {
+  const application = { id: '1' };
+  const versions = [{ id: 'v1', status: 2 }];
+  const deployments = [{ id: 'd1' }];
+  assert.deepEqual(applicationDetail({ application }), { application, versions: [], deployments: [] });
+  assert.deepEqual(applicationDetail({ application, versions }), { application, versions, deployments: [] });
+  assert.deepEqual(applicationDetail({ application, deployments }), { application, versions: [], deployments });
+  assert.deepEqual(applicationDetail({ application, versions, deployments }), { application, versions, deployments });
+});
 
 test('应用交付列表显示实际同步状态与修订版本', () => {
   assert.deepEqual(deliveryFields({ api_group: 'argoproj.io', labels: '{"app.kubernetes.io/version":"2.7.0"}', summary: '{"phase":"OutOfSync","revision":"a92f4c1"}' }), {

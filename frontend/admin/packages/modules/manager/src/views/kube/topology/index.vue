@@ -20,7 +20,16 @@
       <el-empty v-if="!loading && !related.length" :description="t('manager.kube.no_relations')" />
       <div v-if="total > related.length"><el-button @click="nextPage">{{ t('manager.kube.load_more') }}</el-button></div>
     </div>
-    <el-dialog v-model="visible" width="1100px" destroy-on-close :title="t('common.action.detail')"><ResourceDetail v-if="detail" :row="detail" /></el-dialog>
+    <ProDrawer
+      v-model="visible"
+      :title="t('common.action.detail')"
+      :size="1100"
+      class="kube-detail-drawer"
+      append-to-body
+      destroy-on-close
+    >
+      <ResourceDetail v-if="detail" :row="detail" :scope="scope" />
+    </ProDrawer>
   </el-card>
 </template>
 <script setup lang="ts">
@@ -28,6 +37,7 @@ import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.
 import { onMounted, ref } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { resourceInfoService } from '../../../api/manager/admin/v1/resource_info';
+import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
 import ResourceDetail from '../../../components/kube/ResourceDetail.vue';
 import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
 import { useClusterScope } from '../../../components/kube/cluster-scope';

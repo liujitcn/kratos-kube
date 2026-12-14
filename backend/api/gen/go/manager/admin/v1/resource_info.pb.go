@@ -13,7 +13,7 @@ import (
 
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	_ "github.com/google/gnostic/openapiv3"
-	"github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -134,30 +134,30 @@ func (x *OptionResourceNamespaceResponse) GetItems() []string {
 
 // 资源索引详情
 type ResourceInfo struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                               // 资源索引ID
-	TenantId        string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                   // 租户ID
-	ClusterId       string                 `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                // 集群ID
-	ApiGroup        string                 `protobuf:"bytes,4,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                                   // API组
-	ApiVersion      string                 `protobuf:"bytes,5,opt,name=api_version,json=apiVersion,proto3" json:"api_version,omitempty"`                                             // 观测API版本
-	ApiResource     string                 `protobuf:"bytes,6,opt,name=api_resource,json=apiResource,proto3" json:"api_resource,omitempty"`                                          // API资源复数名称
-	Kind            string                 `protobuf:"bytes,7,opt,name=kind,proto3" json:"kind,omitempty"`                                                                           // 资源类型
-	Namespace       string                 `protobuf:"bytes,8,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                 // 资源命名空间，集群级为空
-	Name            string                 `protobuf:"bytes,9,opt,name=name,proto3" json:"name,omitempty"`                                                                           // 资源名称
-	Uid             string                 `protobuf:"bytes,10,opt,name=uid,proto3" json:"uid,omitempty"`                                                                            // Kubernetes资源UID
-	ResourceVersion string                 `protobuf:"bytes,11,opt,name=resource_version,json=resourceVersion,proto3" json:"resource_version,omitempty"`                             // 不透明资源版本
-	Category        commonv1.ResourceCategory    `protobuf:"varint,12,opt,name=category,proto3,enum=manager.common.v1.ResourceCategory" json:"category,omitempty"`                         // 资源分类：枚举【ResourceCategory】
-	HealthStatus    commonv1.HealthStatus        `protobuf:"varint,13,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"` // 资源健康状态：枚举【HealthStatus】
-	HealthReason    string                 `protobuf:"bytes,14,opt,name=health_reason,json=healthReason,proto3" json:"health_reason,omitempty"`                                      // 健康原因编码
-	HealthMessage   string                 `protobuf:"bytes,15,opt,name=health_message,json=healthMessage,proto3" json:"health_message,omitempty"`                                   // 脱敏后的健康原因描述
-	AppName         string                 `protobuf:"bytes,16,opt,name=app_name,json=appName,proto3" json:"app_name,omitempty"`                                                     // 应用名称
-	Labels          string                 `protobuf:"bytes,17,opt,name=labels,proto3" json:"labels,omitempty"`                                                                      // 允许采集的资源标签
-	Summary         string                 `protobuf:"bytes,18,opt,name=summary,proto3" json:"summary,omitempty"`                                                                    // 按Kind生成的非敏感资源列表摘要
-	ObjectCreatedAt string                 `protobuf:"bytes,19,opt,name=object_created_at,json=objectCreatedAt,proto3" json:"object_created_at,omitempty"`                           // Kubernetes资源创建时间
-	ObservedAt      string                 `protobuf:"bytes,20,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                            // 资源观测时间
-	RemovedAt       string                 `protobuf:"bytes,21,opt,name=removed_at,json=removedAt,proto3" json:"removed_at,omitempty"`                                               // 已确认的资源移除观测时间
-	CreatedAt       string                 `protobuf:"bytes,22,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                               // 索引创建时间
-	UpdatedAt       string                 `protobuf:"bytes,23,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                                               // 索引更新时间
+	state           protoimpl.MessageState    `protogen:"open.v1"`
+	Id              string                    `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                               // 资源索引ID
+	TenantId        string                    `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`                                                   // 租户ID
+	ClusterId       string                    `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`                                                // 集群ID
+	ApiGroup        string                    `protobuf:"bytes,4,opt,name=api_group,json=apiGroup,proto3" json:"api_group,omitempty"`                                                   // API组
+	ApiVersion      string                    `protobuf:"bytes,5,opt,name=api_version,json=apiVersion,proto3" json:"api_version,omitempty"`                                             // 观测API版本
+	ApiResource     string                    `protobuf:"bytes,6,opt,name=api_resource,json=apiResource,proto3" json:"api_resource,omitempty"`                                          // API资源复数名称
+	Kind            string                    `protobuf:"bytes,7,opt,name=kind,proto3" json:"kind,omitempty"`                                                                           // 资源类型
+	Namespace       string                    `protobuf:"bytes,8,opt,name=namespace,proto3" json:"namespace,omitempty"`                                                                 // 资源命名空间，集群级为空
+	Name            string                    `protobuf:"bytes,9,opt,name=name,proto3" json:"name,omitempty"`                                                                           // 资源名称
+	Uid             string                    `protobuf:"bytes,10,opt,name=uid,proto3" json:"uid,omitempty"`                                                                            // Kubernetes资源UID
+	ResourceVersion string                    `protobuf:"bytes,11,opt,name=resource_version,json=resourceVersion,proto3" json:"resource_version,omitempty"`                             // 不透明资源版本
+	Category        commonv1.ResourceCategory `protobuf:"varint,12,opt,name=category,proto3,enum=manager.common.v1.ResourceCategory" json:"category,omitempty"`                         // 资源分类：枚举【ResourceCategory】
+	HealthStatus    commonv1.HealthStatus     `protobuf:"varint,13,opt,name=health_status,json=healthStatus,proto3,enum=manager.common.v1.HealthStatus" json:"health_status,omitempty"` // 资源健康状态：枚举【HealthStatus】
+	HealthReason    string                    `protobuf:"bytes,14,opt,name=health_reason,json=healthReason,proto3" json:"health_reason,omitempty"`                                      // 健康原因编码
+	HealthMessage   string                    `protobuf:"bytes,15,opt,name=health_message,json=healthMessage,proto3" json:"health_message,omitempty"`                                   // 脱敏后的健康原因描述
+	AppName         string                    `protobuf:"bytes,16,opt,name=app_name,json=appName,proto3" json:"app_name,omitempty"`                                                     // 应用名称
+	Labels          string                    `protobuf:"bytes,17,opt,name=labels,proto3" json:"labels,omitempty"`                                                                      // 允许采集的资源标签
+	Summary         string                    `protobuf:"bytes,18,opt,name=summary,proto3" json:"summary,omitempty"`                                                                    // 按Kind生成的非敏感资源列表摘要
+	ObjectCreatedAt string                    `protobuf:"bytes,19,opt,name=object_created_at,json=objectCreatedAt,proto3" json:"object_created_at,omitempty"`                           // Kubernetes资源创建时间
+	ObservedAt      string                    `protobuf:"bytes,20,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`                                            // 资源观测时间
+	RemovedAt       string                    `protobuf:"bytes,21,opt,name=removed_at,json=removedAt,proto3" json:"removed_at,omitempty"`                                               // 已确认的资源移除观测时间
+	CreatedAt       string                    `protobuf:"bytes,22,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                                               // 索引创建时间
+	UpdatedAt       string                    `protobuf:"bytes,23,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                                               // 索引更新时间
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -1549,8 +1549,8 @@ var file_manager_admin_v1_resource_info_proto_goTypes = []any{
 	(*GetResourceInfoRequest)(nil),          // 15: manager.admin.v1.GetResourceInfoRequest
 	(*GetNamespaceStatisticsRequest)(nil),   // 16: manager.admin.v1.GetNamespaceStatisticsRequest
 	(*ReadResourceManifestRequest)(nil),     // 17: manager.admin.v1.ReadResourceManifestRequest
-	(commonv1.ResourceCategory)(0),                // 18: manager.common.v1.ResourceCategory
-	(commonv1.HealthStatus)(0),                    // 19: manager.common.v1.HealthStatus
+	(commonv1.ResourceCategory)(0),          // 18: manager.common.v1.ResourceCategory
+	(commonv1.HealthStatus)(0),              // 19: manager.common.v1.HealthStatus
 }
 var file_manager_admin_v1_resource_info_proto_depIdxs = []int32{
 	18, // 0: manager.admin.v1.ResourceInfo.category:type_name -> manager.common.v1.ResourceCategory

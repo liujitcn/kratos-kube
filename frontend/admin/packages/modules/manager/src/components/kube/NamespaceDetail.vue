@@ -1,7 +1,7 @@
 <template>
   <div v-loading="loading">
     <div class="no-card kube-inline-table">
-      <ProTable row-key="" :data="items" :pagination="false" :tool-button="false" :columns="[
+      <ProTable row-key="rowKey" :data="keyedRows(items, 'api_group', 'kind')" :pagination="false" :tool-button="false" :columns="[
       { prop: 'api_group', label: t('manager.kube.field.api_group') },
       { prop: 'kind', label: t('manager.kube.field.kind') },
       { prop: 'count', label: t('manager.kube.field.resource_count') }
@@ -18,6 +18,7 @@ import { resourceInfoService } from '../../api/manager/admin/v1/resource_info';
 import type { ResourceKindCount } from '../../rpc/manager/admin/v1/resource_info';
 import KubeTable from './KubeTable.vue';
 import { resourceInfoTable } from './resource_info';
+import { keyedRows } from './table-rows';
 import type { Row } from './types';
 const props = defineProps<{ row: Row }>();
 const items = ref<ResourceKindCount[]>([]);

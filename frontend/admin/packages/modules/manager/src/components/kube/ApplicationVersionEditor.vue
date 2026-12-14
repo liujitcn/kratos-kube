@@ -11,7 +11,7 @@
         <el-text type="info">{{ label('secret_retained') }}</el-text>
       </el-space>
       <div class="no-card kube-inline-table">
-        <ProTable row-key="" :data="resources" :pagination="false" :tool-button="false" :columns="[
+        <ProTable row-key="identity_hash" :data="resources" :pagination="false" :tool-button="false" :columns="[
           { prop: 'kind', label: label('kind'), minWidth: 150 },
           { prop: 'name', label: label('name'), minWidth: 150 },
           { prop: 'api_version', label: label('api_version'), minWidth: 130 },

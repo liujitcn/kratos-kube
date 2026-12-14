@@ -2,46 +2,32 @@ package task
 
 import (
 	"context"
-	"fmt"
 	"slices"
 	"time"
 
-	"github.com/liujitcn/kratos-kube/backend/internal/data"
-	"github.com/liujitcn/kube-kit/client"
+	"github.com/liujitcn/kratos-core/errorsx"
 	"github.com/liujitcn/kube-kit/logs"
-	"k8s.io/api/core/v1"
+	v1 "k8s.io/api/core/v1"
+	"k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/client-go/rest"
 )
 
 // ReadPodLog 读取已授权且仍属于同一 UID 的 Pod 当前或上一次容器日志快照。
 func (s *MonitorTask) ReadPodLog(ctx context.Context, clusterID int64, namespace, name, uid, container string, previous bool) ([]string, string, string, bool, error) {
-	var cluster clusterRecord
-	err := s.db.WithContext(ctx).Table("cluster_info").Where(data.ActiveProjectCondition("cluster_info")).Where("id=? AND status=1 AND deleted_at=0", clusterID).Take(&cluster).Error
-	if err != nil {
-		return nil, "", "", false, err
-	}
 	var cancel context.CancelFunc
 	ctx, cancel = context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
-	var config *rest.Config
-	config, err = s.connectionConfig(ctx, cluster)
-	if err != nil {
-		return nil, "", "", false, fmt.Errorf("集群连接配置不可用")
-	}
-	var kube *client.Client
-	kube, err = client.New(config)
-	if err != nil {
-		return nil, "", "", false, fmt.Errorf("集群客户端不可用")
-	}
-	err = s.verifyClusterIdentity(ctx, cluster, kube)
+	kube, _, err := s.liveReadClient(ctx, clusterID)
 	if err != nil {
 		return nil, "", "", false, err
 	}
 	var pod *v1.Pod
 	pod, err = kube.Kubernetes.CoreV1().Pods(namespace).Get(ctx, name, metav1.GetOptions{})
-	if err != nil || string(pod.UID) != uid {
-		return nil, "", "", false, fmt.Errorf("Pod 当前不可用")
+	if err != nil {
+		return nil, "", "", false, clusterReadError(err)
+	}
+	if string(pod.UID) != uid {
+		return nil, "", "", false, errorsx.Conflict("资源索引已变化，请刷新后重试")
 	}
 	containers := make([]string, 0, len(pod.Spec.Containers))
 	for _, value := range pod.Spec.Containers {
@@ -54,13 +40,16 @@ func (s *MonitorTask) ReadPodLog(ctx context.Context, clusterID int64, namespace
 		container = containers[0]
 	}
 	if !slices.Contains(containers, container) {
-		return nil, "", "", false, fmt.Errorf("容器不存在")
+		return nil, "", "", false, errorsx.InvalidArgument("容器不存在")
 	}
 	var data []byte
 	var truncated bool
 	data, truncated, err = logs.Read(ctx, kube.Kubernetes, namespace, name, v1.PodLogOptions{Container: container, Previous: previous, TailLines: new(int64(200)), Timestamps: true}, 64*1024)
+	if errors.IsBadRequest(err) {
+		return nil, "", "", false, errorsx.InvalidArgument("集群拒绝读取，请检查容器和日志状态")
+	}
 	if err != nil {
-		return nil, "", "", false, fmt.Errorf("日志读取失败")
+		return nil, "", "", false, clusterReadError(err)
 	}
 	return containers, container, string(data), truncated, nil
 }

@@ -1,0 +1,65 @@
+diff --git a/dist/package/src/components/BiCardLibrary.vue b/dist/package/src/components/BiCardLibrary.vue
+index e5338dbca344d70eddadc455862d528784aea8b0..9eda16aa572a64ed0591a501a06cb976b1419852 100644
+--- a/dist/package/src/components/BiCardLibrary.vue
++++ b/dist/package/src/components/BiCardLibrary.vue
+@@ -68,7 +68,7 @@
+               link
+               :disabled="!card.can_edit"
+               @click="router.push({ path: '/bi/query', query: { record_id: String(card.query_record_id) } })"
+-              >{{ t("bi.card.source_record", { id: card.query_record_id }) }}</el-button
++              >{{ t("bi.card.source_record") }}</el-button
+             >
+           </div></template
+         ></BiDataCard
+diff --git a/dist/package/src/locales/en-US.json b/dist/package/src/locales/en-US.json
+index ee074228d82e157116a60ab0f8cb0b62756d1f32..381a5fe250edbae4089f5a997ec8532490c90e6a 100644
+--- a/dist/package/src/locales/en-US.json
++++ b/dist/package/src/locales/en-US.json
+@@ -286,7 +286,7 @@
+   "bi.card.series_field": "Second category / target field",
+   "bi.card.show_label": "Show value labels",
+   "bi.card.show_legend": "Show legend",
+-  "bi.card.source_record": "Source query #{id}",
++  "bi.card.source_record": "Source query",
+   "bi.card.stack": "Stack series",
+   "bi.card.ungrouped": "Ungrouped",
+   "bi.card.value_field": "Value field",
+diff --git a/dist/package/src/locales/ja-JP.json b/dist/package/src/locales/ja-JP.json
+index c4237ffcf67a4d8ddeaf20eb0a7b0fcd0ae934ff..6dede5c5ccfd4db1996fd5d7260afd1ab72a1999 100644
+--- a/dist/package/src/locales/ja-JP.json
++++ b/dist/package/src/locales/ja-JP.json
+@@ -286,7 +286,7 @@
+   "bi.card.series_field": "第2カテゴリ / 対象フィールド",
+   "bi.card.show_label": "値ラベルを表示",
+   "bi.card.show_legend": "凡例を表示",
+-  "bi.card.source_record": "元のクエリ #{id}",
++  "bi.card.source_record": "元のクエリ",
+   "bi.card.stack": "積み上げ表示",
+   "bi.card.ungrouped": "グループ化なし",
+   "bi.card.value_field": "数値フィールド",
+diff --git a/dist/package/src/locales/zh-CN.json b/dist/package/src/locales/zh-CN.json
+index 8171945be7ae9499a1d0d3cb7e1e182ebae1c167..4d792b6bd88ab52841f2fd382e13fe5afe4c20fc 100644
+--- a/dist/package/src/locales/zh-CN.json
++++ b/dist/package/src/locales/zh-CN.json
+@@ -286,7 +286,7 @@
+   "bi.card.series_field": "第二分类 / 流向字段",
+   "bi.card.show_label": "显示数值标签",
+   "bi.card.show_legend": "显示图例",
+-  "bi.card.source_record": "来源问数记录 #{id}",
++  "bi.card.source_record": "来源问数记录",
+   "bi.card.stack": "堆叠展示",
+   "bi.card.ungrouped": "不分组",
+   "bi.card.value_field": "数值字段",
+diff --git a/dist/package/src/locales/zh-TW.json b/dist/package/src/locales/zh-TW.json
+index 19ee7f3e8cabdb20bba43290ea231ff9d027f157..f7135c260ec35d1697c887e5a605b3166037905e 100644
+--- a/dist/package/src/locales/zh-TW.json
++++ b/dist/package/src/locales/zh-TW.json
+@@ -286,7 +286,7 @@
+   "bi.card.series_field": "第二分類 / 流向欄位",
+   "bi.card.show_label": "顯示數值標籤",
+   "bi.card.show_legend": "顯示圖例",
+-  "bi.card.source_record": "來源問數記錄 #{id}",
++  "bi.card.source_record": "來源問數記錄",
+   "bi.card.stack": "堆疊顯示",
+   "bi.card.ungrouped": "不分組",
+   "bi.card.value_field": "數值欄位",

@@ -12,21 +12,21 @@ service ResourceInfoService {
   // 查询授权资源列表。
   rpc ListResource(ListResourceRequest) returns (ListResourceResponse) {
     option (google.api.http) = {
-      get: "/v1/app/kube/resources"
+      get: "/api/v1/app/kube/resources"
     };
   }
 
   // 查询授权资源索引详情
   rpc GetResource(GetResourceRequest) returns (GetResourceResponse) {
     option (google.api.http) = {
-      get: "/v1/app/kube/resource/{id}"
+      get: "/api/v1/app/kube/resource/{id}"
     };
   }
 
   // 查询授权 Pod 日志快照。
   rpc ReadPodLog(ReadPodLogRequest) returns (ReadPodLogResponse) {
     option (google.api.http) = {
-      get: "/v1/app/kube/pod/{id}/logs"
+      get: "/api/v1/app/kube/pod/{id}/logs"
     };
   }
 }

@@ -12,9 +12,10 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/liujitcn/kratos-core/errorsx"
 	"github.com/liujitcn/kube-kit/client"
 	"github.com/liujitcn/kube-kit/helm"
-	"k8s.io/api/core/v1"
+	v1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	utilyaml "k8s.io/apimachinery/pkg/util/yaml"
@@ -39,22 +40,25 @@ var helmVersionPattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._+\-]{0,127}
 // readHelmDetail 读取已授权发布的最新版本，仅返回脱敏 Values 和资源清单。
 func readHelmDetail(ctx context.Context, kube *client.Client, config *rest.Config, target ManifestTarget) (ResourceManifest, error) {
 	if target.Kind != "HelmRelease" || target.Namespace == "" || target.UID != helmReleaseUID(target.Namespace, target.Name) {
-		return ResourceManifest{}, fmt.Errorf("Helm 发布身份无效")
+		return ResourceManifest{}, errorsx.Conflict("资源索引已变化，请刷新后重试")
 	}
 	reader, err := metadata.NewForConfig(config)
 	if err != nil {
-		return ResourceManifest{}, fmt.Errorf("Helm 发布元数据不可用")
+		return ResourceManifest{}, errorsx.Conflict("集群客户端不可用")
 	}
 	var history []helm.Revision
 	history, err = helm.History(ctx, reader, target.Namespace, target.Name)
-	if err != nil || len(history) == 0 {
-		return ResourceManifest{}, fmt.Errorf("Helm 发布历史不可用")
+	if err != nil {
+		return ResourceManifest{}, clusterReadError(err)
+	}
+	if len(history) == 0 {
+		return ResourceManifest{}, errorsx.ResourceNotFound("外部交付资源已不存在")
 	}
 	version := history[0].Version
 	var secret *v1.Secret
 	secret, err = kube.Kubernetes.CoreV1().Secrets(target.Namespace).Get(ctx, fmt.Sprintf("sh.helm.release.v1.%s.v%d", target.Name, version), metav1.GetOptions{})
 	if err != nil {
-		return ResourceManifest{}, fmt.Errorf("Helm 发布记录不可用")
+		return ResourceManifest{}, clusterReadError(err)
 	}
 	return helmDetailProjection(secret, target, version)
 }
