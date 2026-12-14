@@ -11,13 +11,12 @@ import (
 // ClusterServiceService 提供应用管理服务。
 type ClusterServiceService struct {
 	adminv1.UnimplementedClusterServiceServiceServer
-	biz      *admin.ClusterServiceCase
-	delivery *admin.ClusterServiceDeliveryCase
+	biz *admin.ClusterServiceCase
 }
 
 // NewClusterServiceService 创建应用管理服务。
-func NewClusterServiceService(biz *admin.ClusterServiceCase, delivery *admin.ClusterServiceDeliveryCase) *ClusterServiceService {
-	return &ClusterServiceService{biz: biz, delivery: delivery}
+func NewClusterServiceService(biz *admin.ClusterServiceCase) *ClusterServiceService {
+	return &ClusterServiceService{biz: biz}
 }
 
 // PageClusterService 分页查询应用。
@@ -32,12 +31,12 @@ func (s *ClusterServiceService) GetClusterService(ctx context.Context, req *admi
 
 // RegisterDiscoveredClusterService 登记已发现应用。
 func (s *ClusterServiceService) RegisterDiscoveredClusterService(ctx context.Context, req *adminv1.RegisterDiscoveredClusterServiceRequest) (*adminv1.ClusterServiceDetail, error) {
-	return s.delivery.RegisterDiscoveredClusterService(ctx, req)
+	return s.biz.RegisterDiscoveredClusterService(ctx, req)
 }
 
 // SyncDiscoveredClusterService 同步外部交付来源版本。
 func (s *ClusterServiceService) SyncDiscoveredClusterService(ctx context.Context, req *adminv1.GetClusterServiceRequest) (*adminv1.ClusterServiceDetail, error) {
-	return s.delivery.SyncDiscoveredClusterService(ctx, req)
+	return s.biz.SyncDiscoveredClusterService(ctx, req)
 }
 
 // SaveClusterService 保存应用。
@@ -77,15 +76,15 @@ func (s *ClusterServiceService) CompareClusterServiceVersion(ctx context.Context
 
 // PreviewClusterServiceRelease 预检应用发布。
 func (s *ClusterServiceService) PreviewClusterServiceRelease(ctx context.Context, req *adminv1.ClusterServiceReleaseRequest) (*adminv1.ClusterServiceReleaseResult, error) {
-	return s.delivery.PreviewClusterServiceRelease(ctx, req)
+	return s.biz.PreviewClusterServiceRelease(ctx, req)
 }
 
 // RunClusterServiceRelease 执行应用发布。
 func (s *ClusterServiceService) RunClusterServiceRelease(ctx context.Context, req *adminv1.ClusterServiceReleaseRequest) (*adminv1.ClusterServiceReleaseResult, error) {
-	return s.delivery.RunClusterServiceRelease(ctx, req)
+	return s.biz.RunClusterServiceRelease(ctx, req)
 }
 
 // ListClusterServiceReleases 查询应用发布记录。
 func (s *ClusterServiceService) ListClusterServiceReleases(ctx context.Context, req *adminv1.ListClusterServiceReleasesRequest) (*adminv1.ListClusterServiceReleasesResponse, error) {
-	return s.delivery.ListClusterServiceReleases(ctx, req)
+	return s.biz.ListClusterServiceReleases(ctx, req)
 }

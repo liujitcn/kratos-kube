@@ -6,8 +6,11 @@
 
 ## Biz 根目录与 Case 拆分
 - `backend/internal/biz` 下各业务模块根目录（如 `manager/admin`、`manager/app`）的业务代码只允许两类 Case。主 Case 与 Proto `XxxService` 一一对应，基础数据 Case 与单张表及其生成的 Repository 一一对应。`init.go` 只负责依赖注册。
-- 每个 Case 的定义、构造函数、业务逻辑和私有方法集中在同一个文件中。例如 `ClusterInfoService` 对应的 `ClusterInfoCase` 统一写在所属端的 `cluster_info.go`。
-- 确需提取逻辑或拆分文件时，按业务职责创建或复用子目录，将函数和类型放入独立 Go 子包，由原 Case 调用。禁止在根目录平铺 `*_helper.go`、`*_validate.go` 等辅助文件。
+- **一个 Case 只允许一个实现文件。** 修改前在当前 Go 包定位 `type XxxCase struct` 所在文件。构造函数、业务逻辑、专用辅助函数及所有以 `XxxCase` 或 `*XxxCase` 为接收者的公开、私有方法都写在该文件。
+- 扩展已有 Case 时，禁止在同包另建文件或向历史拆分文件追加方法。修改散落在其他文件中的方法时，将该方法移回定义文件。交付前按接收者逐一核对本次新增或修改的方法。
+- 例如 `ClusterInfoService` 对应的 `ClusterInfoCase` 统一写在所属端的 `cluster_info.go`。不能把该 Case 的方法拆到 `cluster_info_helper.go` 或 `cluster_info_validate.go`。
+- 确需拆分时，按业务职责创建或复用子目录，将独立逻辑提取为 Go 子包中的函数或独立类型，由原 Case 调用。原 Case 的方法仍留在定义文件，禁止在根目录平铺辅助文件。
+- 项目允许保留测试时，同一 Case 的测试只放在对应的 `<name>_test.go`，禁止按功能另建测试文件或在测试文件中给原 Case 增加方法。
 
 ## 数据库迁移脚本
 - 修改迁移脚本前，必须读取 `backend/internal/const/app.go` 中的 `Version`，仅修改 `backend/migration/assets/v<Version>` 下的已有脚本。保留历史版本，禁止提前创建后续版本目录。

@@ -28,3 +28,15 @@ func TestObservationViewBoundary(t *testing.T) {
 		}
 	}
 }
+
+// TestMonitorView 验证查询视图只覆盖受支持的资源类型。
+func TestMonitorView(t *testing.T) {
+	for _, view := range []string{"resources", "workloads", "issues", "nodes", "namespaces", "events", "timeline", "alerts", "active_alerts", "helm", "gitops", "release", "topology"} {
+		if _, ok := monitorViews[view]; !ok {
+			t.Fatalf("缺少查询视图 %s", view)
+		}
+	}
+	if _, ok := monitorViews["invalid"]; ok {
+		t.Fatal("非法视图不应注册")
+	}
+}

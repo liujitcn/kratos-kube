@@ -69,7 +69,7 @@ func TestApplicationVersionMySQL(t *testing.T) {
 	identity := &data.UserTokenPayload{UserId: 100, TenantId: 21, TenantCode: "test", UserName: "test", RoleCode: "test", TenantProjects: []data.TenantProjectScope{{TenantId: 21, ProjectId: []int64{42}}}}
 	ctx := engine.ContextWithAuthClaims(t.Context(), identity.MakeAuthClaims())
 	repos, platform := testutil.NewRepositories(t, db)
-	app := NewClusterServiceCase(&biz.BaseCase{}, repos.ClusterService, repos.ClusterServiceVersion, repos.ClusterServiceConfig, repos.ClusterServiceDeployment, repos.ClusterInfo, repos.Tx, platform)
+	app := NewClusterServiceCase(&biz.BaseCase{}, repos.ClusterService, repos.ClusterServiceVersion, repos.ClusterServiceConfig, repos.ClusterServiceDeployment, repos.ClusterInfo, repos.Tx, platform, repos.OperationRecord, nil, nil)
 	manifest := "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: demo\ndata:\n  mode: old\n---\napiVersion: v1\nkind: Secret\nmetadata:\n  name: secret\nstringData:\n  key: example-private-value\n"
 	created, err := app.SaveClusterService(ctx, &adminv1.SaveClusterServiceRequest{TenantId: "21", ProjectId: "42", Code: "demo", Name: "Demo", Status: 1, InitialVersion: "v1", ManifestContentSecret: manifest})
 	if err != nil {
@@ -183,9 +183,8 @@ func TestApplicationDeliveryMySQLKubernetes(t *testing.T) {
 		t.Fatal(err)
 	}
 	monitor := task.NewMonitorTask(map[string]*kitgorm.Client{kitgorm.DefaultClientName: {DB: db}})
-	app := NewClusterServiceCase(base, repos.ClusterService, repos.ClusterServiceVersion, repos.ClusterServiceConfig, repos.ClusterServiceDeployment, repos.ClusterInfo, repos.Tx, platform)
 	resources := NewResourceInfoCase(base, repos.ClusterInfo, repos.ResourceInfo, monitor)
-	delivery := NewClusterServiceDeliveryCase(app, repos.OperationRecord, monitor, resources)
+	app := NewClusterServiceCase(base, repos.ClusterService, repos.ClusterServiceVersion, repos.ClusterServiceConfig, repos.ClusterServiceDeployment, repos.ClusterInfo, repos.Tx, platform, repos.OperationRecord, monitor, resources)
 	var application *adminv1.ClusterService
 	application, err = app.SaveClusterService(ctx, &adminv1.SaveClusterServiceRequest{TenantId: "21", ProjectId: "42", Code: "delivery-demo", Name: "Delivery Demo", Status: 1, InitialVersion: "v1", ManifestContentSecret: "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: managed\ndata:\n  key: one\n"})
 	if err != nil {
@@ -203,18 +202,18 @@ func TestApplicationDeliveryMySQLKubernetes(t *testing.T) {
 	}
 	req := &adminv1.ClusterServiceReleaseRequest{ClusterServiceId: application.Id, ClusterId: cluster.Id, Namespace: namespace, VersionId: version.Id, Action: "deploy", OperationKey: "application-e2e-deploy"}
 	var preview *adminv1.ClusterServiceReleaseResult
-	preview, err = delivery.PreviewClusterServiceRelease(ctx, req)
+	preview, err = app.PreviewClusterServiceRelease(ctx, req)
 	if err != nil || preview.GetStatus() != 3 {
 		t.Fatalf("发布预检异常：%v, %v", preview, err)
 	}
 	req.ExpectedPlanDigest = preview.PlanDigest
 	var result *adminv1.ClusterServiceReleaseResult
-	result, err = delivery.RunClusterServiceRelease(ctx, req)
+	result, err = app.RunClusterServiceRelease(ctx, req)
 	if err != nil || result.GetStatus() != 3 || result.CurrentVersionId != version.Id {
 		t.Fatalf("发布异常：%v, %v", result, err)
 	}
 	var replay *adminv1.ClusterServiceReleaseResult
-	replay, err = delivery.RunClusterServiceRelease(ctx, req)
+	replay, err = app.RunClusterServiceRelease(ctx, req)
 	if err != nil || replay.GetOperationId() != result.OperationId {
 		t.Fatalf("发布幂等异常：%v", err)
 	}
@@ -227,7 +226,7 @@ func TestApplicationDeliveryMySQLKubernetes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	replay, err = delivery.RunClusterServiceRelease(ctx, req)
+	replay, err = app.RunClusterServiceRelease(ctx, req)
 	if err != nil || replay.GetStatus() != 6 || replay.GetOperationId() != result.OperationId {
 		t.Fatalf("超时发布重放异常：%v, %v", replay, err)
 	}
@@ -274,7 +273,7 @@ func TestApplicationDeliveryMySQLKubernetes(t *testing.T) {
 		t.Fatal(err)
 	}
 	var adopted *adminv1.ClusterServiceDetail
-	adopted, err = delivery.RegisterDiscoveredClusterService(ctx, &adminv1.RegisterDiscoveredClusterServiceRequest{ResourceId: fmt.Sprint(source.ID), Code: "external-demo", Name: "External Demo"})
+	adopted, err = app.RegisterDiscoveredClusterService(ctx, &adminv1.RegisterDiscoveredClusterServiceRequest{ResourceId: fmt.Sprint(source.ID), Code: "external-demo", Name: "External Demo"})
 	if err != nil || adopted.GetApplication().GetSource() != "observed" || len(adopted.GetDeployments()) != 1 {
 		t.Fatalf("登记外部资源异常：%v", err)
 	}
@@ -285,11 +284,11 @@ func TestApplicationDeliveryMySQLKubernetes(t *testing.T) {
 		t.Fatal(err)
 	}
 	var updated *adminv1.ClusterServiceDetail
-	updated, err = delivery.SyncDiscoveredClusterService(ctx, &adminv1.GetClusterServiceRequest{Id: adopted.Application.Id})
+	updated, err = app.SyncDiscoveredClusterService(ctx, &adminv1.GetClusterServiceRequest{Id: adopted.Application.Id})
 	if err != nil || updated.Deployments[0].CurrentVersionId == before {
 		t.Fatalf("同步来源版本异常：%v", err)
 	}
-	_, err = delivery.PreviewClusterServiceRelease(ctx, &adminv1.ClusterServiceReleaseRequest{ClusterServiceId: adopted.Application.Id, ClusterId: cluster.Id, Namespace: namespace, Action: "uninstall"})
+	_, err = app.PreviewClusterServiceRelease(ctx, &adminv1.ClusterServiceReleaseRequest{ClusterServiceId: adopted.Application.Id, ClusterId: cluster.Id, Namespace: namespace, Action: "uninstall"})
 	if err == nil {
 		t.Fatal("外部应用允许平台卸载")
 	}
@@ -323,7 +322,7 @@ func TestApplicationDeliveryMySQLKubernetes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	adopted, err = delivery.RegisterDiscoveredClusterService(ctx, &adminv1.RegisterDiscoveredClusterServiceRequest{ResourceId: fmt.Sprint(source.ID), Code: "helm-example", Name: "Helm Example"})
+	adopted, err = app.RegisterDiscoveredClusterService(ctx, &adminv1.RegisterDiscoveredClusterServiceRequest{ResourceId: fmt.Sprint(source.ID), Code: "helm-example", Name: "Helm Example"})
 	if err != nil || adopted.GetApplication().GetSource() != "helm" || len(adopted.GetVersions()) != 1 {
 		t.Fatalf("Helm 纳管异常：%v", err)
 	}
