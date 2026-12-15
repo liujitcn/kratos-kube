@@ -48,7 +48,7 @@
       destroy-on-close
     >
       <component v-if="detail && config.detailComponent" :is="config.detailComponent" :row="detail" :scope="scope" />
-      <el-descriptions v-else-if="detail" :column="1" border>
+      <el-descriptions direction="horizontal" v-else-if="detail" :column="1" border>
         <el-descriptions-item v-if="scope.label(detail)" :label="scope.scopeLabel.value">{{ scope.label(detail) }}</el-descriptions-item>
         <el-descriptions-item v-for="field in alertFields" :key="field" :label="t(`manager.kube.field.${field}`)">
           {{ enumLabel("alert_record", field, detail[field]) ?? (detail[field] || "—") }}

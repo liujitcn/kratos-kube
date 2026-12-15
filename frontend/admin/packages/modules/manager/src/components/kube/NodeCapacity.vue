@@ -8,7 +8,7 @@
       { prop: 'used', label: t('manager.kube.node.used') }
     ]" />
   </div>
-  <el-descriptions :column="2" border>
+  <el-descriptions direction="horizontal" :column="2" border>
     <el-descriptions-item :label="t('manager.kube.field.node_pod_capacity')">{{ summary.pod_count ?? '—' }}/{{ summary.pod_capacity ?? '—' }}</el-descriptions-item>
     <el-descriptions-item :label="t('manager.kube.field.schedulable')">{{ typeof summary.schedulable === 'boolean' ? t(`manager.kube.scheduling.${summary.schedulable}`) : '—' }}</el-descriptions-item>
   </el-descriptions>

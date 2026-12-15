@@ -10,7 +10,7 @@
       <template #status="{ row }"><el-tag :type="row.status === 1 ? 'success' : 'info'">{{ label(row.status === 1 ? 'active' : 'inactive') }}</el-tag></template>
     </ProTable>
     <el-dialog v-model="formVisible" :title="label(form.id ? 'edit' : importMode ? 'import_yaml' : 'create')" width="min(820px, 95vw)" destroy-on-close>
-      <el-form label-position="top" :disabled="saving">
+      <el-form class="kube-field-form" label-position="right" label-width="var(--kube-label-width)" :disabled="saving">
         <el-form-item v-if="!form.id || owners.some(item => item.value === owner)" :label="label('project')" required><el-select v-model="owner" :disabled="Boolean(form.id)" filterable style="width:100%"><el-option v-for="item in owners" :key="item.value" :label="item.label" :value="item.value" /></el-select></el-form-item>
         <el-form-item :label="label('name')" required><el-input v-model="form.name" maxlength="100" /></el-form-item>
         <el-form-item :label="label('code')" required><el-input v-model="form.code" maxlength="64" /></el-form-item>
@@ -51,7 +51,7 @@
       <el-tabs v-if="detail?.application" v-model="active">
         <el-tab-pane :label="label('overview')" name="overview">
           <el-alert v-if="external" :title="label('external_hint')" type="info" :closable="false" />
-          <el-descriptions :column="2" border>
+          <el-descriptions direction="horizontal" :column="2" border>
             <el-descriptions-item :label="label('name')">{{ detail.application.name }}</el-descriptions-item><el-descriptions-item :label="label('code')">{{ detail.application.code }}</el-descriptions-item>
             <el-descriptions-item v-if="scope.label(detail.application)" :label="label('project')">{{ scope.label(detail.application) }}</el-descriptions-item><el-descriptions-item :label="label('latest_version')">{{ detail.application.latest_version || '—' }}</el-descriptions-item>
             <el-descriptions-item :label="label('deployments')">{{ detail.application.deployment_count ?? detail.deployments.length }}</el-descriptions-item><el-descriptions-item :label="label('remark')">{{ detail.application.remark }}</el-descriptions-item>

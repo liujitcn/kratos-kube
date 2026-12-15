@@ -10,7 +10,7 @@
     :close-on-press-escape="!running"
     :show-close="!running"
   >
-    <el-form label-position="top" :disabled="running || Boolean(result)">
+    <el-form class="kube-field-form" label-position="right" label-width="var(--kube-label-width)" :disabled="running || Boolean(result)">
       <el-form-item :label="t('manager.kube.field.cluster_id')" required>
         <el-select v-model="cluster" :loading="loading" filterable style="width:100%">
           <el-option v-for="item in clusters" :key="item.id" :label="item.name" :value="item.id" />

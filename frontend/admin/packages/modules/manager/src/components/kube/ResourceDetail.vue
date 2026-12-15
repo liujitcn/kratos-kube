@@ -1,7 +1,7 @@
 <template>
   <el-tabs v-model="active">
     <el-tab-pane :label="t('manager.kube.tab.overview')" name="overview">
-      <el-descriptions :column="2" border>
+      <el-descriptions direction="horizontal" :column="2" border>
         <el-descriptions-item v-if="scope.label(row)" :label="scope.scopeLabel.value">{{ scope.label(row) }}</el-descriptions-item>
         <el-descriptions-item v-for="key in ['name','kind','namespace','health_status','health_reason','observed_at']" :key="key" :label="t(`manager.kube.field.${key}`)">{{ enumLabel('resource_info', key, row[key]) ?? (row[key] || '—') }}</el-descriptions-item>
         <el-descriptions-item v-for="(value, key) in overviewSummary" :key="key" :label="t(`manager.kube.field.${key}`)">{{ displayValue(value) }}</el-descriptions-item>

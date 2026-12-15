@@ -11,7 +11,7 @@
       @closed="actionResult = undefined"
     >
       <component v-if="!actionResult && detail && config.detailComponent" :is="config.detailComponent" :row="detail" v-bind="config.title === 'resource_info' ? { scope } : {}" />
-      <el-descriptions v-else :column="actionResult ? 1 : 2" border>
+      <el-descriptions direction="horizontal" v-else :column="actionResult ? 1 : 2" border>
         <el-descriptions-item v-if="detailScope" :label="scope.scopeLabel.value">{{ detailScope }}</el-descriptions-item>
         <el-descriptions-item v-for="(value, key) in detailFields" :key="key" :label="fieldLabel(String(key))">
           <pre class="detail-value">{{ enumLabel(config.title, String(key), value) ?? displayValue(value) }}</pre>
@@ -21,9 +21,9 @@
     <ManifestCreate v-if="config.manifestAction && manifestVisible" v-model="manifestVisible" :title="t(config.manifestAction.label)" @created="table?.getTableList()" />
     <FormDialog
       v-if="config.edit" v-model="formVisible" :title="t(form.id ? 'common.action.edit' : 'common.action.create')"
-      class="adaptive-dialog" width="min(960px, 95vw)" style="height: auto; max-height: calc(100dvh - 32px)"
-      body-class="kube-edit-body" :label-width="config.title === 'cluster_credential' ? '10em' : '12em'"
-      :label-position="narrowForm ? 'top' : 'right'" append-to-body align-center destroy-on-close
+      class="adaptive-dialog kube-field-form" width="min(960px, 95vw)" style="height: auto; max-height: calc(100dvh - 32px)"
+      label-width="var(--kube-label-width)"
+      label-position="right" append-to-body align-center destroy-on-close
       :model="form" :fields="formFields" :confirm-loading="saving" @confirm="submit" @closed="clearForm"
     >
       <template #submit_error>
@@ -99,15 +99,6 @@ const pageRows = ref<Row[]>([]);
 const hasScopeName = computed(() => pageRows.value.some(row => scope.label(row)));
 const detailVisible = ref(false);
 const formVisible = ref(false);
-const narrowForm = ref(false);
-watch(formVisible, (opened, _, onCleanup) => {
-  if (!opened) return;
-  const screen = window.matchMedia("(max-width: 767px)");
-  const updateLayout = () => { narrowForm.value = screen.matches; };
-  updateLayout();
-  screen.addEventListener("change", updateLayout);
-  onCleanup(() => screen.removeEventListener("change", updateLayout));
-});
 const manifestVisible = ref(false);
 const form = reactive<Record<string, unknown>>({});
 const saving = ref(false);
@@ -317,11 +308,6 @@ async function remove(id: string) {
 </script>
 
 <style scoped>
-:global(.kube-edit-body .pro-form .el-form-item__label) {
-  height: auto;
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
 .detail-value {
   max-width: 100%;
   margin: 0;

@@ -10,7 +10,7 @@
     :close-on-press-escape="!running"
     :show-close="!running"
   >
-    <el-form label-position="top" :disabled="running || Boolean(result)">
+    <el-form class="kube-field-form" label-position="right" label-width="var(--kube-label-width)" :disabled="running || Boolean(result)">
       <el-form-item v-if="!deployment || clusters.some(item => item.id === request.cluster_id && item.name)" :label="label('cluster')"><el-select v-model="request.cluster_id" :disabled="Boolean(deployment)" filterable style="width:100%"><el-option v-for="item in clusters.filter(row => row.name)" :key="item.id" :label="item.name" :value="item.id" /></el-select></el-form-item>
       <el-form-item :label="label('namespace')"><el-select v-model="request.namespace" :disabled="Boolean(deployment)" filterable style="width:100%"><el-option v-for="item in namespaces" :key="item" :label="item" :value="item" /></el-select></el-form-item>
       <el-form-item :label="label('action')"><el-select v-model="request.action" style="width:100%"><el-option v-for="item in actions" :key="item" :label="label(item)" :value="item" /></el-select></el-form-item>

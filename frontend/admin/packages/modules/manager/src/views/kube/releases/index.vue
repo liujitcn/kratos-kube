@@ -8,7 +8,7 @@
       </template>
       <el-dialog v-model="registerVisible" :title="t('manager.kube.application.register_discovered')" width="520px">
         <el-alert :title="t('manager.kube.application.external_hint')" type="info" :closable="false" />
-        <el-form label-position="top" :disabled="registering">
+        <el-form class="kube-field-form" label-position="right" label-width="var(--kube-label-width)" :disabled="registering">
           <el-form-item :label="t('manager.kube.application.name')"><el-input v-model="registration.name" maxlength="100" /></el-form-item>
           <el-form-item :label="t('manager.kube.application.code')"><el-input v-model="registration.code" maxlength="64" /></el-form-item>
         </el-form>

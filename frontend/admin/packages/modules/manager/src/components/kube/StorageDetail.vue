@@ -1,5 +1,5 @@
 <template>
-  <el-descriptions :column="2" border>
+  <el-descriptions direction="horizontal" :column="2" border>
     <el-descriptions-item v-for="key in keys" :key="key" :label="t(`manager.kube.field.${key}`)">{{ display(key) }}</el-descriptions-item>
   </el-descriptions>
   <MetricTrend v-if="row.kind === 'PersistentVolumeClaim'" :cluster-id="String(row.cluster_id)" :resource-id="row.id" />

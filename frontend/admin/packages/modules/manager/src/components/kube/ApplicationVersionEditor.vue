@@ -1,6 +1,6 @@
 <template>
   <el-dialog v-model="visible" :title="label('version_editor')" width="min(1000px, 96vw)" :close-on-click-modal="false" destroy-on-close>
-    <el-form label-position="top" :disabled="saving">
+    <el-form class="kube-field-form" label-position="right" label-width="var(--kube-label-width)" :disabled="saving">
       <el-space alignment="start" fill wrap>
         <el-form-item :label="label('version')" required><el-input v-model="version" maxlength="64" /></el-form-item>
         <el-form-item :label="label('remark')"><el-input v-model="remark" maxlength="500" /></el-form-item>
@@ -35,7 +35,7 @@
       <template #footer><el-button type="primary" :disabled="!manifest" @click="addManifest">{{ label('parse_add') }}</el-button></template>
     </el-dialog>
     <el-dialog v-model="resourceFormVisible" append-to-body :title="label('add_resource')" width="540px">
-      <el-form label-position="top">
+      <el-form class="kube-field-form" label-position="right" label-width="var(--kube-label-width)">
         <el-form-item :label="label('kind')"><el-select v-model="kind" style="width:100%"><el-option v-for="item in kinds" :key="item" :label="item" :value="item" /></el-select></el-form-item>
         <el-form-item :label="label('name')"><el-input v-model="name" /></el-form-item>
         <el-form-item v-if="['Deployment','StatefulSet','DaemonSet','Job','CronJob'].includes(kind)" :label="label('image')"><el-input v-model="image" placeholder="nginx:1.27" /></el-form-item>

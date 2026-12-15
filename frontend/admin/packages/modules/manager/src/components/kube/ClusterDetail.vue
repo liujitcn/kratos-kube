@@ -14,7 +14,7 @@
             <strong>{{ item.value }}</strong>
           </el-card>
         </div>
-        <el-descriptions :column="2" border>
+        <el-descriptions direction="horizontal" :column="2" border>
           <el-descriptions-item v-if="row.credential_name" :label="t('manager.kube.field.credential_name')">{{ row.credential_name }}</el-descriptions-item>
           <el-descriptions-item v-for="field in configFields" :key="field" :label="t(`manager.kube.field.${field}`)">{{ enumLabel('cluster_info', field, row[field]) ?? (row[field] || '—') }}</el-descriptions-item>
           <el-descriptions-item v-for="field in statusFields" :key="field" :label="t(`manager.kube.field.${field}`)">{{ runtime?.[field] || '—' }}</el-descriptions-item>

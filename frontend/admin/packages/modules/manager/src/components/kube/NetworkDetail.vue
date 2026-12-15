@@ -1,5 +1,5 @@
 <template>
-  <el-descriptions :column="2" border>
+  <el-descriptions direction="horizontal" :column="2" border>
     <el-descriptions-item v-for="key in ['service_type','service_name','gateway_class','address_type','ready_endpoints','endpoint_count','not_ready_endpoints','unknown_endpoints','terminating_endpoints','hosts','addresses']" v-show="summary[key] !== undefined" :key="key" :label="t(`manager.kube.field.${key}`)">
       {{ Array.isArray(summary[key]) ? summary[key].join(', ') : (summary[key] ?? '—') }}
     </el-descriptions-item>

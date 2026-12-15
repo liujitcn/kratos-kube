@@ -10,3 +10,17 @@
     grid-template-columns: 40% minmax(0, 1fr);
   }
 }
+
+.kube-field-form {
+  --kube-label-width: min(12em, 30vw);
+
+  .el-form-item__label {
+    height: auto;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .el-form-item__content {
+    min-width: 0;
+  }
+}

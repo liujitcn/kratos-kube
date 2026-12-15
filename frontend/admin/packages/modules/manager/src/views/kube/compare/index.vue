@@ -24,7 +24,7 @@
               </div>
             </template>
           </SearchForm>
-          <el-descriptions v-if="selector.selected" :column="1" border>
+          <el-descriptions direction="horizontal" v-if="selector.selected" :column="1" border>
             <el-descriptions-item v-if="scope.label(selector.selected)" :label="scope.scopeLabel.value">{{ scope.label(selector.selected) }}</el-descriptions-item>
             <el-descriptions-item v-for="field in ['namespace','name'] as const" :key="field" :label="t(`manager.kube.field.${field}`)">{{ selector.selected[field] }}</el-descriptions-item>
           </el-descriptions>
