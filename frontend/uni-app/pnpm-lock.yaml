@@ -4,11 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-patchedDependencies:
-  '@liujitcn/kratos-uni-app-system@0.1.29':
-    hash: cc8d4ae9b8de63b09b8c2952280ff67e2c6ab1557f42aec8f22b5e4de658764d
-    path: patches/@liujitcn__kratos-uni-app-system@0.1.29.patch
-
 importers:
 
   .:
@@ -95,11 +90,11 @@ importers:
         specifier: 3.0.0-alpha-5030320261021002
         version: 3.0.0-alpha-5030320261021002(postcss@8.5.34)(rollup@4.70.0)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))(vue@3.5.47(typescript@5.4.5))
       '@liujitcn/kratos-uni-app-core':
-        specifier: ^0.1.29
-        version: 0.1.29(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)
+        specifier: ^0.1.31
+        version: 0.1.31(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)
       '@liujitcn/kratos-uni-app-system':
-        specifier: ^0.1.29
-        version: 0.1.29(patch_hash=cc8d4ae9b8de63b09b8c2952280ff67e2c6ab1557f42aec8f22b5e4de658764d)(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))
+        specifier: ^0.1.31
+        version: 0.1.31(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))
       '@manager/uni-app-module':
         specifier: workspace:*
         version: link:../../packages/modules/manager
@@ -141,8 +136,8 @@ importers:
   packages/modules/manager:
     dependencies:
       '@liujitcn/kratos-uni-app-core':
-        specifier: ^0.1.29
-        version: 0.1.29(@dcloudio/types@3.4.31)(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)
+        specifier: ^0.1.31
+        version: 0.1.31(@dcloudio/types@3.4.31)(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)
 
 packages:
 
@@ -1233,11 +1228,11 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@liujitcn/kratos-uni-app-core@0.1.29':
-    resolution: {integrity: sha512-qb3xEysjKhMSeokSRVu5q5d2Uydv1FDJzC1O397Q5eRRf8oHbi42Xmvd1dlFXc3iKanFRw9gby0PSTyy0A6Syg==}
+  '@liujitcn/kratos-uni-app-core@0.1.31':
+    resolution: {integrity: sha512-SMgfuxPOSgnIGzZhA8ItJPBNRX5GjWeWWKW+CeVSvYYViHc5S6AtxJZWOxf71zhyzCgu8/mjANOeAO4gcoPfCQ==}
 
-  '@liujitcn/kratos-uni-app-system@0.1.29':
-    resolution: {integrity: sha512-dLXzhNSvEp+vMJdG3X3tw1wJhLJnP3vLsW380Qwh0cxmPg3rZz6lx8zhl5mFbvfPMvSKbzIexWeLIOeWjBGygg==}
+  '@liujitcn/kratos-uni-app-system@0.1.31':
+    resolution: {integrity: sha512-aWeRM03/JH7rpbcBuJepS9itlxv/+qdHl35ddSS6FGxTLBGHQbVB11I/DqOf4v/PMeX8Xwtko46B/HbXPca46w==}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -5011,7 +5006,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@liujitcn/kratos-uni-app-core@0.1.29(@dcloudio/types@3.4.31)(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)':
+  '@liujitcn/kratos-uni-app-core@0.1.31(@dcloudio/types@3.4.31)(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)':
     dependencies:
       '@dcloudio/uni-app': 3.0.0-alpha-5030320261021002(@dcloudio/types@3.4.31)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))(vue@3.5.47(typescript@5.4.5))
       '@dcloudio/uni-ui': 1.5.12
@@ -5041,7 +5036,7 @@ snapshots:
       - ts-node
       - typescript
 
-  '@liujitcn/kratos-uni-app-core@0.1.29(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)':
+  '@liujitcn/kratos-uni-app-core@0.1.31(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)':
     dependencies:
       '@dcloudio/uni-app': 3.0.0-alpha-5030320261021002(@dcloudio/types@3.4.32)(postcss@8.5.34)(rollup@4.70.0)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))(vue@3.5.47(typescript@5.4.5))
       '@dcloudio/uni-ui': 1.5.12
@@ -5071,11 +5066,11 @@ snapshots:
       - ts-node
       - typescript
 
-  '@liujitcn/kratos-uni-app-system@0.1.29(patch_hash=cc8d4ae9b8de63b09b8c2952280ff67e2c6ab1557f42aec8f22b5e4de658764d)(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))':
+  '@liujitcn/kratos-uni-app-system@0.1.31(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))':
     dependencies:
       '@dcloudio/uni-app': 3.0.0-alpha-5030320261021002(@dcloudio/types@3.4.32)(postcss@8.5.34)(rollup@4.70.0)(vite@5.2.8(@types/node@18.19.130)(sass@1.77.8)(terser@5.51.4))(vue@3.5.47(typescript@5.4.5))
       '@dcloudio/uni-ui': 1.5.12
-      '@liujitcn/kratos-uni-app-core': 0.1.29(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)
+      '@liujitcn/kratos-uni-app-core': 0.1.31(@dcloudio/types@3.4.32)(@types/node@18.19.130)(postcss@8.5.34)(rollup@4.70.0)(sass@1.77.8)(terser@5.51.4)(typescript@5.4.5)
       vue: 3.5.47(typescript@5.4.5)
     transitivePeerDependencies:
       - '@dcloudio/types'

@@ -1,6 +1,6 @@
 # kratos-kube
 
-这是由 `kratos-admin` 生成的项目模板。模板包含一个后端 Go module、三个前端目录、共享脚本、配置、迁移和根 Makefile；业务模块清单为 `manager`。
+项目基于 `kratos-admin v0.1.31`，包含一个后端 Go 模块和管理端、uni-app、Taro 三个前端。业务模块为 `manager`。
 
 ## 目录
 

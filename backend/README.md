@@ -1,6 +1,6 @@
 # kratos-kube 后端
 
-这是 `kratos-admin` 生成的后端模板，Go module 为 `github.com/liujitcn/kratos-kube/backend`。后端服务入口、业务代码、Proto 和生成文件属于同一 module。
+后端依赖 `kratos-admin` 的 `backend` 和 `backend/api` 模块，版本均为 `v0.1.31`。服务入口、业务代码、Proto 和生成文件属于同一个 Go 模块 `github.com/liujitcn/kratos-kube/backend`。
 
 ## 结构
 

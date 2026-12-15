@@ -40,7 +40,7 @@ Each directory containing a `package.json` has its own README with details about
 
 Use Node.js 24 and pnpm 10.33.4. Run `nvm install && nvm use` first. After dependency upgrades, regenerate the lockfile with `pnpm install --no-frozen-lockfile` and verify it with `pnpm install --frozen-lockfile`.
 
-Use Core's `ProDrawer` directly for drawers and set their width with `size`. The temporary Core and System patches for `0.1.29` include the shared drawer changes, route handling and confirmation fixes. Remove both patches and their `patchedDependencies` entries together after upgrading to packages that include these changes. Regenerate the lockfile and run `pnpm test` to verify the installed packages.
+Use Core's `ProDrawer` directly for drawers and set their width with `size`. Core, System and BI include the display fixes as of `0.1.31` and no longer require local patches. After upgrading, regenerate the lockfile and run `pnpm test` against the installed packages.
 
 `patches/braces@3.0.3.patch` bounds parser and AST traversal depth for CVE-2026-93687, which has no upstream fixed release. The audit exception applies only to this patch. Run `pnpm test:dependency-security` before `pnpm audit --audit-level high`; remove the patch, this exception and its regression tests together when an upstream fix becomes available.
 

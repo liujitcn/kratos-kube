@@ -86,10 +86,7 @@
       ]
     },
     "patchedDependencies": {
-      "braces@3.0.3": "patches/braces@3.0.3.patch",
-      "@liujitcn/kratos-admin-core@0.1.29": "patches/@liujitcn__kratos-admin-core@0.1.29.patch",
-      "@liujitcn/kratos-admin-system@0.1.29": "patches/@liujitcn__kratos-admin-system@0.1.29.patch",
-      "@liujitcn/kratos-admin-bi@0.1.29": "patches/@liujitcn__kratos-admin-bi@0.1.29.patch"
+      "braces@3.0.3": "patches/braces@3.0.3.patch"
     }
   }
 }
