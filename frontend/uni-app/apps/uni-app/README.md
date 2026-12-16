@@ -1,37 +1,12 @@
-# @liujitcn/kratos-uni-app
+# @liujitcn/kratos-uni-app 应用宿主
 
-`apps/uni-app` is the private uni-app x host for `uni-app`. It assembles modules and provides H5, WeChat Mini Program, and App build entry points; reusable business implementations belong in modules.
+私有宿主装配 core、system 和本地 `@manager/uni-app-module`，提供 H5、微信小程序和 App 的入口。
 
-## Directory Structure
+| 入口 | 职责 |
+| --- | --- |
+| [main.ts](main.ts) · [App.uvue](App.uvue) | 启动和全局样式 |
+| [module-manifest.ts](module-manifest.ts) | 选择模块及装配顺序 |
+| [manifest.json](manifest.json) · [vite.config.ts](vite.config.ts) | 平台和 Vite 构建配置 |
+| [scripts/generate-pages.mjs](scripts/generate-pages.mjs) | `prepare:x` 生成宿主页入口及 `pages.json` |
 
-```text
-apps/uni-app
-├── App.uvue                 # Root component and global styles
-├── main.ts                  # Vue and Kratos uni-app x startup
-├── manifest.json            # uni-app x platform configuration
-├── module-manifest.ts       # Single module manifest
-├── pages/                   # x pages
-├── pagesMember/             # x subpackage pages
-├── scripts/generate-pages.mjs
-├── pages.json               # x page routes
-├── index.html               # H5 HTML entry
-├── package.json             # Host commands and runtime dependencies
-└── vite.config.ts           # Module assembly and uni-app plugins
-```
-
-## Module Assembly
-
-`module-manifest.ts` registers core and system by default, then loads local and published modules in declaration order. Keep business pages, APIs, and state in their owning modules; the host only maintains composition and platform configuration.
-
-## Commands
-
-Run from the workspace root:
-
-```bash
-pnpm dev:h5
-pnpm dev:mp-weixin
-pnpm build:h5
-pnpm build:mp-weixin
-pnpm --filter @liujitcn/kratos-uni-app dev:app
-pnpm --filter @liujitcn/kratos-uni-app build:app
-```
+新增业务页面后，先在 [Manager 模块](../../packages/modules/manager/README.md)登记页面和视图。宿主的开发和构建脚本会运行 `prepare:x`。运行命令与产物位置见 [uni-app workspace](../../README.md)。

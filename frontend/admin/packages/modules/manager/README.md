@@ -1,66 +1,14 @@
-<!-- prettier-ignore -->
-# @manager/admin-module
+# @manager/admin-module 管理端业务包
 
-The Manager business module for the admin app in `admin`. APIs, RPCs, pages, and business components are maintained together in this package, which can be composed into different hosts locally.
+模块名为 `manager`，负责 Kubernetes 集群接入、资源和监控查询、运维、审计及交付页面。管理端使用 `manager/admin/v1` 契约，动态菜单组件路径使用 `manager/kube/<页面>/index`，例如 `manager/kube/clusters/index`。
 
-## Files and directories
-
-```text
-packages/modules/manager
-├── src
-│   ├── api                       # Request files follow the complete Proto path and service file name
-│   ├── rpc
-│   │   └── README.md             # Proto-generated directory notes
-│   ├── components                # Optional components shared inside this module
-│   ├── views
-│   │   └── index
-│   │       └── index.vue
-│   ├── index.ts
-│   └── module.ts
-├── package.json
-├── README.md
-├── tsconfig.json
-└── tsconfig.package.json
-```
-
-| Path | Purpose |
+| 入口 | 职责 |
 | --- | --- |
-| `src/index.ts` | npm entry point exporting `managerAdminModule`. |
-| `src/module.ts` | Collects `src/views/**/*.vue` and declares the `manager` module. |
-| `src/api/<proto-path>/*.ts` | Request wrappers matching the full Proto path and service filename. |
-| `src/rpc/README.md` | Describes this module's RPC generation directory and public package subpath. |
-| `src/views/index/index.vue` | Starter page included in the template. |
-| `package.json` | Declares dependencies, module entry, API/RPC subpaths. |
-| `README.md` | Documents this business module's files and integration workflow. |
-| `tsconfig.json` | Development-time type-check configuration. |
-| `tsconfig.package.json` | Generates declaration files for local packaging. |
+| [src/index.ts](src/index.ts) · [src/module.ts](src/module.ts) | 导出 `managerAdminModule`，收集视图和语言资源 |
+| [src/views/kube](src/views/kube) · [src/components/kube](src/components/kube) | 业务页面与集群资源表格组件 |
+| [src/api](src/api) · [src/rpc](src/rpc) | 请求封装和生成的 RPC 类型 |
+| [src/locales](src/locales) | 四种语言的模块文案 |
 
-## Development guidelines
+扩展资源列表时复用 `KubeTable`、`TableConfig`、`ProTable` 和 `ProDrawer`。抽屉通过 `size` 设置宽度，操作按钮沿用既有权限判断。页面经宿主模块视图注册，包的 API 和 RPC 则通过 [package.json](package.json) 中的公开子路径导出。
 
-- Place APIs under `src/api/<proto-path>` to match the complete Proto path, for example `src/api/base/v1` and `src/api/system/admin/v1`. Keep filenames aligned with service filenames. Preserve full RPC paths under `src/rpc/<proto-domain>/<version>`; do not flatten them.
-- Put pages under `src/views`. Keep page-specific components next to the page; create `src/components` only when multiple pages in this module share a component.
-- Import core capabilities through public subpaths of `@liujitcn/kratos-admin-core`; do not depend on core source directories.
-- Use Vue Router for navigation between modules. Cross-module code reuse requires an explicit public npm export from the other module.
-- Prefix dynamic menu component paths with `manager/`. The starter page path is `manager/index/index`; `index/index` is not supported.
-- Replace core static pages only by explicitly mapping them in `staticViews` using the `ADMIN_STATIC_VIEWS` export from core.
-
-The module runtime interface is `managerAdminModule`, exported from `src/index.ts`. APIs and RPCs are public through `package.json#exports`; pages are registered only through `AdminModule.views` and are not exported as npm subpaths. Add explicit component exports only for genuine cross-module reuse. Files under `src` do not become public automatically.
-
-Host integration:
-
-```ts
-export const adminModuleManifest = [
-  {
-    packageName: "@manager/admin-module",
-    load: async () => (await import("@manager/admin-module")).managerAdminModule
-  }
-];
-```
-
-## Commands
-
-```bash
-pnpm --filter @manager/admin-module type:check
-pnpm --filter @manager/admin-module build:package
-pnpm --filter @manager/admin-module pack
-```
+从仓库根目录运行 `make -C frontend ts-admin` 更新 RPC，运行 `make -C frontend check-admin` 验证改动。 [管理端开发规则](../../../AGENTS.md)

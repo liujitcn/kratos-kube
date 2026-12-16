@@ -1,68 +1,12 @@
-<!-- prettier-ignore -->
-# admin
+# 管理端 workspace
 
-An independent business admin workspace built on kratos-admin. It loads the official System, BI, and RAG modules alongside the local Manager module. Dependencies flow from `apps/admin` to business modules and then to `@liujitcn/kratos-admin-core`.
+Vue 3 管理后台负责集群接入、观测和运维。独立的 pnpm workspace 使用 Node.js 24 和 pnpm 10.33.4。
 
-## Files and directories
+- [apps/admin](apps/admin/README.md) 启动页面、配置 Vite 和装配模块。当前装配 System、BI、RAG 和 Manager。
+- [packages/modules/manager](packages/modules/manager/README.md) 维护本项目的集群页面、API、RPC 和文案。
 
-```text
-admin
-├── apps/admin
-│   ├── src
-│   ├── package.json
-│   └── README.md
-├── packages/modules/manager
-├── scripts
-│   └── build-package.mjs
-├── .gitignore
-├── package.json
-├── pnpm-workspace.yaml
-├── README.md
-├── tsconfig.json
-└── turbo.json
-```
+在仓库根目录执行 `make -C frontend run-admin` 启动开发服务，`make -C frontend check-admin` 执行管理端检查，`make -C frontend build-admin` 写入 `backend/web/admin`。在本 workspace 内也可使用 `pnpm dev`、`pnpm type:check`、`pnpm test` 和 `pnpm build`。
 
-| Path | Purpose |
-| --- | --- |
-| `apps/admin/` | Runnable thin host that starts the app and selects enabled business modules. |
-| `packages/modules/manager/` | An local `@manager/admin-module` business module. |
-| `scripts/build-package.mjs` | Produces packaged module source and TypeScript declarations. |
-| `.gitignore` | Excludes dependencies, caches, and build artifacts. |
-| `package.json` | Defines workspace commands, tooling, and runtime versions. |
-| `pnpm-workspace.yaml` | Defines the host and business module workspace packages. |
-| `README.md` | Documents this workspace's files and development workflow. |
-| `tsconfig.json` | TypeScript configuration and source mappings for custom modules. |
-| `turbo.json` | Defines development, build, package-build, and type-check tasks. |
+私有业务包使用 `pnpm build:package` 构建、`pnpm package` 打包。更新依赖时用 `pnpm install --no-frozen-lockfile` 刷新锁文件，再用 `pnpm install --frozen-lockfile` 校验可重复安装。
 
-Each directory containing a `package.json` has its own README with details about that package.
-
-## Development
-
-Use Node.js 24 and pnpm 10.33.4. Run `nvm install && nvm use` first. After dependency upgrades, regenerate the lockfile with `pnpm install --no-frozen-lockfile` and verify it with `pnpm install --frozen-lockfile`.
-
-Use Core's `ProDrawer` directly for drawers and set their width with `size`. Core, System and BI include the display fixes as of `0.1.31` and no longer require local patches. After upgrading, regenerate the lockfile and run `pnpm test` against the installed packages.
-
-```bash
-pnpm install
-pnpm dev
-pnpm type:check
-pnpm build
-pnpm build:package
-pnpm package
-```
-
-| Command | Purpose |
-| --- | --- |
-| `pnpm dev` | Starts the `apps/admin` development server. |
-| `pnpm type:check` | Checks types in the host and all business modules. |
-| `pnpm build` | Builds the host application. |
-| `pnpm build:package` | Creates local package directories for custom modules. |
-| `pnpm package` | Builds custom modules and creates npm packages. |
-
-Keep business APIs, RPCs, pages, and components in `packages/modules/<module>/src`. Backend menu component paths for business pages must use the module prefix, such as `shop/index/index`.
-
-The host module manifest is `apps/admin/src/module-manifest.ts`. It loads System, BI, RAG, and Manager in that order. The host uses the BI and RAG packages for the `bi/*` and `rag/*` menu components. `apps/admin/src/modules.ts` loads and exports the enabled modules. When adding another module, update the host dependencies and manifest.
-
-Module registration order only controls explicit `staticViews` replacements: a later module replaces the same static view key. Ordinary business pages are isolated by `<module>/<view>` and cannot replace another module's page by reusing its name.
-
-Use Vue Router for navigation between modules. Cross-module code may only use public npm subpaths; the host must not import module `src` directories.
+环境变量、局域网 HTTPS 和三端联调见[本地运行](../../docs/本地运行.md)。

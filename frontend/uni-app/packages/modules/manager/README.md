@@ -1,22 +1,9 @@
-# @manager/uni-app-module
+# @manager/uni-app-module 监控业务包
 
-`@manager/uni-app-module` is a local business module in the `uni-app` workspace. It integrates with the host through the public APIs of `@liujitcn/kratos-uni-app-core`.
+运行时模块名为 `kube`。通过 `manager/app/v1` 查询可见集群、监控、资源、事件、变更和告警。语言键使用 `kube.*`。
 
-## Directory Structure
+- 在 `src/views/pages/kube` 维护 `.uvue` 页面，复用 `MonitorPage.uvue` 以及本模块的图表和主题。 [页面目录](src/views/pages/kube)
+- 页面、稳定 `viewKey` 与图标在 `src/index.mjs` 注册，宿主据此生成入口。 [注册文件](src/index.mjs)
+- 监控请求封装在 `src/api/monitor.ts`，RPC 类型取自 `src/rpc`。 [监控 API](src/api/monitor.ts)
 
-```text
-packages/modules/manager
-├── src
-│   ├── views               # Module pages; keep page-specific components nearby
-│   ├── index.d.mts         # Module entry types
-│   └── index.mjs           # Page, view key, and icon registration
-├── package.json            # Module name, dependencies, and exports
-└── README.md               # Module responsibilities and maintenance notes
-```
-
-## Development Rules
-
-- Put pages in `src/views` and register pages and stable view keys in `src/index.mjs`.
-- Use only the public exports of `@liujitcn/kratos-uni-app-core` for requests, authentication, navigation, and state.
-- Replace pages through stable view keys; APIs must not return arbitrary component paths.
-- After changing the module, run the relevant H5 or WeChat Mini Program command from the workspace root to verify assembly.
+从仓库根目录运行 `make -C frontend ts-uni-app` 和 `make -C frontend check-uni-app`。修改页面装配时与 Taro 同步核对入口、图标和空数据状态。 [uni-app 开发规则](../../../AGENTS.md) · [Taro 对应模块](../../../../taro-app/packages/modules/manager/README.md)

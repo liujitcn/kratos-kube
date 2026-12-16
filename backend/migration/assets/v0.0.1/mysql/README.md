@@ -1,24 +1,20 @@
-# kratos-kube 数据库迁移
+# MySQL 初始化与迁移
 
-业务表通过 `internal/data.Models()` 注册 GORM 模型，启动时自动创建和迁移，设计结构保存在 `docs/database/schema.mysql.sql`。
+业务表通过 `internal/data.Models()` 注册 GORM 模型，启动时按 `data.yaml` 的 `enable_migrate` 设置执行自动建表或迁移。业务 SQL 以 `kratos-kube-backend` 模块嵌入服务，由 Core 在底座 `admin` 迁移之后执行。 [模型注册](../../../../internal/data/init.go) · [迁移注册](../../../../internal/module/resources.go)
 
-初始化数据按文件名顺序执行：
+## v0.0.1 脚本
 
-- `default_data.up.sql`：管理端、移动端菜单及按钮权限、观测任务、告警消息分类。
-- `default_data_update.up.sql`：更新 kratos-admin 已有的系统名称、版权、ICP备案号、水印、移动端首页标题、应用 LOGO、隐私协议、服务条款、登录验证码类型、管理端首页及接口权限、移动端首页接口权限、默认角色授权及应用版本交付权限。
-- `tenant_cluster.up.sql`：将底座项目管理、切换及授权统一为集群语义，配置集群自定义国际化、集群接入页面及资源列表授权范围接口。
-- `tenant_cluster_operations.up.sql`：将集群管理提升为一级菜单，集群接入配置为集群列表的行操作，命名空间、节点及运行状态为独立子页面，沿用原有授权。
-- `i18n.zh-CN.up.sql`：简体中文译文及其他语言生成的源文本。
-- `i18n.en-US.up.sql`、`i18n.ja-JP.up.sql`、`i18n.zh-TW.up.sql`：英文、日文及繁体中文译文。
+| 脚本 | 职责 |
+| --- | --- |
+| [default_data.up.sql](default_data.up.sql) | 初始化两端菜单和权限、采集任务和告警消息分类 |
+| [default_data_update.up.sql](default_data_update.up.sql) | 更新底座的品牌配置、首页、登录选项、界面协议和默认授权 |
+| [tenant_cluster.up.sql](tenant_cluster.up.sql) | 将底座项目管理、切换和授权切换为集群语义，初始化接入入口及相关权限 |
+| [tenant_cluster_operations.up.sql](tenant_cluster_operations.up.sql) | 调整集群管理菜单、接入操作及命名空间、节点和运行状态入口 |
+| [简体中文](i18n.zh-CN.up.sql) · [英文](i18n.en-US.up.sql) · [日文](i18n.ja-JP.up.sql) · [繁体中文](i18n.zh-TW.up.sql) | 维护菜单、按钮、任务、品牌与协议的 `base_i18n.target_key` 译文 |
 
-译文使用底座的 `base_i18n.target_key`。业务菜单、按钮和定时任务采用 `INSERT IGNORE` 保留已有译文，管理端首页、品牌配置及移动端协议覆盖底座默认译文。新增菜单时同步维护各语言 SQL。可通过 `python3 scripts/generate_locale_drafts.py --write --sql-only --merge --locale zh-TW` 在仓库根目录增量生成繁体译文。
+## 更新和核对
 
-管理端复用底座首页目录（10000000）和 `/dashboard` 菜单（10010000），首页组件为运维总览，异常资源为首页下的同级菜单。
-
-租户可拥有多个 `base_tenant_project`（集群）。每个项目最多对应一条未删除的 `cluster_info` 接入配置，业务资源继续通过独立的 `cluster_id` 关联。已有库在自动迁移前应核对是否存在重复项目接入配置，并按实际集群归属拆分项目。
-
-管理端已装配 BI 和 RAG，沿用底座的默认菜单、按钮和 BI 助手选项。已有库若曾手工停用相关入口，请按租户授权核对菜单和助手配置。
-
-代码预览需在包含 `backend/go.mod` 和 `frontend/admin` 的源码仓库根目录或其 `backend` 目录启动服务，业务模块选“集群管理”（`manager`）。独立运行目录缺少源码时无法推导生成目标。预览前需检查字段、Proto 及输出路径配置，不要用代码生成覆盖已有业务文件。
-
-已执行 v0.0.1 的库不会自动重放。先核对 `business_module` 字典与 12802 号字典项是否冲突，再按需审核并应用上述脚本末尾的补充语句和四语译文。移动端路径修正不需要放开权限，更新后端后应核对启动期 API 与 Casbin 同步结果。
+- 修改前读取后端 `Version`，在当前版本目录内按用途向现有脚本末尾追加。译文覆盖同一批翻译目标，保持四语顺序一致。 [后端迁移规则](../../../../AGENTS.md)
+- 已记录 `v0.0.1` 的库会跳过该版本。结合现有业务权限和自定义文案，在测试环境审阅并应用所需补充语句，随后核对管理端菜单与移动端路由、启动期 API 和 Casbin 同步结果。
+- 写入集群接入配置前，核对租户项目与 `cluster_info` 的对应关系。发现同一项目下存在多条未删除配置时，按实际集群归属整理项目和授权。涉及脚本中的固定字典、菜单和配置 ID 时，先核对现有记录。
+- 用 `make i18n-check i18n-verify` 验证语言包、译文和 OpenAPI。代码生成器预览需要从源码仓库根目录或 `backend/` 启动服务，业务模块选“集群管理（`manager`）”。 [开发与验证](../../../../../docs/开发与验证.md)
