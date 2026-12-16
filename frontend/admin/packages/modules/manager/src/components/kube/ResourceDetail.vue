@@ -111,6 +111,7 @@
 </template>
 <script setup lang="ts">
 import { keyedRows } from './table-rows';
+import { newOperationKey } from './operation-key';
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { computed, ref } from 'vue';
 import { ElMessageBox } from 'element-plus';
@@ -162,7 +163,7 @@ async function operate(action:'restart'|'scale') {
   if (!pending || pending.action !== action || pending.count !== count) {
     const target = [props.scope.label(props.row), props.row.namespace, props.row.name].filter(Boolean).join(' / ');
     await ElMessageBox.confirm(`${target}${count === undefined ? '' : ` → ${count}`}`, t(`manager.kube.operation_${action}`), {type:'warning'});
-    pending = {key:crypto.randomUUID(), action, count};
+    pending = {key:newOperationKey(), action, count};
   }
   operationRunning.value = true;
   try {

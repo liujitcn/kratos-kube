@@ -25,6 +25,7 @@
 </template>
 <script setup lang="ts">
 import ApplicationReleaseItems from './ApplicationReleaseItems.vue';
+import { newOperationKey } from './operation-key';
 import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessageBox } from 'element-plus';
@@ -58,7 +59,7 @@ async function execute(recheck = false) {
   if (!preview.value || preview.value.status !== 3) return;
   if (!recheck) await ElMessageBox.confirm(label('release_confirm_warning'), label('confirm_release'), { type: 'warning' });
   running.value = true;
-  if (!request.operation_key) request.operation_key = crypto.randomUUID();
+  if (!request.operation_key) request.operation_key = newOperationKey();
   try { result.value = await api.RunClusterServiceRelease({ ...request, version_id: request.action === 'uninstall' ? '' : request.version_id, expected_plan_digest: preview.value.plan_digest }); emit('released'); }
   finally { running.value = false; }
 }
