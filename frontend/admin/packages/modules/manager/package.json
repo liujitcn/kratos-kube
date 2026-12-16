@@ -17,12 +17,12 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@liujitcn/kratos-admin-core": "^0.1.31",
-    "@liujitcn/kratos-admin-system": "^0.1.31"
+    "@liujitcn/kratos-admin-core": "^0.1.32",
+    "@liujitcn/kratos-admin-system": "^0.1.32"
   },
   "peerDependencies": {
-    "@liujitcn/kratos-admin-core": "^0.1.31",
-    "@liujitcn/kratos-admin-system": "^0.1.31",
+    "@liujitcn/kratos-admin-core": "^0.1.32",
+    "@liujitcn/kratos-admin-system": "^0.1.32",
     "vue": "^3.5.35"
   },
   "exports": {
