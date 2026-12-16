@@ -6,14 +6,6 @@
       <el-radio-group v-model="hours" size="small">
         <el-radio-button v-for="range in [1, 6, 24]" :key="range" :value="range">{{ range }}h</el-radio-button>
       </el-radio-group>
-      <el-button
-        link
-        :icon="Refresh"
-        :aria-label="t('manager.kube.refresh')"
-        :title="t('manager.kube.refresh')"
-        :loading="loading"
-        @click="load"
-      />
     </header>
     <div v-if="!series.length" v-loading="loading" class="empty">
       <template v-if="!loading">
@@ -36,14 +28,14 @@
 
 <script setup lang="ts">
 import { computed, defineAsyncComponent } from "vue";
-import { Coin, Cpu, DataLine, Refresh } from "@element-plus/icons-vue";
+import { Coin, Cpu, DataLine } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import type { ClusterScope } from "./cluster-scope";
 import { useMetricTrend } from "./metric-trend";
 
 const ECharts = defineAsyncComponent(() => import("@liujitcn/kratos-admin-core/components/ECharts/index.vue"));
 const props = defineProps<{ clusterId: string; scope: ClusterScope }>();
-const { loading, failed, hours, series, load } = useMetricTrend(props);
+const { loading, failed, hours, series } = useMetricTrend(props);
 const charts = computed(() =>
   [
     { key: "cpu", label: t("manager.kube.field.cpu_usage_percent"), icon: Cpu, color: "#4986f3" },

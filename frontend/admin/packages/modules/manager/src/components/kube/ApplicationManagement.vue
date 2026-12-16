@@ -1,6 +1,6 @@
 <template>
   <div class="applications">
-    <ProTable ref="table" row-key="id" :columns="applicationColumns" :request-api="requestApplications" :request-auto="false">
+    <ProTable ref="table" row-key="id" :columns="applicationColumns" :request-api="requestApplications" :tool-button="['setting', 'search']" :request-auto="false">
       <template #tableHeader>
         <el-button v-if="BUTTONS['kube:application:save']" type="primary" @click="openForm(false)">{{ label('create') }}</el-button>
         <el-button v-if="BUTTONS['kube:application:save']" @click="openForm(true)">{{ label('import_yaml') }}</el-button>
@@ -87,7 +87,7 @@
               { prop: 'version', label: label('version'), width: 140 },
               { prop: 'remark', label: label('remark') },
               { prop: 'status', label: label('status'), width: 120 },
-              { prop: 'created_at', label: label('created_at'), minWidth: 190 },
+              { prop: 'created_at', label: label('created_at'), render: ({ row }) => displayTime(row.created_at), minWidth: 190 },
               { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
                 { label: label('resources'), type: 'primary', link: true, onClick: ({ row }) => selectVersion(row.id) },
                 { label: label('edit_draft'), type: 'primary', link: true, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version']) && (row.status===1)), onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
@@ -148,7 +148,7 @@
               { prop: 'version', label: label('version') },
               { prop: 'action', label: label('action') },
               { prop: 'status', label: label('status') },
-              { prop: 'created_at', label: label('created_at'), minWidth: 180 },
+              { prop: 'created_at', label: label('created_at'), render: ({ row }) => displayTime(row.created_at), minWidth: 180 },
               { prop: 'error_message', label: label('message') },
               { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
                 { label: t('common.action.detail'), type: 'primary', link: true, onClick: ({ row }) => { releaseItems=row.items ?? []; historyVisible=true } }
@@ -165,7 +165,8 @@
     <ApplicationVersionEditor v-if="editorVisible && detail?.application" v-model="editorVisible" append-to-body :application-id="detail.application.id" :base="editorSnapshot" :edit="editingDraft" @saved="refreshDetail" />
     <ApplicationReleaseDialog v-if="releaseVisible && detail?.application" v-model="releaseVisible" :application-id="detail.application.id" :clusters="scope.clusters.value.filter(row=>row.tenant_id===detail?.application?.tenant_id)" :versions="detail.versions" :deployment="releaseDeployment" @released="refreshDetail" />
     <ProDrawer v-model="yamlVisible" title="YAML" :size="900" class="kube-detail-drawer" append-to-body destroy-on-close>
-      <pre class="yaml">{{ yaml }}</pre>
+      <pre v-if="yaml?.trim()" class="yaml">{{ yaml }}</pre>
+      <el-empty v-else :image-size="64" />
     </ProDrawer>
     <ProDrawer
       v-model="compareVisible"
@@ -207,6 +208,7 @@
 </template>
 
 <script setup lang="ts">
+import { displayTime } from './display-fields';
 import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import type { ColumnProps, ProTableInstance, SearchRenderScope } from "@liujitcn/kratos-admin-core/components/ProTable/interface";

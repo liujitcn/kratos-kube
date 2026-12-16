@@ -7,13 +7,6 @@
             <h2>
               <el-icon class="cluster-icon" :size="21"><Connection /></el-icon>
               <span class="cluster-name" :title="title">{{ title }}</span>
-              <el-button
-                link
-                :icon="Refresh"
-                :title="t('manager.kube.refresh')"
-                :aria-label="t('manager.kube.refresh')"
-                @click="reload"
-              />
             </h2>
             <div v-if="clusters.length > 1 && scope.clusters.value.length" class="selector">
               <ClusterScopeSelect v-model="clusterId" :scope="scope" :allowed-ids="clusters.map(item => item.id)" />
@@ -34,7 +27,7 @@
                 {{ [single.kube_version, single.environment, single.region].filter(Boolean).join(" · ") }}
               </div>
               <div class="observed" :title="t('manager.kube.field.observed_at')">
-                <el-icon><Clock /></el-icon>{{ single.observed_at || t("manager.kube.cluster_not_observed") }}
+                <el-icon><Clock /></el-icon>{{ single.observed_at ? displayTime(single.observed_at) : t("manager.kube.cluster_not_observed") }}
               </div>
             </template>
           </div>
@@ -103,23 +96,22 @@
           </div>
         </div>
       </section>
-      <div :key="`${activeId}:${revision}`" class="feeds">
+      <div :key="activeId" class="feeds">
         <OverviewFeed kind="alerts" :cluster-id="activeId" :scope="scope" />
         <OverviewFeed kind="issues" :cluster-id="activeId" :scope="scope" />
       </div>
-      <OverviewTrends :key="revision" :cluster-id="activeId" :scope="scope" />
+      <OverviewTrends :cluster-id="activeId" :scope="scope" />
     </template>
     <section v-else-if="!loading" class="overview-panel">
-      <el-empty :description="failed ? t('common.message.request_error') : t('manager.kube.overview_no_clusters')">
-        <el-button :icon="Refresh" @click="reload">{{ t("manager.kube.refresh") }}</el-button>
-      </el-empty>
+      <el-empty :description="failed ? t('common.message.request_error') : t('manager.kube.overview_no_clusters')" />
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import { displayTime } from '../../../components/kube/display-fields';
 import { computed, onMounted, ref } from "vue";
-import { Bell, Box, Clock, Coin, Connection, Cpu, Folder, Monitor, Refresh } from "@element-plus/icons-vue";
+import { Bell, Box, Clock, Coin, Connection, Cpu, Folder, Monitor } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import { clusterInfoService } from "../../../api/manager/admin/v1/cluster_info";
 import type { ClusterOverview } from "../../../rpc/manager/app/v1/cluster_info";
@@ -136,7 +128,6 @@ const clusterId = ref("");
 const scope = useClusterScope();
 const loading = ref(true);
 const failed = ref(false);
-const revision = ref(0);
 const visible = computed(() =>
   clusters.value
     .filter(cluster => !clusterId.value || cluster.id === clusterId.value)
@@ -213,7 +204,6 @@ async function reload() {
     clusters.value = overview.clusters ?? [];
     if (!clusters.value.some(item => item.id === clusterId.value)) clusterId.value = "";
     failed.value = false;
-    revision.value++;
   } catch {
     clusters.value = [];
     failed.value = true;

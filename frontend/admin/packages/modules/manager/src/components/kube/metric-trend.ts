@@ -31,5 +31,5 @@ export function useMetricTrend(props: { clusterId: string; resourceId?: string }
   }
 
   watch(() => [props.clusterId, props.resourceId, hours.value], load, { immediate: true });
-  return { loading, failed, hours, series, load };
+  return { loading, failed, hours, series };
 }

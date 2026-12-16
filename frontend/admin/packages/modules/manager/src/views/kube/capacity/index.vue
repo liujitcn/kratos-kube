@@ -60,6 +60,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import { displayTime } from '../../../components/kube/display-fields';
 import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
@@ -116,7 +117,7 @@ async function load() {
     rows.value = (statuses.cluster_statuses ?? []).filter(item => names.has(item.cluster_id)).map(item => {
       let summary = {};
       try { summary = JSON.parse(item.summary || '{}') ?? {}; } catch {}
-      return { id: item.cluster_id, name: names.get(item.cluster_id) || '', summary, synced: item.last_synced_at };
+      return { id: item.cluster_id, name: names.get(item.cluster_id) || '', summary, synced: displayTime(item.last_synced_at) };
     });
     if (clusterId.value && !rows.value.some(row => row.id === clusterId.value)) clusterId.value = '';
   } finally { loading.value = false; }

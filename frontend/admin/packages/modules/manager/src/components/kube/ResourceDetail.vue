@@ -3,8 +3,8 @@
     <el-tab-pane :label="t('manager.kube.tab.overview')" name="overview">
       <el-descriptions direction="horizontal" :column="2" border>
         <el-descriptions-item v-if="scope.label(row)" :label="scope.scopeLabel.value">{{ scope.label(row) }}</el-descriptions-item>
-        <el-descriptions-item v-for="key in ['name','kind','namespace','health_status','health_reason','observed_at']" :key="key" :label="t(`manager.kube.field.${key}`)">{{ enumLabel('resource_info', key, row[key]) ?? (row[key] || '—') }}</el-descriptions-item>
-        <el-descriptions-item v-for="(value, key) in overviewSummary" :key="key" :label="t(`manager.kube.field.${key}`)">{{ displayValue(value) }}</el-descriptions-item>
+        <el-descriptions-item v-for="key in ['name','kind','namespace','health_status','health_reason','observed_at']" :key="key" :label="t(`manager.kube.field.${key}`)">{{ enumLabel('resource_info', key, row[key]) ?? displayValue(row[key], key) }}</el-descriptions-item>
+        <el-descriptions-item v-for="(value, key) in overviewSummary" :key="key" :label="t(`manager.kube.field.${key}`)">{{ displayValue(value, String(key)) }}</el-descriptions-item>
       </el-descriptions>
     </el-tab-pane>
     <el-tab-pane v-if="(row.kind === 'Namespace' && row.api_group === '')" :label="t('manager.kube.tab.namespace_statistics')" name="namespace" lazy>
@@ -67,7 +67,7 @@
         <ProTable row-key="rowKey" :data="keyedRows(summary.version_history, 'version', 'created_at')" :pagination="false" :tool-button="false" :columns="[
           { prop: 'version', label: t('manager.kube.field.revision') },
           { prop: 'status', label: t('manager.kube.field.status') },
-          { prop: 'created_at', label: t('manager.kube.field.created_at') }
+          { prop: 'created_at', label: t('manager.kube.field.created_at'), render: ({ row }) => displayTime(row.created_at) }
         ]" />
       </div>
       <el-empty v-else :description="t('manager.kube.delivery_unobserved')" />
@@ -134,7 +134,7 @@ import { assessmentTaskService } from '../../api/manager/admin/v1/assessment_tas
 import ResourceLogs from './ResourceLogs.vue';
 import type { Row } from './types';
 import { enumLabel } from './enums';
-import { displayFields, displayValue } from './display-fields';
+import { displayFields, displayTime, displayValue } from './display-fields';
 import type { ClusterScope } from './cluster-scope';
 const props = defineProps<{ row: Row; scope: ClusterScope }>();
 const { BUTTONS } = useAuthButtons();

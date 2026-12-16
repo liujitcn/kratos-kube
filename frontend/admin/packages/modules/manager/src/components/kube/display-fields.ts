@@ -1,3 +1,12 @@
+import dayjs from 'dayjs';
+
+/** 将接口时间统一显示为浏览器本地时间，保留无法解析的原值。 */
+export function displayTime(value: unknown): string {
+  if (typeof value !== 'string' || value === '') return '—';
+  const time = dayjs(value);
+  return time.isValid() ? time.format('YYYY-MM-DD HH:mm:ss') : value;
+}
+
 /** 关系字段只用于关联和提交，详情、操作结果和嵌套摘要共用同一过滤规则。 */
 export function isIdentifier(key: string) {
   return /(?:^|_)(?:u?ids?|by)$/i.test(key) || /(?:Uid|Id|ID)s?$|(?:created|updated|acknowledged)By$/.test(key)
@@ -17,7 +26,8 @@ export function displayFields(row: Record<string, unknown>) {
 }
 
 /** 过滤结构化摘要中的关联键，保持编辑模型、原始清单和日志不变。 */
-export function displayValue(value: unknown): string {
+export function displayValue(value: unknown, field?: string): string {
+  if (field?.endsWith('_at')) return displayTime(value);
   if (value == null || value === '') return '—';
   if (typeof value === 'string' && /^\s*[[{]/.test(value)) {
     const raw = value;

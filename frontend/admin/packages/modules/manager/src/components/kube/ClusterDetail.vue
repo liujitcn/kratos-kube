@@ -4,7 +4,6 @@
       <h2>{{ row.name }}</h2>
       <el-tag>{{ enumLabel('cluster_info', 'connection_status', overview?.connection_status ?? runtime?.connection_status ?? 1) }}</el-tag>
       <el-tag>{{ enumLabel('cluster_info', 'health_status', overview?.health_status ?? runtime?.health_status ?? 7) }}</el-tag>
-      <el-button @click="load">{{ t('manager.kube.refresh') }}</el-button>
     </el-space>
     <el-tabs v-model="active">
       <el-tab-pane name="overview" :label="t('manager.kube.tab.overview')">
@@ -17,7 +16,7 @@
         <el-descriptions direction="horizontal" :column="2" border>
           <el-descriptions-item v-if="row.credential_name" :label="t('manager.kube.field.credential_name')">{{ row.credential_name }}</el-descriptions-item>
           <el-descriptions-item v-for="field in configFields" :key="field" :label="t(`manager.kube.field.${field}`)">{{ enumLabel('cluster_info', field, row[field]) ?? (row[field] || '—') }}</el-descriptions-item>
-          <el-descriptions-item v-for="field in statusFields" :key="field" :label="t(`manager.kube.field.${field}`)">{{ runtime?.[field] || '—' }}</el-descriptions-item>
+          <el-descriptions-item v-for="field in statusFields" :key="field" :label="t(`manager.kube.field.${field}`)">{{ displayValue(runtime?.[field], field) }}</el-descriptions-item>
           <el-descriptions-item :label="t('manager.kube.field.capabilities')" :span="2">
             <el-space v-if="Object.keys(capabilities).length" wrap>
               <el-tag v-for="(value, key) in capabilities" :key="key" :type="value === 'available' ? 'success' : 'info'">{{ capabilityNames[String(key)] || key }} · {{ t(`manager.kube.capability.${value}`) }}</el-tag>
@@ -27,17 +26,18 @@
         </el-descriptions>
         <el-card v-if="Number(row.status) === 1" shadow="never" class="cluster-trend">
           <template #header>{{ t('manager.kube.tab.metrics') }}</template>
-          <MetricTrend v-if="active === 'overview'" :cluster-id="row.id" :key="revision" />
+          <MetricTrend v-if="active === 'overview'" :cluster-id="row.id" />
         </el-card>
       </el-tab-pane>
       <el-tab-pane v-for="item in tabs" :key="item.name" :name="item.name" :label="t(`manager.kube.tab.${item.label}`)" class="cluster-table" lazy>
-        <KubeTable v-if="active === item.name" :key="`${item.name}-${revision}`" :config="item.config" />
+        <KubeTable v-if="active === item.name" :config="item.config" />
       </el-tab-pane>
     </el-tabs>
   </section>
 </template>
 
 <script setup lang="ts">
+import { displayValue } from './display-fields';
 import { computed, onMounted, ref } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import type { ClusterOverview } from '../../rpc/manager/app/v1/cluster_info';
@@ -59,7 +59,6 @@ import MetricTrend from './MetricTrend.vue';
 const props = defineProps<{ row: Row }>();
 const active = ref('overview');
 const loading = ref(false);
-const revision = ref(0);
 const overview = ref<ClusterOverview>();
 const runtime = ref<ClusterStatus>();
 const configFields = ['name', 'code', 'environment', 'region', 'auth_type', 'api_server', 'status'];
@@ -101,7 +100,6 @@ async function load() {
     ]);
     overview.value = result.clusters?.[0];
     runtime.value = status.cluster_statuses?.[0];
-    revision.value++;
   } finally { loading.value = false; }
 }
 onMounted(load);

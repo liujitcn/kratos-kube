@@ -13,7 +13,10 @@
     <el-button :disabled="!podId" :loading="loading" @click="loadLogs">{{ t('manager.kube.refresh') }}</el-button>
   </div>
   <el-alert v-if="truncated" :title="t('manager.kube.logs_truncated')" type="warning" :closable="false" />
-  <pre class="logs" v-loading="loading">{{ text }}</pre>
+  <div v-loading="loading">
+    <pre v-if="text.trim()" class="logs">{{ text }}</pre>
+    <el-empty v-else-if="!loading" :image-size="64" />
+  </div>
 </template>
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';

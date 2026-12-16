@@ -1,7 +1,8 @@
 <template>
-  <el-descriptions direction="horizontal" :column="2" border>
+  <el-descriptions v-if="keys.length" direction="horizontal" :column="2" border>
     <el-descriptions-item v-for="key in keys" :key="key" :label="t(`manager.kube.field.${key}`)">{{ display(key) }}</el-descriptions-item>
   </el-descriptions>
+  <el-empty v-else-if="row.kind === 'StorageClass'" :image-size="64" />
   <MetricTrend v-if="row.kind === 'PersistentVolumeClaim'" :cluster-id="String(row.cluster_id)" :resource-id="row.id" />
   <div v-if="row.kind !== 'StorageClass'" class="detail-table"><KubeTable :config="relatedConfig" /></div>
 </template>

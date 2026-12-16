@@ -6,7 +6,6 @@
         <el-radio-button :value="6">6h</el-radio-button>
         <el-radio-button :value="24">24h</el-radio-button>
       </el-radio-group>
-      <el-button @click="load">{{ t('manager.kube.refresh') }}</el-button>
     </el-space>
     <div v-if="series.length" class="trend-charts">
       <div v-for="line in series" :key="`${line.cluster_id}:${line.metric}`" class="trend-card">
@@ -16,9 +15,9 @@
           <polyline :points="plot(line.points.map(p => p.value))" fill="none" stroke="#409eff" stroke-width="2" vector-effect="non-scaling-stroke" />
         </svg>
         <div class="trend-meta">
-          <span>{{ line.points[0]?.time }}</span>
+          <span>{{ displayTime(line.points[0]?.time) }}</span>
           <strong>{{ line.points.at(-1)?.value.toFixed(2) }}</strong>
-          <span>{{ line.points.at(-1)?.time }}</span>
+          <span>{{ displayTime(line.points.at(-1)?.time) }}</span>
         </div>
       </div>
     </div>
@@ -26,10 +25,11 @@
   </section>
 </template>
 <script setup lang="ts">
+import { displayTime } from './display-fields';
 import { t } from '@liujitcn/kratos-admin-core';
 import { useMetricTrend } from './metric-trend';
 const props = defineProps<{ clusterId: string; resourceId?: string }>();
-const { loading, failed, hours, series, load } = useMetricTrend(props);
+const { loading, failed, hours, series } = useMetricTrend(props);
 function plot(values: number[]) {
   const low = Math.min(0, ...values), high = Math.max(1, ...values);
   return values.map((value, index) => `${20 + 560 * index / Math.max(values.length - 1, 1)},${130 - 120 * (value - low) / (high - low)}`).join(' ');

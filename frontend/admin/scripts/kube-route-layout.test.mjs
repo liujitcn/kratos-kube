@@ -22,10 +22,10 @@ test('集群列表和接入配置抽屉位于同一个页面根元素内', () =>
   assert.equal(roots[0].tag, 'div');
 });
 
-test('资源指标的时段和刷新共用独立工具栏，图表和空状态位于工具栏下方', () => {
+test('资源指标只保留时段选择，图表和空状态位于工具栏下方', () => {
   const [section] = templateRoots('components/kube/MetricTrend.vue');
   const [toolbar, charts, empty] = section.children.filter(node => node.tag);
-  assert.deepEqual(toolbar.children.filter(node => node.tag).map(node => node.tag), ['el-radio-group', 'el-button']);
+  assert.deepEqual(toolbar.children.filter(node => node.tag).map(node => node.tag), ['el-radio-group']);
   assert.ok(charts.children.some(node => node.props?.some(prop => prop.name === 'for')));
   assert.equal(empty.tag, 'el-empty');
 });

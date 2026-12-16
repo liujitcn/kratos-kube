@@ -1,6 +1,6 @@
 <template>
   <div class="table-box">
-    <ProTable ref="table" row-key="id" :columns="columns" :header-actions="actions" :request-api="load" />
+    <ProTable ref="table" row-key="id" :columns="columns" :header-actions="actions" :request-api="load" :tool-button="['setting', 'search']" />
     <ProDrawer
       v-model="detailVisible"
       :title="t(actionResult?.label ?? 'common.action.detail')"
@@ -14,7 +14,7 @@
       <el-descriptions direction="horizontal" v-else :column="actionResult ? 1 : 2" border>
         <el-descriptions-item v-if="detailScope" :label="scope.scopeLabel.value">{{ detailScope }}</el-descriptions-item>
         <el-descriptions-item v-for="(value, key) in detailFields" :key="key" :label="fieldLabel(String(key))">
-          <pre class="detail-value">{{ enumLabel(config.title, String(key), value) ?? displayValue(value) }}</pre>
+          <pre class="detail-value">{{ enumLabel(config.title, String(key), value) ?? displayValue(value, String(key)) }}</pre>
         </el-descriptions-item>
       </el-descriptions>
     </ProDrawer>
@@ -214,7 +214,7 @@ function columnSearch(field: string, index: number): SearchProps | undefined {
 const columns = computed<ColumnProps[]>(() => {
   const fields = props.config.fields.filter(field => !isIdentifier(field) && (!field.endsWith("_name") || pageRows.value.some(row => row[field])));
   const list: ColumnProps[] = fields.map((field, index) => ({
-    prop: field, label: fieldLabel(field), render: scope => enumLabel(props.config.title,field,scope.row[field]) ?? displayValue(scope.row[field]), minWidth: field.endsWith("_at") ? 180 : 135, showOverflowTooltip: true,
+    prop: field, label: fieldLabel(field), render: scope => enumLabel(props.config.title,field,scope.row[field]) ?? displayValue(scope.row[field], field), minWidth: field.endsWith("_at") ? 180 : 135, showOverflowTooltip: true,
     search: columnSearch(field, index),
   }));
   const renderSearch = (search: { searchParam: Record<string, unknown> }) => h(ClusterScopeSelect, {

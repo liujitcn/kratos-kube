@@ -1,13 +1,12 @@
 <template>
   <section v-loading="loading">
-    <el-button :loading="loading" @click="load">{{ t('manager.kube.refresh') }}</el-button>
     <template v-if="manifest">
       <template v-if="mode === 'yaml' || mode === 'helm-values'">
-        <el-alert :title="t('manager.kube.manifest_redacted')" type="info" :closable="false" class="section" />
         <el-descriptions direction="horizontal" v-if="manifest.helm_revision" :column="1" border class="section">
           <el-descriptions-item :label="t('manager.kube.field.revision')">{{ manifest.helm_revision }}</el-descriptions-item>
         </el-descriptions>
-        <pre class="manifest">{{ mode === 'helm-values' ? manifest.helm_values_yaml : manifest.yaml }}</pre>
+        <pre v-if="manifestText.trim()" class="manifest">{{ manifestText }}</pre>
+        <el-empty v-else :image-size="64" />
       </template>
       <div v-if="mode === 'keys'" class="no-card kube-inline-table section">
         <ProTable row-key="key" :data="manifest.config_keys ?? []" :pagination="false" :tool-button="false" :columns="[
@@ -32,7 +31,7 @@
             { prop: 'type', label: t('manager.kube.schema_type') }
           ]" />
         </div>
-        <div v-if="mode === 'instances' && manifest.resource_group && manifest.resource_kind" class="instances section"><KubeTable :key="revision" :config="instanceConfig" /></div>
+        <div v-if="mode === 'instances' && manifest.resource_group && manifest.resource_kind" class="instances section"><KubeTable :config="instanceConfig" /></div>
       </template>
     </template>
   </section>
@@ -50,13 +49,12 @@ import type { Row } from './types';
 const props = defineProps<{ row: Row; mode: 'yaml' | 'keys' | 'schema' | 'instances' | 'helm-values' }>();
 const manifest = ref<ReadResourceManifestResponse>();
 const loading = ref(false);
-const revision = ref(0);
+const manifestText = computed(() => (props.mode === 'helm-values' ? manifest.value?.helm_values_yaml : manifest.value?.yaml) ?? '');
 const instanceConfig = computed(() => ({ ...resourceInfoTable, detailComponent: undefined, filters: { cluster_id: String(props.row.cluster_id), api_group: manifest.value?.resource_group, kind: manifest.value?.resource_kind }, search: ['keyword', 'namespace'] }));
 async function load() {
   loading.value = true;
   try {
     manifest.value = await resourceInfoService.ReadResourceManifest({ id: props.row.id });
-    revision.value++;
   } finally { loading.value = false; }
 }
 onMounted(load);
