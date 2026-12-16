@@ -64,6 +64,17 @@ func (s *redactedClusterServiceServiceServer) PageClusterService(ctx context.Con
 	return res, err
 }
 
+// ListClusterServiceReleases is the redacted wrapper for the actual ClusterServiceServiceServer.ListClusterServiceReleases method
+// Unary RPC
+func (s *redactedClusterServiceServiceServer) ListClusterServiceReleases(ctx context.Context, in *ListClusterServiceReleasesRequest) (*ListClusterServiceReleasesResponse, error) {
+	res, err := s.srv.ListClusterServiceReleases(ctx, in)
+	if !s.bypass.CheckInternal(ctx) {
+		// Apply redaction to the response
+		redact.ApplyWith(redact.WithDirection(redact.WithOperation(ctx, "/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases"), redact.DirectionResponse), nil, res)
+	}
+	return res, err
+}
+
 // GetClusterService is the redacted wrapper for the actual ClusterServiceServiceServer.GetClusterService method
 // Unary RPC
 func (s *redactedClusterServiceServiceServer) GetClusterService(ctx context.Context, in *GetClusterServiceRequest) (*ClusterServiceDetail, error) {
@@ -141,6 +152,17 @@ func (s *redactedClusterServiceServiceServer) SaveClusterServiceVersion(ctx cont
 	return res, err
 }
 
+// CompareClusterServiceVersion is the redacted wrapper for the actual ClusterServiceServiceServer.CompareClusterServiceVersion method
+// Unary RPC
+func (s *redactedClusterServiceServiceServer) CompareClusterServiceVersion(ctx context.Context, in *CompareClusterServiceVersionRequest) (*CompareClusterServiceVersionResponse, error) {
+	res, err := s.srv.CompareClusterServiceVersion(ctx, in)
+	if !s.bypass.CheckInternal(ctx) {
+		// Apply redaction to the response
+		redact.ApplyWith(redact.WithDirection(redact.WithOperation(ctx, "/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion"), redact.DirectionResponse), nil, res)
+	}
+	return res, err
+}
+
 // GetClusterServiceVersion is the redacted wrapper for the actual ClusterServiceServiceServer.GetClusterServiceVersion method
 // Unary RPC
 func (s *redactedClusterServiceServiceServer) GetClusterServiceVersion(ctx context.Context, in *GetClusterServiceVersionRequest) (*ClusterServiceVersionDetail, error) {
@@ -181,28 +203,6 @@ func (s *redactedClusterServiceServiceServer) RunClusterServiceRelease(ctx conte
 	if !s.bypass.CheckInternal(ctx) {
 		// Apply redaction to the response
 		redact.ApplyWith(redact.WithDirection(redact.WithOperation(ctx, "/manager.admin.v1.ClusterServiceService/RunClusterServiceRelease"), redact.DirectionResponse), nil, res)
-	}
-	return res, err
-}
-
-// ListClusterServiceReleases is the redacted wrapper for the actual ClusterServiceServiceServer.ListClusterServiceReleases method
-// Unary RPC
-func (s *redactedClusterServiceServiceServer) ListClusterServiceReleases(ctx context.Context, in *ListClusterServiceReleasesRequest) (*ListClusterServiceReleasesResponse, error) {
-	res, err := s.srv.ListClusterServiceReleases(ctx, in)
-	if !s.bypass.CheckInternal(ctx) {
-		// Apply redaction to the response
-		redact.ApplyWith(redact.WithDirection(redact.WithOperation(ctx, "/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases"), redact.DirectionResponse), nil, res)
-	}
-	return res, err
-}
-
-// CompareClusterServiceVersion is the redacted wrapper for the actual ClusterServiceServiceServer.CompareClusterServiceVersion method
-// Unary RPC
-func (s *redactedClusterServiceServiceServer) CompareClusterServiceVersion(ctx context.Context, in *CompareClusterServiceVersionRequest) (*CompareClusterServiceVersionResponse, error) {
-	res, err := s.srv.CompareClusterServiceVersion(ctx, in)
-	if !s.bypass.CheckInternal(ctx) {
-		// Apply redaction to the response
-		redact.ApplyWith(redact.WithDirection(redact.WithOperation(ctx, "/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion"), redact.DirectionResponse), nil, res)
 	}
 	return res, err
 }

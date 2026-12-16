@@ -24,6 +24,12 @@ func NewClusterServiceServiceAgentTools(clusterServiceServiceServer ClusterServi
 		return nil, err
 	}
 	ts = append(ts, pageClusterServiceTool)
+	var listClusterServiceReleasesTool tool.InvokableTool
+	listClusterServiceReleasesTool, err = NewClusterServiceServiceListClusterServiceReleasesAgentTool(clusterServiceServiceServer)
+	if err != nil {
+		return nil, err
+	}
+	ts = append(ts, listClusterServiceReleasesTool)
 	var getClusterServiceTool tool.InvokableTool
 	getClusterServiceTool, err = NewClusterServiceServiceGetClusterServiceAgentTool(clusterServiceServiceServer)
 	if err != nil {
@@ -66,6 +72,12 @@ func NewClusterServiceServiceAgentTools(clusterServiceServiceServer ClusterServi
 		return nil, err
 	}
 	ts = append(ts, saveClusterServiceVersionTool)
+	var compareClusterServiceVersionTool tool.InvokableTool
+	compareClusterServiceVersionTool, err = NewClusterServiceServiceCompareClusterServiceVersionAgentTool(clusterServiceServiceServer)
+	if err != nil {
+		return nil, err
+	}
+	ts = append(ts, compareClusterServiceVersionTool)
 	var getClusterServiceVersionTool tool.InvokableTool
 	getClusterServiceVersionTool, err = NewClusterServiceServiceGetClusterServiceVersionAgentTool(clusterServiceServiceServer)
 	if err != nil {
@@ -90,18 +102,6 @@ func NewClusterServiceServiceAgentTools(clusterServiceServiceServer ClusterServi
 		return nil, err
 	}
 	ts = append(ts, runClusterServiceReleaseTool)
-	var listClusterServiceReleasesTool tool.InvokableTool
-	listClusterServiceReleasesTool, err = NewClusterServiceServiceListClusterServiceReleasesAgentTool(clusterServiceServiceServer)
-	if err != nil {
-		return nil, err
-	}
-	ts = append(ts, listClusterServiceReleasesTool)
-	var compareClusterServiceVersionTool tool.InvokableTool
-	compareClusterServiceVersionTool, err = NewClusterServiceServiceCompareClusterServiceVersionAgentTool(clusterServiceServiceServer)
-	if err != nil {
-		return nil, err
-	}
-	ts = append(ts, compareClusterServiceVersionTool)
 	return ts, nil
 }
 
@@ -115,6 +115,20 @@ func NewClusterServiceServicePageClusterServiceAgentTool(clusterServiceServiceSe
 				req = &PageClusterServiceRequest{}
 			}
 			return clusterServiceServiceServer.PageClusterService(ctx, req)
+		},
+	)
+}
+
+// NewClusterServiceServiceListClusterServiceReleasesAgentTool 创建查询部署实例的历史发布记录的 Agent Tool。
+func NewClusterServiceServiceListClusterServiceReleasesAgentTool(clusterServiceServiceServer ClusterServiceServiceServer) (tool.InvokableTool, error) {
+	return utils.InferTool[*ListClusterServiceReleasesRequest, *ListClusterServiceReleasesResponse](
+		"manager_admin_v1_cluster_service_service_list_cluster_service_releases",
+		"查询部署实例的历史发布记录。",
+		func(ctx context.Context, req *ListClusterServiceReleasesRequest) (*ListClusterServiceReleasesResponse, error) {
+			if req == nil {
+				req = &ListClusterServiceReleasesRequest{}
+			}
+			return clusterServiceServiceServer.ListClusterServiceReleases(ctx, req)
 		},
 	)
 }
@@ -217,6 +231,20 @@ func NewClusterServiceServiceSaveClusterServiceVersionAgentTool(clusterServiceSe
 	)
 }
 
+// NewClusterServiceServiceCompareClusterServiceVersionAgentTool 创建比较同一应用两个版本的资源快照的 Agent Tool。
+func NewClusterServiceServiceCompareClusterServiceVersionAgentTool(clusterServiceServiceServer ClusterServiceServiceServer) (tool.InvokableTool, error) {
+	return utils.InferTool[*CompareClusterServiceVersionRequest, *CompareClusterServiceVersionResponse](
+		"manager_admin_v1_cluster_service_service_compare_cluster_service_version",
+		"比较同一应用两个版本的资源快照。",
+		func(ctx context.Context, req *CompareClusterServiceVersionRequest) (*CompareClusterServiceVersionResponse, error) {
+			if req == nil {
+				req = &CompareClusterServiceVersionRequest{}
+			}
+			return clusterServiceServiceServer.CompareClusterServiceVersion(ctx, req)
+		},
+	)
+}
+
 // NewClusterServiceServiceGetClusterServiceVersionAgentTool 创建查询版本资源配置的 Agent Tool。
 func NewClusterServiceServiceGetClusterServiceVersionAgentTool(clusterServiceServiceServer ClusterServiceServiceServer) (tool.InvokableTool, error) {
 	return utils.InferTool[*GetClusterServiceVersionRequest, *ClusterServiceVersionDetail](
@@ -269,34 +297,6 @@ func NewClusterServiceServiceRunClusterServiceReleaseAgentTool(clusterServiceSer
 				req = &ClusterServiceReleaseRequest{}
 			}
 			return clusterServiceServiceServer.RunClusterServiceRelease(ctx, req)
-		},
-	)
-}
-
-// NewClusterServiceServiceListClusterServiceReleasesAgentTool 创建查询部署实例的历史发布记录的 Agent Tool。
-func NewClusterServiceServiceListClusterServiceReleasesAgentTool(clusterServiceServiceServer ClusterServiceServiceServer) (tool.InvokableTool, error) {
-	return utils.InferTool[*ListClusterServiceReleasesRequest, *ListClusterServiceReleasesResponse](
-		"manager_admin_v1_cluster_service_service_list_cluster_service_releases",
-		"查询部署实例的历史发布记录。",
-		func(ctx context.Context, req *ListClusterServiceReleasesRequest) (*ListClusterServiceReleasesResponse, error) {
-			if req == nil {
-				req = &ListClusterServiceReleasesRequest{}
-			}
-			return clusterServiceServiceServer.ListClusterServiceReleases(ctx, req)
-		},
-	)
-}
-
-// NewClusterServiceServiceCompareClusterServiceVersionAgentTool 创建比较同一应用两个版本的资源快照的 Agent Tool。
-func NewClusterServiceServiceCompareClusterServiceVersionAgentTool(clusterServiceServiceServer ClusterServiceServiceServer) (tool.InvokableTool, error) {
-	return utils.InferTool[*CompareClusterServiceVersionRequest, *CompareClusterServiceVersionResponse](
-		"manager_admin_v1_cluster_service_service_compare_cluster_service_version",
-		"比较同一应用两个版本的资源快照。",
-		func(ctx context.Context, req *CompareClusterServiceVersionRequest) (*CompareClusterServiceVersionResponse, error) {
-			if req == nil {
-				req = &CompareClusterServiceVersionRequest{}
-			}
-			return clusterServiceServiceServer.CompareClusterServiceVersion(ctx, req)
 		},
 	)
 }

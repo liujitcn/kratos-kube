@@ -12,6 +12,10 @@ service ClusterServiceService {
   rpc PageClusterService(PageClusterServiceRequest) returns (PageClusterServiceResponse) {
     option (google.api.http) = {get: "/api/v1/admin/kube/application"};
   }
+  // 查询部署实例的历史发布记录。
+  rpc ListClusterServiceReleases(ListClusterServiceReleasesRequest) returns (ListClusterServiceReleasesResponse) {
+    option (google.api.http) = {get: "/api/v1/admin/kube/application/release"};
+  }
   // 查询应用、版本和部署实例。
   rpc GetClusterService(GetClusterServiceRequest) returns (ClusterServiceDetail) {
     option (google.api.http) = {get: "/api/v1/admin/kube/application/{id}"};
@@ -40,6 +44,10 @@ service ClusterServiceService {
   rpc SaveClusterServiceVersion(SaveClusterServiceVersionRequest) returns (ClusterServiceVersion) {
     option (google.api.http) = {post: "/api/v1/admin/kube/application/version/save" body: "*"};
   }
+  // 比较同一应用两个版本的资源快照。
+  rpc CompareClusterServiceVersion(CompareClusterServiceVersionRequest) returns (CompareClusterServiceVersionResponse) {
+    option (google.api.http) = {get: "/api/v1/admin/kube/application/version/compare"};
+  }
   // 查询版本资源配置。
   rpc GetClusterServiceVersion(GetClusterServiceVersionRequest) returns (ClusterServiceVersionDetail) {
     option (google.api.http) = {get: "/api/v1/admin/kube/application/version/{id}"};
@@ -55,14 +63,6 @@ service ClusterServiceService {
   // 执行已预检的应用发布。
   rpc RunClusterServiceRelease(ClusterServiceReleaseRequest) returns (ClusterServiceReleaseResult) {
     option (google.api.http) = {post: "/api/v1/admin/kube/application/release/run" body: "*"};
-  }
-  // 查询部署实例的历史发布记录。
-  rpc ListClusterServiceReleases(ListClusterServiceReleasesRequest) returns (ListClusterServiceReleasesResponse) {
-    option (google.api.http) = {get: "/api/v1/admin/kube/application/release"};
-  }
-  // 比较同一应用两个版本的资源快照。
-  rpc CompareClusterServiceVersion(CompareClusterServiceVersionRequest) returns (CompareClusterServiceVersionResponse) {
-    option (google.api.http) = {get: "/api/v1/admin/kube/application/version/compare"};
   }
 }
 

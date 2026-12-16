@@ -68,6 +68,7 @@ type ClusterServiceServiceHTTPServer interface {
 func RegisterClusterServiceServiceHTTPServer(s *http.Server, srv ClusterServiceServiceHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/v1/admin/kube/application", _ClusterServiceService_PageClusterService0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/kube/application/release", _ClusterServiceService_ListClusterServiceReleases0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/v1/admin/kube/application/{id}", _ClusterServiceService_GetClusterService0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/admin/kube/application/discovered/register", _ClusterServiceService_RegisterDiscoveredClusterService0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/admin/kube/application/{id}/sync", _ClusterServiceService_SyncDiscoveredClusterService0_HTTP_Handler(srv))
@@ -75,12 +76,11 @@ func RegisterClusterServiceServiceHTTPServer(s *http.Server, srv ClusterServiceS
 	r.Handle("DELETE", "/api/v1/admin/kube/application/{id}", _ClusterServiceService_DeleteClusterService0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/admin/kube/application/manifest/preview", _ClusterServiceService_PreviewClusterServiceManifest0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/admin/kube/application/version/save", _ClusterServiceService_SaveClusterServiceVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/kube/application/version/compare", _ClusterServiceService_CompareClusterServiceVersion0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/v1/admin/kube/application/version/{id}", _ClusterServiceService_GetClusterServiceVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/admin/kube/application/version/{id}/publish", _ClusterServiceService_PublishClusterServiceVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/admin/kube/application/release/preview", _ClusterServiceService_PreviewClusterServiceRelease0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/admin/kube/application/release/run", _ClusterServiceService_RunClusterServiceRelease0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/application/release", _ClusterServiceService_ListClusterServiceReleases0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/application/version/compare", _ClusterServiceService_CompareClusterServiceVersion0_HTTP_Handler(srv))
 }
 
 func _ClusterServiceService_PageClusterService0_HTTP_Handler(srv ClusterServiceServiceHTTPServer) func(ctx http.Context) error {
@@ -98,6 +98,25 @@ func _ClusterServiceService_PageClusterService0_HTTP_Handler(srv ClusterServiceS
 			return err
 		}
 		reply := out.(*PageClusterServiceResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ClusterServiceService_ListClusterServiceReleases0_HTTP_Handler(srv ClusterServiceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListClusterServiceReleasesRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationClusterServiceServiceListClusterServiceReleases)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListClusterServiceReleases(ctx, req.(*ListClusterServiceReleasesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListClusterServiceReleasesResponse)
 		return ctx.Result(200, reply)
 	}
 }
@@ -244,6 +263,25 @@ func _ClusterServiceService_SaveClusterServiceVersion0_HTTP_Handler(srv ClusterS
 	}
 }
 
+func _ClusterServiceService_CompareClusterServiceVersion0_HTTP_Handler(srv ClusterServiceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CompareClusterServiceVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationClusterServiceServiceCompareClusterServiceVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CompareClusterServiceVersion(ctx, req.(*CompareClusterServiceVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CompareClusterServiceVersionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _ClusterServiceService_GetClusterServiceVersion0_HTTP_Handler(srv ClusterServiceServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in GetClusterServiceVersionRequest
@@ -322,44 +360,6 @@ func _ClusterServiceService_RunClusterServiceRelease0_HTTP_Handler(srv ClusterSe
 			return err
 		}
 		reply := out.(*ClusterServiceReleaseResult)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _ClusterServiceService_ListClusterServiceReleases0_HTTP_Handler(srv ClusterServiceServiceHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListClusterServiceReleasesRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationClusterServiceServiceListClusterServiceReleases)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListClusterServiceReleases(ctx, req.(*ListClusterServiceReleasesRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ListClusterServiceReleasesResponse)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _ClusterServiceService_CompareClusterServiceVersion0_HTTP_Handler(srv ClusterServiceServiceHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in CompareClusterServiceVersionRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationClusterServiceServiceCompareClusterServiceVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CompareClusterServiceVersion(ctx, req.(*CompareClusterServiceVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CompareClusterServiceVersionResponse)
 		return ctx.Result(200, reply)
 	}
 }

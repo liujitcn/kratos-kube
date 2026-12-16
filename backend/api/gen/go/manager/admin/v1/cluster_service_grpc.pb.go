@@ -22,6 +22,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	ClusterServiceService_PageClusterService_FullMethodName               = "/manager.admin.v1.ClusterServiceService/PageClusterService"
+	ClusterServiceService_ListClusterServiceReleases_FullMethodName       = "/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases"
 	ClusterServiceService_GetClusterService_FullMethodName                = "/manager.admin.v1.ClusterServiceService/GetClusterService"
 	ClusterServiceService_RegisterDiscoveredClusterService_FullMethodName = "/manager.admin.v1.ClusterServiceService/RegisterDiscoveredClusterService"
 	ClusterServiceService_SyncDiscoveredClusterService_FullMethodName     = "/manager.admin.v1.ClusterServiceService/SyncDiscoveredClusterService"
@@ -29,12 +30,11 @@ const (
 	ClusterServiceService_DeleteClusterService_FullMethodName             = "/manager.admin.v1.ClusterServiceService/DeleteClusterService"
 	ClusterServiceService_PreviewClusterServiceManifest_FullMethodName    = "/manager.admin.v1.ClusterServiceService/PreviewClusterServiceManifest"
 	ClusterServiceService_SaveClusterServiceVersion_FullMethodName        = "/manager.admin.v1.ClusterServiceService/SaveClusterServiceVersion"
+	ClusterServiceService_CompareClusterServiceVersion_FullMethodName     = "/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion"
 	ClusterServiceService_GetClusterServiceVersion_FullMethodName         = "/manager.admin.v1.ClusterServiceService/GetClusterServiceVersion"
 	ClusterServiceService_PublishClusterServiceVersion_FullMethodName     = "/manager.admin.v1.ClusterServiceService/PublishClusterServiceVersion"
 	ClusterServiceService_PreviewClusterServiceRelease_FullMethodName     = "/manager.admin.v1.ClusterServiceService/PreviewClusterServiceRelease"
 	ClusterServiceService_RunClusterServiceRelease_FullMethodName         = "/manager.admin.v1.ClusterServiceService/RunClusterServiceRelease"
-	ClusterServiceService_ListClusterServiceReleases_FullMethodName       = "/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases"
-	ClusterServiceService_CompareClusterServiceVersion_FullMethodName     = "/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion"
 )
 
 // ClusterServiceServiceClient is the client API for ClusterServiceService service.
@@ -45,6 +45,8 @@ const (
 type ClusterServiceServiceClient interface {
 	// 分页查询平台应用。
 	PageClusterService(ctx context.Context, in *PageClusterServiceRequest, opts ...grpc.CallOption) (*PageClusterServiceResponse, error)
+	// 查询部署实例的历史发布记录。
+	ListClusterServiceReleases(ctx context.Context, in *ListClusterServiceReleasesRequest, opts ...grpc.CallOption) (*ListClusterServiceReleasesResponse, error)
 	// 查询应用、版本和部署实例。
 	GetClusterService(ctx context.Context, in *GetClusterServiceRequest, opts ...grpc.CallOption) (*ClusterServiceDetail, error)
 	// 登记已发现的外部应用及其来源版本。
@@ -59,6 +61,8 @@ type ClusterServiceServiceClient interface {
 	PreviewClusterServiceManifest(ctx context.Context, in *PreviewClusterServiceManifestRequest, opts ...grpc.CallOption) (*ClusterServiceResources, error)
 	// 保存应用草稿版本，可由现有版本复制或由完整清单创建。
 	SaveClusterServiceVersion(ctx context.Context, in *SaveClusterServiceVersionRequest, opts ...grpc.CallOption) (*ClusterServiceVersion, error)
+	// 比较同一应用两个版本的资源快照。
+	CompareClusterServiceVersion(ctx context.Context, in *CompareClusterServiceVersionRequest, opts ...grpc.CallOption) (*CompareClusterServiceVersionResponse, error)
 	// 查询版本资源配置。
 	GetClusterServiceVersion(ctx context.Context, in *GetClusterServiceVersionRequest, opts ...grpc.CallOption) (*ClusterServiceVersionDetail, error)
 	// 冻结草稿并发布版本。
@@ -67,10 +71,6 @@ type ClusterServiceServiceClient interface {
 	PreviewClusterServiceRelease(ctx context.Context, in *ClusterServiceReleaseRequest, opts ...grpc.CallOption) (*ClusterServiceReleaseResult, error)
 	// 执行已预检的应用发布。
 	RunClusterServiceRelease(ctx context.Context, in *ClusterServiceReleaseRequest, opts ...grpc.CallOption) (*ClusterServiceReleaseResult, error)
-	// 查询部署实例的历史发布记录。
-	ListClusterServiceReleases(ctx context.Context, in *ListClusterServiceReleasesRequest, opts ...grpc.CallOption) (*ListClusterServiceReleasesResponse, error)
-	// 比较同一应用两个版本的资源快照。
-	CompareClusterServiceVersion(ctx context.Context, in *CompareClusterServiceVersionRequest, opts ...grpc.CallOption) (*CompareClusterServiceVersionResponse, error)
 }
 
 type clusterServiceServiceClient struct {
@@ -85,6 +85,16 @@ func (c *clusterServiceServiceClient) PageClusterService(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PageClusterServiceResponse)
 	err := c.cc.Invoke(ctx, ClusterServiceService_PageClusterService_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *clusterServiceServiceClient) ListClusterServiceReleases(ctx context.Context, in *ListClusterServiceReleasesRequest, opts ...grpc.CallOption) (*ListClusterServiceReleasesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListClusterServiceReleasesResponse)
+	err := c.cc.Invoke(ctx, ClusterServiceService_ListClusterServiceReleases_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -161,6 +171,16 @@ func (c *clusterServiceServiceClient) SaveClusterServiceVersion(ctx context.Cont
 	return out, nil
 }
 
+func (c *clusterServiceServiceClient) CompareClusterServiceVersion(ctx context.Context, in *CompareClusterServiceVersionRequest, opts ...grpc.CallOption) (*CompareClusterServiceVersionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CompareClusterServiceVersionResponse)
+	err := c.cc.Invoke(ctx, ClusterServiceService_CompareClusterServiceVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *clusterServiceServiceClient) GetClusterServiceVersion(ctx context.Context, in *GetClusterServiceVersionRequest, opts ...grpc.CallOption) (*ClusterServiceVersionDetail, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ClusterServiceVersionDetail)
@@ -201,26 +221,6 @@ func (c *clusterServiceServiceClient) RunClusterServiceRelease(ctx context.Conte
 	return out, nil
 }
 
-func (c *clusterServiceServiceClient) ListClusterServiceReleases(ctx context.Context, in *ListClusterServiceReleasesRequest, opts ...grpc.CallOption) (*ListClusterServiceReleasesResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListClusterServiceReleasesResponse)
-	err := c.cc.Invoke(ctx, ClusterServiceService_ListClusterServiceReleases_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *clusterServiceServiceClient) CompareClusterServiceVersion(ctx context.Context, in *CompareClusterServiceVersionRequest, opts ...grpc.CallOption) (*CompareClusterServiceVersionResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CompareClusterServiceVersionResponse)
-	err := c.cc.Invoke(ctx, ClusterServiceService_CompareClusterServiceVersion_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // ClusterServiceServiceServer is the server API for ClusterServiceService service.
 // All implementations must embed UnimplementedClusterServiceServiceServer
 // for forward compatibility.
@@ -229,6 +229,8 @@ func (c *clusterServiceServiceClient) CompareClusterServiceVersion(ctx context.C
 type ClusterServiceServiceServer interface {
 	// 分页查询平台应用。
 	PageClusterService(context.Context, *PageClusterServiceRequest) (*PageClusterServiceResponse, error)
+	// 查询部署实例的历史发布记录。
+	ListClusterServiceReleases(context.Context, *ListClusterServiceReleasesRequest) (*ListClusterServiceReleasesResponse, error)
 	// 查询应用、版本和部署实例。
 	GetClusterService(context.Context, *GetClusterServiceRequest) (*ClusterServiceDetail, error)
 	// 登记已发现的外部应用及其来源版本。
@@ -243,6 +245,8 @@ type ClusterServiceServiceServer interface {
 	PreviewClusterServiceManifest(context.Context, *PreviewClusterServiceManifestRequest) (*ClusterServiceResources, error)
 	// 保存应用草稿版本，可由现有版本复制或由完整清单创建。
 	SaveClusterServiceVersion(context.Context, *SaveClusterServiceVersionRequest) (*ClusterServiceVersion, error)
+	// 比较同一应用两个版本的资源快照。
+	CompareClusterServiceVersion(context.Context, *CompareClusterServiceVersionRequest) (*CompareClusterServiceVersionResponse, error)
 	// 查询版本资源配置。
 	GetClusterServiceVersion(context.Context, *GetClusterServiceVersionRequest) (*ClusterServiceVersionDetail, error)
 	// 冻结草稿并发布版本。
@@ -251,10 +255,6 @@ type ClusterServiceServiceServer interface {
 	PreviewClusterServiceRelease(context.Context, *ClusterServiceReleaseRequest) (*ClusterServiceReleaseResult, error)
 	// 执行已预检的应用发布。
 	RunClusterServiceRelease(context.Context, *ClusterServiceReleaseRequest) (*ClusterServiceReleaseResult, error)
-	// 查询部署实例的历史发布记录。
-	ListClusterServiceReleases(context.Context, *ListClusterServiceReleasesRequest) (*ListClusterServiceReleasesResponse, error)
-	// 比较同一应用两个版本的资源快照。
-	CompareClusterServiceVersion(context.Context, *CompareClusterServiceVersionRequest) (*CompareClusterServiceVersionResponse, error)
 	mustEmbedUnimplementedClusterServiceServiceServer()
 }
 
@@ -267,6 +267,9 @@ type UnimplementedClusterServiceServiceServer struct{}
 
 func (UnimplementedClusterServiceServiceServer) PageClusterService(context.Context, *PageClusterServiceRequest) (*PageClusterServiceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method PageClusterService not implemented")
+}
+func (UnimplementedClusterServiceServiceServer) ListClusterServiceReleases(context.Context, *ListClusterServiceReleasesRequest) (*ListClusterServiceReleasesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListClusterServiceReleases not implemented")
 }
 func (UnimplementedClusterServiceServiceServer) GetClusterService(context.Context, *GetClusterServiceRequest) (*ClusterServiceDetail, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetClusterService not implemented")
@@ -289,6 +292,9 @@ func (UnimplementedClusterServiceServiceServer) PreviewClusterServiceManifest(co
 func (UnimplementedClusterServiceServiceServer) SaveClusterServiceVersion(context.Context, *SaveClusterServiceVersionRequest) (*ClusterServiceVersion, error) {
 	return nil, status.Error(codes.Unimplemented, "method SaveClusterServiceVersion not implemented")
 }
+func (UnimplementedClusterServiceServiceServer) CompareClusterServiceVersion(context.Context, *CompareClusterServiceVersionRequest) (*CompareClusterServiceVersionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CompareClusterServiceVersion not implemented")
+}
 func (UnimplementedClusterServiceServiceServer) GetClusterServiceVersion(context.Context, *GetClusterServiceVersionRequest) (*ClusterServiceVersionDetail, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetClusterServiceVersion not implemented")
 }
@@ -300,12 +306,6 @@ func (UnimplementedClusterServiceServiceServer) PreviewClusterServiceRelease(con
 }
 func (UnimplementedClusterServiceServiceServer) RunClusterServiceRelease(context.Context, *ClusterServiceReleaseRequest) (*ClusterServiceReleaseResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method RunClusterServiceRelease not implemented")
-}
-func (UnimplementedClusterServiceServiceServer) ListClusterServiceReleases(context.Context, *ListClusterServiceReleasesRequest) (*ListClusterServiceReleasesResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListClusterServiceReleases not implemented")
-}
-func (UnimplementedClusterServiceServiceServer) CompareClusterServiceVersion(context.Context, *CompareClusterServiceVersionRequest) (*CompareClusterServiceVersionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CompareClusterServiceVersion not implemented")
 }
 func (UnimplementedClusterServiceServiceServer) mustEmbedUnimplementedClusterServiceServiceServer() {}
 func (UnimplementedClusterServiceServiceServer) testEmbeddedByValue()                               {}
@@ -342,6 +342,24 @@ func _ClusterServiceService_PageClusterService_Handler(srv interface{}, ctx cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ClusterServiceServiceServer).PageClusterService(ctx, req.(*PageClusterServiceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ClusterServiceService_ListClusterServiceReleases_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListClusterServiceReleasesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClusterServiceServiceServer).ListClusterServiceReleases(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ClusterServiceService_ListClusterServiceReleases_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClusterServiceServiceServer).ListClusterServiceReleases(ctx, req.(*ListClusterServiceReleasesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -472,6 +490,24 @@ func _ClusterServiceService_SaveClusterServiceVersion_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ClusterServiceService_CompareClusterServiceVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompareClusterServiceVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClusterServiceServiceServer).CompareClusterServiceVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ClusterServiceService_CompareClusterServiceVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClusterServiceServiceServer).CompareClusterServiceVersion(ctx, req.(*CompareClusterServiceVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ClusterServiceService_GetClusterServiceVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetClusterServiceVersionRequest)
 	if err := dec(in); err != nil {
@@ -544,42 +580,6 @@ func _ClusterServiceService_RunClusterServiceRelease_Handler(srv interface{}, ct
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ClusterServiceService_ListClusterServiceReleases_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListClusterServiceReleasesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ClusterServiceServiceServer).ListClusterServiceReleases(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ClusterServiceService_ListClusterServiceReleases_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ClusterServiceServiceServer).ListClusterServiceReleases(ctx, req.(*ListClusterServiceReleasesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ClusterServiceService_CompareClusterServiceVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CompareClusterServiceVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ClusterServiceServiceServer).CompareClusterServiceVersion(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ClusterServiceService_CompareClusterServiceVersion_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ClusterServiceServiceServer).CompareClusterServiceVersion(ctx, req.(*CompareClusterServiceVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // ClusterServiceService_ServiceDesc is the grpc.ServiceDesc for ClusterServiceService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -590,6 +590,10 @@ var ClusterServiceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "PageClusterService",
 			Handler:    _ClusterServiceService_PageClusterService_Handler,
+		},
+		{
+			MethodName: "ListClusterServiceReleases",
+			Handler:    _ClusterServiceService_ListClusterServiceReleases_Handler,
 		},
 		{
 			MethodName: "GetClusterService",
@@ -620,6 +624,10 @@ var ClusterServiceService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _ClusterServiceService_SaveClusterServiceVersion_Handler,
 		},
 		{
+			MethodName: "CompareClusterServiceVersion",
+			Handler:    _ClusterServiceService_CompareClusterServiceVersion_Handler,
+		},
+		{
 			MethodName: "GetClusterServiceVersion",
 			Handler:    _ClusterServiceService_GetClusterServiceVersion_Handler,
 		},
@@ -634,14 +642,6 @@ var ClusterServiceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RunClusterServiceRelease",
 			Handler:    _ClusterServiceService_RunClusterServiceRelease_Handler,
-		},
-		{
-			MethodName: "ListClusterServiceReleases",
-			Handler:    _ClusterServiceService_ListClusterServiceReleases_Handler,
-		},
-		{
-			MethodName: "CompareClusterServiceVersion",
-			Handler:    _ClusterServiceService_CompareClusterServiceVersion_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

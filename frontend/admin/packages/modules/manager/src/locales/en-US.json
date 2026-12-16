@@ -562,5 +562,12 @@
   "manager.kube.application.resource_create": "Create",
   "manager.kube.application.resource_apply": "Apply configuration",
   "manager.kube.application.resource_delete": "Delete",
-  "manager.kube.application.resource_skip": "Skip"
+  "manager.kube.application.resource_skip": "Skip",
+  "manager.kube.field.phase": "Phase",
+  "manager.kube.field.node_name": "Node",
+  "manager.kube.field.owner_name": "Owner",
+  "manager.kube.field.owner_kind": "Owner kind",
+  "manager.kube.field.type": "Type",
+  "manager.kube.field.helm_namespace": "Helm namespace",
+  "manager.kube.field.helm_release": "Helm release"
 }

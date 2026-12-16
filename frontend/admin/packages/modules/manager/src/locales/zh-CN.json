@@ -562,5 +562,12 @@
   "manager.kube.application.resource_create": "创建",
   "manager.kube.application.resource_apply": "应用配置",
   "manager.kube.application.resource_delete": "删除",
-  "manager.kube.application.resource_skip": "跳过"
+  "manager.kube.application.resource_skip": "跳过",
+  "manager.kube.field.phase": "阶段",
+  "manager.kube.field.node_name": "所属节点",
+  "manager.kube.field.owner_name": "属主名称",
+  "manager.kube.field.owner_kind": "属主类型",
+  "manager.kube.field.type": "类型",
+  "manager.kube.field.helm_namespace": "Helm 命名空间",
+  "manager.kube.field.helm_release": "Helm 发布"
 }

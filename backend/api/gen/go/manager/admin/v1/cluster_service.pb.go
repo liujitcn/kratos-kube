@@ -2117,20 +2117,20 @@ const file_manager_admin_v1_cluster_service_proto_rawDesc = "" +
 	"\breleases\x18\x01 \x03(\v2-.manager.admin.v1.ClusterServiceReleaseRecordR\breleases\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total2\xae\x13\n" +
 	"\x15ClusterServiceService\x12\x97\x01\n" +
-	"\x12PageClusterService\x12+.manager.admin.v1.PageClusterServiceRequest\x1a,.manager.admin.v1.PageClusterServiceResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/admin/kube/application\x12\x94\x01\n" +
+	"\x12PageClusterService\x12+.manager.admin.v1.PageClusterServiceRequest\x1a,.manager.admin.v1.PageClusterServiceResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/admin/kube/application\x12\xb7\x01\n" +
+	"\x1aListClusterServiceReleases\x123.manager.admin.v1.ListClusterServiceReleasesRequest\x1a4.manager.admin.v1.ListClusterServiceReleasesResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/kube/application/release\x12\x94\x01\n" +
 	"\x11GetClusterService\x12*.manager.admin.v1.GetClusterServiceRequest\x1a&.manager.admin.v1.ClusterServiceDetail\"+\x82\xd3\xe4\x93\x02%\x12#/api/v1/admin/kube/application/{id}\x12\xc4\x01\n" +
 	" RegisterDiscoveredClusterService\x129.manager.admin.v1.RegisterDiscoveredClusterServiceRequest\x1a&.manager.admin.v1.ClusterServiceDetail\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/v1/admin/kube/application/discovered/register\x12\xa7\x01\n" +
 	"\x1cSyncDiscoveredClusterService\x12*.manager.admin.v1.GetClusterServiceRequest\x1a&.manager.admin.v1.ClusterServiceDetail\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/v1/admin/kube/application/{id}/sync\x12\x93\x01\n" +
 	"\x12SaveClusterService\x12+.manager.admin.v1.SaveClusterServiceRequest\x1a .manager.admin.v1.ClusterService\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/v1/admin/kube/application/save\x12\x87\x01\n" +
 	"\x14DeleteClusterService\x12*.manager.admin.v1.GetClusterServiceRequest\x1a\x16.google.protobuf.Empty\"+\x82\xd3\xe4\x93\x02%*#/api/v1/admin/kube/application/{id}\x12\xbe\x01\n" +
 	"\x1dPreviewClusterServiceManifest\x126.manager.admin.v1.PreviewClusterServiceManifestRequest\x1a).manager.admin.v1.ClusterServiceResources\":\x82\xd3\xe4\x93\x024:\x01*\"//api/v1/admin/kube/application/manifest/preview\x12\xb0\x01\n" +
-	"\x19SaveClusterServiceVersion\x122.manager.admin.v1.SaveClusterServiceVersionRequest\x1a'.manager.admin.v1.ClusterServiceVersion\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/v1/admin/kube/application/version/save\x12\xb1\x01\n" +
+	"\x19SaveClusterServiceVersion\x122.manager.admin.v1.SaveClusterServiceVersionRequest\x1a'.manager.admin.v1.ClusterServiceVersion\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/v1/admin/kube/application/version/save\x12\xc5\x01\n" +
+	"\x1cCompareClusterServiceVersion\x125.manager.admin.v1.CompareClusterServiceVersionRequest\x1a6.manager.admin.v1.CompareClusterServiceVersionResponse\"6\x82\xd3\xe4\x93\x020\x12./api/v1/admin/kube/application/version/compare\x12\xb1\x01\n" +
 	"\x18GetClusterServiceVersion\x121.manager.admin.v1.GetClusterServiceVersionRequest\x1a-.manager.admin.v1.ClusterServiceVersionDetail\"3\x82\xd3\xe4\x93\x02-\x12+/api/v1/admin/kube/application/version/{id}\x12\xba\x01\n" +
 	"\x1cPublishClusterServiceVersion\x121.manager.admin.v1.GetClusterServiceVersionRequest\x1a'.manager.admin.v1.ClusterServiceVersion\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/v1/admin/kube/application/version/{id}/publish\x12\xb8\x01\n" +
 	"\x1cPreviewClusterServiceRelease\x12..manager.admin.v1.ClusterServiceReleaseRequest\x1a-.manager.admin.v1.ClusterServiceReleaseResult\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/v1/admin/kube/application/release/preview\x12\xb0\x01\n" +
-	"\x18RunClusterServiceRelease\x12..manager.admin.v1.ClusterServiceReleaseRequest\x1a-.manager.admin.v1.ClusterServiceReleaseResult\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/v1/admin/kube/application/release/run\x12\xb7\x01\n" +
-	"\x1aListClusterServiceReleases\x123.manager.admin.v1.ListClusterServiceReleasesRequest\x1a4.manager.admin.v1.ListClusterServiceReleasesResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/kube/application/release\x12\xc5\x01\n" +
-	"\x1cCompareClusterServiceVersion\x125.manager.admin.v1.CompareClusterServiceVersionRequest\x1a6.manager.admin.v1.CompareClusterServiceVersionResponse\"6\x82\xd3\xe4\x93\x020\x12./api/v1/admin/kube/application/version/compareB\xda\x01\n" +
+	"\x18RunClusterServiceRelease\x12..manager.admin.v1.ClusterServiceReleaseRequest\x1a-.manager.admin.v1.ClusterServiceReleaseResult\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/v1/admin/kube/application/release/runB\xda\x01\n" +
 	"\x14com.manager.admin.v1B\x13ClusterServiceProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (
@@ -2188,33 +2188,33 @@ var file_manager_admin_v1_cluster_service_proto_depIdxs = []int32{
 	19, // 11: manager.admin.v1.ClusterServiceReleaseRecord.items:type_name -> manager.admin.v1.ClusterServiceReleaseItem
 	22, // 12: manager.admin.v1.ListClusterServiceReleasesResponse.releases:type_name -> manager.admin.v1.ClusterServiceReleaseRecord
 	6,  // 13: manager.admin.v1.ClusterServiceService.PageClusterService:input_type -> manager.admin.v1.PageClusterServiceRequest
-	8,  // 14: manager.admin.v1.ClusterServiceService.GetClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
-	9,  // 15: manager.admin.v1.ClusterServiceService.RegisterDiscoveredClusterService:input_type -> manager.admin.v1.RegisterDiscoveredClusterServiceRequest
-	8,  // 16: manager.admin.v1.ClusterServiceService.SyncDiscoveredClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
-	10, // 17: manager.admin.v1.ClusterServiceService.SaveClusterService:input_type -> manager.admin.v1.SaveClusterServiceRequest
-	8,  // 18: manager.admin.v1.ClusterServiceService.DeleteClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
-	11, // 19: manager.admin.v1.ClusterServiceService.PreviewClusterServiceManifest:input_type -> manager.admin.v1.PreviewClusterServiceManifestRequest
-	13, // 20: manager.admin.v1.ClusterServiceService.SaveClusterServiceVersion:input_type -> manager.admin.v1.SaveClusterServiceVersionRequest
-	14, // 21: manager.admin.v1.ClusterServiceService.GetClusterServiceVersion:input_type -> manager.admin.v1.GetClusterServiceVersionRequest
-	14, // 22: manager.admin.v1.ClusterServiceService.PublishClusterServiceVersion:input_type -> manager.admin.v1.GetClusterServiceVersionRequest
-	18, // 23: manager.admin.v1.ClusterServiceService.PreviewClusterServiceRelease:input_type -> manager.admin.v1.ClusterServiceReleaseRequest
-	18, // 24: manager.admin.v1.ClusterServiceService.RunClusterServiceRelease:input_type -> manager.admin.v1.ClusterServiceReleaseRequest
-	21, // 25: manager.admin.v1.ClusterServiceService.ListClusterServiceReleases:input_type -> manager.admin.v1.ListClusterServiceReleasesRequest
-	15, // 26: manager.admin.v1.ClusterServiceService.CompareClusterServiceVersion:input_type -> manager.admin.v1.CompareClusterServiceVersionRequest
+	21, // 14: manager.admin.v1.ClusterServiceService.ListClusterServiceReleases:input_type -> manager.admin.v1.ListClusterServiceReleasesRequest
+	8,  // 15: manager.admin.v1.ClusterServiceService.GetClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
+	9,  // 16: manager.admin.v1.ClusterServiceService.RegisterDiscoveredClusterService:input_type -> manager.admin.v1.RegisterDiscoveredClusterServiceRequest
+	8,  // 17: manager.admin.v1.ClusterServiceService.SyncDiscoveredClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
+	10, // 18: manager.admin.v1.ClusterServiceService.SaveClusterService:input_type -> manager.admin.v1.SaveClusterServiceRequest
+	8,  // 19: manager.admin.v1.ClusterServiceService.DeleteClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
+	11, // 20: manager.admin.v1.ClusterServiceService.PreviewClusterServiceManifest:input_type -> manager.admin.v1.PreviewClusterServiceManifestRequest
+	13, // 21: manager.admin.v1.ClusterServiceService.SaveClusterServiceVersion:input_type -> manager.admin.v1.SaveClusterServiceVersionRequest
+	15, // 22: manager.admin.v1.ClusterServiceService.CompareClusterServiceVersion:input_type -> manager.admin.v1.CompareClusterServiceVersionRequest
+	14, // 23: manager.admin.v1.ClusterServiceService.GetClusterServiceVersion:input_type -> manager.admin.v1.GetClusterServiceVersionRequest
+	14, // 24: manager.admin.v1.ClusterServiceService.PublishClusterServiceVersion:input_type -> manager.admin.v1.GetClusterServiceVersionRequest
+	18, // 25: manager.admin.v1.ClusterServiceService.PreviewClusterServiceRelease:input_type -> manager.admin.v1.ClusterServiceReleaseRequest
+	18, // 26: manager.admin.v1.ClusterServiceService.RunClusterServiceRelease:input_type -> manager.admin.v1.ClusterServiceReleaseRequest
 	7,  // 27: manager.admin.v1.ClusterServiceService.PageClusterService:output_type -> manager.admin.v1.PageClusterServiceResponse
-	4,  // 28: manager.admin.v1.ClusterServiceService.GetClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
-	4,  // 29: manager.admin.v1.ClusterServiceService.RegisterDiscoveredClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
-	4,  // 30: manager.admin.v1.ClusterServiceService.SyncDiscoveredClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
-	0,  // 31: manager.admin.v1.ClusterServiceService.SaveClusterService:output_type -> manager.admin.v1.ClusterService
-	24, // 32: manager.admin.v1.ClusterServiceService.DeleteClusterService:output_type -> google.protobuf.Empty
-	12, // 33: manager.admin.v1.ClusterServiceService.PreviewClusterServiceManifest:output_type -> manager.admin.v1.ClusterServiceResources
-	1,  // 34: manager.admin.v1.ClusterServiceService.SaveClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersion
-	5,  // 35: manager.admin.v1.ClusterServiceService.GetClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersionDetail
-	1,  // 36: manager.admin.v1.ClusterServiceService.PublishClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersion
-	20, // 37: manager.admin.v1.ClusterServiceService.PreviewClusterServiceRelease:output_type -> manager.admin.v1.ClusterServiceReleaseResult
-	20, // 38: manager.admin.v1.ClusterServiceService.RunClusterServiceRelease:output_type -> manager.admin.v1.ClusterServiceReleaseResult
-	23, // 39: manager.admin.v1.ClusterServiceService.ListClusterServiceReleases:output_type -> manager.admin.v1.ListClusterServiceReleasesResponse
-	17, // 40: manager.admin.v1.ClusterServiceService.CompareClusterServiceVersion:output_type -> manager.admin.v1.CompareClusterServiceVersionResponse
+	23, // 28: manager.admin.v1.ClusterServiceService.ListClusterServiceReleases:output_type -> manager.admin.v1.ListClusterServiceReleasesResponse
+	4,  // 29: manager.admin.v1.ClusterServiceService.GetClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
+	4,  // 30: manager.admin.v1.ClusterServiceService.RegisterDiscoveredClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
+	4,  // 31: manager.admin.v1.ClusterServiceService.SyncDiscoveredClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
+	0,  // 32: manager.admin.v1.ClusterServiceService.SaveClusterService:output_type -> manager.admin.v1.ClusterService
+	24, // 33: manager.admin.v1.ClusterServiceService.DeleteClusterService:output_type -> google.protobuf.Empty
+	12, // 34: manager.admin.v1.ClusterServiceService.PreviewClusterServiceManifest:output_type -> manager.admin.v1.ClusterServiceResources
+	1,  // 35: manager.admin.v1.ClusterServiceService.SaveClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersion
+	17, // 36: manager.admin.v1.ClusterServiceService.CompareClusterServiceVersion:output_type -> manager.admin.v1.CompareClusterServiceVersionResponse
+	5,  // 37: manager.admin.v1.ClusterServiceService.GetClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersionDetail
+	1,  // 38: manager.admin.v1.ClusterServiceService.PublishClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersion
+	20, // 39: manager.admin.v1.ClusterServiceService.PreviewClusterServiceRelease:output_type -> manager.admin.v1.ClusterServiceReleaseResult
+	20, // 40: manager.admin.v1.ClusterServiceService.RunClusterServiceRelease:output_type -> manager.admin.v1.ClusterServiceReleaseResult
 	27, // [27:41] is the sub-list for method output_type
 	13, // [13:27] is the sub-list for method input_type
 	13, // [13:13] is the sub-list for extension type_name

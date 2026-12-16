@@ -562,5 +562,12 @@
   "manager.kube.application.resource_create": "作成",
   "manager.kube.application.resource_apply": "設定を適用",
   "manager.kube.application.resource_delete": "削除",
-  "manager.kube.application.resource_skip": "スキップ"
+  "manager.kube.application.resource_skip": "スキップ",
+  "manager.kube.field.phase": "フェーズ",
+  "manager.kube.field.node_name": "ノード",
+  "manager.kube.field.owner_name": "オーナー",
+  "manager.kube.field.owner_kind": "オーナー種別",
+  "manager.kube.field.type": "タイプ",
+  "manager.kube.field.helm_namespace": "Helm 名前空間",
+  "manager.kube.field.helm_release": "Helm リリース"
 }

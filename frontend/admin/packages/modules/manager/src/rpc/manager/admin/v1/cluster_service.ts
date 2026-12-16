@@ -237,6 +237,8 @@ export interface ListClusterServiceReleasesResponse {
 export interface ClusterServiceService {
   /** 分页查询平台应用。 */
   PageClusterService(request: PageClusterServiceRequest): Promise<PageClusterServiceResponse>;
+  /** 查询部署实例的历史发布记录。 */
+  ListClusterServiceReleases(request: ListClusterServiceReleasesRequest): Promise<ListClusterServiceReleasesResponse>;
   /** 查询应用、版本和部署实例。 */
   GetClusterService(request: GetClusterServiceRequest): Promise<ClusterServiceDetail>;
   /** 登记已发现的外部应用及其来源版本。 */
@@ -251,6 +253,10 @@ export interface ClusterServiceService {
   PreviewClusterServiceManifest(request: PreviewClusterServiceManifestRequest): Promise<ClusterServiceResources>;
   /** 保存应用草稿版本，可由现有版本复制或由完整清单创建。 */
   SaveClusterServiceVersion(request: SaveClusterServiceVersionRequest): Promise<ClusterServiceVersion>;
+  /** 比较同一应用两个版本的资源快照。 */
+  CompareClusterServiceVersion(
+    request: CompareClusterServiceVersionRequest,
+  ): Promise<CompareClusterServiceVersionResponse>;
   /** 查询版本资源配置。 */
   GetClusterServiceVersion(request: GetClusterServiceVersionRequest): Promise<ClusterServiceVersionDetail>;
   /** 冻结草稿并发布版本。 */
@@ -259,10 +265,4 @@ export interface ClusterServiceService {
   PreviewClusterServiceRelease(request: ClusterServiceReleaseRequest): Promise<ClusterServiceReleaseResult>;
   /** 执行已预检的应用发布。 */
   RunClusterServiceRelease(request: ClusterServiceReleaseRequest): Promise<ClusterServiceReleaseResult>;
-  /** 查询部署实例的历史发布记录。 */
-  ListClusterServiceReleases(request: ListClusterServiceReleasesRequest): Promise<ListClusterServiceReleasesResponse>;
-  /** 比较同一应用两个版本的资源快照。 */
-  CompareClusterServiceVersion(
-    request: CompareClusterServiceVersionRequest,
-  ): Promise<CompareClusterServiceVersionResponse>;
 }

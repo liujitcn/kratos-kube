@@ -17,6 +17,7 @@ import (
 // RegisterClusterServiceServiceMCPTools 注册应用生命周期管理服务的 MCP Tool。
 func RegisterClusterServiceServiceMCPTools(mcpServer *server.MCPServer, clusterServiceServiceServer ClusterServiceServiceServer) {
 	RegisterClusterServiceServicePageClusterServiceMCPTool(mcpServer, clusterServiceServiceServer)
+	RegisterClusterServiceServiceListClusterServiceReleasesMCPTool(mcpServer, clusterServiceServiceServer)
 	RegisterClusterServiceServiceGetClusterServiceMCPTool(mcpServer, clusterServiceServiceServer)
 	RegisterClusterServiceServiceRegisterDiscoveredClusterServiceMCPTool(mcpServer, clusterServiceServiceServer)
 	RegisterClusterServiceServiceSyncDiscoveredClusterServiceMCPTool(mcpServer, clusterServiceServiceServer)
@@ -24,12 +25,11 @@ func RegisterClusterServiceServiceMCPTools(mcpServer *server.MCPServer, clusterS
 	RegisterClusterServiceServiceDeleteClusterServiceMCPTool(mcpServer, clusterServiceServiceServer)
 	RegisterClusterServiceServicePreviewClusterServiceManifestMCPTool(mcpServer, clusterServiceServiceServer)
 	RegisterClusterServiceServiceSaveClusterServiceVersionMCPTool(mcpServer, clusterServiceServiceServer)
+	RegisterClusterServiceServiceCompareClusterServiceVersionMCPTool(mcpServer, clusterServiceServiceServer)
 	RegisterClusterServiceServiceGetClusterServiceVersionMCPTool(mcpServer, clusterServiceServiceServer)
 	RegisterClusterServiceServicePublishClusterServiceVersionMCPTool(mcpServer, clusterServiceServiceServer)
 	RegisterClusterServiceServicePreviewClusterServiceReleaseMCPTool(mcpServer, clusterServiceServiceServer)
 	RegisterClusterServiceServiceRunClusterServiceReleaseMCPTool(mcpServer, clusterServiceServiceServer)
-	RegisterClusterServiceServiceListClusterServiceReleasesMCPTool(mcpServer, clusterServiceServiceServer)
-	RegisterClusterServiceServiceCompareClusterServiceVersionMCPTool(mcpServer, clusterServiceServiceServer)
 }
 
 // RegisterClusterServiceServicePageClusterServiceMCPTool 注册分页查询平台应用的 MCP Tool。
@@ -48,6 +48,30 @@ func RegisterClusterServiceServicePageClusterServiceMCPTool(mcpServer *server.MC
 			}
 			var reply *PageClusterServiceResponse
 			reply, err = clusterServiceServiceServer.PageClusterService(ctx, req)
+			if err != nil {
+				return mcp.NewToolResultError(err.Error()), nil
+			}
+			return mcp.NewToolResultJSON(reply)
+		},
+	)
+}
+
+// RegisterClusterServiceServiceListClusterServiceReleasesMCPTool 注册查询部署实例的历史发布记录的 MCP Tool。
+func RegisterClusterServiceServiceListClusterServiceReleasesMCPTool(mcpServer *server.MCPServer, clusterServiceServiceServer ClusterServiceServiceServer) {
+	mcpServer.AddTool(
+		mcp.NewTool("manager_admin_v1_cluster_service_service_list_cluster_service_releases",
+			mcp.WithDescription("查询部署实例的历史发布记录。"),
+			mcp.WithInputSchema[*ListClusterServiceReleasesRequest](),
+			mcp.WithOutputSchema[*ListClusterServiceReleasesResponse](),
+		),
+		func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+			req := &ListClusterServiceReleasesRequest{}
+			err := request.BindArguments(req)
+			if err != nil {
+				return nil, err
+			}
+			var reply *ListClusterServiceReleasesResponse
+			reply, err = clusterServiceServiceServer.ListClusterServiceReleases(ctx, req)
 			if err != nil {
 				return mcp.NewToolResultError(err.Error()), nil
 			}
@@ -224,6 +248,30 @@ func RegisterClusterServiceServiceSaveClusterServiceVersionMCPTool(mcpServer *se
 	)
 }
 
+// RegisterClusterServiceServiceCompareClusterServiceVersionMCPTool 注册比较同一应用两个版本的资源快照的 MCP Tool。
+func RegisterClusterServiceServiceCompareClusterServiceVersionMCPTool(mcpServer *server.MCPServer, clusterServiceServiceServer ClusterServiceServiceServer) {
+	mcpServer.AddTool(
+		mcp.NewTool("manager_admin_v1_cluster_service_service_compare_cluster_service_version",
+			mcp.WithDescription("比较同一应用两个版本的资源快照。"),
+			mcp.WithInputSchema[*CompareClusterServiceVersionRequest](),
+			mcp.WithOutputSchema[*CompareClusterServiceVersionResponse](),
+		),
+		func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+			req := &CompareClusterServiceVersionRequest{}
+			err := request.BindArguments(req)
+			if err != nil {
+				return nil, err
+			}
+			var reply *CompareClusterServiceVersionResponse
+			reply, err = clusterServiceServiceServer.CompareClusterServiceVersion(ctx, req)
+			if err != nil {
+				return mcp.NewToolResultError(err.Error()), nil
+			}
+			return mcp.NewToolResultJSON(reply)
+		},
+	)
+}
+
 // RegisterClusterServiceServiceGetClusterServiceVersionMCPTool 注册查询版本资源配置的 MCP Tool。
 func RegisterClusterServiceServiceGetClusterServiceVersionMCPTool(mcpServer *server.MCPServer, clusterServiceServiceServer ClusterServiceServiceServer) {
 	mcpServer.AddTool(
@@ -312,54 +360,6 @@ func RegisterClusterServiceServiceRunClusterServiceReleaseMCPTool(mcpServer *ser
 			}
 			var reply *ClusterServiceReleaseResult
 			reply, err = clusterServiceServiceServer.RunClusterServiceRelease(ctx, req)
-			if err != nil {
-				return mcp.NewToolResultError(err.Error()), nil
-			}
-			return mcp.NewToolResultJSON(reply)
-		},
-	)
-}
-
-// RegisterClusterServiceServiceListClusterServiceReleasesMCPTool 注册查询部署实例的历史发布记录的 MCP Tool。
-func RegisterClusterServiceServiceListClusterServiceReleasesMCPTool(mcpServer *server.MCPServer, clusterServiceServiceServer ClusterServiceServiceServer) {
-	mcpServer.AddTool(
-		mcp.NewTool("manager_admin_v1_cluster_service_service_list_cluster_service_releases",
-			mcp.WithDescription("查询部署实例的历史发布记录。"),
-			mcp.WithInputSchema[*ListClusterServiceReleasesRequest](),
-			mcp.WithOutputSchema[*ListClusterServiceReleasesResponse](),
-		),
-		func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-			req := &ListClusterServiceReleasesRequest{}
-			err := request.BindArguments(req)
-			if err != nil {
-				return nil, err
-			}
-			var reply *ListClusterServiceReleasesResponse
-			reply, err = clusterServiceServiceServer.ListClusterServiceReleases(ctx, req)
-			if err != nil {
-				return mcp.NewToolResultError(err.Error()), nil
-			}
-			return mcp.NewToolResultJSON(reply)
-		},
-	)
-}
-
-// RegisterClusterServiceServiceCompareClusterServiceVersionMCPTool 注册比较同一应用两个版本的资源快照的 MCP Tool。
-func RegisterClusterServiceServiceCompareClusterServiceVersionMCPTool(mcpServer *server.MCPServer, clusterServiceServiceServer ClusterServiceServiceServer) {
-	mcpServer.AddTool(
-		mcp.NewTool("manager_admin_v1_cluster_service_service_compare_cluster_service_version",
-			mcp.WithDescription("比较同一应用两个版本的资源快照。"),
-			mcp.WithInputSchema[*CompareClusterServiceVersionRequest](),
-			mcp.WithOutputSchema[*CompareClusterServiceVersionResponse](),
-		),
-		func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-			req := &CompareClusterServiceVersionRequest{}
-			err := request.BindArguments(req)
-			if err != nil {
-				return nil, err
-			}
-			var reply *CompareClusterServiceVersionResponse
-			reply, err = clusterServiceServiceServer.CompareClusterServiceVersion(ctx, req)
 			if err != nil {
 				return mcp.NewToolResultError(err.Error()), nil
 			}
