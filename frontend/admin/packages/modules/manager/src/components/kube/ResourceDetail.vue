@@ -111,13 +111,13 @@
 </template>
 <script setup lang="ts">
 import { keyedRows } from './table-rows';
-import { newOperationKey } from './operation-key';
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { computed, ref } from 'vue';
 import { ElMessageBox } from 'element-plus';
 import { operationRecordService } from '../../api/manager/admin/v1/operation_record';
 import type { OperationRecord } from '../../rpc/manager/admin/v1/operation_record';
 import { t } from '@liujitcn/kratos-admin-core';
+import { generateUUID } from '@liujitcn/kratos-admin-core/utils';
 import { useAuthButtons } from '@liujitcn/kratos-admin-core/auth';
 import KubeTable from './KubeTable.vue';
 import MetricTrend from './MetricTrend.vue';
@@ -163,7 +163,7 @@ async function operate(action:'restart'|'scale') {
   if (!pending || pending.action !== action || pending.count !== count) {
     const target = [props.scope.label(props.row), props.row.namespace, props.row.name].filter(Boolean).join(' / ');
     await ElMessageBox.confirm(`${target}${count === undefined ? '' : ` → ${count}`}`, t(`manager.kube.operation_${action}`), {type:'warning'});
-    pending = {key:newOperationKey(), action, count};
+    pending = {key:generateUUID(), action, count};
   }
   operationRunning.value = true;
   try {

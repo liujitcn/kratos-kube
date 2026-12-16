@@ -38,13 +38,13 @@
 import { onMounted, ref, watch } from 'vue';
 import { ElMessageBox } from 'element-plus';
 import { t } from '@liujitcn/kratos-admin-core';
+import { generateUUID } from '@liujitcn/kratos-admin-core/utils';
 import { clusterInfoService } from '../../api/manager/admin/v1/cluster_info';
 import { resourceInfoService } from '../../api/manager/admin/v1/resource_info';
 import { operationRecordService } from '../../api/manager/admin/v1/operation_record';
 import type { ClusterOverview } from '../../rpc/manager/app/v1/cluster_info';
 import type { CreateManifestRequest, OperationRecord } from '../../rpc/manager/admin/v1/operation_record';
 import { enumLabel } from './enums';
-import { newOperationKey } from './operation-key';
 import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
 
 const visible = defineModel<boolean>({ required: true });
@@ -80,7 +80,7 @@ watch(cluster, async (id, _, onCleanup) => {
 async function submit() {
   if (!pending || pending.cluster_id !== cluster.value || pending.namespace !== namespace.value || pending.manifest_content_secret !== manifest.value) {
     await ElMessageBox.confirm([clusters.value.find(item => item.id === cluster.value)?.name, namespace.value].filter(Boolean).join(' / '), t('manager.kube.confirm_manifest'), { type: 'warning' });
-    pending = { operation_key: newOperationKey(), cluster_id: cluster.value, namespace: namespace.value, manifest_content_secret: manifest.value };
+    pending = { operation_key: generateUUID(), cluster_id: cluster.value, namespace: namespace.value, manifest_content_secret: manifest.value };
   }
   running.value = true;
   try {
