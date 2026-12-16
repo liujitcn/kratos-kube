@@ -9,9 +9,15 @@
 
 .PHONY: help init hooks check gen \
 	build build-backend build-frontend package package-backend package-frontend \
-	i18n i18n-check i18n-verify i18n-sync i18n-locale i18n-openapi \
-	docker-check docker-config docker-build docker-run docker-stop \
+	i18n i18n-check i18n-verify i18n-sync i18n-locale i18n-openapi i18n-add _i18n-sync _i18n-openapi \
+	docker-check docker-buildx-check docker-config docker-build docker-run docker-stop \
 	tag
+
+# 统一递归 Make 输出，避免显示目录进入提示和终端控制符。
+MAKEFLAGS += --no-print-directory
+NO_COLOR := 1
+FORCE_COLOR := 0
+export NO_COLOR FORCE_COLOR
 
 # ===== 公共路径与参数 =====
 
@@ -51,6 +57,8 @@ DOCKER ?= docker
 DOCKER_CONTEXT ?= backend
 DOCKERFILE ?= backend/Dockerfile
 DOCKER_PLATFORM ?= linux/$(GOARCH)
+DOCKER_GOPROXY ?= https://proxy.golang.org,direct
+DOCKER_LOCAL_OUTPUT ?= --load
 IMAGE ?= kratos-kube
 PROJECT_VERSION_FILE ?= $(BACKEND_DIR)/internal/const/app.go
 PROJECT_VERSION := $(shell sed -n 's/^[[:space:]]*Version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$(PROJECT_VERSION_FILE)")
@@ -83,30 +91,32 @@ hooks:
 
 # 按后端、前端、语言包和 OpenAPI 的顺序生成全仓产物。
 gen:
+	@echo "==> 开始生成全仓代码与文档产物"
 	@$(MAKE) -C "$(BACKEND_DIR)" gen
 	@$(MAKE) -C "$(FRONTEND_DIR)" ts
-	@$(MAKE) i18n-sync
-	@$(MAKE) i18n-openapi
+	@$(MAKE) i18n
 	@echo "==> 全仓代码与文档产物生成完成"
 
 # 按 Backend、Frontend 和国际化一致性的顺序执行全仓检查。
 check:
+	@echo "==> 开始检查全仓代码与文档"
 	@$(MAKE) -C "$(BACKEND_DIR)" check
 	@$(MAKE) -C "$(FRONTEND_DIR)" check
 	@$(MAKE) i18n-check
-	@$(MAKE) i18n-verify
 	@echo "==> 全仓检查完成"
 
 # ===== 统一构建与打包 =====
 
 # 只构建后端二进制。
 build-backend:
+	@echo "==> 开始构建 Backend"
 	@$(MAKE) -C "$(BACKEND_DIR)" build \
 		CGO_ENABLED="$(CGO_ENABLED)" GOOS="$(GOOS)" GOARCH="$(GOARCH)" \
 		BUILD_FLAGS="$(BUILD_FLAGS)" BINARY="$(BINARY)"
 
 # 只构建三个前端 H5 宿主；微信小程序产物由 frontend/build-mp-weixin 单独构建。
 build-frontend:
+	@echo "==> 开始构建 Frontend H5"
 	@$(MAKE) -C "$(FRONTEND_DIR)" build-h5
 
 # 构建后端二进制和三个前端 H5 宿主。
@@ -115,6 +125,7 @@ build: build-backend build-frontend
 
 # 打包后端二进制与运行配置。
 package-backend:
+	@echo "==> 开始打包 Backend"
 	@$(MAKE) -C "$(BACKEND_DIR)" package-binary \
 		CGO_ENABLED="$(CGO_ENABLED)" GOOS="$(GOOS)" GOARCH="$(GOARCH)" \
 		BUILD_FLAGS="$(BUILD_FLAGS)" BINARY="$(BINARY)" \
@@ -122,6 +133,7 @@ package-backend:
 
 # 打包全部前端 npm 包。
 package-frontend:
+	@echo "==> 开始打包 Frontend npm 包"
 	@$(MAKE) -C "$(FRONTEND_DIR)" package
 
 # 按后端压缩包、前端 npm 包的顺序完成统一打包。
@@ -130,9 +142,10 @@ package: package-backend package-frontend
 
 # ===== 国际化 =====
 
-# 只检查语言包、语言集合和已提交的注册生成物。
+# 只读检查全部语言包、注册文件、SQL 翻译和 OpenAPI。
 i18n-check:
 	@$(PYTHON) scripts/sync_locales.py
+	@$(MAKE) i18n-verify
 
 # 发布前只读校验语言包、SQL 和 OpenAPI 产物。
 i18n-verify:
@@ -140,13 +153,24 @@ i18n-verify:
 		--source-locale "$(I18N_SOURCE_LOCALE)" \
 		--locales "$(I18N_LOCALES)"
 
-# 同步语言包集合、前端注册文件和代码生成语言目录。
-i18n-sync:
-	@$(PYTHON) scripts/sync_locales.py --write $(if $(strip $(I18N_MIGRATION_VERSION)),--migration-version "$(I18N_MIGRATION_VERSION)",)
+# 同步业务语言资源。
+i18n-sync: _i18n-sync
 
-# 生成指定语言的固定语言包和动态翻译 SQL。
-i18n-locale:
-	@test -n "$(I18N_LOCALE)" || (echo "请指定 I18N_LOCALE，例如 make i18n-locale I18N_LOCALE=ja-JP" && exit 1)
+# 生成指定语言的翻译草稿。
+i18n-locale: i18n-add
+
+# 生成多语言 OpenAPI 文档。
+i18n-openapi: _i18n-openapi
+
+# 同步语言包集合、前端注册文件和代码生成语言目录。
+_i18n-sync:
+	@echo "==> 同步国际化资源"
+	@$(PYTHON) scripts/sync_locales.py --write $(if $(strip $(I18N_MIGRATION_VERSION)),--migration-version "$(I18N_MIGRATION_VERSION)",)
+	@echo "==> 国际化资源同步完成"
+
+# 新增指定语言的翻译草稿和初始化译文（需人工复核）。
+i18n-add:
+	@test -n "$(I18N_LOCALE)" || (echo "请指定 I18N_LOCALE，例如 make i18n-add I18N_LOCALE=de-DE" && exit 1)
 	@$(PYTHON) scripts/generate_locale_drafts.py \
 		--write \
 		--machine \
@@ -156,7 +180,8 @@ i18n-locale:
 		$(if $(filter 1 true,$(I18N_OFFLINE)),--offline,)
 
 # 生成 OpenAPI 源文档和多语言 YAML。
-i18n-openapi:
+_i18n-openapi:
+	@echo "==> 生成多语言 OpenAPI 文档"
 	@$(MAKE) -C "$(BACKEND_DIR)" openapi
 	@$(PYTHON) scripts/generate_openapi_locales.py \
 		--input "$(OPENAPI_INPUT)" \
@@ -169,11 +194,12 @@ i18n-openapi:
 	@find "$(OPENAPI_OUTPUT_DIR)" -type f -name '*.yaml' -exec perl -pi -e 's/BaseI18N/BaseI18n/g; s/baseI18N/baseI18n/g' {} +
 	@echo "==> OpenAPI v3 多语言文档生成完成"
 
-# 按语言包、OpenAPI 的顺序执行常规国际化生成。
+# 一键同步语言包、生成 OpenAPI 并执行完整校验；缺失译文会明确报错。
 i18n:
-	@$(MAKE) i18n-sync
-	@$(MAKE) i18n-openapi
-	@echo "==> 全仓国际化产物生成完成"
+	@$(MAKE) _i18n-sync
+	@$(MAKE) _i18n-openapi
+	@$(MAKE) i18n-check
+	@echo "==> 国际化生成与校验完成"
 
 # ===== Docker =====
 
@@ -183,13 +209,20 @@ docker-check:
 	@"$(DOCKER)" info >/dev/null 2>&1 || (echo "Docker 服务不可用，请确认 Docker Desktop 或 Docker daemon 已启动" && exit 1)
 	@echo "==> Docker 可用: $$($(DOCKER) version --format 'client={{.Client.Version}} server={{.Server.Version}}')"
 
+# 检查 Docker Buildx 是否可用。
+docker-buildx-check: docker-check
+	@"$(DOCKER)" buildx version >/dev/null 2>&1 || (echo "Docker Buildx 不可用，请安装或启用 buildx 插件" && exit 1)
+
 # 初始化可由宿主机修改的容器运行配置。
 docker-config:
 	@test -d "$(DOCKER_CONFIG_SOURCE_DIR)" || (echo "未找到源配置目录: $(DOCKER_CONFIG_SOURCE_DIR)" && exit 1)
 	@if [ ! -d "$(DOCKER_CONFIG_DIR)" ]; then \
 		mkdir -p "$(DOCKER_CONFIG_DIR)"; \
-		cp "$(DOCKER_CONFIG_SOURCE_DIR)"/*.yaml "$(DOCKER_CONFIG_DIR)/"; \
-		for config_file in data.yaml data.dev.yaml logger.yaml pprof.yaml registry.yaml key.yaml; do \
+		for config_file in "$(DOCKER_CONFIG_SOURCE_DIR)"/*.yaml; do \
+			case "$$config_file" in *.dev.yaml|*_local.yaml) continue ;; esac; \
+			cp "$$config_file" "$(DOCKER_CONFIG_DIR)/" || exit 1; \
+		done; \
+		for config_file in data.yaml logger.yaml pprof.yaml registry.yaml key.yaml; do \
 			if [ -f "$(DOCKER_CONFIG_DIR)/$$config_file" ]; then \
 				perl -pi -e 's/127\.0\.0\.1/host.docker.internal/g; s/localhost/host.docker.internal/g' "$(DOCKER_CONFIG_DIR)/$$config_file"; \
 			fi; \
@@ -197,16 +230,19 @@ docker-config:
 		echo "==> Docker 运行配置已初始化: $(DOCKER_CONFIG_DIR)"; \
 	fi
 
-# 构建三端静态资源、后端程序和 Docker 镜像。
-docker-build: docker-check
-	@test -n "$(TAG)" || (echo "无法从 $(PROJECT_VERSION_FILE) 读取 Docker 镜像版本，请检查 Version 定义或显式指定 TAG" && exit 1)
+# 构建三端静态资源并将 Docker 镜像写入本机。
+docker-build: docker-buildx-check
 	@test -f "$(DOCKERFILE)" || (echo "未找到 Dockerfile: $(DOCKERFILE)，请通过 DOCKERFILE 指定有效文件" && exit 1)
+	@test -n "$(TAG)" || (echo "无法从 $(PROJECT_VERSION_FILE) 读取 Docker 镜像版本，请检查 Version 定义或显式指定 TAG" && exit 1)
 	@$(MAKE) build-frontend
-	@$(MAKE) -C "$(BACKEND_DIR)" build \
-		CGO_ENABLED="$(CGO_ENABLED)" GOOS=linux GOARCH="$(GOARCH)" \
-		BUILD_FLAGS="$(BUILD_FLAGS)" BINARY="$(BINARY)"
-	@"$(DOCKER)" build $(DOCKER_BUILD_ARGS) --platform "$(DOCKER_PLATFORM)" -f "$(DOCKERFILE)" -t "$(IMAGE):$(TAG)" "$(DOCKER_CONTEXT)"
-	@echo "==> Docker 镜像已生成: $(IMAGE):$(TAG)"
+	@BUILDKIT_PROGRESS=plain "$(DOCKER)" buildx build $(DOCKER_BUILD_ARGS) \
+		--build-arg BUILD_FLAGS="$(BUILD_FLAGS)" \
+		--build-arg GOPROXY="$(DOCKER_GOPROXY)" \
+		--platform "$(DOCKER_PLATFORM)" \
+		--provenance=false \
+		$(DOCKER_LOCAL_OUTPUT) \
+		-f "$(DOCKERFILE)" -t "$(IMAGE):$(TAG)" "$(DOCKER_CONTEXT)"
+	@echo "==> Docker 镜像已写入本机: $(IMAGE):$(TAG) ($(DOCKER_PLATFORM))"
 
 # 使用宿主机数据和配置目录启动容器。
 docker-run: docker-check docker-config
@@ -260,7 +296,6 @@ docker-stop: docker-check
 # 统一升级、提交并发布根项目和 Backend tag。
 tag:
 	@$(MAKE) i18n-check
-	@$(MAKE) i18n-verify
 	@$(PYTHON) scripts/tag_release.py $(if $(strip $(VERSION)),--version "$(VERSION)",) $(if $(filter 1,$(DRY_RUN)),--dry-run,)
 
 # ===== 帮助 =====
@@ -302,6 +337,8 @@ help:
 	@printf "  %-24s %s\n" "IMAGE / TAG" "Docker 镜像，当前: $(IMAGE):$(TAG)"
 	@printf "  %-24s %s\n" "DOCKER_CONTEXT" "Docker 构建上下文，当前: $(DOCKER_CONTEXT)"
 	@printf "  %-24s %s\n" "DOCKERFILE" "Dockerfile 路径，当前: $(DOCKERFILE)"
+	@printf "  %-24s %s\n" "DOCKER_GOPROXY" "镜像内 Go 模块代理"
+	@printf "  %-24s %s\n" "DOCKER_LOCAL_OUTPUT" "镜像本地输出方式，当前: $(DOCKER_LOCAL_OUTPUT)"
 	@printf "  %-24s %s\n" "DOCKER_PLATFORM" "Docker 平台，当前: $(DOCKER_PLATFORM)"
 	@printf "  %-24s %s\n" "CONTAINER_NAME" "Docker 容器名，当前: $(CONTAINER_NAME)"
 	@printf "  %-24s %s\n" "DOCKER_NETWORK" "Docker 网络，当前: $(DOCKER_NETWORK)"

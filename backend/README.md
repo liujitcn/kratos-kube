@@ -2,6 +2,8 @@
 
 后端依赖 `kratos-admin` 的 `backend` 和 `backend/api` 模块，版本均为 `v0.1.31`。服务入口、业务代码、Proto 和生成文件属于同一个 Go 模块 `github.com/liujitcn/kratos-kube/backend`。
 
+Go 主模块不会继承依赖中的 `replace`。本项目在 `go.mod` 中同步了底座对 `modernc.org/libc` 的版本替换，以兼容 `modernc.org/tcl` 在 Linux/amd64 上的编译。升级这两个依赖时请复核替换规则并重新构建该平台的二进制。
+
 ## 结构
 
 ```text
@@ -28,9 +30,13 @@ make run-only
 
 ```bash
 make gen
+make check
 make test
 make build
+make package-binary
 ```
+
+`make package-binary` 默认输出 `dist/kratos-kube-backend-linux-amd64.tar.gz`，包含服务程序、运行配置和迁移资源。需要同时更新三端 RPC 和多语言 OpenAPI 时，在仓库根目录执行 `make gen I18N_OFFLINE=1`，再执行 `make check`。
 
 标准单表 CRUD 使用管理端代码生成器维护模型、数据层依赖、接口、页面和服务注册，并执行 Go、OpenAPI、脱敏、TypeScript 和 Wire 生成命令。业务表通过 `internal/data.Models()` 注册生成模型，启用 `enable_migrate` 后由 GORM 自动建表。迁移脚本放入 `migration/assets/v0.0.1/mysql`，`default_data.up.sql` 初始化业务数据，`default_data_update.up.sql` 更新底座数据，`i18n.<locale>.up.sql` 按语言初始化菜单、任务及品牌译文。设计表结构保存在 `docs/database/schema.mysql.sql`，GORM 生成命令会同步其中的默认值、时间精度与检查约束。
 

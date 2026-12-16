@@ -30,11 +30,24 @@
 make -C backend init
 make -C frontend init
 make -C backend run-only
-make -C backend test
-make -C frontend check
 ```
 
 具体配置位于 `backend/configs`。生产环境应替换示例密钥、数据库和缓存连接信息。
+
+在仓库根目录执行全量生成和检查。`I18N_OFFLINE=1` 使用本地翻译资源生成 OpenAPI 文档。
+
+```bash
+make gen I18N_OFFLINE=1
+make check
+```
+
+## 打包与 Docker
+
+`make package` 默认生成 `backend/dist/kratos-kube-backend-linux-amd64.tar.gz` 和三个私有前端模块的本地 npm 包。后端压缩包包含 `bin/server`、`configs` 和 `migration/assets`，排除 `*.dev.yaml`、`*_local.yaml` 和 `root.key`。分发前请核对其余配置中的敏感信息。
+
+`make docker-build` 构建三端 H5 资源，随后通过 Buildx 构建镜像并用 `--load` 加载到本机，默认平台为 `linux/amd64`。镜像以 `kratos` 用户运行，直接启动时默认使用 `prod` 环境。
+
+本地运行前先执行 `make docker-config`。仅当 `backend/runtime/configs` 目录不存在时，该命令才从 `backend/configs` 初始化配置。核对配置后执行 `make docker-run`，该命令只读挂载宿主机配置，默认使用 `APP_ENV=dev`。入口脚本每次启动时覆盖同名静态资源，配置目录可写时只补充缺失文件。
 
 ## 国际化
 
@@ -67,4 +80,4 @@ backend/internal/openapi/assets
 backend/migration/assets/v0.0.1/mysql
 ```
 
-完成 Proto、代码生成、模型注册、迁移和前端 RPC 后，执行 `make -C backend gen`、`make -C backend test` 和 `make -C frontend check`。
+完成 Proto、模型注册、迁移和前端请求后，在仓库根目录执行 `make gen I18N_OFFLINE=1` 和 `make check`。

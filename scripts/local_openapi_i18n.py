@@ -2295,6 +2295,16 @@ for source, en, ja in (
 
 
 EN_EXACT.update({
+    '处理人ID': 'User id',
+    '相同规则及目标的告警指纹': 'Fingerprint',
+    '活动告警唯一标记，恢复后为NULL': 'Active key',
+    '允许持久化的告警证据及关联事件ID': 'Evidence',
+    '底座消息分类ID': 'Message category id',
+    '通知接收主体、通知阶段及策略': 'Notification config',
+    '创建人ID': 'Created by',
+    '更新人ID': 'Updated by',
+    '底座操作日志ID': 'Operation log id',
+    '已匹配的资源索引ID': 'Resource id',
     'CRD定义的实例API组': 'API group for instances defined by the CRD',
     'CRD定义的实例资源类型': 'Resource type for instances defined by the CRD',
     'CRD已服务版本的顶层字段结构': 'Top-level field structure of the served CRD version',
@@ -2358,6 +2368,7 @@ EN_EXACT.update({
     '执行已确认版本的工作负载操作并保存审计记录。': 'Execute the workload operation for the confirmed version and save the audit record.',
 })
 JA_EXACT.update({
+    '更新人ID': 'Updated by',
     'CRD定义的实例API组': 'CRD が定義するインスタンスの API グループ',
     'CRD定义的实例资源类型': 'CRD が定義するインスタンスのリソースタイプ',
     'CRD已服务版本的顶层字段结构': 'CRD の提供バージョンのトップレベルフィールド構造',

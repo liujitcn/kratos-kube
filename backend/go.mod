@@ -2,6 +2,9 @@ module github.com/liujitcn/kratos-kube/backend
 
 go 1.27.3
 
+// Tcl v1.15.3 的 Linux 代码依赖旧版 Xioctl 和 Xpthread_join 签名，使用它声明的 libc 版本。
+replace modernc.org/libc v1.83.0 => modernc.org/libc v1.22.6
+
 require (
 	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2
 	buf.build/go/protovalidate v1.4.1
@@ -320,7 +323,6 @@ require (
 	github.com/monochromegane/go-gitignore v0.0.0-20200626010858-205db1a8cc00 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/mvrilo/go-redoc v0.1.5 // indirect
-	github.com/ncruces/go-strftime v1.2.0 // indirect
 	github.com/nicksnyder/go-i18n/v2 v2.7.0 // indirect
 	github.com/nikolalohinski/gonja v1.5.3 // indirect
 	github.com/olekukonko/cat v0.0.0-20250911104152-50322a0618f6 // indirect

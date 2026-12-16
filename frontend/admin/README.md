@@ -42,8 +42,6 @@ Use Node.js 24 and pnpm 10.33.4. Run `nvm install && nvm use` first. After depen
 
 Use Core's `ProDrawer` directly for drawers and set their width with `size`. Core, System and BI include the display fixes as of `0.1.31` and no longer require local patches. After upgrading, regenerate the lockfile and run `pnpm test` against the installed packages.
 
-`patches/braces@3.0.3.patch` bounds parser and AST traversal depth for CVE-2026-93687, which has no upstream fixed release. The audit exception applies only to this patch. Run `pnpm test:dependency-security` before `pnpm audit --audit-level high`; remove the patch, this exception and its regression tests together when an upstream fix becomes available.
-
 ```bash
 pnpm install
 pnpm dev

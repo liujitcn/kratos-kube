@@ -15,8 +15,7 @@
     "lint:stylelint": "stylelint --config .stylelintrc.cjs --cache --fix \"{apps,packages}/**/*.{vue,less,postcss,css,scss}\" --cache-location node_modules/.cache/stylelint/",
     "generate:auto-import-types": "node scripts/generate-auto-import-types.mjs",
     "i18n:sync": "node scripts/sync-locales.mjs --write",
-    "i18n:check": "node scripts/sync-locales.mjs",
-    "test:dependency-security": "node --test scripts/dependency-security.test.mjs"
+    "i18n:check": "node scripts/sync-locales.mjs"
   },
   "devDependencies": {
     "@types/node": "26.5.1",
@@ -81,12 +80,8 @@
     "auditConfig": {
       "ignoreCves": [
         "CVE-2025-71330",
-        "CVE-2025-71329",
-        "CVE-2026-93687"
+        "CVE-2025-71329"
       ]
-    },
-    "patchedDependencies": {
-      "braces@3.0.3": "patches/braces@3.0.3.patch"
     }
   }
 }

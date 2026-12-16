@@ -12,6 +12,12 @@
 	gorm-gen api openapi public-wire wire gen \
 	run run-only build package-binary
 
+# 统一递归 Make 输出，避免显示目录进入提示和终端控制符。
+MAKEFLAGS += --no-print-directory
+NO_COLOR := 1
+FORCE_COLOR := 0
+export NO_COLOR FORCE_COLOR
+
 # ===== 运行与构建参数 =====
 
 # 独立后端始终使用自己的 go.mod，避免继承调用方的 Go workspace。
@@ -51,17 +57,18 @@ GORM_GEN_CONFIG ?= configs/data.yaml
 GORM_GEN_DATABASE ?=
 # 仅生成本仓库使用的表；新增业务表时同步补充此列表。
 GORM_TABLE ?=
-PROTO_FILES := $(shell find api/proto -type f -name '*.proto' 2>/dev/null)
 
 # ===== 环境初始化 =====
 
 # 按顺序安装 protoc 插件和开发命令行工具。
 init:
+	@echo "==> 开始初始化 Backend 工具链"
 	@$(MAKE) plugin
 	@$(MAKE) cli
 
 # 安装 protoc 及项目自定义生成插件。
 plugin:
+	@echo "==> 安装 Backend 代码生成插件"
 	@go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
 	@go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 	@go install github.com/go-kratos/kratos/cmd/protoc-gen-go-http/v3@latest
@@ -79,13 +86,15 @@ plugin:
 	else \
 		go install github.com/liujitcn/kratos-kit/cmd/protoc-gen-go-mcp-tool@latest; \
 	fi
+	@echo "==> Backend 代码生成插件安装完成"
 
 # 安装日常开发、检查和代码生成命令行工具。
 cli:
+	@go install github.com/google/wire/cmd/wire@v0.7.0
+	@echo "==> 安装 Backend 开发工具"
 	@go install github.com/go-kratos/kratos/cmd/kratos/v3@latest
 	@go install github.com/google/gnostic@latest
 	@go install github.com/bufbuild/buf/cmd/buf@latest
-	@go install github.com/google/wire/cmd/wire@v0.7.0
 	@go install entgo.io/ent/cmd/ent@latest
 	@go install golang.org/x/tools/gopls@latest
 	@go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
@@ -97,14 +106,29 @@ cli:
 	else \
 		go install github.com/liujitcn/gorm-kit/gen/cmd/gorm-gen@latest; \
 	fi
+	@echo "==> Backend 开发工具安装完成"
 
 # ===== 格式化与检查 =====
 
-# 使用 goimports 和共享工具统一整理 Go 代码。
+# 使用 goimports 和共享工具整理 Go 代码；代码生成可传入本次变更文件清单。
+FMT_FILE_LIST ?=
 fmt:
 	@echo "==> 格式化 Go 代码"
-	@PATH="$(GO_BIN_DIR):$$PATH" find . -type f -name '*.go' -exec goimports -w {} +
-	@"$(GO_BIN_DIR)/normalize-go-imports" -root . -write
+	@if [ -n "$(FMT_FILE_LIST)" ]; then \
+		set --; \
+		while IFS= read -r file; do set -- "$$@" "$$file"; done < "$(FMT_FILE_LIST)"; \
+		if [ "$$#" -gt 0 ]; then PATH="$(GO_BIN_DIR):$$PATH" goimports -w "$$@" || exit $$?; fi; \
+		set --; \
+		while IFS= read -r file; do set -- "$$@" -file "$$file"; done < "$(FMT_FILE_LIST)"; \
+		if [ "$$#" -gt 0 ]; then "$(GO_BIN_DIR)/normalize-go-imports" -root . -write "$$@" || exit $$?; fi; \
+		set --; \
+		while IFS= read -r file; do set -- "$$@" "$$file"; done < "$(FMT_FILE_LIST)"; \
+		if [ "$$#" -gt 0 ]; then PATH="$(GO_BIN_DIR):$$PATH" goimports -w "$$@"; fi; \
+	else \
+		PATH="$(GO_BIN_DIR):$$PATH" find . -type f -name '*.go' -exec goimports -w {} + && \
+		"$(GO_BIN_DIR)/normalize-go-imports" -root . -write && \
+		PATH="$(GO_BIN_DIR):$$PATH" find . -type f -name '*.go' -exec goimports -w {} +; \
+	fi
 	@echo "==> Go 代码格式化完成"
 
 # 运行 golangci-lint 静态检查（含禁止手写 SQL 检查）。
@@ -143,28 +167,26 @@ endif
 
 # 根据 Proto 契约生成 Backend protobuf Go 代码。
 api:
-ifneq ($(strip $(PROTO_FILES)),)
 	@echo "==> 生成 protobuf Go 代码"
 	@cd api && \
 		PATH="$(GO_BIN_DIR):$$PATH" buf generate --template buf.gen.yaml
 	@PATH="$(GO_BIN_DIR):$$PATH" find api/gen/go -type f -name '*.go' -exec goimports -w {} +
-	@find api/gen/go -type f -name '*.go' -exec perl -pi -e 's/BaseI18N/BaseI18n/g; s/baseI18N/baseI18n/g; s/I18NTargetType/I18nTargetType/g; s/I18Ns/I18ns/g; s/\bI18N\b/I18n/g' {} +
+	@find api/gen/go -type f -name '*.go' -exec perl -pi -e 's/BaseI18N/BaseI18n/g; s/baseI18N/baseI18n/g; s/I18NTargetType/I18nTargetType/g; s/I18NCustom/I18nCustom/g; s/I18Ns/I18ns/g; s/\bI18N\b/I18n/g' {} +
+	@find api/gen/go -type f -name '*.go' | { \
+		set --; \
+		while IFS= read -r file; do set -- "$$@" -file "$$file"; done; \
+		if [ "$$#" -gt 0 ]; then "$(GO_BIN_DIR)/normalize-go-imports" -root . -write "$$@"; fi; \
+	}
+	@PATH="$(GO_BIN_DIR):$$PATH" find api/gen/go -type f -name '*.go' -exec goimports -w {} +
 	@echo "==> protobuf Go 代码生成完成"
-else
-	@echo "未发现业务 Proto，跳过 Go 协议生成"
-endif
 
 # 根据 Proto 契约生成 OpenAPI v3 源文档；多语言文档由仓库根目录生成。
 openapi:
-ifneq ($(strip $(PROTO_FILES)),)
 	@echo "==> 生成 OpenAPI v3 文档"
 	@cd api && \
 		PATH="$(GO_BIN_DIR):$$PATH" buf generate --template buf.openapi.gen.yaml
-	@find internal/openapi/assets -type f -name '*.yaml' -exec perl -pi -e 's/BaseI18N/BaseI18n/g; s/baseI18N/baseI18n/g' {} +
+	@find internal/openapi/assets -type f -name '*.yaml' -exec perl -pi -e 's/BaseI18N/BaseI18n/g; s/baseI18N/baseI18n/g; s/ConfigService_GetI18NCustom/ConfigService_GetI18nCustom/g' {} +
 	@echo "==> OpenAPI v3 源文档生成完成"
-else
-	@echo "未发现业务 Proto，保留空 OpenAPI 资源"
-endif
 
 # 生成 Backend 公共入口使用的内部 Wire 依赖注入代码。
 public-wire:
@@ -210,6 +232,7 @@ run:
 
 # 刷新 Wire 后构建目标平台可执行文件。
 build:
+	@echo "==> 开始构建 Backend 二进制"
 	@$(MAKE) wire
 	@mkdir -p "$(dir $(BINARY))"
 	@CGO_ENABLED="$(CGO_ENABLED)" GOOS="$(GOOS)" GOARCH="$(GOARCH)" go build $(BUILD_FLAGS) -o "$(BINARY)" "$(SERVER_PACKAGE)"
@@ -217,9 +240,10 @@ build:
 
 # 构建并打包后端二进制与运行配置，供仓库根目录的 package 调用。
 package-binary:
+	@echo "==> 开始打包 Backend 二进制"
 	@$(MAKE) build
 	@mkdir -p "$(dir $(ARCHIVE))"
-	@tar -czf "$(ARCHIVE)" "$(BINARY)" configs
+	@COPYFILE_DISABLE=1 tar --exclude='*.dev.yaml' --exclude='*_local.yaml' --exclude='root.key' -czf "$(ARCHIVE)" "$(BINARY)" configs migration/assets
 	@echo "==> 后端发布压缩包已生成: $(ARCHIVE)"
 
 # ===== 帮助 =====
@@ -241,7 +265,7 @@ help:
 		if (helpMessage) { \
 			helpCommand = substr($$1, 0, index($$1, ":")-1); \
 			helpMessage = substr(lastLine, RSTART + 2, RLENGTH); \
-			printf "\033[36m  %-20s\033[0m %s\n", helpCommand, helpMessage; \
+			printf "  %-20s %s\n", helpCommand, helpMessage; \
 		} \
 	} \
 	{ lastLine = $$0 }' $(MAKEFILE_LIST)
@@ -259,7 +283,6 @@ help:
 	@printf "  %-24s %s\n" "GORM_TABLE" "可选逗号分隔表清单"
 	@echo ""
 	@echo "示例:"
-	@echo "  make run-only CONF=./configs APP_ENV=dev"
 	@echo "  make run-only RUN_ARGS='--help'"
 	@echo "  make build GOOS=darwin GOARCH=arm64 BINARY=bin/server-darwin-arm64"
 	@echo "  make package-binary GOOS=linux GOARCH=arm64"
