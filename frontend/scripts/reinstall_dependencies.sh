@@ -30,7 +30,8 @@ while IFS= read -r workspace_file; do
   echo "==> 安装 ${workspace_dir#"${FRONTEND_DIR}/"} 依赖"
   (
     cd "${workspace_dir}"
-    CI=1 corepack pnpm install --frozen-lockfile
+    # 直接调用 pnpm，让 prepare 等生命周期脚本也能按 packageManager 切换版本。
+    CI=1 pnpm install --frozen-lockfile
   )
 done < <(find "${FRONTEND_DIR}" -type f -name pnpm-workspace.yaml -print)
 
