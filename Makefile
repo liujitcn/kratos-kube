@@ -5,12 +5,13 @@
 #   全仓生成：make gen
 #   全仓检查：make check
 #   统一打包：make package
-#   Docker 镜像：make docker-build
+#   Docker 镜像：make docker-build / make docker-push
 
 .PHONY: help init hooks check gen \
 	build build-backend build-frontend package package-backend package-frontend \
 	i18n i18n-check i18n-verify i18n-sync i18n-locale i18n-openapi i18n-add _i18n-sync _i18n-openapi \
-	docker-check docker-buildx-check docker-config docker-build docker-run docker-stop \
+	docker-check docker-buildx-check docker-config docker-build docker-push docker-push-hw docker-push-harbor \
+	docker-run docker-stop _docker-push-check \
 	tag
 
 # 统一递归 Make 输出，避免显示目录进入提示和终端控制符。
@@ -63,6 +64,8 @@ IMAGE ?= kratos-kube
 PROJECT_VERSION_FILE ?= $(BACKEND_DIR)/internal/const/app.go
 PROJECT_VERSION := $(shell sed -n 's/^[[:space:]]*Version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$(PROJECT_VERSION_FILE)")
 TAG ?= $(PROJECT_VERSION)
+DOCKER_PUSH_IMAGE ?= swr.cn-north-4.myhuaweicloud.com/newcapec/$(IMAGE)
+HARBOR_PUSH_IMAGE ?= harbor.newcapec.cn/zhihuinengyuan/$(IMAGE)
 DOCKER_BUILD_ARGS ?=
 CONTAINER_NAME ?= kratos-kube
 DOCKER_NETWORK ?= bridge
@@ -244,6 +247,29 @@ docker-build: docker-buildx-check
 		-f "$(DOCKERFILE)" -t "$(IMAGE):$(TAG)" "$(DOCKER_CONTEXT)"
 	@echo "==> Docker 镜像已写入本机: $(IMAGE):$(TAG) ($(DOCKER_PLATFORM))"
 
+# 按 TAG 推送本地 Docker 镜像到华为云 SWR 与 Harbor。
+docker-push:
+	@test -n "$(strip $(DOCKER_PUSH_IMAGE))" && test -n "$(strip $(HARBOR_PUSH_IMAGE))" || (echo "请同时指定 DOCKER_PUSH_IMAGE 和 HARBOR_PUSH_IMAGE" && exit 1)
+	@$(MAKE) docker-push-hw docker-push-harbor
+
+# 将本地 Docker 镜像按 TAG 标记并推送到华为云 SWR。
+docker-push-hw: _docker-push-check
+	@test -n "$(strip $(DOCKER_PUSH_IMAGE))" || (echo "请指定 DOCKER_PUSH_IMAGE" && exit 1)
+	@"$(DOCKER)" tag "$(IMAGE):$(TAG)" "$(DOCKER_PUSH_IMAGE):$(TAG)"
+	@"$(DOCKER)" push "$(DOCKER_PUSH_IMAGE):$(TAG)"
+	@echo "==> Docker 镜像已推送: $(DOCKER_PUSH_IMAGE):$(TAG)"
+
+# 将本地 Docker 镜像按 TAG 标记并推送到 Harbor。
+docker-push-harbor: _docker-push-check
+	@test -n "$(strip $(HARBOR_PUSH_IMAGE))" || (echo "请指定 HARBOR_PUSH_IMAGE" && exit 1)
+	@"$(DOCKER)" tag "$(IMAGE):$(TAG)" "$(HARBOR_PUSH_IMAGE):$(TAG)"
+	@"$(DOCKER)" push "$(HARBOR_PUSH_IMAGE):$(TAG)"
+	@echo "==> Docker 镜像已推送: $(HARBOR_PUSH_IMAGE):$(TAG)"
+
+_docker-push-check: docker-check
+	@test -n "$(TAG)" || (echo "无法从 $(PROJECT_VERSION_FILE) 读取 Docker 镜像版本，请检查 Version 定义或显式指定 TAG" && exit 1)
+	@"$(DOCKER)" image inspect "$(IMAGE):$(TAG)" >/dev/null 2>&1 || (echo "未找到 Docker 镜像: $(IMAGE):$(TAG)，请先执行 make docker-build TAG=$(TAG)" && exit 1)
+
 # 使用宿主机数据和配置目录启动容器。
 docker-run: docker-check docker-config
 	@test -n "$(TAG)" || (echo "无法从 $(PROJECT_VERSION_FILE) 读取 Docker 镜像版本，请检查 Version 定义或显式指定 TAG" && exit 1)
@@ -310,6 +336,9 @@ help:
 	@echo "  make build                        构建后端和三个前端宿主"
 	@echo "  make package                      生成后端压缩包和全部 npm 包"
 	@echo "  make docker-build                 构建 Docker 镜像"
+	@echo "  make docker-push                  按 TAG 推送本地镜像到 SWR 与 Harbor"
+	@echo "  make docker-push-hw               按 TAG 推送本地镜像到 SWR"
+	@echo "  make docker-push-harbor           按 TAG 推送本地镜像到 Harbor"
 	@echo "  make tag VERSION=0.0.1            发布根项目和 Backend tag（会提交并推送）"
 	@echo ""
 	@echo "可用目标:"
@@ -334,7 +363,9 @@ help:
 	@printf "  %-24s %s\n" "I18N_SOURCE_LOCALE" "源语言，当前: $(I18N_SOURCE_LOCALE)"
 	@printf "  %-24s %s\n" "I18N_OFFLINE" "设为 1 时离线生成"
 	@printf "  %-24s %s\n" "I18N_AUTO_LOCALIZE" "OpenAPI 是否自动翻译，当前: $(I18N_AUTO_LOCALIZE)"
-	@printf "  %-24s %s\n" "IMAGE / TAG" "Docker 镜像，当前: $(IMAGE):$(TAG)"
+	@printf "  %-24s %s\n" "IMAGE / TAG" "本地 Docker 镜像，TAG 默认读取服务版本，当前: $(IMAGE):$(TAG)"
+	@printf "  %-24s %s\n" "DOCKER_PUSH_IMAGE" "SWR 推送镜像，当前: $(DOCKER_PUSH_IMAGE):$(TAG)"
+	@printf "  %-24s %s\n" "HARBOR_PUSH_IMAGE" "Harbor 推送镜像，当前: $(HARBOR_PUSH_IMAGE):$(TAG)"
 	@printf "  %-24s %s\n" "DOCKER_CONTEXT" "Docker 构建上下文，当前: $(DOCKER_CONTEXT)"
 	@printf "  %-24s %s\n" "DOCKERFILE" "Dockerfile 路径，当前: $(DOCKERFILE)"
 	@printf "  %-24s %s\n" "DOCKER_GOPROXY" "镜像内 Go 模块代理"
