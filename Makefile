@@ -64,7 +64,7 @@ IMAGE ?= kratos-kube
 PROJECT_VERSION_FILE ?= $(BACKEND_DIR)/internal/const/app.go
 PROJECT_VERSION := $(shell sed -n 's/^[[:space:]]*Version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$(PROJECT_VERSION_FILE)")
 TAG ?= $(PROJECT_VERSION)
-DOCKER_PUSH_IMAGE ?= swr.cn-north-4.myhuaweicloud.com/newcapec/$(IMAGE)
+DOCKER_PUSH_IMAGE ?= swr.cn-north-4.myhuaweicloud.com/liujitcn/kratos/$(IMAGE)
 HARBOR_PUSH_IMAGE ?= harbor.newcapec.cn/zhihuinengyuan/$(IMAGE)
 DOCKER_BUILD_ARGS ?=
 CONTAINER_NAME ?= kratos-kube
