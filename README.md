@@ -1,6 +1,6 @@
 # kratos-kube 云原生集群管理平台
 
-kratos-kube 基于 kratos-admin，提供 Kubernetes 多集群接入、资源盘点、状态监控和日常运维。管理端负责集群配置、权限和运维操作，uni-app 与 Taro 提供移动端监控查询。
+kratos-kube 基于 kratos-admin `v0.1.34`，提供 Kubernetes 多集群接入、资源盘点、状态监控和日常运维。管理端负责集群配置、权限和运维操作，uni-app 与 Taro 提供移动端监控查询。
 
 | 目录 | 职责 |
 | --- | --- |

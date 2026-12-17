@@ -146,6 +146,7 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		return nil, nil, err
 	}
 	httpMiddlewares := server.NewHTTPMiddleware(ctx, authenticator, engine, userToken, authentication_Jwt, cacheCache, i18nI18n, rateLimitPolicyResolver)
+	structuredModels := backend.NewStructuredModels()
 	dispatcher, cleanup3 := aiautomation.NewDispatcher()
 	configv1Pprof, err := config.ParsePprof(configv1Bootstrap)
 	if err != nil {
@@ -305,7 +306,7 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		return nil, nil, err
 	}
 	lifecycle := projectaccess.NewLifecycle()
-	adminModules, cleanup10, err := backend.NewModules(dispatcher, migrationMigration, configv1Bootstrap, v2, baseCase, engine, authenticator, userToken, jobJob, sseSSE, i18nI18n, openapiOpenAPI, redactPolicyResolver, rateLimitPolicyResolver, v3, lifecycle, mqttServer)
+	adminModules, cleanup10, err := backend.NewModules(structuredModels, dispatcher, migrationMigration, configv1Bootstrap, v2, baseCase, engine, authenticator, userToken, jobJob, sseSSE, i18nI18n, openapiOpenAPI, redactPolicyResolver, rateLimitPolicyResolver, v3, lifecycle, mqttServer)
 	if err != nil {
 		cleanup9()
 		cleanup8()
