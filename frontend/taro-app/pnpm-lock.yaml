@@ -20,10 +20,10 @@ importers:
         version: 7.28.5(@babel/core@7.28.4)
       '@tarojs/plugin-platform-h5':
         specifier: 4.2.1
-        version: 4.2.1(f8b79cb4bd45756ec94acfa0b465b049)
+        version: 4.2.1(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react@18.3.1)(rollup@3.30.0)(solid-js@2.0.5)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
       '@tarojs/plugin-platform-weapp':
         specifier: 4.2.1
-        version: 4.2.1(@tarojs/service@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)
+        version: 4.2.1(@tarojs/service@4.2.1)(@tarojs/shared@4.2.1)
       '@types/node':
         specifier: 20.19.9
         version: 20.19.9
@@ -35,7 +35,7 @@ importers:
         version: 18.3.7(@types/react@18.3.23)
       babel-preset-taro:
         specifier: 4.2.1
-        version: 4.2.1(@babel/core@7.28.4)(@babel/plugin-transform-typescript@7.29.17(@babel/core@7.28.4))(@babel/preset-react@7.28.5(@babel/core@7.28.4))(@swc/helpers@0.5.24)(react-refresh@0.14.2)
+        version: 4.2.1(@babel/core@7.28.4)(@babel/plugin-transform-typescript@7.29.17(@babel/core@7.28.4))(@babel/preset-react@7.28.5(@babel/core@7.28.4))(react-refresh@0.14.2)
       cross-env:
         specifier: 7.0.3
         version: 7.0.3
@@ -85,14 +85,14 @@ importers:
         specifier: 7.28.4
         version: 7.28.4
       '@liujitcn/kratos-taro-app-core':
-        specifier: ^0.1.32
-        version: 0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
+        specifier: ^0.1.33
+        version: 0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
       '@liujitcn/kratos-taro-app-system':
-        specifier: ^0.1.32
-        version: 0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
+        specifier: ^0.1.33
+        version: 0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
       '@liujitcn/kratos-taro-app-ui':
-        specifier: ^0.1.32
-        version: 0.1.32(@liujitcn/kratos-taro-app-core@0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
+        specifier: ^0.1.33
+        version: 0.1.33(@liujitcn/kratos-taro-app-core@0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
       '@manager/taro-app-module':
         specifier: workspace:*
         version: link:../../packages/modules/manager
@@ -110,7 +110,7 @@ importers:
         version: 4.2.1(199539678d1b107146117bd48d1d2fcc)
       '@tarojs/plugin-platform-weapp':
         specifier: 4.2.1
-        version: 4.2.1(@tarojs/service@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)
+        version: 4.2.1(@tarojs/service@4.2.1)(@tarojs/shared@4.2.1)
       '@tarojs/react':
         specifier: 4.2.1
         version: 4.2.1(react@18.3.1)
@@ -149,8 +149,8 @@ importers:
   packages/modules/manager:
     dependencies:
       '@liujitcn/kratos-taro-app-core':
-        specifier: ^0.1.32
-        version: 0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
+        specifier: ^0.1.33
+        version: 0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
       '@tarojs/components':
         specifier: 4.2.1
         version: 4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
@@ -1334,16 +1334,16 @@ packages:
   '@leichtgewicht/ip-codec@2.0.5':
     resolution: {integrity: sha512-Vo+PSpZG2/fmgmiNzYK9qWRh8h/CHrwD0mo1h1DzL4yzHNSfWYujGTYsWGreD000gcgmZ7K4Ys6Tx9TxtsKdDw==}
 
-  '@liujitcn/kratos-taro-app-core@0.1.32':
-    resolution: {integrity: sha512-WiBlLkjTKI+aXb0V3wtAfkDcu3K5YyGKZplPGbYDcueDDPYoMSO6rM2ubHiPLnEDGPc9iNN7Th4BkBfAP4jP6w==}
+  '@liujitcn/kratos-taro-app-core@0.1.33':
+    resolution: {integrity: sha512-8ZkDvi+xZifEt5CAtRCuh8WeNO+DrcPQsqs3Sn725+WO79e5qyDJ81ciVl1q6Ww7dEMZb1kf5zLMDLz9yxAMCg==}
 
-  '@liujitcn/kratos-taro-app-system@0.1.32':
-    resolution: {integrity: sha512-hR6o9DHhD9A1cdRd4lW8k55qsF+I20cDyuOA2jxzC+H4J62xc2WgA91L0ae64ow8MLaMZpOKZgQu0DHosaD0UQ==}
+  '@liujitcn/kratos-taro-app-system@0.1.33':
+    resolution: {integrity: sha512-35KLBNDK8Z/5W9S71t9aza78M/Jvi+CKYImDcTCgb2WDIcw4twWyd1mqggMxnmWiBFocmOFc2b7MEKcTPo/SkA==}
 
-  '@liujitcn/kratos-taro-app-ui@0.1.32':
-    resolution: {integrity: sha512-Jtm75ak2pLebyqRgXQRW0f9bTF69I2BY0MDZi+LL2T2RZxV5Xy60xWwl0ymL96iTmGTw9UBkjsHOtAy5FRXzng==}
+  '@liujitcn/kratos-taro-app-ui@0.1.33':
+    resolution: {integrity: sha512-bbXmRD5irwX43g03xUzfu1VaJiS1+kfGPR1LOuilF2W+JuADku0lzBpF1rEMMYsB1slf2RkBCQqVXAZgIqgaPQ==}
     peerDependencies:
-      '@liujitcn/kratos-taro-app-core': ^0.1.32
+      '@liujitcn/kratos-taro-app-core': ^0.1.33
 
   '@napi-rs/triples@1.2.0':
     resolution: {integrity: sha512-HAPjR3bnCsdXBsATpDIP5WCrw0JcACwhhrwIAQhiR46n+jm+a2F8kBsfseAuWtSyQ+H3Yebt2k43B5dy+04yMA==}
@@ -8309,7 +8309,7 @@ snapshots:
 
   '@leichtgewicht/ip-codec@2.0.5': {}
 
-  '@liujitcn/kratos-taro-app-core@0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))':
+  '@liujitcn/kratos-taro-app-core@0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))':
     dependencies:
       '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
       '@tarojs/taro': 4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
@@ -8333,7 +8333,7 @@ snapshots:
       - webpack-chain
       - webpack-dev-server
 
-  '@liujitcn/kratos-taro-app-core@0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))':
+  '@liujitcn/kratos-taro-app-core@0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))':
     dependencies:
       '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
       '@tarojs/taro': 4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
@@ -8357,10 +8357,10 @@ snapshots:
       - webpack-chain
       - webpack-dev-server
 
-  '@liujitcn/kratos-taro-app-system@0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))':
+  '@liujitcn/kratos-taro-app-system@0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))':
     dependencies:
-      '@liujitcn/kratos-taro-app-core': 0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
-      '@liujitcn/kratos-taro-app-ui': 0.1.32(@liujitcn/kratos-taro-app-core@0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
+      '@liujitcn/kratos-taro-app-core': 0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
+      '@liujitcn/kratos-taro-app-ui': 0.1.33(@liujitcn/kratos-taro-app-core@0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
       '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
       '@tarojs/taro': 4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
       react: 18.3.1
@@ -8380,9 +8380,9 @@ snapshots:
       - webpack-chain
       - webpack-dev-server
 
-  '@liujitcn/kratos-taro-app-ui@0.1.32(@liujitcn/kratos-taro-app-core@0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))':
+  '@liujitcn/kratos-taro-app-ui@0.1.33(@liujitcn/kratos-taro-app-core@0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))':
     dependencies:
-      '@liujitcn/kratos-taro-app-core': 0.1.32(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
+      '@liujitcn/kratos-taro-app-core': 0.1.33(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
       '@nutui/icons-react-taro': 3.0.2-cpp.3.beta.9
       '@nutui/nutui-react-taro': 3.0.20(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
@@ -8643,7 +8643,7 @@ snapshots:
 
   '@swc/helpers@0.5.24': {}
 
-  '@swc/register@0.1.10(@swc/core@1.3.96(@swc/helpers@0.5.24))':
+  '@swc/register@0.1.10(@swc/core@1.3.96)':
     dependencies:
       '@swc/core': 1.3.96(@swc/helpers@0.5.24)
       lodash.clonedeep: 4.5.0
@@ -8735,12 +8735,12 @@ snapshots:
       - webpack-chain
       - webpack-dev-server
 
-  '@tarojs/components-react@4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react@18.3.1)(rollup@3.30.0)(solid-js@2.0.5)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))':
+  '@tarojs/components-react@4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react@18.3.1)(rollup@3.30.0)(solid-js@2.0.5)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))':
     dependencies:
       '@babel/runtime': 7.28.4
-      '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
+      '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
       '@tarojs/shared': 4.2.1
-      '@tarojs/taro': 4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
+      '@tarojs/taro': 4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1)(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
       classnames: 2.5.1
       identity-obj-proxy: 3.0.0
       react: 18.3.1
@@ -8804,6 +8804,29 @@ snapshots:
       - webpack-chain
       - webpack-dev-server
 
+  '@tarojs/components@4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))':
+    dependencies:
+      '@stencil/core': 2.22.3
+      '@tarojs/runtime': 4.2.1
+      '@tarojs/shared': 4.2.1
+      '@tarojs/taro': 4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1)(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
+      classnames: 2.5.1
+      hammerjs: 2.0.10
+      hls.js: 1.7.4
+      resolve-pathname: 3.0.0
+      swiper: 12.1.2
+      tslib: 2.9.1
+    optionalDependencies:
+      '@types/react': 18.3.23
+    transitivePeerDependencies:
+      - '@tarojs/helper'
+      - html-webpack-plugin
+      - postcss
+      - rollup
+      - webpack
+      - webpack-chain
+      - webpack-dev-server
+
   '@tarojs/helper@4.2.1(@swc/helpers@0.5.24)':
     dependencies:
       '@babel/core': 7.28.4
@@ -8812,7 +8835,7 @@ snapshots:
       '@babel/traverse': 7.29.17
       '@babel/types': 7.29.17
       '@swc/core': 1.3.96(@swc/helpers@0.5.24)
-      '@swc/register': 0.1.10(@swc/core@1.3.96(@swc/helpers@0.5.24))
+      '@swc/register': 0.1.10(@swc/core@1.3.96)
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       chokidar: 3.6.0
@@ -8922,16 +8945,16 @@ snapshots:
       - webpack-chain
       - webpack-dev-server
 
-  '@tarojs/plugin-platform-h5@4.2.1(f8b79cb4bd45756ec94acfa0b465b049)':
+  '@tarojs/plugin-platform-h5@4.2.1(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react@18.3.1)(rollup@3.30.0)(solid-js@2.0.5)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))':
     dependencies:
       '@babel/core': 7.28.4
-      '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
-      '@tarojs/components-react': 4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react@18.3.1)(rollup@3.30.0)(solid-js@2.0.5)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
+      '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
+      '@tarojs/components-react': 4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(react@18.3.1)(rollup@3.30.0)(solid-js@2.0.5)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
       '@tarojs/helper': 4.2.1(@swc/helpers@0.5.24)
       '@tarojs/runtime': 4.2.1
       '@tarojs/service': 4.2.1(@swc/helpers@0.5.24)
       '@tarojs/shared': 4.2.1
-      '@tarojs/taro-h5': 4.2.1(60f530c0f44a590e4ab6e3272de99360)
+      '@tarojs/taro-h5': 4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))
       babel-plugin-transform-taroapi: 4.2.1(@babel/core@7.28.4)
       change-case: 4.1.2
       lodash-es: 4.17.21
@@ -8951,7 +8974,7 @@ snapshots:
       - webpack-chain
       - webpack-dev-server
 
-  '@tarojs/plugin-platform-weapp@4.2.1(@tarojs/service@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)':
+  '@tarojs/plugin-platform-weapp@4.2.1(@tarojs/service@4.2.1)(@tarojs/shared@4.2.1)':
     dependencies:
       '@tarojs/service': 4.2.1(@swc/helpers@0.5.24)
       '@tarojs/shared': 4.2.1
@@ -8968,18 +8991,6 @@ snapshots:
       '@tarojs/runtime': 4.2.1
       '@tarojs/shared': 4.2.1
       '@tarojs/taro': 4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34))
-      dingtalk-jsapi: 2.15.6
-      history: 5.3.0
-      mobile-detect: 1.4.5
-      query-string: 9.5.1
-      tslib: 2.9.1
-      universal-router: 9.2.1
-
-  '@tarojs/router@4.2.1(@tarojs/runtime@4.2.1)(@tarojs/shared@4.2.1)(@tarojs/taro@4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))':
-    dependencies:
-      '@tarojs/runtime': 4.2.1
-      '@tarojs/shared': 4.2.1
-      '@tarojs/taro': 4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
       dingtalk-jsapi: 2.15.6
       history: 5.3.0
       mobile-detect: 1.4.5
@@ -9038,11 +9049,11 @@ snapshots:
     transitivePeerDependencies:
       - '@tarojs/taro'
 
-  '@tarojs/taro-h5@4.2.1(60f530c0f44a590e4ab6e3272de99360)':
+  '@tarojs/taro-h5@4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))':
     dependencies:
       '@tarojs/api': 4.2.1(@tarojs/runtime@4.2.1)(@tarojs/shared@4.2.1)
-      '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
-      '@tarojs/router': 4.2.1(@tarojs/runtime@4.2.1)(@tarojs/shared@4.2.1)(@tarojs/taro@4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))
+      '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
+      '@tarojs/router': 4.2.1(@tarojs/runtime@4.2.1)(@tarojs/shared@4.2.1)(@tarojs/taro@4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96(@swc/helpers@0.5.24))(esbuild@0.25.8)(postcss@8.5.34)))
       '@tarojs/runtime': 4.2.1
       '@tarojs/shared': 4.2.1
       abortcontroller-polyfill: 1.7.8
@@ -9088,6 +9099,23 @@ snapshots:
     dependencies:
       '@tarojs/api': 4.2.1(@tarojs/runtime@4.2.1)(@tarojs/shared@4.2.1)
       '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1(@swc/helpers@0.5.24))(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
+      '@tarojs/helper': 4.2.1(@swc/helpers@0.5.24)
+      '@tarojs/runtime': 4.2.1
+      '@tarojs/shared': 4.2.1
+      '@types/postcss-url': 10.0.4
+      postcss: 8.5.34
+    optionalDependencies:
+      '@types/react': 18.3.23
+      html-webpack-plugin: 5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
+      rollup: 3.30.0
+      webpack: 5.91.0(esbuild@0.25.8)(postcss@8.5.34)
+      webpack-chain: 6.5.1
+      webpack-dev-server: 4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
+
+  '@tarojs/taro@4.2.1(@tarojs/components@4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(@tarojs/helper@4.2.1)(@tarojs/shared@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))':
+    dependencies:
+      '@tarojs/api': 4.2.1(@tarojs/runtime@4.2.1)(@tarojs/shared@4.2.1)
+      '@tarojs/components': 4.2.1(@tarojs/helper@4.2.1)(@types/react@18.3.23)(html-webpack-plugin@5.6.8(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34)))(webpack@5.91.0(esbuild@0.25.8)(postcss@8.5.34))
       '@tarojs/helper': 4.2.1(@swc/helpers@0.5.24)
       '@tarojs/runtime': 4.2.1
       '@tarojs/shared': 4.2.1
@@ -9860,7 +9888,7 @@ snapshots:
       '@babel/core': 7.28.4
       lodash: 4.18.1
 
-  babel-preset-taro@4.2.1(@babel/core@7.28.4)(@babel/plugin-transform-typescript@7.29.17(@babel/core@7.28.4))(@babel/preset-react@7.28.5(@babel/core@7.28.4))(@swc/helpers@0.5.24)(react-refresh@0.14.2):
+  babel-preset-taro@4.2.1(@babel/core@7.28.4)(@babel/plugin-transform-typescript@7.29.17(@babel/core@7.28.4))(@babel/preset-react@7.28.5(@babel/core@7.28.4))(react-refresh@0.14.2):
     dependencies:
       '@babel/core': 7.28.4
       '@babel/helper-plugin-utils': 7.29.17
