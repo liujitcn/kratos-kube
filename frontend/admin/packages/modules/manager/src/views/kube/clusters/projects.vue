@@ -23,12 +23,12 @@ import { t } from "@liujitcn/kratos-admin-core";
 import { useAuthButtons } from "@liujitcn/kratos-admin-core/auth";
 import { TenantProjectManager, type TenantProjectAction } from "@liujitcn/kratos-admin-system";
 import ProDrawer from "@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue";
-import KubeTable from "../../../components/kube/KubeTable.vue";
-import { clusterInfoTable } from "../../../components/kube/cluster_info";
-import { clusterCredentialTable } from "../../../components/kube/cluster_credential";
-import { clusterDataSourceTable } from "../../../components/kube/cluster_data_source";
-import { scopedClusterTable } from "../../../components/kube/scoped-cluster-table";
-import { pageRequest, type TableConfig } from "../../../components/kube/types";
+import KubeTable from "../../../components/resources/KubeTable.vue";
+import { clusterInfoTable } from "../../../components/clusters/cluster_info";
+import { clusterCredentialTable } from "../../../components/clusters/cluster_credential";
+import { clusterDataSourceTable } from "../../../components/clusters/cluster_data_source";
+import { scopedClusterTable } from "../../../components/clusters/scoped-cluster-table";
+import { pageRequest, type TableConfig } from "../../../components/shared/types";
 import { clusterInfoService } from "../../../api/manager/admin/v1/cluster_info";
 
 defineOptions({ name: "KubeClusterProjects" });

@@ -254,7 +254,7 @@ docker-push:
 
 # 将本地 Docker 镜像按 TAG 标记并推送到华为云 SWR。
 docker-push-hw: _docker-push-check
-	@test -n "$(strip $(DOCKER_PUSH_IMAGE))" || (echo "请指定 DOCKER_PUSH_IMAGE" && exit 1)
+	@test -n "$(strip $(DOCKER_PUSH_IMAGE))" || (echo "请指定 DOCKER_PUSH	_IMAGE" && exit 1)
 	@"$(DOCKER)" tag "$(IMAGE):$(TAG)" "$(DOCKER_PUSH_IMAGE):$(TAG)"
 	@"$(DOCKER)" push "$(DOCKER_PUSH_IMAGE):$(TAG)"
 	@echo "==> Docker 镜像已推送: $(DOCKER_PUSH_IMAGE):$(TAG)"

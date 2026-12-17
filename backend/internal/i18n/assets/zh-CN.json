@@ -1435,5 +1435,152 @@
   },
   "legacy.error.58882a3580d4df69": {
     "other": "集群拒绝读取，请检查容器和日志状态"
+  },
+  "legacy.error.233ffc6532ae3b3a": {
+    "other": "Helm Manifest 包含无效资源"
+  },
+  "legacy.error.a74258067780af9e": {
+    "other": "Helm 发布记录与目标不一致"
+  },
+  "legacy.error.b1c5a931d4a8d9f1": {
+    "other": "Helm 发布记录超出读取限制"
+  },
+  "legacy.error.6775647ec7bbe30b": {
+    "other": "Helm 发布记录身份或大小无效"
+  },
+  "legacy.error.8fb7f60849ce46a9": {
+    "other": "Helm 记录分页未推进"
+  },
+  "legacy.error.d13032e9e59beb28": {
+    "other": "OpenCost 共享数据源需要 cluster 标签"
+  },
+  "legacy.error.a1e5e7fc5a941222": {
+    "other": "TLS 证书采集分页未推进"
+  },
+  "legacy.error.95170349ac401d87": {
+    "other": "不支持的应用资源操作"
+  },
+  "legacy.error.42eec7ff1ccdf995": {
+    "other": "不支持的集群凭据配置"
+  },
+  "legacy.error.d6b5d5a3b1f12f87": {
+    "other": "专用成本数据源返回多个集群，请配置共享数据源"
+  },
+  "legacy.error.970d9f7730081429": {
+    "other": "仅支持同类型 ConfigMap 或 Service 对比"
+  },
+  "legacy.error.d7c4ec33f95d4ed3": {
+    "other": "凭据密钥不可用"
+  },
+  "legacy.error.f9df8ba908d868c7": {
+    "other": "升级版本或兼容性评估失败"
+  },
+  "legacy.error.8bbce4cf08a08fdf": {
+    "other": "告警消息分类不存在或已禁用"
+  },
+  "legacy.error.b7f2ea29026adb55": {
+    "other": "应用资源提交结果需要核对"
+  },
+  "legacy.error.b4d69bed892f4ba0": {
+    "other": "数据源服务地址无效"
+  },
+  "legacy.error.6ea7acaf8426e36b": {
+    "other": "数据源范围无效"
+  },
+  "legacy.error.d498e5cc2f12db62": {
+    "other": "无法解析 API 发现目录"
+  },
+  "legacy.error.5a67a9bb2552ad1f": {
+    "other": "无法解析实际集群版本"
+  },
+  "legacy.error.f1d4099ce25b0776": {
+    "other": "无法读取集群版本"
+  },
+  "legacy.error.a4e122e4c233c414": {
+    "other": "未知资源监听事件"
+  },
+  "legacy.error.a7f8d8fe0dbf2e71": {
+    "other": "生成 Helm Values 失败"
+  },
+  "legacy.error.c3906ee619cae0e6": {
+    "other": "生成 Helm 脱敏清单失败"
+  },
+  "legacy.error.bff234ccbbc52c9a": {
+    "other": "监听返回无效资源版本"
+  },
+  "legacy.error.820ed2aad295a69e": {
+    "other": "监听返回无效资源身份"
+  },
+  "legacy.error.0704fdad1df91ab8": {
+    "other": "缺少共享数据源集群标签"
+  },
+  "legacy.error.50ce595b6adce65d": {
+    "other": "缺少集群连接信息"
+  },
+  "legacy.error.8ee88c1e131797b3": {
+    "other": "解压 Helm 发布记录失败"
+  },
+  "legacy.error.7cc548a005d5addf": {
+    "other": "解析 Helm 发布记录失败"
+  },
+  "legacy.error.fd176f0ce86aaf8a": {
+    "other": "认证数据源必须使用 TLS"
+  },
+  "legacy.error.f09bc9728bc9f4ab": {
+    "other": "诊断目标已移除或当前不可读"
+  },
+  "legacy.error.d4f6b719865db9fe": {
+    "other": "读取 Helm Manifest 失败"
+  },
+  "legacy.error.7cd016058a2d5b92": {
+    "other": "读取 Helm 发布记录失败"
+  },
+  "legacy.error.3182983f065486f6": {
+    "other": "资源元数据分页未推进"
+  },
+  "legacy.error.9131295789174299": {
+    "other": "资源元数据分页版本发生变化"
+  },
+  "legacy.error.d8e6aa55c2341c22": {
+    "other": "资源字段管理迁移前身份已变化"
+  },
+  "legacy.error.88ed803d44c74f7d": {
+    "other": "资源字段管理迁移结果需要核对"
+  },
+  "legacy.error.abbe80cff05cf1df": {
+    "other": "资源身份不完整"
+  },
+  "legacy.error.e4a5482165320d72": {
+    "other": "资源身份或归属已变化"
+  },
+  "legacy.error.f1fe9b199a23a663": {
+    "other": "连接配置不可用"
+  },
+  "legacy.error.7207f9d50e09c678": {
+    "other": "部分资源采集范围未完成"
+  },
+  "legacy.error.e32728abd132494f": {
+    "other": "集群 %d 观测未完整完成"
+  },
+  "legacy.error.71d69030a7e1ab62": {
+    "other": "集群 %d: %w"
+  },
+  "legacy.error.59f27bbb1cbda55a": {
+    "other": "集群上下文不存在"
+  },
+  "legacy.error.f24a498c86e81c1d": {
+    "other": "集群凭据密钥未初始化"
+  },
+  "legacy.error.344000a8c7a78e3d": {
+    "other": "集群凭据格式无效"
+  },
+  "legacy.error.5285c4ddb62780e8": {
+    "other": "集群接入配置无效"
+  },
+  "legacy.error.6bb8cd80534727d5": {
+    "other": "集群连接地址无效"
+  },
+  "legacy.error.aecb33707b723bb3": {
+    "other": "集群连接配置已更新"
   }
 }

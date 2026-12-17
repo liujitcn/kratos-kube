@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { applicationDetail, deliveryFields } from '../packages/modules/manager/src/components/kube/delivery.ts';
+import { applicationDetail, deliveryFields } from '../packages/modules/manager/src/components/applications/delivery.ts';
 
 test('应用详情兼容服务端省略空的版本与部署列表', () => {
   const application = { id: '1' };

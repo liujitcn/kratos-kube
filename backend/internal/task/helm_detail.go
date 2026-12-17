@@ -90,7 +90,7 @@ func helmDetailProjection(secret *v1.Secret, target ManifestTarget, version int)
 			continue
 		}
 		if obj.GetKind() == "" || obj.GetAPIVersion() == "" {
-			return ResourceManifest{}, fmt.Errorf("Helm Manifest 包含无效资源")
+			return ResourceManifest{}, fmt.Errorf("Helm Manifest 包含无效资源") //nolint:staticcheck // ST1005: 专有名词大写
 		}
 		var projection ResourceManifest
 		projection, err = manifestProjection(obj)
@@ -124,7 +124,7 @@ func decodeHelmRelease(secret *v1.Secret, target ManifestTarget, version int) (h
 	const limit = 16 << 20
 	encoded := secret.Data["release"]
 	if secret.Type != v1.SecretType("helm.sh/release.v1") || secret.Namespace != target.Namespace || secret.Labels["owner"] != "helm" || secret.Labels["name"] != target.Name || secret.Labels["version"] != fmt.Sprint(version) || len(encoded) == 0 || len(encoded) > limit {
-		return helmReleaseRecord{}, fmt.Errorf("Helm 发布记录身份或大小无效")
+		return helmReleaseRecord{}, fmt.Errorf("Helm 发布记录身份或大小无效") //nolint:staticcheck // ST1005: 专有名词大写
 	}
 	data, err := base64.StdEncoding.DecodeString(string(encoded))
 	if err != nil {
@@ -143,12 +143,12 @@ func decodeHelmRelease(secret *v1.Secret, target ManifestTarget, version int) (h
 		}
 	}
 	if len(data) > limit {
-		return helmReleaseRecord{}, fmt.Errorf("Helm 发布记录超出读取限制")
+		return helmReleaseRecord{}, fmt.Errorf("Helm 发布记录超出读取限制") //nolint:staticcheck // ST1005: 专有名词大写
 	}
 	var release helmReleaseRecord
 	err = json.Unmarshal(data, &release)
 	if err != nil || release.Name != target.Name || release.Namespace != target.Namespace || release.Version != version {
-		return helmReleaseRecord{}, fmt.Errorf("Helm 发布记录与目标不一致")
+		return helmReleaseRecord{}, fmt.Errorf("Helm 发布记录与目标不一致") //nolint:staticcheck // ST1005: 专有名词大写
 	}
 	return release, nil
 }

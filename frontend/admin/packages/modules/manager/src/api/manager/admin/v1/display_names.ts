@@ -3,7 +3,7 @@ import { defBaseMessageCategoryService } from '@liujitcn/kratos-admin-system/api
 import { alertRecordService } from './alert_record';
 import { assessmentTaskService } from './assessment_task';
 import { clusterCredentialService } from './cluster_credential';
-import type { Row } from '../../../../components/kube/types';
+import type { Row } from '../../../../components/shared/types';
 
 const actors = { created_by: 'created_by_name', updated_by: 'updated_by_name', acknowledged_by: 'acknowledged_by_name', user_id: 'user_name' };
 

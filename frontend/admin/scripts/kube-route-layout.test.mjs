@@ -23,7 +23,7 @@ test('集群列表和接入配置抽屉位于同一个页面根元素内', () =>
 });
 
 test('资源指标只保留时段选择，图表和空状态位于工具栏下方', () => {
-  const [section] = templateRoots('components/kube/MetricTrend.vue');
+  const [section] = templateRoots('components/monitoring/MetricTrend.vue');
   const [toolbar, charts, empty] = section.children.filter(node => node.tag);
   assert.deepEqual(toolbar.children.filter(node => node.tag).map(node => node.tag), ['el-radio-group']);
   assert.ok(charts.children.some(node => node.props?.some(prop => prop.name === 'for')));
@@ -32,11 +32,11 @@ test('资源指标只保留时段选择，图表和空状态位于工具栏下�
 
 test('管理端各详情入口使用侧边抽屉，应用表单保留对话框', () => {
   const drawers = {
-    'components/kube/KubeTable.vue': ['detailVisible'],
-    'components/kube/OverviewFeed.vue': ['showAll', 'showDetail'],
-    'components/kube/ApplicationManagement.vue': ['detailVisible', 'previewVisible', 'yamlVisible', 'compareVisible', 'historyVisible'],
-    'components/kube/ApplicationReleaseDialog.vue': ['visible'],
-    'components/kube/ManifestCreate.vue': ['visible'],
+    'components/resources/KubeTable.vue': ['detailVisible'],
+    'components/monitoring/OverviewFeed.vue': ['showAll', 'showDetail'],
+    'components/applications/ApplicationManagement.vue': ['detailVisible', 'previewVisible', 'yamlVisible', 'compareVisible', 'historyVisible'],
+    'components/applications/ApplicationReleaseDialog.vue': ['visible'],
+    'components/resources/ManifestCreate.vue': ['visible'],
     'views/kube/capacity/index.vue': ['recommendationsVisible'],
     'views/kube/compare/index.vue': ['resultVisible'],
     'views/kube/upgrade/index.vue': ['itemsVisible'],
@@ -89,7 +89,7 @@ test('系统模块详情、预览和日志使用抽屉，共用编辑器只在�
 });
 
 test('运维总览只在抽屉中加载完整管理表格，摘要不渲染搜索卡片和工具栏', () => {
-  for (const file of ['views/kube/overview/index.vue', 'components/kube/OverviewFeed.vue']) {
+  for (const file of ['views/kube/overview/index.vue', 'components/monitoring/OverviewFeed.vue']) {
     const pending = templateRoots(file);
     while (pending.length) {
       const node = pending.pop();

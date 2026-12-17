@@ -66,6 +66,7 @@
   "kube.pod_count": "Pods",
   "kube.alert_count": "Active alerts",
   "kube.ready": "Ready",
+  "kube.not_ready": "NotReady",
   "kube.region": "Region",
   "kube.environment": "Environment",
   "kube.version": "Version",

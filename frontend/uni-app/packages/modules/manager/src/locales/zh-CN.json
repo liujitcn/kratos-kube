@@ -66,6 +66,7 @@
   "kube.pod_count": "Pod",
   "kube.alert_count": "活动告警",
   "kube.ready": "就绪",
+  "kube.not_ready": "未就绪",
   "kube.region": "区域",
   "kube.environment": "环境",
   "kube.version": "版本",

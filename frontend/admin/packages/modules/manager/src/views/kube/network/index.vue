@@ -3,8 +3,8 @@
 </template>
 
 <script setup lang="ts">
-import KubeTable from "../../../components/kube/KubeTable.vue";
-import { resourceInfoTable } from "../../../components/kube/resource_info";
+import KubeTable from "../../../components/resources/KubeTable.vue";
+import { resourceInfoTable } from "../../../components/resources/resource_info";
 
 defineOptions({ name: "KubeNetwork" });
 const config = { ...resourceInfoTable, filters: {"category": 4} };

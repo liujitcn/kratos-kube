@@ -9,10 +9,10 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { t } from "@liujitcn/kratos-admin-core";
-import KubeTable from "../../../components/kube/KubeTable.vue";
-import { alertRecordTable } from "../../../components/kube/alert_record";
-import { alertRuleTable } from "../../../components/kube/alert_rule";
-import { alertActionTable } from "../../../components/kube/alert_action";
+import KubeTable from "../../../components/resources/KubeTable.vue";
+import { alertRecordTable } from "../../../components/alerts/alert_record";
+import { alertRuleTable } from "../../../components/alerts/alert_rule";
+import { alertActionTable } from "../../../components/alerts/alert_action";
 
 defineOptions({ name: "KubeAlerts" });
 const active = ref("alert_record");

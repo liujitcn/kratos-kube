@@ -1,4 +1,14 @@
+import { getCurrentLocale } from "@liujitcn/kratos-taro-app-core";
 import type { MonitorOverview as ResourceOverview, MonitorQuery as ListResourceRequest } from "../api/monitor";
+
+/** 按当前语言格式化数值（千分位与小数分隔符随 locale 变化）。 */
+function formatNumber(value: number): string {
+  try {
+    return new Intl.NumberFormat(getCurrentLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
+  } catch {
+    return value.toFixed(1);
+  }
+}
 
 export const homeViews = [
   "monitoring",
@@ -120,12 +130,12 @@ export function query(
 }
 export function gib(bytes: string): string {
   return bytes && Number.isFinite(Number(bytes))
-    ? (Number(bytes) / 1073741824).toFixed(1)
+    ? formatNumber(Number(bytes) / 1073741824)
     : "—";
 }
 export function percent(value: string): string {
   return value && Number.isFinite(Number(value))
-    ? `${Number(value).toFixed(1)}%`
+    ? `${formatNumber(Number(value))}%`
     : "—";
 }
 export function width(value: string): string {

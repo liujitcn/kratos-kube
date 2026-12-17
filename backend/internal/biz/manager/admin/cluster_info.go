@@ -649,9 +649,10 @@ func localizeRow(ctx context.Context, row any) {
 	case *adminv1.AssessmentTask:
 		value.ErrorMessage = i18n.Localize(ctx, value.ErrorMessage)
 	case *adminv1.AssessmentItem:
-		if value.CheckCode == "REMOVED_API" {
+		switch value.CheckCode {
+		case "REMOVED_API":
 			value.Message = i18n.LocalizeRemovedAPI(ctx, value.Message)
-		} else if value.CheckCode == "NODE_VERSION_SKEW" {
+		case "NODE_VERSION_SKEW":
 			value.Message = i18n.Localize(ctx, value.Message)
 		}
 	case *adminv1.OperationRecord:

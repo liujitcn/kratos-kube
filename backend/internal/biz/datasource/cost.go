@@ -21,7 +21,8 @@ func NamespaceCosts(source Source, items []cost.Allocation, namespace string) ([
 		}
 	case 2:
 		if source.ClusterLabel != "cluster" || source.ClusterLabelValue == "" {
-			return nil, fmt.Errorf("OpenCost 共享数据源需要 cluster 标签")
+			// OpenCost 为专有名词，且该文案是 i18n legacy key 源文，改首字母会破坏翻译键。
+			return nil, fmt.Errorf("OpenCost 共享数据源需要 cluster 标签") //nolint:staticcheck // ST1005: 专有名词大写
 		}
 		scope.Cluster = source.ClusterLabelValue
 	default:

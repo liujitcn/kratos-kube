@@ -1435,5 +1435,152 @@
   },
   "legacy.error.58882a3580d4df69": {
     "other": "叢集拒絕讀取，請檢查容器和日誌狀態"
+  },
+  "legacy.error.233ffc6532ae3b3a": {
+    "other": "Helm 資訊清單包含無效資源"
+  },
+  "legacy.error.a74258067780af9e": {
+    "other": "Helm 發布記錄與目標不一致"
+  },
+  "legacy.error.b1c5a931d4a8d9f1": {
+    "other": "Helm 發布記錄超出讀取限制"
+  },
+  "legacy.error.6775647ec7bbe30b": {
+    "other": "Helm 發布記錄識別碼或大小無效"
+  },
+  "legacy.error.8fb7f60849ce46a9": {
+    "other": "Helm 記錄分頁未推進"
+  },
+  "legacy.error.d13032e9e59beb28": {
+    "other": "OpenCost 共享資料來源需要 cluster 標籤"
+  },
+  "legacy.error.a1e5e7fc5a941222": {
+    "other": "TLS 憑證採集分頁未推進"
+  },
+  "legacy.error.95170349ac401d87": {
+    "other": "不支援的應用程式資源操作"
+  },
+  "legacy.error.42eec7ff1ccdf995": {
+    "other": "不支援的叢集憑證設定"
+  },
+  "legacy.error.d6b5d5a3b1f12f87": {
+    "other": "專用成本資料來源回傳多個叢集，請設定共享資料來源"
+  },
+  "legacy.error.970d9f7730081429": {
+    "other": "僅支援同類型 ConfigMap 或 Service 比對"
+  },
+  "legacy.error.d7c4ec33f95d4ed3": {
+    "other": "憑證金鑰無法使用"
+  },
+  "legacy.error.f9df8ba908d868c7": {
+    "other": "升級版本或相容性評估失敗"
+  },
+  "legacy.error.8bbce4cf08a08fdf": {
+    "other": "警示訊息分類不存在或已停用"
+  },
+  "legacy.error.b7f2ea29026adb55": {
+    "other": "應用程式資源提交結果需要核對"
+  },
+  "legacy.error.b4d69bed892f4ba0": {
+    "other": "資料來源服務地址無效"
+  },
+  "legacy.error.6ea7acaf8426e36b": {
+    "other": "資料來源範圍無效"
+  },
+  "legacy.error.d498e5cc2f12db62": {
+    "other": "無法解析 API 探索目錄"
+  },
+  "legacy.error.5a67a9bb2552ad1f": {
+    "other": "無法解析實際叢集版本"
+  },
+  "legacy.error.f1d4099ce25b0776": {
+    "other": "無法讀取叢集版本"
+  },
+  "legacy.error.a4e122e4c233c414": {
+    "other": "未知資源監聽事件"
+  },
+  "legacy.error.a7f8d8fe0dbf2e71": {
+    "other": "產生 Helm Values 失敗"
+  },
+  "legacy.error.c3906ee619cae0e6": {
+    "other": "產生 Helm 脫敏資訊清單失敗"
+  },
+  "legacy.error.bff234ccbbc52c9a": {
+    "other": "監聽回傳無效資源版本"
+  },
+  "legacy.error.820ed2aad295a69e": {
+    "other": "監聽回傳無效資源識別碼"
+  },
+  "legacy.error.0704fdad1df91ab8": {
+    "other": "缺少共享資料來源叢集標籤"
+  },
+  "legacy.error.50ce595b6adce65d": {
+    "other": "缺少叢集連線資訊"
+  },
+  "legacy.error.8ee88c1e131797b3": {
+    "other": "解壓 Helm 發布記錄失敗"
+  },
+  "legacy.error.7cc548a005d5addf": {
+    "other": "解析 Helm 發布記錄失敗"
+  },
+  "legacy.error.fd176f0ce86aaf8a": {
+    "other": "認證資料來源必須使用 TLS"
+  },
+  "legacy.error.f09bc9728bc9f4ab": {
+    "other": "診斷目標已移除或目前無法讀取"
+  },
+  "legacy.error.d4f6b719865db9fe": {
+    "other": "讀取 Helm 資訊清單失敗"
+  },
+  "legacy.error.7cd016058a2d5b92": {
+    "other": "讀取 Helm 發布記錄失敗"
+  },
+  "legacy.error.3182983f065486f6": {
+    "other": "資源中繼資料分頁未推進"
+  },
+  "legacy.error.9131295789174299": {
+    "other": "資源中繼資料分頁版本發生變化"
+  },
+  "legacy.error.d8e6aa55c2341c22": {
+    "other": "資源欄位管理遷移前識別碼已變化"
+  },
+  "legacy.error.88ed803d44c74f7d": {
+    "other": "資源欄位管理遷移結果需要核對"
+  },
+  "legacy.error.abbe80cff05cf1df": {
+    "other": "資源識別碼不完整"
+  },
+  "legacy.error.e4a5482165320d72": {
+    "other": "資源識別碼或歸屬已變化"
+  },
+  "legacy.error.f1fe9b199a23a663": {
+    "other": "連線設定無法使用"
+  },
+  "legacy.error.7207f9d50e09c678": {
+    "other": "部分資源採集範圍未完成"
+  },
+  "legacy.error.e32728abd132494f": {
+    "other": "叢集 %d 觀測未完整完成"
+  },
+  "legacy.error.71d69030a7e1ab62": {
+    "other": "叢集 %d: %w"
+  },
+  "legacy.error.59f27bbb1cbda55a": {
+    "other": "叢集上下文不存在"
+  },
+  "legacy.error.f24a498c86e81c1d": {
+    "other": "叢集憑證金鑰未初始化"
+  },
+  "legacy.error.344000a8c7a78e3d": {
+    "other": "叢集憑證格式無效"
+  },
+  "legacy.error.5285c4ddb62780e8": {
+    "other": "叢集接入設定無效"
+  },
+  "legacy.error.6bb8cd80534727d5": {
+    "other": "叢集連線地址無效"
+  },
+  "legacy.error.aecb33707b723bb3": {
+    "other": "叢集連線設定已更新"
   }
 }

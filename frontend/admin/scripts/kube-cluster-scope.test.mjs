@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { clusterCredentialForm, clusterCredentialPayload, clusterInfoForm, clusterDataSourceForm } from '../packages/modules/manager/src/components/kube/forms.ts';
-import { scopedClusterTable } from '../packages/modules/manager/src/components/kube/scoped-cluster-table.ts';
+import { clusterCredentialForm, clusterCredentialPayload, clusterInfoForm, clusterDataSourceForm } from '../packages/modules/manager/src/components/shared/forms.ts';
+import { scopedClusterTable } from '../packages/modules/manager/src/components/clusters/scoped-cluster-table.ts';
 
 const project = { tenant_id: '10', project_id: '20', name: '集群 A', code: 'a' };
 

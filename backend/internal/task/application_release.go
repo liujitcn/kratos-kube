@@ -314,12 +314,14 @@ func applicationReleasePlan(release ApplicationRelease) ([]applicationReleaseSte
 		if copy.GetAPIVersion() == "v1" && copy.GetKind() == "Secret" {
 			values, _, err := unstructured.NestedStringMap(copy.Object, "stringData")
 			if err != nil {
-				return nil, fmt.Errorf("Secret stringData 格式无效")
+				// Secret 为 K8s 资源专有名词，且该文案是 i18n legacy key 源文，改首字母会破坏翻译键。
+				return nil, fmt.Errorf("Secret stringData 格式无效") //nolint:staticcheck // ST1005: 专有名词大写
 			}
 			var encoded map[string]string
 			encoded, _, err = unstructured.NestedStringMap(copy.Object, "data")
 			if err != nil {
-				return nil, fmt.Errorf("Secret data 格式无效")
+				// 同上：文案是 i18n legacy key 源文，不可改动首字母。
+				return nil, fmt.Errorf("Secret data 格式无效") //nolint:staticcheck // ST1005: 专有名词大写
 			}
 			if encoded == nil {
 				encoded = map[string]string{}

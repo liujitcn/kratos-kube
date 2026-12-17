@@ -60,20 +60,20 @@
   </div>
 </template>
 <script setup lang="ts">
-import { displayTime } from '../../../components/kube/display-fields';
+import { displayTime } from '../../../components/shared/display-fields';
 import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
-import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
+import ClusterScopeSelect from '../../../components/clusters/ClusterScopeSelect.vue';
 import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
-import { useClusterScope } from '../../../components/kube/cluster-scope';
+import { useClusterScope } from '../../../components/clusters/cluster-scope';
 import { computed, onMounted, ref } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { clusterInfoService } from '../../../api/manager/admin/v1/cluster_info';
 import { clusterStatusService } from '../../../api/manager/admin/v1/cluster_status';
 import type { GetCapacityRecommendationsResponse } from '../../../rpc/manager/admin/v1/cluster_status';
-import { pageRequest } from '../../../components/kube/types';
-import { keyedRows } from '../../../components/kube/table-rows';
-import UsageValue from '../../../components/kube/UsageValue.vue';
+import { pageRequest } from '../../../components/shared/types';
+import { keyedRows } from '../../../components/shared/table-rows';
+import UsageValue from '../../../components/monitoring/UsageValue.vue';
 
 defineOptions({ name: 'KubeCapacity' });
 const loading = ref(false);

@@ -4,6 +4,21 @@
   min-height: 0;
 }
 
+.kube-detail-table {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  > .table-box,
+  .table-main {
+    min-height: 0;
+  }
+
+  .table-search {
+    flex-shrink: 0;
+  }
+}
+
 @media (width <= 768px) {
   .kube-detail-drawer .el-descriptions__table.is-bordered > tbody > tr {
     display: grid;

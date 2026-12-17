@@ -44,9 +44,9 @@
 import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import type { ColumnProps, RenderScope } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
-import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
-import { useClusterScope } from '../../../components/kube/cluster-scope';
-import { keyedRows } from '../../../components/kube/table-rows';
+import ClusterScopeSelect from '../../../components/clusters/ClusterScopeSelect.vue';
+import { useClusterScope } from '../../../components/clusters/cluster-scope';
+import { keyedRows } from '../../../components/shared/table-rows';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { clusterDataSourceService } from '../../../api/manager/admin/v1/cluster_data_source';

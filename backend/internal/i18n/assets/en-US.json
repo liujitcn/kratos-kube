@@ -1435,5 +1435,152 @@
   },
   "legacy.error.58882a3580d4df69": {
     "other": "The cluster rejected the request. Check the container and log status."
+  },
+  "legacy.error.233ffc6532ae3b3a": {
+    "other": "Helm manifest contains invalid resources"
+  },
+  "legacy.error.a74258067780af9e": {
+    "other": "Helm release record does not match the target"
+  },
+  "legacy.error.b1c5a931d4a8d9f1": {
+    "other": "Helm release record exceeds the read limit"
+  },
+  "legacy.error.6775647ec7bbe30b": {
+    "other": "Helm release record identity or size is invalid"
+  },
+  "legacy.error.8fb7f60849ce46a9": {
+    "other": "Helm record pagination did not advance"
+  },
+  "legacy.error.d13032e9e59beb28": {
+    "other": "OpenCost shared data source requires a cluster label"
+  },
+  "legacy.error.a1e5e7fc5a941222": {
+    "other": "TLS certificate collection pagination did not advance"
+  },
+  "legacy.error.95170349ac401d87": {
+    "other": "Unsupported application resource operation"
+  },
+  "legacy.error.42eec7ff1ccdf995": {
+    "other": "Unsupported cluster credential configuration"
+  },
+  "legacy.error.d6b5d5a3b1f12f87": {
+    "other": "The dedicated cost data source returned multiple clusters; configure a shared data source"
+  },
+  "legacy.error.970d9f7730081429": {
+    "other": "Only ConfigMaps or Services of the same type can be compared"
+  },
+  "legacy.error.d7c4ec33f95d4ed3": {
+    "other": "Credential secret is unavailable"
+  },
+  "legacy.error.f9df8ba908d868c7": {
+    "other": "Upgrade version or compatibility assessment failed"
+  },
+  "legacy.error.8bbce4cf08a08fdf": {
+    "other": "The alert message category does not exist or is disabled"
+  },
+  "legacy.error.b7f2ea29026adb55": {
+    "other": "The application resource submission result needs verification"
+  },
+  "legacy.error.b4d69bed892f4ba0": {
+    "other": "Data source service address is invalid"
+  },
+  "legacy.error.6ea7acaf8426e36b": {
+    "other": "Data source scope is invalid"
+  },
+  "legacy.error.d498e5cc2f12db62": {
+    "other": "Unable to parse the API discovery catalog"
+  },
+  "legacy.error.5a67a9bb2552ad1f": {
+    "other": "Unable to parse the actual cluster version"
+  },
+  "legacy.error.f1d4099ce25b0776": {
+    "other": "Unable to read the cluster version"
+  },
+  "legacy.error.a4e122e4c233c414": {
+    "other": "Unknown resource watch event"
+  },
+  "legacy.error.a7f8d8fe0dbf2e71": {
+    "other": "Failed to generate Helm values"
+  },
+  "legacy.error.c3906ee619cae0e6": {
+    "other": "Failed to generate the sanitized Helm manifest"
+  },
+  "legacy.error.bff234ccbbc52c9a": {
+    "other": "Watch returned an invalid resource version"
+  },
+  "legacy.error.820ed2aad295a69e": {
+    "other": "Watch returned an invalid resource identity"
+  },
+  "legacy.error.0704fdad1df91ab8": {
+    "other": "Missing cluster label for the shared data source"
+  },
+  "legacy.error.50ce595b6adce65d": {
+    "other": "Missing cluster connection information"
+  },
+  "legacy.error.8ee88c1e131797b3": {
+    "other": "Failed to decompress the Helm release record"
+  },
+  "legacy.error.7cc548a005d5addf": {
+    "other": "Failed to parse the Helm release record"
+  },
+  "legacy.error.fd176f0ce86aaf8a": {
+    "other": "Authenticated data sources must use TLS"
+  },
+  "legacy.error.f09bc9728bc9f4ab": {
+    "other": "The diagnostic target has been removed or is currently unreadable"
+  },
+  "legacy.error.d4f6b719865db9fe": {
+    "other": "Failed to read the Helm manifest"
+  },
+  "legacy.error.7cd016058a2d5b92": {
+    "other": "Failed to read the Helm release record"
+  },
+  "legacy.error.3182983f065486f6": {
+    "other": "Resource metadata pagination did not advance"
+  },
+  "legacy.error.9131295789174299": {
+    "other": "The resource metadata pagination version has changed"
+  },
+  "legacy.error.d8e6aa55c2341c22": {
+    "other": "The resource identity changed before field management migration"
+  },
+  "legacy.error.88ed803d44c74f7d": {
+    "other": "The field management migration result needs verification"
+  },
+  "legacy.error.abbe80cff05cf1df": {
+    "other": "Resource identity is incomplete"
+  },
+  "legacy.error.e4a5482165320d72": {
+    "other": "Resource identity or ownership has changed"
+  },
+  "legacy.error.f1fe9b199a23a663": {
+    "other": "Connection configuration is unavailable"
+  },
+  "legacy.error.7207f9d50e09c678": {
+    "other": "The collection scope of some resources is incomplete"
+  },
+  "legacy.error.e32728abd132494f": {
+    "other": "Cluster %d observation did not complete fully"
+  },
+  "legacy.error.71d69030a7e1ab62": {
+    "other": "Cluster %d: %w"
+  },
+  "legacy.error.59f27bbb1cbda55a": {
+    "other": "Cluster context does not exist"
+  },
+  "legacy.error.f24a498c86e81c1d": {
+    "other": "Cluster credential secret is not initialized"
+  },
+  "legacy.error.344000a8c7a78e3d": {
+    "other": "Cluster credential format is invalid"
+  },
+  "legacy.error.5285c4ddb62780e8": {
+    "other": "Cluster onboarding configuration is invalid"
+  },
+  "legacy.error.6bb8cd80534727d5": {
+    "other": "Cluster connection address is invalid"
+  },
+  "legacy.error.aecb33707b723bb3": {
+    "other": "Cluster connection configuration has been updated"
   }
 }

@@ -6,9 +6,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
-import KubeTable from '../../../components/kube/KubeTable.vue';
-import { resourceInfoTable } from '../../../components/kube/resource_info';
-import type { Row } from '../../../components/kube/types';
+import KubeTable from '../../../components/resources/KubeTable.vue';
+import { resourceInfoTable } from '../../../components/resources/resource_info';
+import type { Row } from '../../../components/shared/types';
 defineOptions({ name: 'KubeCertificates' });
 const statuses = ['', 'expiring', 'expired', 'valid', 'unknown'];
 const config = computed(() => ({...resourceInfoTable, fields:['name','cluster_id','namespace','dns_names','certificate_not_after','certificate_days','certificate_state'], filters:{certificate_only:true}, searchConfig: { ...resourceInfoTable.searchConfig, certificate_state: { el: 'select' as const, key: 'certificate_status', enum: statuses.filter(Boolean).map(value => ({ value, label: t(`manager.kube.cert_${value}`) })) } }, page:async (req: Parameters<typeof resourceInfoTable.page>[0]) => {

@@ -3,8 +3,8 @@
 </template>
 
 <script setup lang="ts">
-import KubeTable from "../../../components/kube/KubeTable.vue";
-import { nodeInfoTable } from "../../../components/kube/node_info";
+import KubeTable from "../../../components/resources/KubeTable.vue";
+import { nodeInfoTable } from "../../../components/clusters/node_info";
 
 defineOptions({ name: "KubeNodes" });
 const config = nodeInfoTable;

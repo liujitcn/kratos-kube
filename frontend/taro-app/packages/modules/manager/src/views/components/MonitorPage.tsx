@@ -388,7 +388,7 @@ export default function MonitorPage({ page }: { page: string }) {
         ["node", selected.node_name],
         ["app", selected.app_name],
         ...(selected.kind === "Node" && selected.api_group === "" ? [
-          ["ready", selected.node_ready === "true" ? "Ready" : selected.node_ready === "false" ? "NotReady" : "—"],
+          ["ready", selected.node_ready === "true" ? translate("ready") : selected.node_ready === "false" ? translate("not_ready") : "—"],
           ["schedulable", selected.node_schedulable ? translate(selected.node_schedulable === "true" ? "schedulable" : "unschedulable") : "—"],
           ["node_pod_capacity", `${selected.node_pod_count || "—"}/${selected.node_pod_capacity || "—"}`],
           ["cpu", percent(selected.cpu_usage_percent)],

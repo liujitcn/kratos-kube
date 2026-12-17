@@ -37,6 +37,17 @@ SQL_SOURCE_LOCALE = "zh-CN"
 PLATFORM_IDS = (1120, 1200, 1210)
 SOURCE_LOCALE = DEFAULT_LOCALE
 
+# 升级评估说明文案由集群运行时返回，经 i18n.LocalizeRemovedAPI 按源文动态翻译，
+# 代码中不存在字面量引用。若未来新增“未使用 key”检测，须将以下键列入豁免，避免误判为废弃。
+DYNAMIC_MESSAGE_KEYS = frozenset({
+    "legacy.error.28cca17da0cbf498",
+    "legacy.error.46f7cc0eca6be676",
+    "legacy.error.5c47fd04ec8ebfc4",
+    "legacy.error.8b7639ce5b3b11c7",
+    "legacy.error.d06dc7e221700107",
+    "legacy.error.d3040735a5273f0b",
+})
+
 
 class VerificationError(ValueError):
     """表示一个国际化校验项失败。"""
@@ -142,7 +153,11 @@ def verify_code_references() -> None:
                     r'i18n\.Localize\(\w+,', r'\bMessage:', r'\.Message\s*=', r'\["error_message"\]\s*=',
                     r'"error_message":', r'\bstatus, message\s*:?=\s*\d+,',
                 ]
-                if path.name in {"manifest_operation.go", "application_manifest.go", "condition.go"}:
+                # task 目录中的固定中文错误文案经 i18n.Localize(ctx, err.Error()) 对外翻译，
+                # 必须与 biz 层一样纳入 legacy key 覆盖检查，避免硬编码文案成为校验盲区。
+                if path.relative_to(ROOT / "backend/internal").parts[0] == "task":
+                    prefixes.append(r'fmt\.Errorf\(')
+                elif path.name in {"manifest_operation.go", "application_manifest.go", "condition.go"}:
                     prefixes.append(r'fmt\.Errorf\(')
                 for match in re.finditer(r'(?:' + '|'.join(prefixes) + r')\s*"([^"\n]+)"', text):
                     source = match.group(1)

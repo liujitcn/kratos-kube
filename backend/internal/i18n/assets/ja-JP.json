@@ -1435,5 +1435,152 @@
   },
   "legacy.error.58882a3580d4df69": {
     "other": "クラスターが読み取りを拒否しました。コンテナとログの状態を確認してください"
+  },
+  "legacy.error.233ffc6532ae3b3a": {
+    "other": "Helm マニフェストに無効なリソースが含まれています"
+  },
+  "legacy.error.a74258067780af9e": {
+    "other": "Helm リリース記録がターゲットと一致しません"
+  },
+  "legacy.error.b1c5a931d4a8d9f1": {
+    "other": "Helm リリース記録が読み取り制限を超えています"
+  },
+  "legacy.error.6775647ec7bbe30b": {
+    "other": "Helm リリース記録の識別子またはサイズが無効です"
+  },
+  "legacy.error.8fb7f60849ce46a9": {
+    "other": "Helm 記録のページネーションが進みませんでした"
+  },
+  "legacy.error.d13032e9e59beb28": {
+    "other": "OpenCost 共有データソースには cluster ラベルが必要です"
+  },
+  "legacy.error.a1e5e7fc5a941222": {
+    "other": "TLS 証明書の収集ページネーションが進みませんでした"
+  },
+  "legacy.error.95170349ac401d87": {
+    "other": "サポートされていないアプリケーションリソースの操作"
+  },
+  "legacy.error.42eec7ff1ccdf995": {
+    "other": "サポートされていないクラスターの認証情報設定"
+  },
+  "legacy.error.d6b5d5a3b1f12f87": {
+    "other": "専用コストデータソースが複数のクラスターを返しました。共有データソースを設定してください"
+  },
+  "legacy.error.970d9f7730081429": {
+    "other": "同じ種類の ConfigMap または Service のみ比較できます"
+  },
+  "legacy.error.d7c4ec33f95d4ed3": {
+    "other": "認証情報のシークレットを利用できません"
+  },
+  "legacy.error.f9df8ba908d868c7": {
+    "other": "アップグレードバージョンまたは互換性評価に失敗しました"
+  },
+  "legacy.error.8bbce4cf08a08fdf": {
+    "other": "アラートメッセージのカテゴリが存在しない、または無効です"
+  },
+  "legacy.error.b7f2ea29026adb55": {
+    "other": "アプリケーションリソースの送信結果を確認する必要があります"
+  },
+  "legacy.error.b4d69bed892f4ba0": {
+    "other": "データソースサービスのアドレスが無効です"
+  },
+  "legacy.error.6ea7acaf8426e36b": {
+    "other": "データソースの範囲が無効です"
+  },
+  "legacy.error.d498e5cc2f12db62": {
+    "other": "API ディスカバリカタログを解析できません"
+  },
+  "legacy.error.5a67a9bb2552ad1f": {
+    "other": "実際のクラスターバージョンを解析できません"
+  },
+  "legacy.error.f1d4099ce25b0776": {
+    "other": "クラスターバージョンを読み取れません"
+  },
+  "legacy.error.a4e122e4c233c414": {
+    "other": "不明なリソース監視イベント"
+  },
+  "legacy.error.a7f8d8fe0dbf2e71": {
+    "other": "Helm Values の生成に失敗しました"
+  },
+  "legacy.error.c3906ee619cae0e6": {
+    "other": "Helm のマスキング済みマニフェストの生成に失敗しました"
+  },
+  "legacy.error.bff234ccbbc52c9a": {
+    "other": "監視が無効なリソースバージョンを返しました"
+  },
+  "legacy.error.820ed2aad295a69e": {
+    "other": "監視が無効なリソース識別子を返しました"
+  },
+  "legacy.error.0704fdad1df91ab8": {
+    "other": "共有データソースのクラスターラベルがありません"
+  },
+  "legacy.error.50ce595b6adce65d": {
+    "other": "クラスター接続情報がありません"
+  },
+  "legacy.error.8ee88c1e131797b3": {
+    "other": "Helm リリース記録の展開に失敗しました"
+  },
+  "legacy.error.7cc548a005d5addf": {
+    "other": "Helm リリース記録の解析に失敗しました"
+  },
+  "legacy.error.fd176f0ce86aaf8a": {
+    "other": "認証済みデータソースは TLS を使用する必要があります"
+  },
+  "legacy.error.f09bc9728bc9f4ab": {
+    "other": "診断対象が削除された、または現在読み取れません"
+  },
+  "legacy.error.d4f6b719865db9fe": {
+    "other": "Helm マニフェストの読み取りに失敗しました"
+  },
+  "legacy.error.7cd016058a2d5b92": {
+    "other": "Helm リリース記録の読み取りに失敗しました"
+  },
+  "legacy.error.3182983f065486f6": {
+    "other": "リソースメタデータのページネーションが進みませんでした"
+  },
+  "legacy.error.9131295789174299": {
+    "other": "リソースメタデータのページネーションバージョンが変更されました"
+  },
+  "legacy.error.d8e6aa55c2341c22": {
+    "other": "フィールド管理の移行前にリソースの識別子が変更されました"
+  },
+  "legacy.error.88ed803d44c74f7d": {
+    "other": "フィールド管理の移行結果を確認する必要があります"
+  },
+  "legacy.error.abbe80cff05cf1df": {
+    "other": "リソースの識別子が不完全です"
+  },
+  "legacy.error.e4a5482165320d72": {
+    "other": "リソースの識別子または所有権が変更されました"
+  },
+  "legacy.error.f1fe9b199a23a663": {
+    "other": "接続設定を利用できません"
+  },
+  "legacy.error.7207f9d50e09c678": {
+    "other": "一部のリソースの収集範囲が完了していません"
+  },
+  "legacy.error.e32728abd132494f": {
+    "other": "クラスター %d の観測が完全には完了していません"
+  },
+  "legacy.error.71d69030a7e1ab62": {
+    "other": "クラスター %d: %w"
+  },
+  "legacy.error.59f27bbb1cbda55a": {
+    "other": "クラスターコンテキストが存在しません"
+  },
+  "legacy.error.f24a498c86e81c1d": {
+    "other": "クラスターの認証情報シークレットが初期化されていません"
+  },
+  "legacy.error.344000a8c7a78e3d": {
+    "other": "クラスターの認証情報の形式が無効です"
+  },
+  "legacy.error.5285c4ddb62780e8": {
+    "other": "クラスターの接続設定が無効です"
+  },
+  "legacy.error.6bb8cd80534727d5": {
+    "other": "クラスター接続アドレスが無効です"
+  },
+  "legacy.error.aecb33707b723bb3": {
+    "other": "クラスター接続設定が更新されました"
   }
 }

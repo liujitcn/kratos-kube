@@ -61,11 +61,11 @@ import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { onMounted, reactive, ref, watch } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
-import ClusterScopeSelect from '../../../components/kube/ClusterScopeSelect.vue';
+import ClusterScopeSelect from '../../../components/clusters/ClusterScopeSelect.vue';
 import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
-import { useClusterScope } from '../../../components/kube/cluster-scope';
+import { useClusterScope } from '../../../components/clusters/cluster-scope';
 import { resourceInfoService } from '../../../api/manager/admin/v1/resource_info';
-import { pageRequest } from '../../../components/kube/types';
+import { pageRequest } from '../../../components/shared/types';
 import type { ResourceInfo, ResourceDifference } from '../../../rpc/manager/admin/v1/resource_info';
 defineOptions({ name: 'KubeCompare' });
 interface Selector {

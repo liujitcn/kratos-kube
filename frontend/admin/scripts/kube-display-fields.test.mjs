@@ -3,8 +3,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
-import { displayFields, displayValue, isIdentifier, scopeName } from '../packages/modules/manager/src/components/kube/display-fields.ts';
-import { alertRuleForm, clusterCredentialForm, clusterDataSourceForm, clusterInfoForm, notificationSelection } from '../packages/modules/manager/src/components/kube/forms.ts';
+import { displayFields, displayValue, isIdentifier, scopeName } from '../packages/modules/manager/src/components/shared/display-fields.ts';
+import { alertRuleForm, clusterCredentialForm, clusterDataSourceForm, clusterInfoForm, notificationSelection } from '../packages/modules/manager/src/components/shared/forms.ts';
 
 const projects = new Map([
   ['1:3', { tenantName: '示例租户', projectName: '生产集群' }],

@@ -20,10 +20,10 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
 import { t } from '@liujitcn/kratos-admin-core';
-import KubeTable from '../../../components/kube/KubeTable.vue';
-import ApplicationManagement from '../../../components/kube/ApplicationManagement.vue';
-import { deliveryInfoTable } from '../../../components/kube/resource_info';
-import type { Row } from '../../../components/kube/types';
+import KubeTable from '../../../components/resources/KubeTable.vue';
+import ApplicationManagement from '../../../components/applications/ApplicationManagement.vue';
+import { deliveryInfoTable } from '../../../components/resources/resource_info';
+import type { Row } from '../../../components/shared/types';
 import { clusterServiceService } from '../../../api/manager/admin/v1/cluster_service';
 defineOptions({ name:'KubeReleases' });
 const mode=ref('managed');

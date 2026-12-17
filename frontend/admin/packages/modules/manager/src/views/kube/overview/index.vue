@@ -109,18 +109,18 @@
 </template>
 
 <script setup lang="ts">
-import { displayTime } from '../../../components/kube/display-fields';
+import { displayTime } from '../../../components/shared/display-fields';
 import { computed, onMounted, ref } from "vue";
 import { Bell, Box, Clock, Coin, Connection, Cpu, Folder, Monitor } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import { clusterInfoService } from "../../../api/manager/admin/v1/cluster_info";
 import type { ClusterOverview } from "../../../rpc/manager/app/v1/cluster_info";
-import ClusterScopeSelect from "../../../components/kube/ClusterScopeSelect.vue";
-import { useClusterScope } from "../../../components/kube/cluster-scope";
-import { enumLabel } from "../../../components/kube/enums";
-import UsageValue from "../../../components/kube/UsageValue.vue";
-import OverviewFeed from "../../../components/kube/OverviewFeed.vue";
-import OverviewTrends from "../../../components/kube/OverviewTrends.vue";
+import ClusterScopeSelect from "../../../components/clusters/ClusterScopeSelect.vue";
+import { useClusterScope } from "../../../components/clusters/cluster-scope";
+import { enumLabel } from "../../../components/shared/enums";
+import UsageValue from "../../../components/monitoring/UsageValue.vue";
+import OverviewFeed from "../../../components/monitoring/OverviewFeed.vue";
+import OverviewTrends from "../../../components/monitoring/OverviewTrends.vue";
 
 defineOptions({ name: "KubeOverview" });
 const clusters = ref<ClusterOverview[]>([]);

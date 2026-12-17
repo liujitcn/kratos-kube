@@ -42,7 +42,8 @@ func readHelm(ctx context.Context, kube kubernetes.Interface, config *rest.Confi
 			break
 		}
 		if page.Continue == options.Continue {
-			result.Err = fmt.Errorf("Helm 记录分页未推进")
+			// Helm 为专有名词，且该文案是 i18n legacy key 源文，改首字母会破坏翻译键。
+			result.Err = fmt.Errorf("Helm 记录分页未推进") //nolint:staticcheck // ST1005: 专有名词大写
 			return result
 		}
 		options.Continue = page.Continue

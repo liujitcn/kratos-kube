@@ -8,9 +8,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { t } from "@liujitcn/kratos-admin-core";
-import KubeTable from "../../../components/kube/KubeTable.vue";
-import { clusterStatusTable } from "../../../components/kube/cluster_status";
-import { resourceCollectionTable } from "../../../components/kube/resource_collection";
+import KubeTable from "../../../components/resources/KubeTable.vue";
+import { clusterStatusTable } from "../../../components/clusters/cluster_status";
+import { resourceCollectionTable } from "../../../components/clusters/resource_collection";
 
 defineOptions({ name: "KubeClusterStatus" });
 const active = ref("cluster_status");

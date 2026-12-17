@@ -43,7 +43,7 @@ func TestClusterProjectUniqueIndex(t *testing.T) {
 		t.Fatal(err)
 	}
 	index := parsed.LookIndex("unique_cluster_project")
-	if index == nil || index.Class != "UNIQUE" || len(index.Fields) != 2 || index.Fields[0].Field.DBName != "project_id" || index.Fields[1].Field.DBName != "deleted_at" {
+	if index == nil || index.Class != "UNIQUE" || len(index.Fields) != 2 || index.Fields[0].DBName != "project_id" || index.Fields[1].DBName != "deleted_at" {
 		t.Fatal("缺少项目集群一对一约束")
 	}
 }

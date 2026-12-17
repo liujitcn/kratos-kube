@@ -3,8 +3,8 @@
 </template>
 
 <script setup lang="ts">
-import KubeTable from "../../../components/kube/KubeTable.vue";
-import { operationRecordTable } from "../../../components/kube/operation_record";
+import KubeTable from "../../../components/resources/KubeTable.vue";
+import { operationRecordTable } from "../../../components/operations/operation_record";
 
 defineOptions({ name: "KubeAudit" });
 const config = { ...operationRecordTable, filters: {} };

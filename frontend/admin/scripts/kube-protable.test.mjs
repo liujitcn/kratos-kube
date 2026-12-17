@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { keyedRows } from '../packages/modules/manager/src/components/kube/table-rows.ts';
+import { keyedRows } from '../packages/modules/manager/src/components/shared/table-rows.ts';
 
 const root = fileURLToPath(new URL('../packages/modules/manager/src', import.meta.url));
 const files = readdirSync(root, { recursive: true }).filter(file => file.endsWith('.vue') || file.endsWith('.ts'));
@@ -33,4 +33,10 @@ test('管理端统一使用 ProTable，操作列由组件自适应宽度', () =>
       assert.match(operation[0], /cellType:\s*["']actions["']/, file);
     }
   }
+});
+
+test('KubeTable 会为仅搜索字段生成搜索配置', () => {
+  const source = readFileSync(join(root, 'components/resources/KubeTable.vue'), 'utf8');
+  assert.match(source, /const searchOnlyIndex = props\.config\.searchOnly\?\.indexOf\(field\) \?\? -1/);
+  assert.match(source, /const searchFields = \[\.\.\.\(props\.config\.search \?\? \[\]\), \.\.\.\(props\.config\.searchOnly \?\? \[\]\)\]/);
 });
