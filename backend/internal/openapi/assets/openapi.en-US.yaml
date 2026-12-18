@@ -1179,6 +1179,358 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.admin.v1.ClusterStatus'
+    /api/v1/admin/kube/insights/drift:
+        get:
+            tags:
+                - ClusterInsightService
+            description: Paginated query for the Helm/GitOps desired-versus-observed drift timeline.
+            operationId: ClusterInsightService_PageDeliveryDrift
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: source_type
+                  in: query
+                  schema:
+                    type: string
+                - name: drift_status
+                  in: query
+                  schema:
+                    type: string
+                - name: from_time
+                  in: query
+                  schema:
+                    type: string
+                - name: to_time
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageDeliveryDriftResponse'
+    /api/v1/admin/kube/insights/traffic:
+        get:
+            tags:
+                - ClusterInsightService
+            description: Paginated query for service traffic edges within the time window.
+            operationId: ClusterInsightService_PageTrafficEdge
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: source
+                  in: query
+                  schema:
+                    type: string
+                - name: from_time
+                  in: query
+                  schema:
+                    type: string
+                - name: to_time
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageTrafficEdgeResponse'
+    /api/v1/admin/kube/insights/vulnerabilities:
+        get:
+            tags:
+                - ClusterInsightService
+            description: Paginated query for image and workload vulnerability results.
+            operationId: ClusterInsightService_PageVulnerability
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: image
+                  in: query
+                  schema:
+                    type: string
+                - name: severity
+                  in: query
+                  schema:
+                    type: string
+                - name: freshness
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageVulnerabilityResponse'
+    /api/v1/admin/kube/issues:
+        get:
+            tags:
+                - IssueService
+            description: Paginated query for currently visible anomalies.
+            operationId: IssueService_PageIssue
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: category
+                  in: query
+                  schema:
+                    enum:
+                        - ISSUE_CATEGORY_UNSPECIFIED
+                        - ISSUE_CATEGORY_RESOURCE_HEALTH
+                        - ISSUE_CATEGORY_ALERT
+                        - ISSUE_CATEGORY_ASSESSMENT
+                    type: string
+                    format: enum
+                - name: severity
+                  in: query
+                  schema:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    format: enum
+                - name: lifecycle_status
+                  in: query
+                  schema:
+                    enum:
+                        - ISSUE_LIFECYCLE_STATUS_UNSPECIFIED
+                        - ISSUE_LIFECYCLE_STATUS_ACTIVE
+                        - ISSUE_LIFECYCLE_STATUS_RECOVERED
+                        - ISSUE_LIFECYCLE_STATUS_UNKNOWN
+                    type: string
+                    format: enum
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageIssueResponse'
+    /api/v1/admin/kube/issues/{id}:
+        get:
+            tags:
+                - IssueService
+            description: Query the current projection of a single anomaly.
+            operationId: IssueService_GetIssue
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.Issue'
+    /api/v1/admin/kube/issues/{id}/context:
+        get:
+            tags:
+                - IssueService
+            description: Query the bounded evidence context of an anomaly.
+            operationId: IssueService_GetIssueContext
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: max_items
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: max_bytes
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: time_window_seconds
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_kinds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.IssueContext'
+    /api/v1/admin/kube/issues/{id}/context/export:
+        get:
+            tags:
+                - IssueService
+            description: Export a bounded investigation evidence package for an anomaly.
+            operationId: IssueService_ExportIssueContext
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: format
+                  in: query
+                  schema:
+                    type: string
+                - name: max_items
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: max_bytes
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: time_window_seconds
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_kinds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.IssueContextExport'
+    /api/v1/admin/kube/issues/{id}/handling:
+        post:
+            tags:
+                - IssueService
+            description: Update the manual handling status of an anomaly.
+            operationId: IssueService_UpdateIssueHandling
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.UpdateIssueHandlingRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.Issue'
     /api/v1/admin/kube/metrics/trend:
         get:
             tags:
@@ -1757,6 +2109,33 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.admin.v1.GetNamespaceStatisticsResponse'
+    /api/v1/admin/kube/topology:
+        get:
+            tags:
+                - TopologyService
+            description: Query the resource structure topology of an authorized cluster.
+            operationId: TopologyService_GetTopology
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: max_items
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetTopologyResponse'
     /api/v1/app/kube/alert/{id}:
         get:
             tags:
@@ -1976,6 +2355,67 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.ListEventResponse'
+    /api/v1/app/kube/issue/{id}:
+        get:
+            tags:
+                - IssueService
+            description: Query anomaly summaries visible to the current user.
+            operationId: IssueService_GetIssue
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.IssueOverview'
+    /api/v1/app/kube/issues:
+        get:
+            tags:
+                - IssueService
+            description: Paginated query for active anomaly summaries visible to the current user.
+            operationId: IssueService_ListIssue
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: lifecycle_status
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListIssueResponse'
     /api/v1/app/kube/metrics/trend:
         get:
             tags:
@@ -3163,6 +3603,79 @@ components:
                     type: string
                     description: YAML manifest for a single deployment resource, which may contain sensitive configuration. Logs and audit records retain only redacted summaries.
             description: Request parameters for creating a single Kubernetes deployment resource.
+        manager.admin.v1.DeliveryDrift:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Drift snapshot ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: item item ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                resource_uid:
+                    type: string
+                    description: delivery resource UID
+                api_group:
+                    type: string
+                    description: resource API group
+                kind:
+                    type: string
+                    description: resource type
+                namespace:
+                    type: string
+                    description: namespace
+                name:
+                    type: string
+                    description: resource name
+                source_type:
+                    type: string
+                    description: source type
+                source_ref:
+                    type: string
+                    description: source reference
+                source_revision:
+                    type: string
+                    description: source revision
+                expected_version:
+                    type: string
+                    description: Desired version
+                observed_version:
+                    type: string
+                    description: observed version
+                drift_status:
+                    type: string
+                    description: Drift status
+                first_detected_at:
+                    type: string
+                    description: First detected at
+                last_observed_at:
+                    type: string
+                    description: latest observation time
+                resolved_at:
+                    type: string
+                    description: restore time
+                freshness:
+                    type: string
+                    description: Result freshness
+                coverage_complete:
+                    type: boolean
+                    description: observed coverage Whether complete
+                rbac_withheld:
+                    type: boolean
+                    description: Whether withheld due to permissions
+                evidence_ref:
+                    type: string
+                    description: related evidence reference
+                summary:
+                    type: string
+                    description: Security summary
+            description: Helm/GitOps delivery drift snapshot.
         manager.admin.v1.GetCapacityRecommendationsResponse:
             type: object
             properties:
@@ -3213,6 +3726,237 @@ components:
                         $ref: '#/components/schemas/manager.admin.v1.ResourceKindCount'
                     description: by API group and resource typegroupedof active resource count
             description: namespace resource statistics query response
+        manager.admin.v1.GetTopologyResponse:
+            type: object
+            properties:
+                nodes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.TopologyNode'
+                    description: Topology node
+                edges:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.TopologyEdge'
+                    description: Topology edge
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.TopologyCoverage'
+                generated_at:
+                    type: string
+                    description: Generated at
+            description: Topology query response.
+        manager.admin.v1.InsightCoverage:
+            type: object
+            properties:
+                complete:
+                    type: boolean
+                    description: coverage Whether complete
+                rbac_withheld:
+                    type: boolean
+                    description: Whether any data is withheld by permissions
+                truncated:
+                    type: boolean
+                    description: Whether truncated by the budget or pagination
+                stale:
+                    type: boolean
+                    description: Whether expired data exists
+                limited_by:
+                    type: string
+                    description: coverage restriction reason
+                generated_at:
+                    type: string
+                    description: Result generated at
+            description: Cluster insight coverage status.
+        manager.admin.v1.Issue:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Stable anomaly ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: item item ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                resource_uid:
+                    type: string
+                    description: resource UID
+                api_group:
+                    type: string
+                    description: resource API group
+                kind:
+                    type: string
+                    description: resource type
+                namespace:
+                    type: string
+                    description: resource namespace
+                name:
+                    type: string
+                    description: resource name
+                category:
+                    enum:
+                        - ISSUE_CATEGORY_UNSPECIFIED
+                        - ISSUE_CATEGORY_RESOURCE_HEALTH
+                        - ISSUE_CATEGORY_ALERT
+                        - ISSUE_CATEGORY_ASSESSMENT
+                    type: string
+                    description: anomaly category
+                    format: enum
+                code:
+                    type: string
+                    description: diagnostics code
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: severity
+                    format: enum
+                lifecycle_status:
+                    enum:
+                        - ISSUE_LIFECYCLE_STATUS_UNSPECIFIED
+                        - ISSUE_LIFECYCLE_STATUS_ACTIVE
+                        - ISSUE_LIFECYCLE_STATUS_RECOVERED
+                        - ISSUE_LIFECYCLE_STATUS_UNKNOWN
+                    type: string
+                    description: Lifecycle status
+                    format: enum
+                handling_status:
+                    enum:
+                        - ISSUE_HANDLING_STATUS_UNSPECIFIED
+                        - ISSUE_HANDLING_STATUS_OPEN
+                        - ISSUE_HANDLING_STATUS_ACKNOWLEDGED
+                        - ISSUE_HANDLING_STATUS_SUPPRESSED
+                    type: string
+                    description: Manual handling status
+                    format: enum
+                fingerprint:
+                    type: string
+                    description: Anomaly fingerprint
+                detector_version:
+                    type: string
+                    description: Detector version
+                first_observed_at:
+                    type: string
+                    description: First observed at
+                last_observed_at:
+                    type: string
+                    description: last observation time
+                last_recovered_at:
+                    type: string
+                    description: latest restore time
+                occurrence_count:
+                    type: string
+                    description: Occurrence count
+                latest_summary:
+                    type: string
+                    description: latest summary
+                latest_evidence_id:
+                    type: string
+                    description: latest evidence ID
+                evidence_complete:
+                    type: boolean
+                    description: evidence Whether complete
+                evidence_truncated:
+                    type: boolean
+                    description: Whether evidence is truncated
+                unknown_reason:
+                    type: string
+                    description: Reason for unknown status
+                created_at:
+                    type: string
+                    description: Create time
+                updated_at:
+                    type: string
+                    description: update time
+            description: Current anomaly projection.
+        manager.admin.v1.IssueContext:
+            type: object
+            properties:
+                issue:
+                    $ref: '#/components/schemas/manager.admin.v1.Issue'
+                evidence:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.IssueEvidence'
+                    description: evidence reference
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.IssueCoverage'
+            description: Bounded investigation context for an anomaly.
+        manager.admin.v1.IssueContextExport:
+            type: object
+            properties:
+                format:
+                    type: string
+                    description: Export format
+                filename:
+                    type: string
+                    description: recommendation file name
+                content:
+                    type: string
+                    description: Redacted evidence package content
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.IssueCoverage'
+            description: Anomaly investigation evidence package export response.
+        manager.admin.v1.IssueCoverage:
+            type: object
+            properties:
+                complete:
+                    type: boolean
+                    description: coverage Whether complete
+                rbac_withheld:
+                    type: boolean
+                    description: Whether any data is withheld by permissions
+                truncated:
+                    type: boolean
+                    description: Whether truncated due to budget
+                limited_by:
+                    type: string
+                    description: restriction reason
+                generated_at:
+                    type: string
+                    description: Generated at
+            description: Anomaly investigation coverage.
+        manager.admin.v1.IssueEvidence:
+            type: object
+            properties:
+                type:
+                    type: string
+                    description: evidence type
+                source:
+                    type: string
+                    description: evidence source
+                source_ref:
+                    type: string
+                    description: source record ID
+                observed_at:
+                    type: string
+                    description: observation time
+                resource_version:
+                    type: string
+                    description: resource version
+                freshness:
+                    type: string
+                    description: Freshness
+                confidence:
+                    type: string
+                    description: Confidence
+                summary:
+                    type: string
+                    description: redacted summary
+                rbac_withheld:
+                    type: boolean
+                    description: Whether withheld due to permissions
+                truncated:
+                    type: boolean
+                    description: Whether truncated
+            description: anomaly evidence reference.
         manager.admin.v1.ListClusterOverviewResponse:
             type: object
             properties:
@@ -3475,6 +4219,32 @@ components:
                     type: string
                     description: matching Query conditionof record total count
             description: Paginated cluster status query response
+        manager.admin.v1.PageDeliveryDriftResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.DeliveryDrift'
+                    description: Drift timeline
+                total:
+                    type: string
+                    description: total count
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.InsightCoverage'
+            description: Drift query response.
+        manager.admin.v1.PageIssueResponse:
+            type: object
+            properties:
+                issues:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.Issue'
+                    description: current page anomaly
+                total:
+                    type: string
+                    description: matchingconditionof anomaly total count
+            description: anomaly paged query response.
         manager.admin.v1.PageOperationRecordResponse:
             type: object
             properties:
@@ -3535,6 +4305,34 @@ components:
                     type: string
                     description: matching Query conditionof record total count
             description: Paginated resource index query response
+        manager.admin.v1.PageTrafficEdgeResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.TrafficEdgeSnapshot'
+                    description: Traffic edge snapshot
+                total:
+                    type: string
+                    description: total count
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.InsightCoverage'
+            description: traffic query response.
+        manager.admin.v1.PageVulnerabilityResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.Vulnerability'
+                    description: Vulnerability result
+                total:
+                    type: string
+                    description: total count
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.InsightCoverage'
+            description: Vulnerability query response.
         manager.admin.v1.PreviewClusterServiceManifestRequest:
             type: object
             properties:
@@ -4347,6 +5145,275 @@ components:
                     type: string
                     description: redacted after error summary
             description: Cluster connection test response
+        manager.admin.v1.TopologyCoverage:
+            type: object
+            properties:
+                complete:
+                    type: boolean
+                    description: coverage Whether complete
+                rbac_withheld:
+                    type: boolean
+                    description: Whether any data is withheld by permissions
+                truncated:
+                    type: boolean
+                    description: Whether truncated due to budget
+                limited_by:
+                    type: string
+                    description: restriction reason
+                generated_at:
+                    type: string
+                    description: Generated at
+            description: Topology coverage status.
+        manager.admin.v1.TopologyEdge:
+            type: object
+            properties:
+                from_uid:
+                    type: string
+                    description: Source resource UID
+                to_uid:
+                    type: string
+                    description: Target resource UID
+                relation_type:
+                    type: string
+                    description: Relation type
+                source:
+                    type: string
+                    description: Relation source
+                confidence:
+                    type: string
+                    description: Relationship confidence
+                observed_at:
+                    type: string
+                    description: observation time
+                coverage_status:
+                    type: string
+                    description: Relation coverage status
+            description: Topology structural edge.
+        manager.admin.v1.TopologyNode:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: resource index ID
+                uid:
+                    type: string
+                    description: resource UID
+                api_group:
+                    type: string
+                    description: API group
+                kind:
+                    type: string
+                    description: resource type
+                namespace:
+                    type: string
+                    description: namespace
+                name:
+                    type: string
+                    description: resource name
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: health status
+                    format: enum
+                health_reason:
+                    type: string
+                    description: health reason
+                observed_at:
+                    type: string
+                    description: observation time
+            description: Topology node.
+        manager.admin.v1.TrafficEdgeSnapshot:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Snapshot ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: item item ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                source:
+                    type: string
+                    description: traffic data source
+                source_ref:
+                    type: string
+                    description: data source reference
+                from_uid:
+                    type: string
+                    description: Caller resource UID
+                from_kind:
+                    type: string
+                    description: Caller resource type
+                from_namespace:
+                    type: string
+                    description: Caller namespace
+                from_name:
+                    type: string
+                    description: Caller name
+                to_uid:
+                    type: string
+                    description: Callee resource UID
+                to_kind:
+                    type: string
+                    description: Callee resource type
+                to_namespace:
+                    type: string
+                    description: Callee namespace
+                to_name:
+                    type: string
+                    description: Callee name
+                window_start:
+                    type: string
+                    description: Window start time
+                window_end:
+                    type: string
+                    description: Window end time
+                request_count:
+                    type: string
+                    description: requested amount
+                error_count:
+                    type: string
+                    description: error amount
+                error_rate:
+                    type: number
+                    description: error rate
+                    format: double
+                latency_p50_ms:
+                    type: number
+                    description: P50latency（ms）
+                    format: double
+                latency_p95_ms:
+                    type: number
+                    description: P95latency（ms）
+                    format: double
+                latency_p99_ms:
+                    type: number
+                    description: P99latency（ms）
+                    format: double
+                freshness:
+                    type: string
+                    description: Data freshness
+                status:
+                    type: string
+                    description: Data status
+                coverage_complete:
+                    type: boolean
+                    description: data source coverage Whether complete
+                rbac_withheld:
+                    type: boolean
+                    description: Whether withheld due to permissions
+                observed_at:
+                    type: string
+                    description: observation time
+                summary:
+                    type: string
+                    description: Security summary
+            description: Service traffic edge snapshot.
+        manager.admin.v1.UpdateIssueHandlingRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Stable anomaly ID
+                status:
+                    enum:
+                        - ISSUE_HANDLING_STATUS_UNSPECIFIED
+                        - ISSUE_HANDLING_STATUS_OPEN
+                        - ISSUE_HANDLING_STATUS_ACKNOWLEDGED
+                        - ISSUE_HANDLING_STATUS_SUPPRESSED
+                    type: string
+                    description: Manual handling status
+                    format: enum
+                reason:
+                    type: string
+                    description: Handle reason
+            description: Update anomaly manual handling status request.
+        manager.admin.v1.Vulnerability:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Vulnerability result ID
+                tenant_id:
+                    type: string
+                    description: tenant ID
+                project_id:
+                    type: string
+                    description: item item ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                resource_uid:
+                    type: string
+                    description: workload resource UID
+                api_group:
+                    type: string
+                    description: resource API group
+                kind:
+                    type: string
+                    description: resource type
+                namespace:
+                    type: string
+                    description: namespace
+                name:
+                    type: string
+                    description: resource name
+                image:
+                    type: string
+                    description: Image name
+                vulnerability_id:
+                    type: string
+                    description: Vulnerability ID
+                severity:
+                    type: string
+                    description: Vulnerability severity
+                package_name:
+                    type: string
+                    description: Package name
+                installed_version:
+                    type: string
+                    description: Installed version
+                fixed_version:
+                    type: string
+                    description: Fixed version
+                scanner:
+                    type: string
+                    description: Scanner
+                scanner_version:
+                    type: string
+                    description: Scanner version
+                scanned_at:
+                    type: string
+                    description: Scanned at
+                freshness:
+                    type: string
+                    description: Result freshness
+                status:
+                    type: string
+                    description: result status
+                coverage_complete:
+                    type: boolean
+                    description: Whether scan coverage is complete
+                rbac_withheld:
+                    type: boolean
+                    description: Whether withheld due to permissions
+                summary:
+                    type: string
+                    description: Security summary
+            description: Vulnerability scan result.
         manager.app.v1.AlertOverview:
             type: object
             properties:
@@ -4624,6 +5691,46 @@ components:
                 resource:
                     $ref: '#/components/schemas/manager.app.v1.ResourceOverview'
             description: resource details response.
+        manager.app.v1.IssueOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: Stable anomaly ID
+                cluster_id:
+                    type: string
+                    description: cluster ID
+                cluster_name:
+                    type: string
+                    description: cluster name
+                namespace:
+                    type: string
+                    description: namespace
+                kind:
+                    type: string
+                    description: resource type
+                name:
+                    type: string
+                    description: resource name
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: severity
+                    format: enum
+                lifecycle_status:
+                    type: string
+                    description: Lifecycle status
+                summary:
+                    type: string
+                    description: redacted diagnostics summary
+                observed_at:
+                    type: string
+                    description: last observation time
+            description: App anomaly summary.
         manager.app.v1.ListAlertResponse:
             type: object
             properties:
@@ -4669,6 +5776,18 @@ components:
                     type: string
                     description: total count
             description: event query response.
+        manager.app.v1.ListIssueResponse:
+            type: object
+            properties:
+                issues:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.IssueOverview'
+                    description: anomaly summary list
+                total:
+                    type: string
+                    description: matchingconditionof anomaly total count
+            description: App anomaly list response.
         manager.app.v1.ListResourceResponse:
             type: object
             properties:
@@ -4905,9 +6024,9 @@ tags:
     - name: AlertActionService
       description: admin alert Handle record service
     - name: AlertRecordService
-      description: app alert record service
-    - name: AlertRecordService
       description: admin alert record service
+    - name: AlertRecordService
+      description: app alert record service
     - name: AlertRuleService
       description: admin alert rule service
     - name: AssessmentItemService
@@ -4919,13 +6038,19 @@ tags:
     - name: ClusterDataSourceService
       description: admin cluster data source service
     - name: ClusterInfoService
-      description: app cluster service
-    - name: ClusterInfoService
       description: admin cluster service
+    - name: ClusterInfoService
+      description: app cluster service
+    - name: ClusterInsightService
+      description: Admin cluster insight optional data-source insight query service.
     - name: ClusterServiceService
       description: Application lifecycle management service.
     - name: ClusterStatusService
       description: admin cluster status service
+    - name: IssueService
+      description: Admin cluster insight anomaly query service.
+    - name: IssueService
+      description: App anomaly read-only Query service.
     - name: MetricsService
       description: admin monitoring metrics service
     - name: MetricsService
@@ -4946,3 +6071,5 @@ tags:
       description: admin resource index service
     - name: ResourceInfoService
       description: app resource index service
+    - name: TopologyService
+      description: Admin resource structure topology query service.

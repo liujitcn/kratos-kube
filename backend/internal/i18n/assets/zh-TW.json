@@ -1,4 +1,31 @@
 {
+  "legacy.error.ca7baa45d2053d0e": {
+    "other": "開始時間必須為有效 RFC3339 時間格式"
+  },
+  "legacy.error.883a6c7d8fa16d55": {
+    "other": "結束時間必須為有效 RFC3339 時間格式"
+  },
+  "legacy.error.383413704dfd36fa": {
+    "other": "開始時間不可晚於結束時間"
+  },
+  "legacy.error.96e8789446505174": {
+    "other": "資料來源認證資訊儲存庫無法使用"
+  },
+  "legacy.error.48b29d283ce6a2c4": {
+    "other": "流量資料來源設定為空"
+  },
+  "legacy.error.071a47c5c965d655": {
+    "other": "請求量查詢不可為空"
+  },
+  "legacy.error.044356756a2e0ff5": {
+    "other": "至少需要一個來源識別標籤"
+  },
+  "legacy.error.1c6c2572cb8bf680": {
+    "other": "至少需要一個目標識別標籤"
+  },
+  "legacy.error.f81fc3885796b912": {
+    "other": "流量時間窗口不可為負數"
+  },
   "legacy.error.034ab4564163e183": {
     "other": "叢集憑證無法使用"
   },
@@ -824,6 +851,15 @@
   "manager.admin.v1.page_cluster_status_request.page_size.range": {
     "other": "每頁筆數必須在 1 至 100 之間"
   },
+  "manager.admin.v1.page_traffic_edge_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_vulnerability_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_delivery_drift_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
   "manager.admin.v1.capacity.cluster_id.required": {
     "other": "叢集 ID 必須為有效正整數"
   },
@@ -965,6 +1001,57 @@
   "manager.admin.v1.get_resource_collection_request.id.valid_id": {
     "other": "待查詢或操作的記錄 ID 必須為有效正整數"
   },
+  "manager.admin.v1.page_issue_request.tenant_id.valid_id": {
+    "other": "租戶 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_issue_request.project_id.valid_id": {
+    "other": "專案 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_issue_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.page_issue_request.namespace.valid": {
+    "other": "命名空間必須為空字串或有效 DNS 標籤"
+  },
+  "manager.admin.v1.page_issue_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.admin.v1.page_issue_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
+  },
+  "manager.admin.v1.update_issue_handling_request.suppressed_reason": {
+    "other": "抑制異常項目必須填寫原因"
+  },
+  "manager.admin.v1.update_issue_handling_request.status.value": {
+    "other": "人工處理狀態必須為確認、抑制或待處理"
+  },
+  "manager.admin.v1.get_issue_context_request.max_items.range": {
+    "other": "證據筆數必須在 1 至 200 之間"
+  },
+  "manager.admin.v1.get_issue_context_request.max_bytes.range": {
+    "other": "證據預算必須在 1 至 1048576 位元組之間"
+  },
+  "manager.admin.v1.get_issue_context_request.time_window_seconds.range": {
+    "other": "時間範圍必須在 1 至 604800 秒之間"
+  },
+  "manager.admin.v1.export_issue_context_request.format.value": {
+    "other": "匯出格式必須為 json 或 markdown"
+  },
+  "manager.admin.v1.export_issue_context_request.max_items.range": {
+    "other": "證據筆數必須在 1 至 200 之間"
+  },
+  "manager.admin.v1.export_issue_context_request.max_bytes.range": {
+    "other": "證據預算必須在 1 至 1048576 位元組之間"
+  },
+  "manager.admin.v1.export_issue_context_request.time_window_seconds.range": {
+    "other": "時間範圍必須在 1 至 604800 秒之間"
+  },
+  "manager.admin.v1.get_topology_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.admin.v1.get_topology_request.max_items.range": {
+    "other": "拓撲預算必須在 1 至 500 之間"
+  },
   "manager.admin.v1.page_resource_event_request.tenant_id.valid_id": {
     "other": "租戶 ID 必須為有效正整數"
   },
@@ -1084,6 +1171,27 @@
   },
   "manager.admin.v1.read_resource_manifest_request.id.valid_id": {
     "other": "待查詢或操作的記錄 ID 必須為有效正整數"
+  },
+  "manager.app.v1.list_issue_request.cluster_id.valid_id": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "manager.app.v1.list_issue_request.namespace.valid": {
+    "other": "命名空間必須為空字串或有效 DNS 標籤"
+  },
+  "manager.app.v1.list_issue_request.kind.max_length": {
+    "other": "Kubernetes 資源類型不能超過 128 個字元"
+  },
+  "manager.app.v1.list_issue_request.keyword.max_length": {
+    "other": "名稱搜尋關鍵字不能超過 253 個字元"
+  },
+  "manager.app.v1.list_issue_request.lifecycle_status.value": {
+    "other": "不支援的異常項目生命週期狀態"
+  },
+  "manager.app.v1.list_issue_request.page_num.range": {
+    "other": "頁碼必須在 1 至 100000 之間"
+  },
+  "manager.app.v1.list_issue_request.page_size.range": {
+    "other": "每頁筆數必須在 1 至 100 之間"
   },
   "manager.app.v1.list_alert_request.cluster_id.valid_id": {
     "other": "叢集 ID 必須為有效正整數"
@@ -1582,5 +1690,56 @@
   },
   "legacy.error.aecb33707b723bb3": {
     "other": "叢集連線設定已更新"
+  },
+  "legacy.error.999fea2a747194d7": {
+    "other": "異常項目不存在或無存取權限"
+  },
+  "legacy.error.0f41be6381f9e554": {
+    "other": "異常項目 ID 格式無效"
+  },
+  "legacy.error.e7fe1065f5b50412": {
+    "other": "異常項目投影服務暫時無法使用"
+  },
+  "legacy.error.251b2f0e0cd6873b": {
+    "other": "叢集 ID 必須為有效正整數"
+  },
+  "legacy.error.668d5ea849e7e0c1": {
+    "other": "叢集不存在或無存取權限"
+  },
+  "legacy.error.622c857cdbd833c0": {
+    "other": "匯出格式必須為 json 或 markdown"
+  },
+  "legacy.error.76c25cdc31ab55af": {
+    "other": "%s 重同步未返回 resourceVersion"
+  },
+  "legacy.error.7a6430d81fe39da7": {
+    "other": "只有持久化異常項目支援人工處理"
+  },
+  "legacy.error.b1706b5b954b5d11": {
+    "other": "抑制異常項目必須填寫原因"
+  },
+  "legacy.error.532568bd5875958a": {
+    "other": "人工處理狀態無效"
+  },
+  "legacy.error.dc9fb25da9f36c12": {
+    "other": "叢集 %d 長期採集失敗: %w"
+  },
+  "legacy.error.b00e65f25a6deafd": {
+    "other": "採集器租約已被其他實例接管"
+  },
+  "legacy.error.544c5c5182245c6a": {
+    "other": "採集器租約已失效"
+  },
+  "legacy.error.ae1885bf064102b7": {
+    "other": "流量邊儲存庫未初始化"
+  },
+  "legacy.error.8ba8bb2531647470": {
+    "other": "漏洞儲存庫未初始化"
+  },
+  "legacy.error.c23579f5e408a4d4": {
+    "other": "交付漂移儲存庫未初始化"
+  },
+  "legacy.error.e7cfdafc684f18f2": {
+    "other": "可選洞察儲存庫未初始化"
   }
 }

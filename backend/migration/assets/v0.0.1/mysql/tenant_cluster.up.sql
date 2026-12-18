@@ -4,7 +4,7 @@ UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '集群管理'), `up
 UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '集群授权'), `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 20050500 AND `deleted_at` = 0;
 UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '集群运维'), `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 80200000 AND `deleted_at` = 0;
 UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '集群接入配置'), `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 80201000 AND `deleted_at` = 0;
-UPDATE `base_menu` SET `component` = 'manager/kube/clusters/projects', `api` = '["/system.admin.v1.BaseTenantProjectService/PageBaseTenantProject","/system.admin.v1.BaseTenantProjectService/GetBaseTenantProject","/system.admin.v1.BaseTenantService/OptionBaseTenant","/manager.admin.v1.ClusterInfoService/PageClusterInfo","/manager.admin.v1.ClusterInfoService/GetClusterInfo","/manager.admin.v1.ClusterCredentialService/PageClusterCredential","/manager.admin.v1.ClusterCredentialService/GetClusterCredential"]', `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 20050100 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `component` = 'manager/clusters/projects', `api` = '["/system.admin.v1.BaseTenantProjectService/PageBaseTenantProject","/system.admin.v1.BaseTenantProjectService/GetBaseTenantProject","/system.admin.v1.BaseTenantService/OptionBaseTenant","/manager.admin.v1.ClusterInfoService/PageClusterInfo","/manager.admin.v1.ClusterInfoService/GetClusterInfo","/manager.admin.v1.ClusterCredentialService/PageClusterCredential","/manager.admin.v1.ClusterCredentialService/GetClusterCredential"]', `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 20050100 AND `deleted_at` = 0;
 
 -- 各语言菜单文案与底座项目菜单保持一致。
 INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050000, 'zh-CN', '集群管理') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
@@ -81,20 +81,20 @@ INSERT INTO `base_i18n_custom` (`tenant_id`, `site`, `key`, `locale`, `value`, `
 -- 集群列表统一读取已授权的租户项目目录、集群归属及命名空间选项。
 UPDATE `base_menu`
 SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/system.admin.v1.BaseTenantProjectService/TreeBaseTenantProject')
-WHERE `type` = 2 AND `component` LIKE 'manager/kube/%' AND `deleted_at` = 0
+WHERE `type` = 2 AND `component` LIKE 'manager/%' AND `deleted_at` = 0
   AND NOT JSON_CONTAINS(`api`, '"/system.admin.v1.BaseTenantProjectService/TreeBaseTenantProject"');
 
 UPDATE `base_menu`
 SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/system.admin.v1.BaseTenantProjectService/OptionBaseTenantProject')
-WHERE `type` = 2 AND `component` LIKE 'manager/kube/%' AND `deleted_at` = 0
+WHERE `type` = 2 AND `component` LIKE 'manager/%' AND `deleted_at` = 0
   AND NOT JSON_CONTAINS(`api`, '"/system.admin.v1.BaseTenantProjectService/OptionBaseTenantProject"');
 
 UPDATE `base_menu`
 SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterInfoService/OptionClusterInfo')
-WHERE `type` = 2 AND `component` LIKE 'manager/kube/%' AND `deleted_at` = 0
+WHERE `type` = 2 AND `component` LIKE 'manager/%' AND `deleted_at` = 0
   AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterInfoService/OptionClusterInfo"');
 
 UPDATE `base_menu`
 SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ResourceInfoService/OptionResourceNamespace')
-WHERE `type` = 2 AND `component` LIKE 'manager/kube/%' AND `deleted_at` = 0
+WHERE `type` = 2 AND `component` LIKE 'manager/%' AND `deleted_at` = 0
   AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ResourceInfoService/OptionResourceNamespace"');

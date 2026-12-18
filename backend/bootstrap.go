@@ -13,6 +13,7 @@ import (
 	"github.com/liujitcn/kratos-kit/database/gorm"
 	"github.com/liujitcn/kratos-kit/transport/cron"
 	projectModule "github.com/liujitcn/kratos-kube/backend/internal/module"
+	"github.com/liujitcn/kratos-kube/backend/internal/stream"
 	"github.com/liujitcn/kratos-kube/backend/internal/task"
 )
 
@@ -26,6 +27,7 @@ var ProviderSet = wire.NewSet(
 // hostProviderSet 将当前项目业务模块与 Admin 的具名贡献合并为 Core 集合。
 var hostProviderSet = wire.NewSet(
 	projectaccess.NewLifecycle,
+	stream.NewInsightEventBus,
 	ProvideResources,
 	ProvideModules,
 	ProvideTasks,
@@ -55,16 +57,22 @@ func ProvideModules(adminModules backend.AdminModules, baseCase *biz.BaseCase, d
 }
 
 // ProvideTasks 合并底座和业务定时任务。
-func ProvideTasks(adminTasks backend.AdminTasks, databases map[string]*gorm.Client) job.Tasks {
-	return append(job.Tasks(adminTasks), &cron.Task{Name: task.MonitorTaskName, Exec: task.NewMonitorTask(databases)})
+func ProvideTasks(adminTasks backend.AdminTasks, databases map[string]*gorm.Client, eventBus *stream.InsightEventBus) job.Tasks {
+	tasks := append(job.Tasks(adminTasks), &cron.Task{Name: task.MonitorTaskName, Exec: task.NewMonitorTaskWithEventBus(databases, eventBus)})
+	return append(tasks, &cron.Task{Name: task.CollectorTaskName, Exec: task.NewCollectorTaskWithEventBus(databases, eventBus)})
 }
 
 // ProvideStreams 将 Admin SSE 流转换为 Core 流集合。
 func ProvideStreams(adminStreams backend.AdminStreams) sse.Streams {
-	return sse.Streams(adminStreams)
+	streams := append(sse.Streams{}, sse.Streams(adminStreams)...)
+	return append(streams, stream.NewResource())
 }
 
 // ProvideConsumers 将 Admin 队列消费者转换为 Core 消费者集合。
-func ProvideConsumers(adminConsumers backend.AdminConsumers) queue.Consumers {
-	return queue.Consumers(adminConsumers)
+func ProvideConsumers(adminConsumers backend.AdminConsumers, eventBus *stream.InsightEventBus) queue.Consumers {
+	consumers := append(queue.Consumers{}, queue.Consumers(adminConsumers)...)
+	if eventBus != nil {
+		consumers = append(consumers, eventBus.Consumer())
+	}
+	return consumers
 }

@@ -1179,6 +1179,358 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.admin.v1.ClusterStatus'
+    /api/v1/admin/kube/insights/drift:
+        get:
+            tags:
+                - ClusterInsightService
+            description: 分页查询 Helm/GitOps 期望状态与观测状态的漂移时间线。
+            operationId: ClusterInsightService_PageDeliveryDrift
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: source_type
+                  in: query
+                  schema:
+                    type: string
+                - name: drift_status
+                  in: query
+                  schema:
+                    type: string
+                - name: from_time
+                  in: query
+                  schema:
+                    type: string
+                - name: to_time
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageDeliveryDriftResponse'
+    /api/v1/admin/kube/insights/traffic:
+        get:
+            tags:
+                - ClusterInsightService
+            description: 分页查询时间窗口内的服务流量边。
+            operationId: ClusterInsightService_PageTrafficEdge
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: source
+                  in: query
+                  schema:
+                    type: string
+                - name: from_time
+                  in: query
+                  schema:
+                    type: string
+                - name: to_time
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageTrafficEdgeResponse'
+    /api/v1/admin/kube/insights/vulnerabilities:
+        get:
+            tags:
+                - ClusterInsightService
+            description: 分页查询镜像和工作负载漏洞结果。
+            operationId: ClusterInsightService_PageVulnerability
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: image
+                  in: query
+                  schema:
+                    type: string
+                - name: severity
+                  in: query
+                  schema:
+                    type: string
+                - name: freshness
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageVulnerabilityResponse'
+    /api/v1/admin/kube/issues:
+        get:
+            tags:
+                - IssueService
+            description: 分页查询当前可见的 异常项。
+            operationId: IssueService_PageIssue
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: category
+                  in: query
+                  schema:
+                    enum:
+                        - ISSUE_CATEGORY_UNSPECIFIED
+                        - ISSUE_CATEGORY_RESOURCE_HEALTH
+                        - ISSUE_CATEGORY_ALERT
+                        - ISSUE_CATEGORY_ASSESSMENT
+                    type: string
+                    format: enum
+                - name: severity
+                  in: query
+                  schema:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    format: enum
+                - name: lifecycle_status
+                  in: query
+                  schema:
+                    enum:
+                        - ISSUE_LIFECYCLE_STATUS_UNSPECIFIED
+                        - ISSUE_LIFECYCLE_STATUS_ACTIVE
+                        - ISSUE_LIFECYCLE_STATUS_RECOVERED
+                        - ISSUE_LIFECYCLE_STATUS_UNKNOWN
+                    type: string
+                    format: enum
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageIssueResponse'
+    /api/v1/admin/kube/issues/{id}:
+        get:
+            tags:
+                - IssueService
+            description: 查询单个 异常项 当前投影。
+            operationId: IssueService_GetIssue
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.Issue'
+    /api/v1/admin/kube/issues/{id}/context:
+        get:
+            tags:
+                - IssueService
+            description: 查询 异常项 的有界证据上下文。
+            operationId: IssueService_GetIssueContext
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: max_items
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: max_bytes
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: time_window_seconds
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_kinds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.IssueContext'
+    /api/v1/admin/kube/issues/{id}/context/export:
+        get:
+            tags:
+                - IssueService
+            description: 导出 异常项 的有界调查证据包。
+            operationId: IssueService_ExportIssueContext
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: format
+                  in: query
+                  schema:
+                    type: string
+                - name: max_items
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: max_bytes
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: time_window_seconds
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_kinds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.IssueContextExport'
+    /api/v1/admin/kube/issues/{id}/handling:
+        post:
+            tags:
+                - IssueService
+            description: 更新 异常项 的人工处理状态。
+            operationId: IssueService_UpdateIssueHandling
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.UpdateIssueHandlingRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.Issue'
     /api/v1/admin/kube/metrics/trend:
         get:
             tags:
@@ -1757,6 +2109,33 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.admin.v1.GetNamespaceStatisticsResponse'
+    /api/v1/admin/kube/topology:
+        get:
+            tags:
+                - TopologyService
+            description: 查询授权集群的资源结构拓扑。
+            operationId: TopologyService_GetTopology
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: max_items
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetTopologyResponse'
     /api/v1/app/kube/alert/{id}:
         get:
             tags:
@@ -1976,6 +2355,67 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.ListEventResponse'
+    /api/v1/app/kube/issue/{id}:
+        get:
+            tags:
+                - IssueService
+            description: 查询当前用户可见的异常项摘要。
+            operationId: IssueService_GetIssue
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.IssueOverview'
+    /api/v1/app/kube/issues:
+        get:
+            tags:
+                - IssueService
+            description: 分页查询当前用户可见的活动异常项摘要。
+            operationId: IssueService_ListIssue
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: lifecycle_status
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListIssueResponse'
     /api/v1/app/kube/metrics/trend:
         get:
             tags:
@@ -3163,6 +3603,79 @@ components:
                     type: string
                     description: 单个部署资源的YAML清单，可能包含敏感配置，日志及审计仅保留脱敏摘要
             description: 创建单个 Kubernetes 部署资源的请求参数。
+        manager.admin.v1.DeliveryDrift:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 漂移快照ID
+                tenant_id:
+                    type: string
+                    description: 租户ID
+                project_id:
+                    type: string
+                    description: 项目ID
+                cluster_id:
+                    type: string
+                    description: 集群ID
+                resource_uid:
+                    type: string
+                    description: 交付资源UID
+                api_group:
+                    type: string
+                    description: 资源API组
+                kind:
+                    type: string
+                    description: 资源类型
+                namespace:
+                    type: string
+                    description: 命名空间
+                name:
+                    type: string
+                    description: 资源名称
+                source_type:
+                    type: string
+                    description: 来源类型
+                source_ref:
+                    type: string
+                    description: 来源引用
+                source_revision:
+                    type: string
+                    description: 来源修订版本
+                expected_version:
+                    type: string
+                    description: 期望版本
+                observed_version:
+                    type: string
+                    description: 观测版本
+                drift_status:
+                    type: string
+                    description: 漂移状态
+                first_detected_at:
+                    type: string
+                    description: 首次发现时间
+                last_observed_at:
+                    type: string
+                    description: 最近观测时间
+                resolved_at:
+                    type: string
+                    description: 恢复时间
+                freshness:
+                    type: string
+                    description: 结果新鲜度
+                coverage_complete:
+                    type: boolean
+                    description: 观测覆盖是否完整
+                rbac_withheld:
+                    type: boolean
+                    description: 是否因权限隐藏
+                evidence_ref:
+                    type: string
+                    description: 关联证据引用
+                summary:
+                    type: string
+                    description: 安全摘要
+            description: Helm/GitOps 交付漂移快照。
         manager.admin.v1.GetCapacityRecommendationsResponse:
             type: object
             properties:
@@ -3213,6 +3726,237 @@ components:
                         $ref: '#/components/schemas/manager.admin.v1.ResourceKindCount'
                     description: 按API组和资源类型分组的活动资源数量
             description: 命名空间资源统计查询响应
+        manager.admin.v1.GetTopologyResponse:
+            type: object
+            properties:
+                nodes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.TopologyNode'
+                    description: 拓扑节点
+                edges:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.TopologyEdge'
+                    description: 拓扑结构边
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.TopologyCoverage'
+                generated_at:
+                    type: string
+                    description: 生成时间
+            description: 拓扑查询响应。
+        manager.admin.v1.InsightCoverage:
+            type: object
+            properties:
+                complete:
+                    type: boolean
+                    description: 覆盖是否完整
+                rbac_withheld:
+                    type: boolean
+                    description: 是否存在权限隐藏
+                truncated:
+                    type: boolean
+                    description: 是否因预算或分页截断
+                stale:
+                    type: boolean
+                    description: 是否存在过期数据
+                limited_by:
+                    type: string
+                    description: 覆盖限制原因
+                generated_at:
+                    type: string
+                    description: 结果生成时间
+            description: 集群洞察 洞察覆盖状态。
+        manager.admin.v1.Issue:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 异常项稳定ID
+                tenant_id:
+                    type: string
+                    description: 租户ID
+                project_id:
+                    type: string
+                    description: 项目ID
+                cluster_id:
+                    type: string
+                    description: 集群ID
+                resource_uid:
+                    type: string
+                    description: 资源UID
+                api_group:
+                    type: string
+                    description: 资源API组
+                kind:
+                    type: string
+                    description: 资源类型
+                namespace:
+                    type: string
+                    description: 资源命名空间
+                name:
+                    type: string
+                    description: 资源名称
+                category:
+                    enum:
+                        - ISSUE_CATEGORY_UNSPECIFIED
+                        - ISSUE_CATEGORY_RESOURCE_HEALTH
+                        - ISSUE_CATEGORY_ALERT
+                        - ISSUE_CATEGORY_ASSESSMENT
+                    type: string
+                    description: 异常项分类
+                    format: enum
+                code:
+                    type: string
+                    description: 诊断编码
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 严重程度
+                    format: enum
+                lifecycle_status:
+                    enum:
+                        - ISSUE_LIFECYCLE_STATUS_UNSPECIFIED
+                        - ISSUE_LIFECYCLE_STATUS_ACTIVE
+                        - ISSUE_LIFECYCLE_STATUS_RECOVERED
+                        - ISSUE_LIFECYCLE_STATUS_UNKNOWN
+                    type: string
+                    description: 生命周期状态
+                    format: enum
+                handling_status:
+                    enum:
+                        - ISSUE_HANDLING_STATUS_UNSPECIFIED
+                        - ISSUE_HANDLING_STATUS_OPEN
+                        - ISSUE_HANDLING_STATUS_ACKNOWLEDGED
+                        - ISSUE_HANDLING_STATUS_SUPPRESSED
+                    type: string
+                    description: 人工处理状态
+                    format: enum
+                fingerprint:
+                    type: string
+                    description: 异常项指纹
+                detector_version:
+                    type: string
+                    description: 检测器版本
+                first_observed_at:
+                    type: string
+                    description: 首次观测时间
+                last_observed_at:
+                    type: string
+                    description: 最后观测时间
+                last_recovered_at:
+                    type: string
+                    description: 最近恢复时间
+                occurrence_count:
+                    type: string
+                    description: 出现次数
+                latest_summary:
+                    type: string
+                    description: 最新摘要
+                latest_evidence_id:
+                    type: string
+                    description: 最新证据ID
+                evidence_complete:
+                    type: boolean
+                    description: 证据是否完整
+                evidence_truncated:
+                    type: boolean
+                    description: 证据是否截断
+                unknown_reason:
+                    type: string
+                    description: 无法判断原因
+                created_at:
+                    type: string
+                    description: 创建时间
+                updated_at:
+                    type: string
+                    description: 更新时间
+            description: 当前 异常项 投影。
+        manager.admin.v1.IssueContext:
+            type: object
+            properties:
+                issue:
+                    $ref: '#/components/schemas/manager.admin.v1.Issue'
+                evidence:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.IssueEvidence'
+                    description: 证据引用
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.IssueCoverage'
+            description: 异常项 有界调查上下文。
+        manager.admin.v1.IssueContextExport:
+            type: object
+            properties:
+                format:
+                    type: string
+                    description: 导出格式
+                filename:
+                    type: string
+                    description: 建议文件名
+                content:
+                    type: string
+                    description: 脱敏证据包内容
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.IssueCoverage'
+            description: 异常项调查证据包导出响应。
+        manager.admin.v1.IssueCoverage:
+            type: object
+            properties:
+                complete:
+                    type: boolean
+                    description: 覆盖是否完整
+                rbac_withheld:
+                    type: boolean
+                    description: 是否存在权限隐藏
+                truncated:
+                    type: boolean
+                    description: 是否因预算截断
+                limited_by:
+                    type: string
+                    description: 限制原因
+                generated_at:
+                    type: string
+                    description: 生成时间
+            description: 异常项 调查覆盖范围。
+        manager.admin.v1.IssueEvidence:
+            type: object
+            properties:
+                type:
+                    type: string
+                    description: 证据类型
+                source:
+                    type: string
+                    description: 证据来源
+                source_ref:
+                    type: string
+                    description: 来源记录ID
+                observed_at:
+                    type: string
+                    description: 观测时间
+                resource_version:
+                    type: string
+                    description: 资源版本
+                freshness:
+                    type: string
+                    description: 新鲜度
+                confidence:
+                    type: string
+                    description: 置信度
+                summary:
+                    type: string
+                    description: 脱敏摘要
+                rbac_withheld:
+                    type: boolean
+                    description: 是否因权限隐藏
+                truncated:
+                    type: boolean
+                    description: 是否截断
+            description: 异常项 证据引用。
         manager.admin.v1.ListClusterOverviewResponse:
             type: object
             properties:
@@ -3475,6 +4219,32 @@ components:
                     type: string
                     description: 符合查询条件的记录总数
             description: 集群状态分页查询响应
+        manager.admin.v1.PageDeliveryDriftResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.DeliveryDrift'
+                    description: 漂移时间线
+                total:
+                    type: string
+                    description: 总数
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.InsightCoverage'
+            description: 漂移查询响应。
+        manager.admin.v1.PageIssueResponse:
+            type: object
+            properties:
+                issues:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.Issue'
+                    description: 当前页异常项
+                total:
+                    type: string
+                    description: 符合条件的异常项总数
+            description: 异常项 分页查询响应。
         manager.admin.v1.PageOperationRecordResponse:
             type: object
             properties:
@@ -3535,6 +4305,34 @@ components:
                     type: string
                     description: 符合查询条件的记录总数
             description: 资源索引分页查询响应
+        manager.admin.v1.PageTrafficEdgeResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.TrafficEdgeSnapshot'
+                    description: 流量边快照
+                total:
+                    type: string
+                    description: 总数
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.InsightCoverage'
+            description: 流量查询响应。
+        manager.admin.v1.PageVulnerabilityResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.Vulnerability'
+                    description: 漏洞结果
+                total:
+                    type: string
+                    description: 总数
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.InsightCoverage'
+            description: 漏洞查询响应。
         manager.admin.v1.PreviewClusterServiceManifestRequest:
             type: object
             properties:
@@ -4347,6 +5145,275 @@ components:
                     type: string
                     description: 脱敏后的错误摘要
             description: 集群连接测试响应
+        manager.admin.v1.TopologyCoverage:
+            type: object
+            properties:
+                complete:
+                    type: boolean
+                    description: 覆盖是否完整
+                rbac_withheld:
+                    type: boolean
+                    description: 是否存在权限隐藏
+                truncated:
+                    type: boolean
+                    description: 是否因预算截断
+                limited_by:
+                    type: string
+                    description: 限制原因
+                generated_at:
+                    type: string
+                    description: 生成时间
+            description: 拓扑覆盖状态。
+        manager.admin.v1.TopologyEdge:
+            type: object
+            properties:
+                from_uid:
+                    type: string
+                    description: 起点资源UID
+                to_uid:
+                    type: string
+                    description: 终点资源UID
+                relation_type:
+                    type: string
+                    description: 关系类型
+                source:
+                    type: string
+                    description: 关系来源
+                confidence:
+                    type: string
+                    description: 关系置信度
+                observed_at:
+                    type: string
+                    description: 观测时间
+                coverage_status:
+                    type: string
+                    description: 关系覆盖状态
+            description: 拓扑结构边。
+        manager.admin.v1.TopologyNode:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 资源索引ID
+                uid:
+                    type: string
+                    description: 资源UID
+                api_group:
+                    type: string
+                    description: API组
+                kind:
+                    type: string
+                    description: 资源类型
+                namespace:
+                    type: string
+                    description: 命名空间
+                name:
+                    type: string
+                    description: 资源名称
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: 健康状态
+                    format: enum
+                health_reason:
+                    type: string
+                    description: 健康原因
+                observed_at:
+                    type: string
+                    description: 观测时间
+            description: 拓扑节点。
+        manager.admin.v1.TrafficEdgeSnapshot:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 快照ID
+                tenant_id:
+                    type: string
+                    description: 租户ID
+                project_id:
+                    type: string
+                    description: 项目ID
+                cluster_id:
+                    type: string
+                    description: 集群ID
+                source:
+                    type: string
+                    description: 流量数据源
+                source_ref:
+                    type: string
+                    description: 数据源引用
+                from_uid:
+                    type: string
+                    description: 调用方资源UID
+                from_kind:
+                    type: string
+                    description: 调用方资源类型
+                from_namespace:
+                    type: string
+                    description: 调用方命名空间
+                from_name:
+                    type: string
+                    description: 调用方名称
+                to_uid:
+                    type: string
+                    description: 被调用方资源UID
+                to_kind:
+                    type: string
+                    description: 被调用方资源类型
+                to_namespace:
+                    type: string
+                    description: 被调用方命名空间
+                to_name:
+                    type: string
+                    description: 被调用方名称
+                window_start:
+                    type: string
+                    description: 窗口开始时间
+                window_end:
+                    type: string
+                    description: 窗口结束时间
+                request_count:
+                    type: string
+                    description: 请求量
+                error_count:
+                    type: string
+                    description: 错误量
+                error_rate:
+                    type: number
+                    description: 错误率
+                    format: double
+                latency_p50_ms:
+                    type: number
+                    description: P50延迟（毫秒）
+                    format: double
+                latency_p95_ms:
+                    type: number
+                    description: P95延迟（毫秒）
+                    format: double
+                latency_p99_ms:
+                    type: number
+                    description: P99延迟（毫秒）
+                    format: double
+                freshness:
+                    type: string
+                    description: 数据新鲜度
+                status:
+                    type: string
+                    description: 数据状态
+                coverage_complete:
+                    type: boolean
+                    description: 数据源覆盖是否完整
+                rbac_withheld:
+                    type: boolean
+                    description: 是否因权限隐藏
+                observed_at:
+                    type: string
+                    description: 观测时间
+                summary:
+                    type: string
+                    description: 安全摘要
+            description: 服务流量边快照。
+        manager.admin.v1.UpdateIssueHandlingRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 异常项稳定ID
+                status:
+                    enum:
+                        - ISSUE_HANDLING_STATUS_UNSPECIFIED
+                        - ISSUE_HANDLING_STATUS_OPEN
+                        - ISSUE_HANDLING_STATUS_ACKNOWLEDGED
+                        - ISSUE_HANDLING_STATUS_SUPPRESSED
+                    type: string
+                    description: 人工处理状态
+                    format: enum
+                reason:
+                    type: string
+                    description: 处理原因
+            description: 更新 异常项 人工处理状态请求。
+        manager.admin.v1.Vulnerability:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 漏洞结果ID
+                tenant_id:
+                    type: string
+                    description: 租户ID
+                project_id:
+                    type: string
+                    description: 项目ID
+                cluster_id:
+                    type: string
+                    description: 集群ID
+                resource_uid:
+                    type: string
+                    description: 工作负载资源UID
+                api_group:
+                    type: string
+                    description: 资源API组
+                kind:
+                    type: string
+                    description: 资源类型
+                namespace:
+                    type: string
+                    description: 命名空间
+                name:
+                    type: string
+                    description: 资源名称
+                image:
+                    type: string
+                    description: 镜像名称
+                vulnerability_id:
+                    type: string
+                    description: 漏洞编号
+                severity:
+                    type: string
+                    description: 漏洞严重度
+                package_name:
+                    type: string
+                    description: 软件包名称
+                installed_version:
+                    type: string
+                    description: 已安装版本
+                fixed_version:
+                    type: string
+                    description: 修复版本
+                scanner:
+                    type: string
+                    description: 扫描器
+                scanner_version:
+                    type: string
+                    description: 扫描器版本
+                scanned_at:
+                    type: string
+                    description: 扫描时间
+                freshness:
+                    type: string
+                    description: 结果新鲜度
+                status:
+                    type: string
+                    description: 结果状态
+                coverage_complete:
+                    type: boolean
+                    description: 扫描覆盖是否完整
+                rbac_withheld:
+                    type: boolean
+                    description: 是否因权限隐藏
+                summary:
+                    type: string
+                    description: 安全摘要
+            description: 漏洞扫描结果。
         manager.app.v1.AlertOverview:
             type: object
             properties:
@@ -4624,6 +5691,46 @@ components:
                 resource:
                     $ref: '#/components/schemas/manager.app.v1.ResourceOverview'
             description: 资源详情响应。
+        manager.app.v1.IssueOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 异常项稳定ID
+                cluster_id:
+                    type: string
+                    description: 集群ID
+                cluster_name:
+                    type: string
+                    description: 集群名称
+                namespace:
+                    type: string
+                    description: 命名空间
+                kind:
+                    type: string
+                    description: 资源类型
+                name:
+                    type: string
+                    description: 资源名称
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 严重程度
+                    format: enum
+                lifecycle_status:
+                    type: string
+                    description: 生命周期状态
+                summary:
+                    type: string
+                    description: 脱敏诊断摘要
+                observed_at:
+                    type: string
+                    description: 最后观测时间
+            description: App 异常项摘要。
         manager.app.v1.ListAlertResponse:
             type: object
             properties:
@@ -4669,6 +5776,18 @@ components:
                     type: string
                     description: 总数
             description: 事件查询响应。
+        manager.app.v1.ListIssueResponse:
+            type: object
+            properties:
+                issues:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.IssueOverview'
+                    description: 异常项摘要列表
+                total:
+                    type: string
+                    description: 符合条件的异常项总数
+            description: App 异常项列表响应。
         manager.app.v1.ListResourceResponse:
             type: object
             properties:
@@ -4905,9 +6024,9 @@ tags:
     - name: AlertActionService
       description: Admin告警处理记录服务
     - name: AlertRecordService
-      description: App告警记录服务
-    - name: AlertRecordService
       description: Admin告警记录服务
+    - name: AlertRecordService
+      description: App告警记录服务
     - name: AlertRuleService
       description: Admin告警规则服务
     - name: AssessmentItemService
@@ -4919,13 +6038,19 @@ tags:
     - name: ClusterDataSourceService
       description: Admin集群数据源服务
     - name: ClusterInfoService
-      description: App集群服务
-    - name: ClusterInfoService
       description: Admin集群服务
+    - name: ClusterInfoService
+      description: App集群服务
+    - name: ClusterInsightService
+      description: Admin 集群洞察 可选数据源洞察查询服务。
     - name: ClusterServiceService
       description: 应用生命周期管理服务。
     - name: ClusterStatusService
       description: Admin集群状态服务
+    - name: IssueService
+      description: Admin 集群洞察 异常项 查询服务。
+    - name: IssueService
+      description: App 异常项只读查询服务。
     - name: MetricsService
       description: Admin监控指标服务
     - name: MetricsService
@@ -4946,3 +6071,5 @@ tags:
       description: Admin资源索引服务
     - name: ResourceInfoService
       description: App资源索引服务
+    - name: TopologyService
+      description: Admin 资源结构拓扑查询服务。

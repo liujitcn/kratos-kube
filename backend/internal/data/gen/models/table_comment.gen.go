@@ -68,6 +68,36 @@ func (*ClusterStatus) TableComment() string {
 }
 
 // TableComment 返回表注释。
+func (*CollectorCheckpoint) TableComment() string {
+	return "集群资源采集检查点"
+}
+
+// TableComment 返回表注释。
+func (*DeliveryDrift) TableComment() string {
+	return "Helm或GitOps交付漂移快照"
+}
+
+// TableComment 返回表注释。
+func (*IssueAck) TableComment() string {
+	return "问题处理确认记录"
+}
+
+// TableComment 返回表注释。
+func (*IssueEvidence) TableComment() string {
+	return "问题检测证据"
+}
+
+// TableComment 返回表注释。
+func (*IssueInfo) TableComment() string {
+	return "统一问题索引"
+}
+
+// TableComment 返回表注释。
+func (*IssueOccurrence) TableComment() string {
+	return "问题生命周期发生记录"
+}
+
+// TableComment 返回表注释。
 func (*OperationRecord) TableComment() string {
 	return "集群资源及应用交付操作记录"
 }
@@ -83,6 +113,11 @@ func (*ResourceCollection) TableComment() string {
 }
 
 // TableComment 返回表注释。
+func (*ResourceEdge) TableComment() string {
+	return "Kubernetes资源关系边"
+}
+
+// TableComment 返回表注释。
 func (*ResourceEvent) TableComment() string {
 	return "Kubernetes原生事件"
 }
@@ -90,4 +125,14 @@ func (*ResourceEvent) TableComment() string {
 // TableComment 返回表注释。
 func (*ResourceInfo) TableComment() string {
 	return "Kubernetes统一资源索引及列表投影"
+}
+
+// TableComment 返回表注释。
+func (*TrafficEdgeSnapshot) TableComment() string {
+	return "服务流量边时间窗口快照"
+}
+
+// TableComment 返回表注释。
+func (*Vulnerability) TableComment() string {
+	return "镜像和工作负载漏洞结果"
 }

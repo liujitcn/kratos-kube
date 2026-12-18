@@ -1179,6 +1179,358 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.admin.v1.ClusterStatus'
+    /api/v1/admin/kube/insights/drift:
+        get:
+            tags:
+                - ClusterInsightService
+            description: ページネーション検索 Helm/GitOps 期望ステータスと観測ステータスの漂移時刻线。
+            operationId: ClusterInsightService_PageDeliveryDrift
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: source_type
+                  in: query
+                  schema:
+                    type: string
+                - name: drift_status
+                  in: query
+                  schema:
+                    type: string
+                - name: from_time
+                  in: query
+                  schema:
+                    type: string
+                - name: to_time
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageDeliveryDriftResponse'
+    /api/v1/admin/kube/insights/traffic:
+        get:
+            tags:
+                - ClusterInsightService
+            description: ページネーション検索時刻窗口内のサービストラフィック边。
+            operationId: ClusterInsightService_PageTrafficEdge
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: source
+                  in: query
+                  schema:
+                    type: string
+                - name: from_time
+                  in: query
+                  schema:
+                    type: string
+                - name: to_time
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageTrafficEdgeResponse'
+    /api/v1/admin/kube/insights/vulnerabilities:
+        get:
+            tags:
+                - ClusterInsightService
+            description: ページネーション検索镜像和ワークロード漏洞結果。
+            operationId: ClusterInsightService_PageVulnerability
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: image
+                  in: query
+                  schema:
+                    type: string
+                - name: severity
+                  in: query
+                  schema:
+                    type: string
+                - name: freshness
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: page_size
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageVulnerabilityResponse'
+    /api/v1/admin/kube/issues:
+        get:
+            tags:
+                - IssueService
+            description: ページネーション検索現在の可能な见の 異常項目。
+            operationId: IssueService_PageIssue
+            parameters:
+                - name: tenant_id
+                  in: query
+                  schema:
+                    type: string
+                - name: project_id
+                  in: query
+                  schema:
+                    type: string
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: category
+                  in: query
+                  schema:
+                    enum:
+                        - ISSUE_CATEGORY_UNSPECIFIED
+                        - ISSUE_CATEGORY_RESOURCE_HEALTH
+                        - ISSUE_CATEGORY_ALERT
+                        - ISSUE_CATEGORY_ASSESSMENT
+                    type: string
+                    format: enum
+                - name: severity
+                  in: query
+                  schema:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    format: enum
+                - name: lifecycle_status
+                  in: query
+                  schema:
+                    enum:
+                        - ISSUE_LIFECYCLE_STATUS_UNSPECIFIED
+                        - ISSUE_LIFECYCLE_STATUS_ACTIVE
+                        - ISSUE_LIFECYCLE_STATUS_RECOVERED
+                        - ISSUE_LIFECYCLE_STATUS_UNKNOWN
+                    type: string
+                    format: enum
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.PageIssueResponse'
+    /api/v1/admin/kube/issues/{id}:
+        get:
+            tags:
+                - IssueService
+            description: 検索単一の 異常項目 現在の投影。
+            operationId: IssueService_GetIssue
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.Issue'
+    /api/v1/admin/kube/issues/{id}/context:
+        get:
+            tags:
+                - IssueService
+            description: 検索 異常項目 の制限付き証拠上下文。
+            operationId: IssueService_GetIssueContext
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: max_items
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: max_bytes
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: time_window_seconds
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_kinds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.IssueContext'
+    /api/v1/admin/kube/issues/{id}/context/export:
+        get:
+            tags:
+                - IssueService
+            description: 导出 異常項目 の制限付き調査証拠パッケージ。
+            operationId: IssueService_ExportIssueContext
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: format
+                  in: query
+                  schema:
+                    type: string
+                - name: max_items
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: max_bytes
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: time_window_seconds
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: resource_kinds
+                  in: query
+                  schema:
+                    type: array
+                    items:
+                        type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.IssueContextExport'
+    /api/v1/admin/kube/issues/{id}/handling:
+        post:
+            tags:
+                - IssueService
+            description: 更新 異常項目 の手動処理ステータス。
+            operationId: IssueService_UpdateIssueHandling
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/manager.admin.v1.UpdateIssueHandlingRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.Issue'
     /api/v1/admin/kube/metrics/trend:
         get:
             tags:
@@ -1757,6 +2109,33 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.admin.v1.GetNamespaceStatisticsResponse'
+    /api/v1/admin/kube/topology:
+        get:
+            tags:
+                - TopologyService
+            description: 検索認可済みクラスターのリソース结构拓扑。
+            operationId: TopologyService_GetTopology
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: resource_uid
+                  in: query
+                  schema:
+                    type: string
+                - name: max_items
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.admin.v1.GetTopologyResponse'
     /api/v1/app/kube/alert/{id}:
         get:
             tags:
@@ -1976,6 +2355,67 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/manager.app.v1.ListEventResponse'
+    /api/v1/app/kube/issue/{id}:
+        get:
+            tags:
+                - IssueService
+            description: 検索現在のユーザー可能な见の異常項目概要。
+            operationId: IssueService_GetIssue
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.IssueOverview'
+    /api/v1/app/kube/issues:
+        get:
+            tags:
+                - IssueService
+            description: ページネーション検索現在のユーザー可能な见の稼働中異常項目概要。
+            operationId: IssueService_ListIssue
+            parameters:
+                - name: cluster_id
+                  in: query
+                  schema:
+                    type: string
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    type: string
+                - name: keyword
+                  in: query
+                  schema:
+                    type: string
+                - name: lifecycle_status
+                  in: query
+                  schema:
+                    type: string
+                - name: page_num
+                  in: query
+                  schema:
+                    type: string
+                - name: page_size
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/manager.app.v1.ListIssueResponse'
     /api/v1/app/kube/metrics/trend:
         get:
             tags:
@@ -3163,6 +3603,79 @@ components:
                     type: string
                     description: 単一デプロイリソースの YAML マニフェスト。機密設定を含む場合があり、ログと監査記録にはマスキング済み概要のみを保持
             description: 単一の Kubernetes デプロイリソースを作成するリクエストパラメータ。
+        manager.admin.v1.DeliveryDrift:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: ドリフトスナップショットID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: プロジェクトID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                resource_uid:
+                    type: string
+                    description: 配信リソースUID
+                api_group:
+                    type: string
+                    description: リソースAPI グループ
+                kind:
+                    type: string
+                    description: リソースタイプ
+                namespace:
+                    type: string
+                    description: 名前空間
+                name:
+                    type: string
+                    description: リソース名
+                source_type:
+                    type: string
+                    description: ソース種類
+                source_ref:
+                    type: string
+                    description: ソース参照
+                source_revision:
+                    type: string
+                    description: ソースリビジョン
+                expected_version:
+                    type: string
+                    description: 期望バージョン
+                observed_version:
+                    type: string
+                    description: 観測バージョン
+                drift_status:
+                    type: string
+                    description: 漂移ステータス
+                first_detected_at:
+                    type: string
+                    description: 最初の次发现時刻
+                last_observed_at:
+                    type: string
+                    description: 最新の観測時刻
+                resolved_at:
+                    type: string
+                    description: 復元時刻
+                freshness:
+                    type: string
+                    description: 結果新しい鲜度
+                coverage_complete:
+                    type: boolean
+                    description: 観測カバレッジ〜かどうか完全な
+                rbac_withheld:
+                    type: boolean
+                    description: 〜かどうか因权限非表示
+                evidence_ref:
+                    type: string
+                    description: 関連証拠参照
+                summary:
+                    type: string
+                    description: 安全概要
+            description: Helm/GitOps 配信漂移快照。
         manager.admin.v1.GetCapacityRecommendationsResponse:
             type: object
             properties:
@@ -3213,6 +3726,237 @@ components:
                         $ref: '#/components/schemas/manager.admin.v1.ResourceKindCount'
                     description: ごとにAPI グループ和リソースタイプグループ化の稼働中リソース件数
             description: 名前空間リソース統計照会レスポンス
+        manager.admin.v1.GetTopologyResponse:
+            type: object
+            properties:
+                nodes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.TopologyNode'
+                    description: 拓扑ノード
+                edges:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.TopologyEdge'
+                    description: トポロジーエッジ
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.TopologyCoverage'
+                generated_at:
+                    type: string
+                    description: 生成時刻
+            description: 拓扑照会レスポンス。
+        manager.admin.v1.InsightCoverage:
+            type: object
+            properties:
+                complete:
+                    type: boolean
+                    description: カバレッジ〜かどうか完全な
+                rbac_withheld:
+                    type: boolean
+                    description: 〜かどうか存在权限非表示
+                truncated:
+                    type: boolean
+                    description: 〜かどうか因预算またはページネーション截断
+                stale:
+                    type: boolean
+                    description: 〜かどうか存在过期データ
+                limited_by:
+                    type: string
+                    description: カバレッジ制限理由
+                generated_at:
+                    type: string
+                    description: 結果生成時刻
+            description: クラスター洞察 洞察カバレッジステータス。
+        manager.admin.v1.Issue:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 異常項目稳定ID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: プロジェクトID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                resource_uid:
+                    type: string
+                    description: リソースUID
+                api_group:
+                    type: string
+                    description: リソースAPI グループ
+                kind:
+                    type: string
+                    description: リソースタイプ
+                namespace:
+                    type: string
+                    description: リソース名前空間
+                name:
+                    type: string
+                    description: リソース名
+                category:
+                    enum:
+                        - ISSUE_CATEGORY_UNSPECIFIED
+                        - ISSUE_CATEGORY_RESOURCE_HEALTH
+                        - ISSUE_CATEGORY_ALERT
+                        - ISSUE_CATEGORY_ASSESSMENT
+                    type: string
+                    description: 異常項目カテゴリ
+                    format: enum
+                code:
+                    type: string
+                    description: 診断コード
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 重要度
+                    format: enum
+                lifecycle_status:
+                    enum:
+                        - ISSUE_LIFECYCLE_STATUS_UNSPECIFIED
+                        - ISSUE_LIFECYCLE_STATUS_ACTIVE
+                        - ISSUE_LIFECYCLE_STATUS_RECOVERED
+                        - ISSUE_LIFECYCLE_STATUS_UNKNOWN
+                    type: string
+                    description: 生命周期ステータス
+                    format: enum
+                handling_status:
+                    enum:
+                        - ISSUE_HANDLING_STATUS_UNSPECIFIED
+                        - ISSUE_HANDLING_STATUS_OPEN
+                        - ISSUE_HANDLING_STATUS_ACKNOWLEDGED
+                        - ISSUE_HANDLING_STATUS_SUPPRESSED
+                    type: string
+                    description: 手動処理ステータス
+                    format: enum
+                fingerprint:
+                    type: string
+                    description: 異常項目指纹
+                detector_version:
+                    type: string
+                    description: 检测器バージョン
+                first_observed_at:
+                    type: string
+                    description: 最初の次観測時刻
+                last_observed_at:
+                    type: string
+                    description: 最終観測時刻
+                last_recovered_at:
+                    type: string
+                    description: 最新の復元時刻
+                occurrence_count:
+                    type: string
+                    description: 出现回数
+                latest_summary:
+                    type: string
+                    description: 最新の概要
+                latest_evidence_id:
+                    type: string
+                    description: 最新の証拠ID
+                evidence_complete:
+                    type: boolean
+                    description: 証拠〜かどうか完全な
+                evidence_truncated:
+                    type: boolean
+                    description: 証拠〜かどうか截断
+                unknown_reason:
+                    type: string
+                    description: 无法判断理由
+                created_at:
+                    type: string
+                    description: 作成時刻
+                updated_at:
+                    type: string
+                    description: 更新時刻
+            description: 現在の 異常項目 投影。
+        manager.admin.v1.IssueContext:
+            type: object
+            properties:
+                issue:
+                    $ref: '#/components/schemas/manager.admin.v1.Issue'
+                evidence:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.IssueEvidence'
+                    description: 証拠参照
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.IssueCoverage'
+            description: 異常項目 制限付き調査上下文。
+        manager.admin.v1.IssueContextExport:
+            type: object
+            properties:
+                format:
+                    type: string
+                    description: 导出形式
+                filename:
+                    type: string
+                    description: 推奨事項ファイル名
+                content:
+                    type: string
+                    description: マスキング済み証拠パッケージ内容
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.IssueCoverage'
+            description: 異常項目調査証拠パッケージ导出レスポンス。
+        manager.admin.v1.IssueCoverage:
+            type: object
+            properties:
+                complete:
+                    type: boolean
+                    description: カバレッジ〜かどうか完全な
+                rbac_withheld:
+                    type: boolean
+                    description: 〜かどうか存在权限非表示
+                truncated:
+                    type: boolean
+                    description: 〜かどうか因预算截断
+                limited_by:
+                    type: string
+                    description: 制限理由
+                generated_at:
+                    type: string
+                    description: 生成時刻
+            description: 異常項目 調査カバレッジ範囲。
+        manager.admin.v1.IssueEvidence:
+            type: object
+            properties:
+                type:
+                    type: string
+                    description: 証拠種類
+                source:
+                    type: string
+                    description: 証拠ソース
+                source_ref:
+                    type: string
+                    description: ソースレコードID
+                observed_at:
+                    type: string
+                    description: 観測時刻
+                resource_version:
+                    type: string
+                    description: リソースバージョン
+                freshness:
+                    type: string
+                    description: 新しい鲜度
+                confidence:
+                    type: string
+                    description: 自信
+                summary:
+                    type: string
+                    description: マスキング済み概要
+                rbac_withheld:
+                    type: boolean
+                    description: 〜かどうか因权限非表示
+                truncated:
+                    type: boolean
+                    description: 〜かどうか截断
+            description: 異常項目 証拠参照。
         manager.admin.v1.ListClusterOverviewResponse:
             type: object
             properties:
@@ -3475,6 +4219,32 @@ components:
                     type: string
                     description: 一致する検索条件のレコード合計数
             description: クラスター状態のページング照会レスポンス
+        manager.admin.v1.PageDeliveryDriftResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.DeliveryDrift'
+                    description: 漂移時刻线
+                total:
+                    type: string
+                    description: 合計数
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.InsightCoverage'
+            description: 漂移照会レスポンス。
+        manager.admin.v1.PageIssueResponse:
+            type: object
+            properties:
+                issues:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.Issue'
+                    description: 現在のページ異常項目
+                total:
+                    type: string
+                    description: 一致する条件の異常項目合計数
+            description: 異常項目 ページング照会レスポンス。
         manager.admin.v1.PageOperationRecordResponse:
             type: object
             properties:
@@ -3535,6 +4305,34 @@ components:
                     type: string
                     description: 一致する検索条件のレコード合計数
             description: リソースインデックスのページング照会レスポンス
+        manager.admin.v1.PageTrafficEdgeResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.TrafficEdgeSnapshot'
+                    description: トラフィック边快照
+                total:
+                    type: string
+                    description: 合計数
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.InsightCoverage'
+            description: トラフィック照会レスポンス。
+        manager.admin.v1.PageVulnerabilityResponse:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.admin.v1.Vulnerability'
+                    description: 漏洞結果
+                total:
+                    type: string
+                    description: 合計数
+                coverage:
+                    $ref: '#/components/schemas/manager.admin.v1.InsightCoverage'
+            description: 漏洞照会レスポンス。
         manager.admin.v1.PreviewClusterServiceManifestRequest:
             type: object
             properties:
@@ -4347,6 +5145,275 @@ components:
                     type: string
                     description: マスキング済み後のエラー概要
             description: クラスター接続テストのレスポンス
+        manager.admin.v1.TopologyCoverage:
+            type: object
+            properties:
+                complete:
+                    type: boolean
+                    description: カバレッジ〜かどうか完全な
+                rbac_withheld:
+                    type: boolean
+                    description: 〜かどうか存在权限非表示
+                truncated:
+                    type: boolean
+                    description: 〜かどうか因预算截断
+                limited_by:
+                    type: string
+                    description: 制限理由
+                generated_at:
+                    type: string
+                    description: 生成時刻
+            description: 拓扑カバレッジステータス。
+        manager.admin.v1.TopologyEdge:
+            type: object
+            properties:
+                from_uid:
+                    type: string
+                    description: 起点リソースUID
+                to_uid:
+                    type: string
+                    description: 终点リソースUID
+                relation_type:
+                    type: string
+                    description: 关系種類
+                source:
+                    type: string
+                    description: 关系ソース
+                confidence:
+                    type: string
+                    description: 関係に対する信頼
+                observed_at:
+                    type: string
+                    description: 観測時刻
+                coverage_status:
+                    type: string
+                    description: 关系カバレッジステータス
+            description: トポロジーエッジ。
+        manager.admin.v1.TopologyNode:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: リソースインデックスID
+                uid:
+                    type: string
+                    description: リソースUID
+                api_group:
+                    type: string
+                    description: API グループ
+                kind:
+                    type: string
+                    description: リソースタイプ
+                namespace:
+                    type: string
+                    description: 名前空間
+                name:
+                    type: string
+                    description: リソース名
+                health_status:
+                    enum:
+                        - HEALTH_STATUS_UNSPECIFIED
+                        - HEALTH_STATUS_HEALTHY
+                        - HEALTH_STATUS_PROGRESSING
+                        - HEALTH_STATUS_DEGRADED
+                        - HEALTH_STATUS_UNHEALTHY
+                        - HEALTH_STATUS_SUSPENDED
+                        - HEALTH_STATUS_MISSING
+                        - HEALTH_STATUS_UNKNOWN
+                    type: string
+                    description: ヘルス状態
+                    format: enum
+                health_reason:
+                    type: string
+                    description: ヘルス理由
+                observed_at:
+                    type: string
+                    description: 観測時刻
+            description: 拓扑ノード。
+        manager.admin.v1.TrafficEdgeSnapshot:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: スナップショット ID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: プロジェクトID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                source:
+                    type: string
+                    description: トラフィックデータソース
+                source_ref:
+                    type: string
+                    description: データソース参照
+                from_uid:
+                    type: string
+                    description: 调用方リソースUID
+                from_kind:
+                    type: string
+                    description: 调用方リソースタイプ
+                from_namespace:
+                    type: string
+                    description: 调用方名前空間
+                from_name:
+                    type: string
+                    description: 调用方名前
+                to_uid:
+                    type: string
+                    description: 被调用方リソースUID
+                to_kind:
+                    type: string
+                    description: 被调用方リソースタイプ
+                to_namespace:
+                    type: string
+                    description: 被调用方名前空間
+                to_name:
+                    type: string
+                    description: 被调用方名前
+                window_start:
+                    type: string
+                    description: 窗口開始時刻
+                window_end:
+                    type: string
+                    description: 窗口終了時刻
+                request_count:
+                    type: string
+                    description: リクエスト量
+                error_count:
+                    type: string
+                    description: エラー量
+                error_rate:
+                    type: number
+                    description: エラー率
+                    format: double
+                latency_p50_ms:
+                    type: number
+                    description: P50レイテンシー（ミリ秒）
+                    format: double
+                latency_p95_ms:
+                    type: number
+                    description: P95レイテンシー（ミリ秒）
+                    format: double
+                latency_p99_ms:
+                    type: number
+                    description: P99レイテンシー（ミリ秒）
+                    format: double
+                freshness:
+                    type: string
+                    description: データ新しい鲜度
+                status:
+                    type: string
+                    description: データステータス
+                coverage_complete:
+                    type: boolean
+                    description: データソースカバレッジ〜かどうか完全な
+                rbac_withheld:
+                    type: boolean
+                    description: 〜かどうか因权限非表示
+                observed_at:
+                    type: string
+                    description: 観測時刻
+                summary:
+                    type: string
+                    description: 安全概要
+            description: サービストラフィック边快照。
+        manager.admin.v1.UpdateIssueHandlingRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 異常項目稳定ID
+                status:
+                    enum:
+                        - ISSUE_HANDLING_STATUS_UNSPECIFIED
+                        - ISSUE_HANDLING_STATUS_OPEN
+                        - ISSUE_HANDLING_STATUS_ACKNOWLEDGED
+                        - ISSUE_HANDLING_STATUS_SUPPRESSED
+                    type: string
+                    description: 手動処理ステータス
+                    format: enum
+                reason:
+                    type: string
+                    description: 処理理由
+            description: 更新 異常項目 手動処理ステータスリクエスト。
+        manager.admin.v1.Vulnerability:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 漏洞結果ID
+                tenant_id:
+                    type: string
+                    description: テナント ID
+                project_id:
+                    type: string
+                    description: プロジェクトID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                resource_uid:
+                    type: string
+                    description: ワークロードリソースUID
+                api_group:
+                    type: string
+                    description: リソースAPI グループ
+                kind:
+                    type: string
+                    description: リソースタイプ
+                namespace:
+                    type: string
+                    description: 名前空間
+                name:
+                    type: string
+                    description: リソース名
+                image:
+                    type: string
+                    description: 镜像名前
+                vulnerability_id:
+                    type: string
+                    description: 脆弱性 ID
+                severity:
+                    type: string
+                    description: 脆弱性の重大度
+                package_name:
+                    type: string
+                    description: 软件包名前
+                installed_version:
+                    type: string
+                    description: 已安装バージョン
+                fixed_version:
+                    type: string
+                    description: 修复バージョン
+                scanner:
+                    type: string
+                    description: スキャナー
+                scanner_version:
+                    type: string
+                    description: 扫描器バージョン
+                scanned_at:
+                    type: string
+                    description: 扫描時刻
+                freshness:
+                    type: string
+                    description: 結果新しい鲜度
+                status:
+                    type: string
+                    description: 結果ステータス
+                coverage_complete:
+                    type: boolean
+                    description: 扫描カバレッジ〜かどうか完全な
+                rbac_withheld:
+                    type: boolean
+                    description: 〜かどうか因权限非表示
+                summary:
+                    type: string
+                    description: 安全概要
+            description: 漏洞扫描結果。
         manager.app.v1.AlertOverview:
             type: object
             properties:
@@ -4624,6 +5691,46 @@ components:
                 resource:
                     $ref: '#/components/schemas/manager.app.v1.ResourceOverview'
             description: リソース詳細レスポンス。
+        manager.app.v1.IssueOverview:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: 異常項目稳定ID
+                cluster_id:
+                    type: string
+                    description: クラスターID
+                cluster_name:
+                    type: string
+                    description: クラスター名前
+                namespace:
+                    type: string
+                    description: 名前空間
+                kind:
+                    type: string
+                    description: リソースタイプ
+                name:
+                    type: string
+                    description: リソース名
+                severity:
+                    enum:
+                        - SEVERITY_UNSPECIFIED
+                        - SEVERITY_INFO
+                        - SEVERITY_WARNING
+                        - SEVERITY_CRITICAL
+                    type: string
+                    description: 重要度
+                    format: enum
+                lifecycle_status:
+                    type: string
+                    description: 生命周期ステータス
+                summary:
+                    type: string
+                    description: マスキング済み診断概要
+                observed_at:
+                    type: string
+                    description: 最終観測時刻
+            description: App 異常項目概要。
         manager.app.v1.ListAlertResponse:
             type: object
             properties:
@@ -4669,6 +5776,18 @@ components:
                     type: string
                     description: 合計数
             description: イベント照会レスポンス。
+        manager.app.v1.ListIssueResponse:
+            type: object
+            properties:
+                issues:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/manager.app.v1.IssueOverview'
+                    description: 異常項目概要一覧
+                total:
+                    type: string
+                    description: 一致する条件の異常項目合計数
+            description: App 異常項目一覧レスポンス。
         manager.app.v1.ListResourceResponse:
             type: object
             properties:
@@ -4905,9 +6024,9 @@ tags:
     - name: AlertActionService
       description: Adminアラート処理レコードサービス
     - name: AlertRecordService
-      description: Appアラートレコードサービス
-    - name: AlertRecordService
       description: Adminアラートレコードサービス
+    - name: AlertRecordService
+      description: Appアラートレコードサービス
     - name: AlertRuleService
       description: Adminアラートルールサービス
     - name: AssessmentItemService
@@ -4919,13 +6038,19 @@ tags:
     - name: ClusterDataSourceService
       description: Adminクラスターデータソースサービス
     - name: ClusterInfoService
-      description: Appクラスターサービス
-    - name: ClusterInfoService
       description: Adminクラスターサービス
+    - name: ClusterInfoService
+      description: Appクラスターサービス
+    - name: ClusterInsightService
+      description: Admin クラスター洞察 可能な选データソース洞察検索サービス。
     - name: ClusterServiceService
       description: アプリのライフサイクル管理サービス。
     - name: ClusterStatusService
       description: Adminクラスターステータスサービス
+    - name: IssueService
+      description: Admin クラスター洞察 異常項目 検索サービス。
+    - name: IssueService
+      description: App 異常項目読み取り専用検索サービス。
     - name: MetricsService
       description: Admin監視メトリクスサービス
     - name: MetricsService
@@ -4946,3 +6071,5 @@ tags:
       description: Adminリソースインデックスサービス
     - name: ResourceInfoService
       description: Appリソースインデックスサービス
+    - name: TopologyService
+      description: Admin リソース结构拓扑検索サービス。

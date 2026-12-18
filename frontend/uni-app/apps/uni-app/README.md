@@ -10,3 +10,5 @@
 | [scripts/generate-pages.mjs](scripts/generate-pages.mjs) | `prepare:x` 生成宿主页入口及 `pages.json` |
 
 新增业务页面后，先在 [Manager 模块](../../packages/modules/manager/README.md)登记页面和视图。宿主的开发和构建脚本会运行 `prepare:x`。运行命令与产物位置见 [uni-app workspace](../../README.md)。
+
+宿主只负责平台入口、模块清单和构建配置；不要在宿主内复制 Manager 的业务请求、页面或语言资源。涉及页面装配时同时核对 Taro 对应入口。

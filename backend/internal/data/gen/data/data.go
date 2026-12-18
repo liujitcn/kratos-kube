@@ -27,11 +27,20 @@ func Models() []any {
 		new(models.ClusterServiceDeployment),
 		new(models.ClusterServiceVersion),
 		new(models.ClusterStatus),
+		new(models.CollectorCheckpoint),
+		new(models.DeliveryDrift),
+		new(models.IssueAck),
+		new(models.IssueEvidence),
+		new(models.IssueInfo),
+		new(models.IssueOccurrence),
 		new(models.OperationRecord),
 		new(models.ResourceChange),
 		new(models.ResourceCollection),
+		new(models.ResourceEdge),
 		new(models.ResourceEvent),
 		new(models.ResourceInfo),
+		new(models.TrafficEdgeSnapshot),
+		new(models.Vulnerability),
 	}
 }
 

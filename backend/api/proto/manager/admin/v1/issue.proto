@@ -1,0 +1,251 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin 集群洞察 异常项 查询服务。
+service IssueService {
+  // 分页查询当前可见的 异常项。
+  rpc PageIssue(PageIssueRequest) returns (PageIssueResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/issues"
+    };
+  }
+
+  // 查询单个 异常项 当前投影。
+  rpc GetIssue(GetIssueRequest) returns (Issue) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/issues/{id}"
+    };
+  }
+
+  // 查询 异常项 的有界证据上下文。
+  rpc GetIssueContext(GetIssueContextRequest) returns (IssueContext) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/issues/{id}/context"
+    };
+  }
+
+  // 导出 异常项 的有界调查证据包。
+  rpc ExportIssueContext(ExportIssueContextRequest) returns (IssueContextExport) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/issues/{id}/context/export"
+    };
+  }
+
+  // 更新 异常项 的人工处理状态。
+  rpc UpdateIssueHandling(UpdateIssueHandlingRequest) returns (Issue) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/kube/issues/{id}/handling"
+      body: "*"
+    };
+  }
+}
+
+// 异常项 分类。
+enum IssueCategory {
+  ISSUE_CATEGORY_UNSPECIFIED = 0; // 未指定
+  ISSUE_CATEGORY_RESOURCE_HEALTH = 1; // 资源健康
+  ISSUE_CATEGORY_ALERT = 2; // 告警规则
+  ISSUE_CATEGORY_ASSESSMENT = 3; // 评估检查
+}
+
+// 异常项 生命周期状态。
+enum IssueLifecycleStatus {
+  ISSUE_LIFECYCLE_STATUS_UNSPECIFIED = 0; // 未指定
+  ISSUE_LIFECYCLE_STATUS_ACTIVE = 1; // 当前活动
+  ISSUE_LIFECYCLE_STATUS_RECOVERED = 2; // 已恢复
+  ISSUE_LIFECYCLE_STATUS_UNKNOWN = 3; // 状态未知
+}
+
+// 异常项 人工处理状态。
+enum IssueHandlingStatus {
+  ISSUE_HANDLING_STATUS_UNSPECIFIED = 0; // 未指定
+  ISSUE_HANDLING_STATUS_OPEN = 1; // 待处理
+  ISSUE_HANDLING_STATUS_ACKNOWLEDGED = 2; // 已确认
+  ISSUE_HANDLING_STATUS_SUPPRESSED = 3; // 已抑制
+}
+
+// 当前 异常项 投影。
+message Issue {
+  string id = 1 [(gnostic.openapi.v3.property) = {description: "异常项稳定ID"}];
+  string tenant_id = 2 [(gnostic.openapi.v3.property) = {description: "租户ID"}];
+  string project_id = 3 [(gnostic.openapi.v3.property) = {description: "项目ID"}];
+  string cluster_id = 4 [(gnostic.openapi.v3.property) = {description: "集群ID"}];
+  string resource_uid = 5 [(gnostic.openapi.v3.property) = {description: "资源UID"}];
+  string api_group = 6 [(gnostic.openapi.v3.property) = {description: "资源API组"}];
+  string kind = 7 [(gnostic.openapi.v3.property) = {description: "资源类型"}];
+  string namespace = 8 [(gnostic.openapi.v3.property) = {description: "资源命名空间"}];
+  string name = 9 [(gnostic.openapi.v3.property) = {description: "资源名称"}];
+  IssueCategory category = 10 [(gnostic.openapi.v3.property) = {description: "异常项分类"}];
+  string code = 11 [(gnostic.openapi.v3.property) = {description: "诊断编码"}];
+  manager.common.v1.Severity severity = 12 [(gnostic.openapi.v3.property) = {description: "严重程度"}];
+  IssueLifecycleStatus lifecycle_status = 13 [(gnostic.openapi.v3.property) = {description: "生命周期状态"}];
+  IssueHandlingStatus handling_status = 14 [(gnostic.openapi.v3.property) = {description: "人工处理状态"}];
+  string fingerprint = 15 [(gnostic.openapi.v3.property) = {description: "异常项指纹"}];
+  string detector_version = 16 [(gnostic.openapi.v3.property) = {description: "检测器版本"}];
+  string first_observed_at = 17 [(gnostic.openapi.v3.property) = {description: "首次观测时间"}];
+  string last_observed_at = 18 [(gnostic.openapi.v3.property) = {description: "最后观测时间"}];
+  string last_recovered_at = 19 [(gnostic.openapi.v3.property) = {description: "最近恢复时间"}];
+  int64 occurrence_count = 20 [(gnostic.openapi.v3.property) = {description: "出现次数"}];
+  string latest_summary = 21 [(gnostic.openapi.v3.property) = {description: "最新摘要"}];
+  string latest_evidence_id = 22 [(gnostic.openapi.v3.property) = {description: "最新证据ID"}];
+  bool evidence_complete = 23 [(gnostic.openapi.v3.property) = {description: "证据是否完整"}];
+  bool evidence_truncated = 24 [(gnostic.openapi.v3.property) = {description: "证据是否截断"}];
+  string unknown_reason = 25 [(gnostic.openapi.v3.property) = {description: "无法判断原因"}];
+  string created_at = 26 [(gnostic.openapi.v3.property) = {description: "创建时间"}];
+  string updated_at = 27 [(gnostic.openapi.v3.property) = {description: "更新时间"}];
+}
+
+// 异常项 证据引用。
+message IssueEvidence {
+  string type = 1 [(gnostic.openapi.v3.property) = {description: "证据类型"}];
+  string source = 2 [(gnostic.openapi.v3.property) = {description: "证据来源"}];
+  string source_ref = 3 [(gnostic.openapi.v3.property) = {description: "来源记录ID"}];
+  string observed_at = 4 [(gnostic.openapi.v3.property) = {description: "观测时间"}];
+  string resource_version = 5 [(gnostic.openapi.v3.property) = {description: "资源版本"}];
+  string freshness = 6 [(gnostic.openapi.v3.property) = {description: "新鲜度"}];
+  string confidence = 7 [(gnostic.openapi.v3.property) = {description: "置信度"}];
+  string summary = 8 [(gnostic.openapi.v3.property) = {description: "脱敏摘要"}];
+  bool rbac_withheld = 9 [(gnostic.openapi.v3.property) = {description: "是否因权限隐藏"}];
+  bool truncated = 10 [(gnostic.openapi.v3.property) = {description: "是否截断"}];
+}
+
+// 异常项 调查覆盖范围。
+message IssueCoverage {
+  bool complete = 1 [(gnostic.openapi.v3.property) = {description: "覆盖是否完整"}];
+  bool rbac_withheld = 2 [(gnostic.openapi.v3.property) = {description: "是否存在权限隐藏"}];
+  bool truncated = 3 [(gnostic.openapi.v3.property) = {description: "是否因预算截断"}];
+  string limited_by = 4 [(gnostic.openapi.v3.property) = {description: "限制原因"}];
+  string generated_at = 5 [(gnostic.openapi.v3.property) = {description: "生成时间"}];
+}
+
+// 异常项 有界调查上下文。
+message IssueContext {
+  Issue issue = 1 [(gnostic.openapi.v3.property) = {description: "异常项当前投影"}];
+  repeated IssueEvidence evidence = 2 [(gnostic.openapi.v3.property) = {description: "证据引用"}];
+  IssueCoverage coverage = 3 [(gnostic.openapi.v3.property) = {description: "证据覆盖范围"}];
+}
+
+// 异常项 分页查询条件。
+message PageIssueRequest {
+  string tenant_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "租户ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_issue_request.tenant_id.valid_id" message: "租户ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ];
+  string project_id = 2 [
+    (gnostic.openapi.v3.property) = {description: "项目ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_issue_request.project_id.valid_id" message: "项目ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ];
+  string cluster_id = 3 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_issue_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ];
+  optional string namespace = 4 [
+    (gnostic.openapi.v3.property) = {description: "命名空间"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_issue_request.namespace.valid" message: "命名空间必须为有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ];
+  string kind = 5 [(gnostic.openapi.v3.property) = {description: "资源类型"}];
+  string keyword = 6 [(gnostic.openapi.v3.property) = {description: "关键词"}];
+  IssueCategory category = 7 [(gnostic.openapi.v3.property) = {description: "异常项分类"}];
+  manager.common.v1.Severity severity = 8 [(gnostic.openapi.v3.property) = {description: "严重程度"}];
+  IssueLifecycleStatus lifecycle_status = 9 [(gnostic.openapi.v3.property) = {description: "生命周期状态"}];
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_issue_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ];
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页数量", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.page_issue_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ];
+}
+
+// 异常项 分页查询响应。
+message PageIssueResponse {
+  repeated Issue issues = 1 [(gnostic.openapi.v3.property) = {description: "当前页异常项"}];
+  int64 total = 2 [(gnostic.openapi.v3.property) = {description: "符合条件的异常项总数"}];
+}
+
+// 查询 异常项 请求。
+message GetIssueRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "异常项稳定ID"},
+    (buf.validate.field).string = {min_len: 3, max_len: 128}
+  ];
+}
+
+// 查询 异常项 上下文请求。
+message GetIssueContextRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "异常项稳定ID"},
+    (buf.validate.field).string = {min_len: 3, max_len: 128}
+  ];
+  int32 max_items = 2 [
+    (gnostic.openapi.v3.property) = {description: "证据最大条数", default: {number: 50}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_issue_context_request.max_items.range" message: "证据条数必须在1至200之间" expression: "this == 0 || (this > 0 && this <= 200)"}
+  ];
+  int32 max_bytes = 3 [
+    (gnostic.openapi.v3.property) = {description: "证据最大字节数", default: {number: 262144}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_issue_context_request.max_bytes.range" message: "证据预算必须在1至1048576之间" expression: "this == 0 || (this > 0 && this <= 1048576)"}
+  ];
+  int32 time_window_seconds = 4 [
+    (gnostic.openapi.v3.property) = {description: "向前查询秒数", default: {number: 86400}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_issue_context_request.time_window_seconds.range" message: "时间窗口必须在1至604800秒之间" expression: "this == 0 || (this > 0 && this <= 604800)"}
+  ];
+  repeated string resource_kinds = 5 [(gnostic.openapi.v3.property) = {description: "限制资源类型"}];
+}
+
+// 异常项调查证据包导出请求。
+message ExportIssueContextRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "异常项稳定ID"},
+    (buf.validate.field).string = {min_len: 3, max_len: 128}
+  ];
+  string format = 2 [
+    (gnostic.openapi.v3.property) = {description: "导出格式，json或markdown"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.export_issue_context_request.format.value" message: "导出格式必须为json或markdown" expression: "this in ['json', 'markdown']"}
+  ];
+  int32 max_items = 3 [
+    (gnostic.openapi.v3.property) = {description: "证据最大条数", default: {number: 50}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.export_issue_context_request.max_items.range" message: "证据条数必须在1至200之间" expression: "this == 0 || (this > 0 && this <= 200)"}
+  ];
+  int32 max_bytes = 4 [
+    (gnostic.openapi.v3.property) = {description: "证据最大字节数", default: {number: 262144}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.export_issue_context_request.max_bytes.range" message: "证据预算必须在1至1048576之间" expression: "this == 0 || (this > 0 && this <= 1048576)"}
+  ];
+  int32 time_window_seconds = 5 [
+    (gnostic.openapi.v3.property) = {description: "向前查询秒数", default: {number: 86400}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.export_issue_context_request.time_window_seconds.range" message: "时间窗口必须在1至604800秒之间" expression: "this == 0 || (this > 0 && this <= 604800)"}
+  ];
+  repeated string resource_kinds = 6 [(gnostic.openapi.v3.property) = {description: "限制资源类型"}];
+}
+
+// 更新 异常项 人工处理状态请求。
+message UpdateIssueHandlingRequest {
+  option (buf.validate.message).cel = {id: "manager.admin.v1.update_issue_handling_request.suppressed_reason" message: "抑制异常项 必须填写原因" expression: "this.status != 3 || this.reason.size() > 0"};
+
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "异常项稳定ID"},
+    (buf.validate.field).string = {min_len: 3, max_len: 128}
+  ];
+  IssueHandlingStatus status = 2 [
+    (gnostic.openapi.v3.property) = {description: "人工处理状态"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.update_issue_handling_request.status.value" message: "人工处理状态必须为确认、抑制或待处理" expression: "this in [1, 2, 3]"}
+  ];
+  string reason = 3 [
+    (gnostic.openapi.v3.property) = {description: "处理原因"},
+    (buf.validate.field).string = {max_len: 500}
+  ];
+}
+
+// 异常项调查证据包导出响应。
+message IssueContextExport {
+  string format = 1 [(gnostic.openapi.v3.property) = {description: "导出格式"}];
+  string filename = 2 [(gnostic.openapi.v3.property) = {description: "建议文件名"}];
+  string content = 3 [(gnostic.openapi.v3.property) = {description: "脱敏证据包内容"}];
+  IssueCoverage coverage = 4 [(gnostic.openapi.v3.property) = {description: "证据覆盖状态"}];
+}

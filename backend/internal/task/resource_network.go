@@ -5,6 +5,7 @@ import (
 	"github.com/liujitcn/kube-kit/serving"
 	v1 "k8s.io/api/core/v1"
 	discoveryv1 "k8s.io/api/discovery/v1"
+	networkingv1 "k8s.io/api/networking/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 )
@@ -19,6 +20,9 @@ func networkSummary(obj *unstructured.Unstructured, fields map[string]any, endpo
 			return state
 		}
 		fields["service_type"] = string(value.Spec.Type)
+		if len(value.Spec.Selector) > 0 {
+			fields["service_selector"] = value.Spec.Selector
+		}
 		ports := make([]map[string]any, 0, len(value.Spec.Ports))
 		for _, port := range value.Spec.Ports {
 			ports = append(ports, map[string]any{"name": port.Name, "port": port.Port, "protocol": string(port.Protocol), "target_port": port.TargetPort.String()})
@@ -84,16 +88,38 @@ func networkSummary(obj *unstructured.Unstructured, fields map[string]any, endpo
 			state = health.Result{Status: health.Unhealthy, Reason: "NotReady"}
 		}
 	case "Ingress":
-		if rules, found, _ := unstructured.NestedSlice(obj.Object, "spec", "rules"); found {
-			hosts := []string{}
-			for _, rule := range rules {
-				if data, ok := rule.(map[string]any); ok {
-					if host, ok := data["host"].(string); ok {
-						hosts = append(hosts, host)
-					}
-				}
+		var value networkingv1.Ingress
+		if runtime.DefaultUnstructuredConverter.FromUnstructured(obj.Object, &value) != nil {
+			return state
+		}
+		hosts := make([]string, 0, len(value.Spec.Rules))
+		backends := make([]map[string]any, 0)
+		appendBackend := func(host string, path string, backend networkingv1.IngressBackend) {
+			if backend.Service == nil || backend.Service.Name == "" {
+				return
 			}
-			fields["hosts"] = hosts
+			backends = append(backends, map[string]any{
+				"service_name":      backend.Service.Name,
+				"service_namespace": obj.GetNamespace(),
+				"host":              host,
+				"path":              path,
+			})
+		}
+		if value.Spec.DefaultBackend != nil {
+			appendBackend("", "", *value.Spec.DefaultBackend)
+		}
+		for _, rule := range value.Spec.Rules {
+			hosts = append(hosts, rule.Host)
+			if rule.HTTP == nil {
+				continue
+			}
+			for _, path := range rule.HTTP.Paths {
+				appendBackend(rule.Host, path.Path, path.Backend)
+			}
+		}
+		fields["hosts"] = hosts
+		if len(backends) > 0 {
+			fields["ingress_backends"] = backends
 		}
 	case "Gateway":
 		report := serving.InspectGateway(obj)

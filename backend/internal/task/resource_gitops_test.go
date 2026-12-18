@@ -31,3 +31,39 @@ func TestGitOpsSummary(t *testing.T) {
 		t.Fatalf("同步历史或差异错误: %s, %v", raw, err)
 	}
 }
+
+// TestDeliverySourceType 验证交付来源使用稳定的领域名称，而不是原始 API 组。
+func TestDeliverySourceType(t *testing.T) {
+	for _, item := range []struct {
+		group, kind, want string
+	}{
+		{"argoproj.io", "Application", "argo_application"},
+		{"kustomize.toolkit.fluxcd.io", "Kustomization", "flux_kustomization"},
+		{"helm.toolkit.fluxcd.io", "HelmRelease", "flux_helm_release"},
+		{"helm.storage", "HelmRelease", "helm_release"},
+	} {
+		if got := deliverySourceType(item.group, item.kind); got != item.want {
+			t.Errorf("%s/%s = %q，期望 %q", item.group, item.kind, got, item.want)
+		}
+	}
+}
+
+// TestVulnerabilitySummaryImage 验证漏洞镜像优先保留 repository:tag，且只保留脱敏字段。
+func TestVulnerabilitySummaryImage(t *testing.T) {
+	obj := &unstructured.Unstructured{Object: map[string]any{
+		"apiVersion": "aquasecurity.github.io/v1", "kind": "VulnerabilityReport",
+		"report": map[string]any{
+			"artifact":        map[string]any{"repository": "registry.example/app", "tag": "v1"},
+			"scanner":         map[string]any{"name": "Trivy", "version": "0.60"},
+			"vulnerabilities": []any{map[string]any{"vulnerabilityID": "CVE-2026-0001", "pkgName": "openssl", "installedVersion": "1", "fixedVersion": "2", "severity": "HIGH", "title": "private"}},
+		},
+	}}
+	_, _, fields := resourceSummary(obj, resourceObservation{})
+	if fields["vulnerability_image"] != "registry.example/app:v1" {
+		t.Fatalf("镜像地址错误: %v", fields["vulnerability_image"])
+	}
+	items, ok := fields["vulnerability_items"].([]map[string]string)
+	if !ok || len(items) != 1 || items[0]["vulnerability_id"] != "CVE-2026-0001" || items[0]["title"] != "" {
+		t.Fatalf("漏洞字段未正确脱敏: %#v", fields["vulnerability_items"])
+	}
+}

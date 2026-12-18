@@ -36,6 +36,7 @@ import (
 	"github.com/liujitcn/kratos-kit/queue"
 	"github.com/liujitcn/kratos-kit/translator"
 	kratoskube "github.com/liujitcn/kratos-kube/backend"
+	"github.com/liujitcn/kratos-kube/backend/internal/stream"
 
 	_ "github.com/liujitcn/kratos-kit/database/gorm/driver/mysql"
 
@@ -263,7 +264,8 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		cleanup()
 		return nil, nil, err
 	}
-	tasks := kratoskube.ProvideTasks(adminTasks, v2)
+	insightEventBus := stream.NewInsightEventBus(sseSSE, queueQueue)
+	tasks := kratoskube.ProvideTasks(adminTasks, v2, insightEventBus)
 	jobRegistry, err := job.NewRegistry(tasks)
 	if err != nil {
 		cleanup9()
@@ -415,7 +417,7 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		cleanup()
 		return nil, nil, err
 	}
-	consumers := kratoskube.ProvideConsumers(adminConsumers)
+	consumers := kratoskube.ProvideConsumers(adminConsumers, insightEventBus)
 	queueServer, err := queue2.NewServer(queueQueue, jobStoreAdapter, logPipeline, consumers)
 	if err != nil {
 		cleanup14()

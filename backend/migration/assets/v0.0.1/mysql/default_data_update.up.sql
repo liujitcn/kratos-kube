@@ -14,10 +14,42 @@ UPDATE `base_config` SET `value` = 'digit', `updated_by` = 1, `updated_at` = CUR
 
 -- 复用底座首页目录和 /dashboard 路由。
 UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.always_show', true), `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 10000000 AND `deleted_at` = 0;
-UPDATE `base_menu` SET `name` = 'KubeOverview', `component` = 'manager/kube/overview/index', `meta` = JSON_SET(`meta`, '$.title', '运维总览', '$.icon', 'Odometer'), `api` = '["/manager.admin.v1.ClusterStatusService/PageClusterStatus","/manager.admin.v1.ClusterStatusService/GetClusterStatus","/manager.admin.v1.MetricsService/GetMetricTrend","/manager.admin.v1.ClusterInfoService/ListClusterOverview","/manager.admin.v1.AlertRecordService/PageAlertRecord","/manager.admin.v1.ResourceInfoService/PageResourceInfo","/manager.admin.v1.ResourceInfoService/GetResourceInfo","/manager.admin.v1.AlertRecordService/GetAlertRecord","/manager.admin.v1.ResourceInfoService/GetNamespaceStatistics","/manager.admin.v1.ResourceInfoService/ReadResourceManifest"]', `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 10010000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `name` = 'KubeOverview', `component` = 'manager/overview/index', `meta` = JSON_SET(`meta`, '$.title', '运维总览', '$.icon', 'Odometer'), `api` = '["/manager.admin.v1.ClusterStatusService/PageClusterStatus","/manager.admin.v1.ClusterStatusService/GetClusterStatus","/manager.admin.v1.MetricsService/GetMetricTrend","/manager.admin.v1.ClusterInfoService/ListClusterOverview","/manager.admin.v1.AlertRecordService/PageAlertRecord","/manager.admin.v1.ResourceInfoService/PageResourceInfo","/manager.admin.v1.ResourceInfoService/GetResourceInfo","/manager.admin.v1.AlertRecordService/GetAlertRecord","/manager.admin.v1.ResourceInfoService/GetNamespaceStatistics","/manager.admin.v1.ResourceInfoService/ReadResourceManifest"]', `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 10010000 AND `deleted_at` = 0;
 
 -- 更新底座移动端首页的接口权限。
 UPDATE `base_menu` SET `api` = '["/manager.app.v1.ClusterInfoService/ListCluster", "/manager.app.v1.ResourceInfoService/ListResource", "/manager.app.v1.ResourceInfoService/GetResource", "/manager.app.v1.ResourceInfoService/ReadPodLog", "/manager.app.v1.ResourceEventService/ListEvent", "/manager.app.v1.ResourceEventService/GetEvent", "/manager.app.v1.ResourceChangeService/ListChange", "/manager.app.v1.ResourceChangeService/GetChange", "/manager.app.v1.AlertRecordService/ListAlert", "/manager.app.v1.AlertRecordService/GetAlert", "/manager.app.v1.MetricsService/GetMetricTrend"]', `meta` = JSON_SET(`meta`, '$.app.access', 'AUTHENTICATED') WHERE `id`=99010000 AND `name`='AppHome' AND `deleted_at`=0;
+
+-- 移动端独立 Issue 摘要查询权限。
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.app.v1.IssueService/ListIssue') WHERE `id`=99020070 AND NOT JSON_CONTAINS(`api`, '"/manager.app.v1.IssueService/ListIssue"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.app.v1.IssueService/GetIssue') WHERE `id`=99020070 AND NOT JSON_CONTAINS(`api`, '"/manager.app.v1.IssueService/GetIssue"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.app.v1.IssueService/ListIssue') WHERE `id`=99020080 AND NOT JSON_CONTAINS(`api`, '"/manager.app.v1.IssueService/ListIssue"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.app.v1.IssueService/GetIssue') WHERE `id`=99020080 AND NOT JSON_CONTAINS(`api`, '"/manager.app.v1.IssueService/GetIssue"');
+
+-- 集群洞察异常项 只读入口及查询权限。
+INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80101000, 10000000, 2, 'kube/issues', '异常项', 'manager/issues/index', '', '{"icon": "Warning", "title": "异常项", "keep_alive": true}', '["/manager.admin.v1.IssueService/PageIssue","/manager.admin.v1.IssueService/GetIssue","/manager.admin.v1.IssueService/GetIssueContext","/manager.admin.v1.IssueService/ExportIssueContext","/manager.admin.v1.IssueService/UpdateIssueHandling"]', 1, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.IssueService/ExportIssueContext') WHERE `id`=80101000 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.IssueService/ExportIssueContext"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.IssueService/UpdateIssueHandling') WHERE `id`=80101000 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.IssueService/UpdateIssueHandling"');
+
+-- 集群洞察 可选数据源洞察只读入口及查询权限。
+INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80308000, 80300000, 1, '', '', 'Layout', '', '{"icon": "DataAnalysis", "title": "集群洞察", "always_show": true}', '[]', 8, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
+INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80308001, 80308000, 2, 'kube/insights', 'InsightTraffic', 'manager/insights/index', '', '{"icon": "DataAnalysis", "title": "服务流量", "keep_alive": true}', '["/manager.admin.v1.ClusterInfoService/OptionClusterInfo","/manager.admin.v1.ClusterInsightService/PageTrafficEdge"]', 1, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
+INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80308002, 80308000, 2, 'kube/insights/vulnerabilities', 'InsightVulnerabilities', 'manager/insights/index', '', '{"icon": "DataAnalysis", "title": "漏洞扫描", "keep_alive": true}', '["/manager.admin.v1.ClusterInfoService/OptionClusterInfo","/manager.admin.v1.ClusterInsightService/PageVulnerability"]', 2, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
+INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80308003, 80308000, 2, 'kube/insights/drift', 'InsightDeliveryDrift', 'manager/insights/index', '', '{"icon": "DataAnalysis", "title": "交付漂移", "keep_alive": true}', '["/manager.admin.v1.ClusterInfoService/OptionClusterInfo","/manager.admin.v1.ClusterInsightService/PageDeliveryDrift"]', 3, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
+
+-- 资源监控拆分为指标趋势和集群状态两个三级页面，避免趋势卡片挤压状态表搜索区。
+UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '指标趋势'), `sort` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 80501000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `sort` = CASE `id` WHEN 80502000 THEN 3 WHEN 80503000 THEN 4 WHEN 80504000 THEN 5 WHEN 80505000 THEN 6 WHEN 80506000 THEN 7 ELSE `sort` END, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` IN (80502000, 80503000, 80504000, 80505000, 80506000) AND `parent_id` = 80500000 AND `deleted_at` = 0;
+INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80501010, 80500000, 2, 'kube/monitor/status', 'KubeMonitorStatus', 'manager/monitor/status/index', '', '{"icon": "Connection", "title": "集群状态", "keep_alive": true}', '["/manager.admin.v1.ClusterStatusService/PageClusterStatus","/manager.admin.v1.ClusterStatusService/GetClusterStatus","/manager.admin.v1.ClusterInfoService/OptionClusterInfo","/system.admin.v1.BaseTenantProjectService/TreeBaseTenantProject","/system.admin.v1.BaseTenantProjectService/OptionBaseTenantProject"]', 2, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
+INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES
+  ('base_menu.meta.title', 80501000, 'zh-CN', '指标趋势'),
+  ('base_menu.meta.title', 80501000, 'en-US', 'Metric trends'),
+  ('base_menu.meta.title', 80501000, 'ja-JP', 'メトリクス推移'),
+  ('base_menu.meta.title', 80501000, 'zh-TW', '指標趨勢'),
+  ('base_menu.meta.title', 80501010, 'zh-CN', '集群状态'),
+  ('base_menu.meta.title', 80501010, 'en-US', 'Cluster status'),
+  ('base_menu.meta.title', 80501010, 'ja-JP', 'クラスター状態'),
+  ('base_menu.meta.title', 80501010, 'zh-TW', '叢集狀態')
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 
 -- 初始化租户管理员和管理岗位菜单授权。
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 99020000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(99020000 AS JSON));
@@ -41,6 +73,7 @@ UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 99020170) WHERE `
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 99020180) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(99020180 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 99020190) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(99020190 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 99020200) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(99020200 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80101000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80101000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80102000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80102000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80200000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80200000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80201000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80201000 AS JSON));
@@ -54,20 +87,34 @@ UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80304000) WHERE `
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80305000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80305000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80306000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80306000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80307000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80307000 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80308000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80308000 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80308001) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80308001 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80308002) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80308002 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80308003) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80308003 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80400000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80400000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401000 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401001) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401001 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401050) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401050 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401051) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401051 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401052) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401052 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80402000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80402000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80403000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80403000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80500000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80500000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80501000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80501000 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80501010) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80501010 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80502000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80502000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80503000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80503000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80504000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80504000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80505000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80505000 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80505001) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80505001 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80505002) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80505002 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80505003) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80505003 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80506000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80506000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80600000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80600000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80601000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80601000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80602000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80602000 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80602001) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80602001 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80602002) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80602002 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80603000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80603000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80201011) WHERE `code`='tenant' AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80201011 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80201012) WHERE `code`='tenant' AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80201012 AS JSON));
@@ -86,19 +133,48 @@ UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80301013) WHERE `
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401011) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401011 AS JSON));
 
 -- 平台应用、版本及多资源发布管理权限。
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/PageClusterService') WHERE `id`=80401000 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/PageClusterService"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/GetClusterService') WHERE `id`=80401000 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/GetClusterService"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/GetClusterServiceVersion') WHERE `id`=80401000 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/GetClusterServiceVersion"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion') WHERE `id`=80401000 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases') WHERE `id`=80401000 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/PageClusterService') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/PageClusterService"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/GetClusterService') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/GetClusterService"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/GetClusterServiceVersion') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/GetClusterServiceVersion"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases"');
 UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/PreviewClusterServiceRelease') WHERE `id`=80401011 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/PreviewClusterServiceRelease"');
 UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/RunClusterServiceRelease') WHERE `id`=80401011 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/RunClusterServiceRelease"');
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80401012,80401000,3,'kube:application:save','','','','{"title": "保存应用"}','["/manager.admin.v1.ClusterServiceService/SaveClusterService", "/manager.admin.v1.ClusterServiceService/PreviewClusterServiceManifest"]',2,1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
+INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80401012,80401001,3,'kube:application:save','','','','{"title": "保存应用"}','["/manager.admin.v1.ClusterServiceService/SaveClusterService", "/manager.admin.v1.ClusterServiceService/PreviewClusterServiceManifest"]',2,1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401012) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401012 AS JSON));
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80401013,80401000,3,'kube:application:delete','','','','{"title": "删除应用"}','["/manager.admin.v1.ClusterServiceService/DeleteClusterService"]',3,1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
+INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80401013,80401001,3,'kube:application:delete','','','','{"title": "删除应用"}','["/manager.admin.v1.ClusterServiceService/DeleteClusterService"]',3,1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401013) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401013 AS JSON));
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80401014,80401000,3,'kube:application:version','','','','{"title": "维护应用版本"}','["/manager.admin.v1.ClusterServiceService/SaveClusterServiceVersion", "/manager.admin.v1.ClusterServiceService/PublishClusterServiceVersion", "/manager.admin.v1.ClusterServiceService/PreviewClusterServiceManifest"]',4,1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
+INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80401014,80401001,3,'kube:application:version','','','','{"title": "维护应用版本"}','["/manager.admin.v1.ClusterServiceService/SaveClusterServiceVersion", "/manager.admin.v1.ClusterServiceService/PublishClusterServiceVersion", "/manager.admin.v1.ClusterServiceService/PreviewClusterServiceManifest"]',4,1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401014) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401014 AS JSON));
 
 UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/RegisterDiscoveredClusterService') WHERE `id`=80401012 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/RegisterDiscoveredClusterService"');
 UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/SyncDiscoveredClusterService') WHERE `id`=80401014 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/SyncDiscoveredClusterService"');
+-- 集群洞察 长期 collector 与轮询任务分离；通过任务参数提供独立实时采集开关。
+INSERT IGNORE INTO `base_job` (`id`,`name`,`invoke_target`,`args`,`cron_expression`,`status`,`entry_id`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (1902,'集群实时采集','manager.kube.Collector','[{"key":"enabled","value":"true"}]','0 * * * * *',1,0,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
+UPDATE `base_job` SET `invoke_target` = 'manager.kube.Collector', `args` = '[{"key":"enabled","value":"true"}]', `cron_expression` = '0 * * * * *', `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 1902 AND `deleted_at` = 0;
+
+-- Collector checkpoint 的资源范围必须唯一，否则 GORM OnConflict 无法安全推进 resourceVersion。
+ALTER TABLE `collector_checkpoint`
+  DROP INDEX `uk_collector_checkpoint`,
+  ADD UNIQUE KEY `uk_collector_checkpoint` (`tenant_id`,`project_id`,`cluster_id`,`api_group`,`api_version`,`kind`,`namespace`);
+
+-- resource_edge 的自然键必须唯一；先保留每组自然键中 id 最大的最新记录，避免历史重复数据阻断索引升级。
+DELETE older
+FROM `resource_edge` AS older
+INNER JOIN `resource_edge` AS newer
+  ON newer.`tenant_id` = older.`tenant_id`
+ AND newer.`project_id` = older.`project_id`
+ AND newer.`cluster_id` = older.`cluster_id`
+ AND newer.`from_uid` = older.`from_uid`
+ AND newer.`to_uid` = older.`to_uid`
+ AND newer.`relation_type` = older.`relation_type`
+ AND newer.`source` = older.`source`
+ AND newer.`id` > older.`id`;
+ALTER TABLE `resource_edge`
+  DROP INDEX `uk_resource_edge`,
+  ADD UNIQUE KEY `uk_resource_edge` (`tenant_id`,`project_id`,`cluster_id`,`from_uid`,`to_uid`,`relation_type`,`source`);
+
+-- Issue 指纹必须区分诊断类别，避免同一资源同一原因的不同事实源互相覆盖。
+UPDATE `issue_info`
+SET `fingerprint` = SHA2(CONCAT(`tenant_id`, CHAR(0), `project_id`, CHAR(0), `cluster_id`, CHAR(0), `resource_uid`, CHAR(0), LOWER(TRIM(`kind`)), CHAR(0), `category`, CHAR(0), LOWER(TRIM(`code`))), 256)
+WHERE `detector_version` = 'reconciler-v1';

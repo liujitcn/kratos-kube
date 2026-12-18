@@ -14,8 +14,9 @@ import type { PageResourceChangeRequest } from "../../rpc/manager/admin/v1/resou
 import type { PageResourceCollectionRequest } from "../../rpc/manager/admin/v1/resource_collection";
 import type { PageResourceEventRequest } from "../../rpc/manager/admin/v1/resource_event";
 import type { PageResourceInfoRequest } from "../../rpc/manager/admin/v1/resource_info";
+import type { PageIssueRequest } from "../../rpc/manager/admin/v1/issue";
 
-export type KubePageFilters = PageAlertActionRequest & PageAlertRecordRequest & PageAlertRuleRequest & PageAssessmentItemRequest & PageAssessmentTaskRequest & PageClusterCredentialRequest & PageClusterDataSourceRequest & PageClusterInfoRequest & PageClusterStatusRequest & PageOperationRecordRequest & PageResourceChangeRequest & PageResourceCollectionRequest & PageResourceEventRequest & PageResourceInfoRequest;
+export type KubePageFilters = PageAlertActionRequest & PageAlertRecordRequest & PageAlertRuleRequest & PageAssessmentItemRequest & PageAssessmentTaskRequest & PageClusterCredentialRequest & PageClusterDataSourceRequest & PageClusterInfoRequest & PageClusterStatusRequest & PageOperationRecordRequest & PageResourceChangeRequest & PageResourceCollectionRequest & PageResourceEventRequest & PageResourceInfoRequest & PageIssueRequest;
 import type { ProFormField } from "@liujitcn/kratos-admin-core/components/ProForm/interface";
 
 export interface Row {
@@ -59,7 +60,7 @@ export interface TableConfig {
 export function pageRequest(params: Partial<KubePageFilters> = {}): KubePageFilters {
   return {
     tenant_id: "", project_id: "", cluster_id: "", kind: "", keyword: "", assessment_id: "", alert_id: "",
-    page_num: 1, page_size: 20, health_statuses: [], resource_uid: "", related_uid: "", api_group: "", delivery_view: "", certificate_only: false, certificate_status: "", node_ready: "", node_schedulable: "",
+    page_num: 1, page_size: 20, health_statuses: [], resource_uid: "", related_uid: "", api_group: "", delivery_view: "", certificate_only: false, certificate_status: "", node_ready: "", node_schedulable: "", category: 0, severity: 0, lifecycle_status: 0,
     ...params,
   };
 }

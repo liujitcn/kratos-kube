@@ -1,4 +1,31 @@
 {
+  "legacy.error.ca7baa45d2053d0e": {
+    "other": "The start time must be a valid RFC3339 timestamp"
+  },
+  "legacy.error.883a6c7d8fa16d55": {
+    "other": "The end time must be a valid RFC3339 timestamp"
+  },
+  "legacy.error.383413704dfd36fa": {
+    "other": "The start time cannot be later than the end time"
+  },
+  "legacy.error.96e8789446505174": {
+    "other": "The data source credential repository is unavailable"
+  },
+  "legacy.error.48b29d283ce6a2c4": {
+    "other": "The traffic data source configuration is empty"
+  },
+  "legacy.error.071a47c5c965d655": {
+    "other": "The request count query cannot be empty"
+  },
+  "legacy.error.044356756a2e0ff5": {
+    "other": "At least one source identity label is required"
+  },
+  "legacy.error.1c6c2572cb8bf680": {
+    "other": "At least one destination identity label is required"
+  },
+  "legacy.error.f81fc3885796b912": {
+    "other": "The traffic time window cannot be negative"
+  },
   "legacy.error.034ab4564163e183": {
     "other": "Cluster credentials are unavailable"
   },
@@ -824,6 +851,15 @@
   "manager.admin.v1.page_cluster_status_request.page_size.range": {
     "other": "Page size must be between 1 and 100"
   },
+  "manager.admin.v1.page_traffic_edge_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_vulnerability_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_delivery_drift_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
   "manager.admin.v1.capacity.cluster_id.required": {
     "other": "The cluster ID must be a positive integer"
   },
@@ -965,6 +1001,57 @@
   "manager.admin.v1.get_resource_collection_request.id.valid_id": {
     "other": "The record ID must be a positive integer"
   },
+  "manager.admin.v1.page_issue_request.tenant_id.valid_id": {
+    "other": "The tenant ID must be a positive integer"
+  },
+  "manager.admin.v1.page_issue_request.project_id.valid_id": {
+    "other": "The project ID must be a positive integer"
+  },
+  "manager.admin.v1.page_issue_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.page_issue_request.namespace.valid": {
+    "other": "The namespace must be a valid DNS label or an empty string"
+  },
+  "manager.admin.v1.page_issue_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.admin.v1.page_issue_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
+  },
+  "manager.admin.v1.update_issue_handling_request.suppressed_reason": {
+    "other": "A suppression reason is required for an Anomaly"
+  },
+  "manager.admin.v1.update_issue_handling_request.status.value": {
+    "other": "The handling status must be acknowledged, suppressed, or open"
+  },
+  "manager.admin.v1.get_issue_context_request.max_items.range": {
+    "other": "Evidence item count must be between 1 and 200"
+  },
+  "manager.admin.v1.get_issue_context_request.max_bytes.range": {
+    "other": "Evidence budget must be between 1 and 1048576 bytes"
+  },
+  "manager.admin.v1.get_issue_context_request.time_window_seconds.range": {
+    "other": "The time window must be between 1 and 604800 seconds"
+  },
+  "manager.admin.v1.export_issue_context_request.format.value": {
+    "other": "The export format must be json or markdown"
+  },
+  "manager.admin.v1.export_issue_context_request.max_items.range": {
+    "other": "Evidence item count must be between 1 and 200"
+  },
+  "manager.admin.v1.export_issue_context_request.max_bytes.range": {
+    "other": "Evidence budget must be between 1 and 1048576 bytes"
+  },
+  "manager.admin.v1.export_issue_context_request.time_window_seconds.range": {
+    "other": "The time window must be between 1 and 604800 seconds"
+  },
+  "manager.admin.v1.get_topology_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.admin.v1.get_topology_request.max_items.range": {
+    "other": "The topology budget must be between 1 and 500"
+  },
   "manager.admin.v1.page_resource_event_request.tenant_id.valid_id": {
     "other": "The tenant ID must be a positive integer"
   },
@@ -1084,6 +1171,27 @@
   },
   "manager.admin.v1.read_resource_manifest_request.id.valid_id": {
     "other": "The record ID must be a positive integer"
+  },
+  "manager.app.v1.list_issue_request.cluster_id.valid_id": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "manager.app.v1.list_issue_request.namespace.valid": {
+    "other": "The namespace must be empty or a valid DNS label of 1 to 63 characters"
+  },
+  "manager.app.v1.list_issue_request.kind.max_length": {
+    "other": "The Kubernetes resource kind cannot exceed 128 characters"
+  },
+  "manager.app.v1.list_issue_request.keyword.max_length": {
+    "other": "The name search term cannot exceed 253 characters"
+  },
+  "manager.app.v1.list_issue_request.lifecycle_status.value": {
+    "other": "Unsupported Anomaly lifecycle status"
+  },
+  "manager.app.v1.list_issue_request.page_num.range": {
+    "other": "Page number must be between 1 and 100000"
+  },
+  "manager.app.v1.list_issue_request.page_size.range": {
+    "other": "Page size must be between 1 and 100"
   },
   "manager.app.v1.list_alert_request.cluster_id.valid_id": {
     "other": "The cluster ID must be a positive integer"
@@ -1582,5 +1690,56 @@
   },
   "legacy.error.aecb33707b723bb3": {
     "other": "Cluster connection configuration has been updated"
+  },
+  "legacy.error.999fea2a747194d7": {
+    "other": "The Anomaly does not exist or you do not have access"
+  },
+  "legacy.error.0f41be6381f9e554": {
+    "other": "The Anomaly ID format is invalid"
+  },
+  "legacy.error.e7fe1065f5b50412": {
+    "other": "The Anomaly projection service is temporarily unavailable"
+  },
+  "legacy.error.251b2f0e0cd6873b": {
+    "other": "The cluster ID must be a positive integer"
+  },
+  "legacy.error.668d5ea849e7e0c1": {
+    "other": "The cluster does not exist or you do not have access"
+  },
+  "legacy.error.622c857cdbd833c0": {
+    "other": "The export format must be json or markdown"
+  },
+  "legacy.error.76c25cdc31ab55af": {
+    "other": "%s resync did not return resourceVersion"
+  },
+  "legacy.error.7a6430d81fe39da7": {
+    "other": "Only persisted Anomalies support manual handling"
+  },
+  "legacy.error.b1706b5b954b5d11": {
+    "other": "A suppression reason is required for an Anomaly"
+  },
+  "legacy.error.532568bd5875958a": {
+    "other": "The Anomaly handling status is invalid"
+  },
+  "legacy.error.dc9fb25da9f36c12": {
+    "other": "Long-running collection failed for cluster %d: %w"
+  },
+  "legacy.error.b00e65f25a6deafd": {
+    "other": "The collector lease was taken over by another instance"
+  },
+  "legacy.error.544c5c5182245c6a": {
+    "other": "The collector lease is no longer valid"
+  },
+  "legacy.error.ae1885bf064102b7": {
+    "other": "The traffic edge repository is not initialized"
+  },
+  "legacy.error.8ba8bb2531647470": {
+    "other": "The vulnerability repository is not initialized"
+  },
+  "legacy.error.c23579f5e408a4d4": {
+    "other": "The delivery drift repository is not initialized"
+  },
+  "legacy.error.e7cfdafc684f18f2": {
+    "other": "The optional insight repository is not initialized"
   }
 }

@@ -7,7 +7,7 @@
   "kube.nodes": "Nodes",
   "kube.namespaces": "Namespaces",
   "kube.resources": "Resources",
-  "kube.issues": "Issues",
+  "kube.issues": "異常項目",
   "kube.monitoring": "Monitoring",
   "kube.capacity": "Capacity",
   "kube.topology": "Topology",

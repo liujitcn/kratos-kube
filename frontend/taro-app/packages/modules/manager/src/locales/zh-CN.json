@@ -7,7 +7,7 @@
   "kube.nodes": "节点状态",
   "kube.namespaces": "命名空间",
   "kube.resources": "资源浏览",
-  "kube.issues": "异常资源",
+  "kube.issues": "异常项",
   "kube.monitoring": "资源监控",
   "kube.capacity": "容量分析",
   "kube.topology": "资源拓扑",

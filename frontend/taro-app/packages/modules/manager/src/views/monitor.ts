@@ -122,6 +122,7 @@ export function query(
     namespace,
     kind,
     keyword,
+    lifecycle_status: "",
     page_num,
     page_size: 20,
     resource_uid,

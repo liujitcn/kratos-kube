@@ -15,6 +15,7 @@ type Services struct {
 	ResourceEvent  *v1.ResourceEventService
 	ResourceChange *v1.ResourceChangeService
 	AlertRecord    *v1.AlertRecordService
+	Issue          *v1.IssueService
 	Metrics        *v1.MetricsService
 }
 
@@ -25,6 +26,7 @@ func (s Services) RegisterGRPC(srv grpc.ServiceRegistrar) {
 	appv1.RegisterResourceEventServiceServer(srv, s.ResourceEvent)
 	appv1.RegisterResourceChangeServiceServer(srv, s.ResourceChange)
 	appv1.RegisterAlertRecordServiceServer(srv, s.AlertRecord)
+	appv1.RegisterIssueServiceServer(srv, s.Issue)
 	appv1.RegisterMetricsServiceServer(srv, s.Metrics)
 }
 
@@ -35,8 +37,14 @@ func (s Services) RegisterHTTP(srv *http.Server) {
 	appv1.RegisterResourceEventServiceHTTPServer(srv, s.ResourceEvent)
 	appv1.RegisterResourceChangeServiceHTTPServer(srv, s.ResourceChange)
 	appv1.RegisterAlertRecordServiceHTTPServer(srv, s.AlertRecord)
+	appv1.RegisterIssueServiceHTTPServer(srv, s.Issue)
 	appv1.RegisterMetricsServiceHTTPServer(srv, s.Metrics)
 }
 
 // RegisterMCP 注册当前业务应用端的 MCP 工具。
-func (s Services) RegisterMCP(mcpSrv *mcp.Server) {}
+func (s Services) RegisterMCP(mcpSrv *mcp.Server) {
+	if mcpSrv == nil || mcpSrv.MCPServer() == nil {
+		return
+	}
+	appv1.RegisterIssueServiceMCPTools(mcpSrv.MCPServer(), s.Issue)
+}

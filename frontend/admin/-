@@ -1,0 +1,53 @@
+.kube-inline-table > .table-main {
+  flex: none;
+  height: auto;
+  min-height: 0;
+}
+
+.kube-search-page > .table-search {
+  padding: 18px 18px 0;
+  margin-bottom: 0;
+}
+.kube-search-page > .table-search .el-form .el-form-item__content > * {
+  width: 100%;
+}
+.kube-search-page > .table-search .el-form .el-range-editor.el-input__wrapper {
+  padding: 0 10px;
+}
+.kube-search-page > .table-search .operation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.kube-detail-table {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.kube-detail-table > .table-box,
+.kube-detail-table .table-main {
+  min-height: 0;
+}
+.kube-detail-table .table-search {
+  flex-shrink: 0;
+}
+
+@media (width <= 768px) {
+  .kube-detail-drawer .el-descriptions__table.is-bordered > tbody > tr {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+  }
+}
+.kube-field-form {
+  --kube-label-width: min(12em, 30vw);
+}
+.kube-field-form .el-form-item__label {
+  height: auto;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.kube-field-form .el-form-item__content {
+  min-width: 0;
+}

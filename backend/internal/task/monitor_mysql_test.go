@@ -11,6 +11,7 @@ import (
 
 	"github.com/liujitcn/kube-kit/inventory"
 	"gorm.io/driver/mysql"
+	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
@@ -173,17 +174,17 @@ func TestResourceWatchMySQL(t *testing.T) {
 	c.SetUID("watch-c")
 	c.SetName("c")
 	c.SetResourceVersion("created")
-	err = monitor.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, watch.Added, c, resourceObservation{}, "snapshot", now.Add(time.Second))
+	err = monitor.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, selection.Namespace, watch.Added, c, resourceObservation{}, "snapshot", now.Add(time.Second))
 	if err != nil {
 		t.Fatal(err)
 	}
 	a.SetResourceVersion("changed")
 	a.Object["status"] = map[string]any{"phase": "Terminating"}
-	err = monitor.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, watch.Modified, a, resourceObservation{}, "created", now.Add(2*time.Second))
+	err = monitor.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, selection.Namespace, watch.Modified, a, resourceObservation{}, "created", now.Add(2*time.Second))
 	if err != nil {
 		t.Fatal(err)
 	}
-	err = monitor.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, watch.Modified, a, resourceObservation{}, "changed", now.Add(2*time.Second))
+	err = monitor.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, selection.Namespace, watch.Modified, a, resourceObservation{}, "changed", now.Add(2*time.Second))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -207,7 +208,7 @@ func TestResourceWatchMySQL(t *testing.T) {
 		t.Fatalf("未触发活动告警: %d, %v", alertID, err)
 	}
 	a.SetResourceVersion("deleted")
-	err = monitor.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, watch.Deleted, a, resourceObservation{}, "changed", now.Add(3*time.Second))
+	err = monitor.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, selection.Namespace, watch.Deleted, a, resourceObservation{}, "changed", now.Add(3*time.Second))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -216,7 +217,7 @@ func TestResourceWatchMySQL(t *testing.T) {
 	if err != nil || alertStatus != 4 {
 		t.Fatalf("资源删除后仍有活动告警: %d, %v", alertStatus, err)
 	}
-	if monitor.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, watch.Modified, b, resourceObservation{}, "snapshot", now.Add(4*time.Second)) == nil {
+	if monitor.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, selection.Namespace, watch.Modified, b, resourceObservation{}, "snapshot", now.Add(4*time.Second)) == nil {
 		t.Fatal("旧监听流不应覆盖已推进的版本")
 	}
 	var version string
@@ -273,7 +274,7 @@ func (s *MonitorTask) saveEmptyWatchResourceForTest(t *testing.T, cluster cluste
 	if owner != "" {
 		obj.Object["metadata"].(map[string]any)["ownerReferences"] = []any{map[string]any{"uid": owner, "name": owner}}
 	}
-	return s.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, watch.Added, obj, resourceObservation{}, "empty", now.Add(time.Second))
+	return s.saveResourceWatchEvent(t.Context(), cluster, selection.Resource, selection.Namespace, watch.Added, obj, resourceObservation{}, "empty", now.Add(time.Second))
 }
 
 // TestMonitorTimeoutStatusMySQL 验证采集超时后仍可保存未知健康状态及失败原因。
@@ -376,5 +377,92 @@ func TestMonitorAlertIsolationMySQL(t *testing.T) {
 	err = db.Table("alert_record").Where("cluster_id=? AND status=4 AND active_key IS NULL", cluster.ID).Count(&count).Error
 	if err != nil || count != 2 {
 		t.Fatalf("应清理此前删除资源的活动告警: %d, %v", count, err)
+	}
+}
+
+// TestMonitorPruneHistoryInsightSQLite 验证集群洞察、异常项历史和旧事实按保留策略分批清理。
+func TestMonitorPruneHistoryInsightSQLite(t *testing.T) {
+	db, err := gorm.Open(sqlite.Open("file:monitor-retention-test?mode=memory&cache=shared"), &gorm.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, statement := range []string{
+		`CREATE TABLE resource_event (id INTEGER PRIMARY KEY, tenant_id INTEGER, cluster_id INTEGER, last_occurred_at DATETIME)`,
+		`CREATE TABLE resource_change (id INTEGER PRIMARY KEY, tenant_id INTEGER, cluster_id INTEGER, observed_at DATETIME)`,
+		`CREATE TABLE traffic_edge_snapshot (id INTEGER PRIMARY KEY, tenant_id INTEGER, cluster_id INTEGER, window_end DATETIME)`,
+		`CREATE TABLE vulnerability (id INTEGER PRIMARY KEY, tenant_id INTEGER, cluster_id INTEGER, scanned_at DATETIME)`,
+		`CREATE TABLE delivery_drift (id INTEGER PRIMARY KEY, tenant_id INTEGER, cluster_id INTEGER, last_observed_at DATETIME)`,
+		`CREATE TABLE issue_info (id INTEGER PRIMARY KEY, tenant_id INTEGER, cluster_id INTEGER, latest_evidence_id INTEGER)`,
+		`CREATE TABLE issue_occurrence (id INTEGER PRIMARY KEY, issue_id INTEGER, created_at DATETIME)`,
+		`CREATE TABLE issue_evidence (id INTEGER PRIMARY KEY, issue_id INTEGER, observed_at DATETIME)`,
+		`CREATE TABLE issue_ack (id INTEGER PRIMARY KEY, issue_id INTEGER, ended_at DATETIME)`,
+	} {
+		if err = db.Exec(statement).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	cluster := clusterRecord{ID: 7, TenantID: 1, EventRetentionDays: 7, ChangeRetentionDays: 14}
+	now := time.Date(2026, time.December, 17, 12, 0, 0, 0, time.UTC)
+	old := now.AddDate(0, 0, -30)
+	fresh := now.AddDate(0, 0, -1)
+	for _, row := range []map[string]any{
+		{"tenant_id": cluster.TenantID, "cluster_id": cluster.ID, "last_occurred_at": old},
+		{"tenant_id": cluster.TenantID, "cluster_id": cluster.ID, "last_occurred_at": fresh},
+	} {
+		if err = db.Table("resource_event").Create(row).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, row := range []map[string]any{
+		{"tenant_id": cluster.TenantID, "cluster_id": cluster.ID, "observed_at": old},
+		{"tenant_id": cluster.TenantID, "cluster_id": cluster.ID, "observed_at": fresh},
+	} {
+		if err = db.Table("resource_change").Create(row).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tableColumn := range []struct{ table, column string }{
+		{"traffic_edge_snapshot", "window_end"},
+		{"vulnerability", "scanned_at"},
+		{"delivery_drift", "last_observed_at"},
+	} {
+		if err = db.Table(tableColumn.table).Create(map[string]any{"tenant_id": cluster.TenantID, "cluster_id": cluster.ID, tableColumn.column: old}).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err = db.Table("issue_info").Create(map[string]any{"id": 1, "tenant_id": cluster.TenantID, "cluster_id": cluster.ID, "latest_evidence_id": 3}).Error; err != nil {
+		t.Fatal(err)
+	}
+	if err = db.Table("issue_occurrence").Create(map[string]any{"id": 1, "issue_id": 1, "created_at": old}).Error; err != nil {
+		t.Fatal(err)
+	}
+	for _, evidence := range []map[string]any{{"id": 2, "issue_id": 1, "observed_at": old}, {"id": 3, "issue_id": 1, "observed_at": old}} {
+		if err = db.Table("issue_evidence").Create(evidence).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, ack := range []map[string]any{{"id": 1, "issue_id": 1, "ended_at": old}, {"id": 2, "issue_id": 1, "ended_at": nil}} {
+		if err = db.Table("issue_ack").Create(ack).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	monitor := &MonitorTask{db: db}
+	if err = monitor.pruneHistory(t.Context(), cluster, now); err != nil {
+		t.Fatal(err)
+	}
+	for _, check := range []struct {
+		table string
+		want  int64
+	}{
+		{"resource_event", 1}, {"resource_change", 1}, {"traffic_edge_snapshot", 0}, {"vulnerability", 0}, {"delivery_drift", 0},
+		{"issue_occurrence", 0}, {"issue_evidence", 1}, {"issue_ack", 1},
+	} {
+		var count int64
+		if err = db.Table(check.table).Count(&count).Error; err != nil {
+			t.Fatal(err)
+		}
+		if count != check.want {
+			t.Fatalf("%s 保留 %d 条，期望 %d", check.table, count, check.want)
+		}
 	}
 }

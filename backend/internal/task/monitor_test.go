@@ -2,16 +2,20 @@ package task
 
 import (
 	"context"
+	"errors"
 	"sync/atomic"
 	"testing"
 	"testing/synctest"
 	"time"
 
+	"github.com/liujitcn/kube-kit/inventory"
 	"github.com/liujitcn/kube-kit/metrics"
 	v1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/resource"
 
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 )
 
 // TestMonitorConnectionConfig 验证仅接受静态、可信证书的集群连接配置。
@@ -129,4 +133,26 @@ func TestMonitorClusterWindows(t *testing.T) {
 			t.Fatalf("多集群观测结果异常: %v, 并发数=%d, err=%v", results, peak.Load(), err)
 		}
 	})
+}
+
+// TestCollectionCheckpointStatus 验证资源范围读取结果映射到稳定的 checkpoint 状态。
+func TestCollectionCheckpointStatus(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		collection inventory.Collection
+		status     string
+		message    string
+	}{
+		{name: "ready", collection: inventory.Collection{}, status: "ready"},
+		{name: "forbidden", collection: inventory.Collection{Err: apierrors.NewForbidden(schema.GroupResource{Group: "apps", Resource: "deployments"}, "demo", errors.New("forbidden"))}, status: "permission_denied", message: "Forbidden"},
+		{name: "expired", collection: inventory.Collection{Err: apierrors.NewResourceExpired("expired")}, status: "resync_required", message: "Expired"},
+		{name: "failed", collection: inventory.Collection{Err: errors.New("network")}, status: "interrupted", message: "Failed"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			status, message := collectionCheckpointStatus(tc.collection)
+			if status != tc.status || message != tc.message {
+				t.Fatalf("checkpoint 状态映射错误: got %q/%q, want %q/%q", status, message, tc.status, tc.message)
+			}
+		})
+	}
 }

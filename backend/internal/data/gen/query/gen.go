@@ -29,11 +29,20 @@ func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 		ClusterServiceDeployment: newClusterServiceDeployment(db, opts...),
 		ClusterServiceVersion:    newClusterServiceVersion(db, opts...),
 		ClusterStatus:            newClusterStatus(db, opts...),
+		CollectorCheckpoint:      newCollectorCheckpoint(db, opts...),
+		DeliveryDrift:            newDeliveryDrift(db, opts...),
+		IssueAck:                 newIssueAck(db, opts...),
+		IssueEvidence:            newIssueEvidence(db, opts...),
+		IssueInfo:                newIssueInfo(db, opts...),
+		IssueOccurrence:          newIssueOccurrence(db, opts...),
 		OperationRecord:          newOperationRecord(db, opts...),
 		ResourceChange:           newResourceChange(db, opts...),
 		ResourceCollection:       newResourceCollection(db, opts...),
+		ResourceEdge:             newResourceEdge(db, opts...),
 		ResourceEvent:            newResourceEvent(db, opts...),
 		ResourceInfo:             newResourceInfo(db, opts...),
+		TrafficEdgeSnapshot:      newTrafficEdgeSnapshot(db, opts...),
+		Vulnerability:            newVulnerability(db, opts...),
 	}
 }
 
@@ -52,11 +61,20 @@ type Query struct {
 	ClusterServiceDeployment clusterServiceDeployment
 	ClusterServiceVersion    clusterServiceVersion
 	ClusterStatus            clusterStatus
+	CollectorCheckpoint      collectorCheckpoint
+	DeliveryDrift            deliveryDrift
+	IssueAck                 issueAck
+	IssueEvidence            issueEvidence
+	IssueInfo                issueInfo
+	IssueOccurrence          issueOccurrence
 	OperationRecord          operationRecord
 	ResourceChange           resourceChange
 	ResourceCollection       resourceCollection
+	ResourceEdge             resourceEdge
 	ResourceEvent            resourceEvent
 	ResourceInfo             resourceInfo
+	TrafficEdgeSnapshot      trafficEdgeSnapshot
+	Vulnerability            vulnerability
 }
 
 func (q *Query) Available() bool { return q.db != nil }
@@ -77,11 +95,20 @@ func (q *Query) clone(db *gorm.DB) *Query {
 		ClusterServiceDeployment: q.ClusterServiceDeployment.clone(db),
 		ClusterServiceVersion:    q.ClusterServiceVersion.clone(db),
 		ClusterStatus:            q.ClusterStatus.clone(db),
+		CollectorCheckpoint:      q.CollectorCheckpoint.clone(db),
+		DeliveryDrift:            q.DeliveryDrift.clone(db),
+		IssueAck:                 q.IssueAck.clone(db),
+		IssueEvidence:            q.IssueEvidence.clone(db),
+		IssueInfo:                q.IssueInfo.clone(db),
+		IssueOccurrence:          q.IssueOccurrence.clone(db),
 		OperationRecord:          q.OperationRecord.clone(db),
 		ResourceChange:           q.ResourceChange.clone(db),
 		ResourceCollection:       q.ResourceCollection.clone(db),
+		ResourceEdge:             q.ResourceEdge.clone(db),
 		ResourceEvent:            q.ResourceEvent.clone(db),
 		ResourceInfo:             q.ResourceInfo.clone(db),
+		TrafficEdgeSnapshot:      q.TrafficEdgeSnapshot.clone(db),
+		Vulnerability:            q.Vulnerability.clone(db),
 	}
 }
 
@@ -109,11 +136,20 @@ func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 		ClusterServiceDeployment: q.ClusterServiceDeployment.replaceDB(db),
 		ClusterServiceVersion:    q.ClusterServiceVersion.replaceDB(db),
 		ClusterStatus:            q.ClusterStatus.replaceDB(db),
+		CollectorCheckpoint:      q.CollectorCheckpoint.replaceDB(db),
+		DeliveryDrift:            q.DeliveryDrift.replaceDB(db),
+		IssueAck:                 q.IssueAck.replaceDB(db),
+		IssueEvidence:            q.IssueEvidence.replaceDB(db),
+		IssueInfo:                q.IssueInfo.replaceDB(db),
+		IssueOccurrence:          q.IssueOccurrence.replaceDB(db),
 		OperationRecord:          q.OperationRecord.replaceDB(db),
 		ResourceChange:           q.ResourceChange.replaceDB(db),
 		ResourceCollection:       q.ResourceCollection.replaceDB(db),
+		ResourceEdge:             q.ResourceEdge.replaceDB(db),
 		ResourceEvent:            q.ResourceEvent.replaceDB(db),
 		ResourceInfo:             q.ResourceInfo.replaceDB(db),
+		TrafficEdgeSnapshot:      q.TrafficEdgeSnapshot.replaceDB(db),
+		Vulnerability:            q.Vulnerability.replaceDB(db),
 	}
 }
 
@@ -131,11 +167,20 @@ type queryCtx struct {
 	ClusterServiceDeployment *clusterServiceDeploymentDo
 	ClusterServiceVersion    *clusterServiceVersionDo
 	ClusterStatus            *clusterStatusDo
+	CollectorCheckpoint      *collectorCheckpointDo
+	DeliveryDrift            *deliveryDriftDo
+	IssueAck                 *issueAckDo
+	IssueEvidence            *issueEvidenceDo
+	IssueInfo                *issueInfoDo
+	IssueOccurrence          *issueOccurrenceDo
 	OperationRecord          *operationRecordDo
 	ResourceChange           *resourceChangeDo
 	ResourceCollection       *resourceCollectionDo
+	ResourceEdge             *resourceEdgeDo
 	ResourceEvent            *resourceEventDo
 	ResourceInfo             *resourceInfoDo
+	TrafficEdgeSnapshot      *trafficEdgeSnapshotDo
+	Vulnerability            *vulnerabilityDo
 }
 
 func (q *Query) WithContext(ctx context.Context) *queryCtx {
@@ -153,11 +198,20 @@ func (q *Query) WithContext(ctx context.Context) *queryCtx {
 		ClusterServiceDeployment: q.ClusterServiceDeployment.WithContext(ctx),
 		ClusterServiceVersion:    q.ClusterServiceVersion.WithContext(ctx),
 		ClusterStatus:            q.ClusterStatus.WithContext(ctx),
+		CollectorCheckpoint:      q.CollectorCheckpoint.WithContext(ctx),
+		DeliveryDrift:            q.DeliveryDrift.WithContext(ctx),
+		IssueAck:                 q.IssueAck.WithContext(ctx),
+		IssueEvidence:            q.IssueEvidence.WithContext(ctx),
+		IssueInfo:                q.IssueInfo.WithContext(ctx),
+		IssueOccurrence:          q.IssueOccurrence.WithContext(ctx),
 		OperationRecord:          q.OperationRecord.WithContext(ctx),
 		ResourceChange:           q.ResourceChange.WithContext(ctx),
 		ResourceCollection:       q.ResourceCollection.WithContext(ctx),
+		ResourceEdge:             q.ResourceEdge.WithContext(ctx),
 		ResourceEvent:            q.ResourceEvent.WithContext(ctx),
 		ResourceInfo:             q.ResourceInfo.WithContext(ctx),
+		TrafficEdgeSnapshot:      q.TrafficEdgeSnapshot.WithContext(ctx),
+		Vulnerability:            q.Vulnerability.WithContext(ctx),
 	}
 }
 

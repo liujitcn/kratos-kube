@@ -12,3 +12,5 @@
 注册顺序影响显式 `staticViews` 覆盖，普通业务页面按模块名隔离。宿主通过公开包入口装配模块。
 
 在 `frontend/admin/` 执行 `pnpm --filter @manager/admin-app dev`、`pnpm --filter @manager/admin-app type:check` 或 `pnpm --filter @manager/admin-app build`。开发代理和证书配置见[本地运行](../../../../docs/本地运行.md)。
+
+宿主只负责装配和构建，不在此目录新增业务 API 或业务页面；新增 Manager 页面时同步维护业务包视图注册、菜单组件路径、权限和语言资源。

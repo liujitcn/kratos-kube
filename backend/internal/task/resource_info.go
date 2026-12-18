@@ -183,11 +183,16 @@ func resourceSummary(obj *unstructured.Unstructured, observation resourceObserva
 			case "pending-install", "pending-upgrade", "pending-rollback":
 				state = health.Result{Status: health.Progressing, Reason: "Pending"}
 			}
+			addDeliverySummary(obj, fields)
 			break
 		}
 		state = gitOpsSummary(obj, fields)
+		addDeliverySummary(obj, fields)
 	case "argoproj.io/Application", "kustomize.toolkit.fluxcd.io/Kustomization":
 		state = gitOpsSummary(obj, fields)
+		addDeliverySummary(obj, fields)
+	case "aquasecurity.github.io/VulnerabilityReport", "aquasecurity.github.io/ClusterVulnerabilityReport":
+		addVulnerabilitySummary(obj, fields)
 	case "/Secret":
 		// 普通 Secret 只提供元数据，TLS 仅使用独立采集流程生成的公开摘要。
 		if summary, ok := obj.Object["certificate_summary"].(map[string]any); ok {
@@ -222,6 +227,126 @@ func resourceAncestors(uid string, owners map[string]string) []string {
 	for parent := owners[uid]; parent != "" && !seen[parent]; parent = owners[parent] {
 		seen[parent] = true
 		result = append(result, parent)
+	}
+	return result
+}
+
+// addDeliverySummary 从 Helm/GitOps 资源提取非敏感的期望、观测和来源版本。
+func addDeliverySummary(obj *unstructured.Unstructured, fields map[string]any) {
+	apiGroup := obj.GroupVersionKind().Group
+	fields["delivery_source_type"] = deliverySourceType(apiGroup, obj.GetKind())
+	switch apiGroup + "/" + obj.GetKind() {
+	case "argoproj.io/Application":
+		repoURL, _, _ := unstructured.NestedString(obj.Object, "spec", "source", "repoURL")
+		targetRevision, _, _ := unstructured.NestedString(obj.Object, "spec", "source", "targetRevision")
+		observedRevision, _, _ := unstructured.NestedString(obj.Object, "status", "sync", "revision")
+		fields["delivery_source_ref"] = repoURL
+		fields["delivery_source_revision"] = targetRevision
+		fields["delivery_expected_version"] = targetRevision
+		fields["delivery_observed_version"] = observedRevision
+	case "kustomize.toolkit.fluxcd.io/Kustomization":
+		name, _, _ := unstructured.NestedString(obj.Object, "spec", "sourceRef", "name")
+		path, _, _ := unstructured.NestedString(obj.Object, "spec", "path")
+		observedRevision, _, _ := unstructured.NestedString(obj.Object, "status", "lastAppliedRevision")
+		fields["delivery_source_ref"] = name
+		fields["delivery_source_revision"] = observedRevision
+		fields["delivery_expected_version"] = ""
+		if path != "" {
+			fields["delivery_source_ref"] = name + ":" + path
+		}
+		fields["delivery_observed_version"] = observedRevision
+	case "helm.toolkit.fluxcd.io/HelmRelease":
+		name, _, _ := unstructured.NestedString(obj.Object, "spec", "chart", "spec", "sourceRef", "name")
+		expectedVersion, _, _ := unstructured.NestedString(obj.Object, "spec", "chart", "spec", "version")
+		observedRevision, _, _ := unstructured.NestedString(obj.Object, "status", "lastAppliedRevision")
+		if observedRevision == "" {
+			observedRevision, _, _ = unstructured.NestedString(obj.Object, "status", "lastAttemptedRevision")
+		}
+		fields["delivery_source_ref"] = name
+		fields["delivery_source_revision"] = observedRevision
+		fields["delivery_expected_version"] = expectedVersion
+		fields["delivery_observed_version"] = observedRevision
+	case "helm.storage/HelmRelease":
+		fields["delivery_source_ref"] = fields["helm_release"]
+		fields["delivery_source_revision"] = fields["revision"]
+		fields["delivery_expected_version"] = ""
+		fields["delivery_observed_version"] = fields["revision"]
+	}
+	expected, _ := fields["delivery_expected_version"].(string)
+	observed, _ := fields["delivery_observed_version"].(string)
+	status := "unknown"
+	if expected != "" && observed != "" {
+		status = "synced"
+		if expected != observed {
+			status = "drifted"
+		}
+	}
+	if phase, _ := fields["phase"].(string); phase == "failed" || phase == "Degraded" {
+		status = "unknown"
+	}
+	fields["delivery_drift_status"] = status
+}
+
+// deliverySourceType 将外部控制器的 API 组映射为稳定的领域来源类型。
+func deliverySourceType(apiGroup, kind string) string {
+	switch apiGroup + "/" + kind {
+	case "argoproj.io/Application":
+		return "argo_application"
+	case "kustomize.toolkit.fluxcd.io/Kustomization":
+		return "flux_kustomization"
+	case "helm.toolkit.fluxcd.io/HelmRelease":
+		return "flux_helm_release"
+	case "helm.storage/HelmRelease":
+		return "helm_release"
+	default:
+		return apiGroup
+	}
+}
+
+// addVulnerabilitySummary 从 Trivy CRD 提取脱敏漏洞字段，避免持久化原始对象。
+func addVulnerabilitySummary(obj *unstructured.Unstructured, fields map[string]any) {
+	artifact, _, _ := unstructured.NestedMap(obj.Object, "report", "artifact")
+	repository := firstString(artifact, "repository")
+	tag := firstString(artifact, "tag")
+	image := firstString(artifact, "repository_tag")
+	if image == "" && repository != "" && tag != "" {
+		image = repository + ":" + tag
+	}
+	fields["vulnerability_image"] = firstString(map[string]any{"image": image, "repository": repository, "tag": tag}, "image", "repository", "tag")
+	scanner, _, _ := unstructured.NestedMap(obj.Object, "report", "scanner")
+	fields["vulnerability_scanner"] = firstString(scanner, "name", "vendor")
+	fields["vulnerability_scanner_version"] = firstString(scanner, "version")
+	items, _, _ := unstructured.NestedSlice(obj.Object, "report", "vulnerabilities")
+	fields["vulnerability_items"] = sanitizeVulnerabilityItems(items)
+}
+
+// firstString 从对象中按顺序读取第一个字符串字段。
+func firstString(values map[string]any, keys ...string) string {
+	for _, key := range keys {
+		if value, ok := values[key].(string); ok && value != "" {
+			return value
+		}
+	}
+	return ""
+}
+
+// sanitizeVulnerabilityItems 保留漏洞结果所需的公开字段。
+func sanitizeVulnerabilityItems(items []any) []map[string]string {
+	result := make([]map[string]string, 0, len(items))
+	for _, item := range items {
+		value, ok := item.(map[string]any)
+		if !ok {
+			continue
+		}
+		row := map[string]string{}
+		for target, source := range map[string]string{"vulnerability_id": "vulnerabilityID", "package_name": "pkgName", "installed_version": "installedVersion", "fixed_version": "fixedVersion", "severity": "severity"} {
+			if text, ok := value[source].(string); ok {
+				row[target] = text
+			}
+		}
+		if row["vulnerability_id"] != "" {
+			result = append(result, row)
+		}
 	}
 	return result
 }

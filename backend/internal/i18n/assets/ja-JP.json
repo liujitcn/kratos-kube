@@ -1,4 +1,31 @@
 {
+  "legacy.error.ca7baa45d2053d0e": {
+    "other": "開始時刻は有効な RFC3339 形式で指定してください"
+  },
+  "legacy.error.883a6c7d8fa16d55": {
+    "other": "終了時刻は有効な RFC3339 形式で指定してください"
+  },
+  "legacy.error.383413704dfd36fa": {
+    "other": "開始時刻を終了時刻より後にすることはできません"
+  },
+  "legacy.error.96e8789446505174": {
+    "other": "データソース認証情報リポジトリを利用できません"
+  },
+  "legacy.error.48b29d283ce6a2c4": {
+    "other": "トラフィックデータソース設定が空です"
+  },
+  "legacy.error.071a47c5c965d655": {
+    "other": "リクエスト数クエリは空にできません"
+  },
+  "legacy.error.044356756a2e0ff5": {
+    "other": "リクエスト元の識別ラベルを少なくとも1つ指定してください"
+  },
+  "legacy.error.1c6c2572cb8bf680": {
+    "other": "宛先の識別ラベルを少なくとも1つ指定してください"
+  },
+  "legacy.error.f81fc3885796b912": {
+    "other": "トラフィック時間ウィンドウは負数にできません"
+  },
   "legacy.error.034ab4564163e183": {
     "other": "クラスターの認証情報を利用できません"
   },
@@ -824,6 +851,15 @@
   "manager.admin.v1.page_cluster_status_request.page_size.range": {
     "other": "1ページの件数は1～100で指定してください"
   },
+  "manager.admin.v1.page_traffic_edge_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_vulnerability_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_delivery_drift_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
   "manager.admin.v1.capacity.cluster_id.required": {
     "other": "クラスター ID は正の整数で指定してください"
   },
@@ -965,6 +1001,57 @@
   "manager.admin.v1.get_resource_collection_request.id.valid_id": {
     "other": "対象レコードの ID は正の整数で指定してください"
   },
+  "manager.admin.v1.page_issue_request.tenant_id.valid_id": {
+    "other": "テナント ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_issue_request.project_id.valid_id": {
+    "other": "プロジェクト ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_issue_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.page_issue_request.namespace.valid": {
+    "other": "名前空間は有効な DNS ラベルまたは空文字列で指定してください"
+  },
+  "manager.admin.v1.page_issue_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.admin.v1.page_issue_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
+  },
+  "manager.admin.v1.update_issue_handling_request.suppressed_reason": {
+    "other": "異常項目を抑制するには理由を入力してください"
+  },
+  "manager.admin.v1.update_issue_handling_request.status.value": {
+    "other": "処理状態は確認済み、抑制、または未処理で指定してください"
+  },
+  "manager.admin.v1.get_issue_context_request.max_items.range": {
+    "other": "証拠件数は1～200で指定してください"
+  },
+  "manager.admin.v1.get_issue_context_request.max_bytes.range": {
+    "other": "証拠の予算は1～1048576バイトで指定してください"
+  },
+  "manager.admin.v1.get_issue_context_request.time_window_seconds.range": {
+    "other": "時間範囲は1～604800秒で指定してください"
+  },
+  "manager.admin.v1.export_issue_context_request.format.value": {
+    "other": "エクスポート形式は json または markdown で指定してください"
+  },
+  "manager.admin.v1.export_issue_context_request.max_items.range": {
+    "other": "証拠件数は1～200で指定してください"
+  },
+  "manager.admin.v1.export_issue_context_request.max_bytes.range": {
+    "other": "証拠の予算は1～1048576バイトで指定してください"
+  },
+  "manager.admin.v1.export_issue_context_request.time_window_seconds.range": {
+    "other": "時間範囲は1～604800秒で指定してください"
+  },
+  "manager.admin.v1.get_topology_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.admin.v1.get_topology_request.max_items.range": {
+    "other": "トポロジーの予算は1～500で指定してください"
+  },
   "manager.admin.v1.page_resource_event_request.tenant_id.valid_id": {
     "other": "テナント ID は正の整数で指定してください"
   },
@@ -1084,6 +1171,27 @@
   },
   "manager.admin.v1.read_resource_manifest_request.id.valid_id": {
     "other": "対象レコードの ID は正の整数で指定してください"
+  },
+  "manager.app.v1.list_issue_request.cluster_id.valid_id": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "manager.app.v1.list_issue_request.namespace.valid": {
+    "other": "名前空間は空欄にするか、1～63文字の有効な DNS ラベルを指定してください"
+  },
+  "manager.app.v1.list_issue_request.kind.max_length": {
+    "other": "Kubernetes リソースの種類は128文字以内で指定してください"
+  },
+  "manager.app.v1.list_issue_request.keyword.max_length": {
+    "other": "名前の検索キーワードは253文字以内で指定してください"
+  },
+  "manager.app.v1.list_issue_request.lifecycle_status.value": {
+    "other": "サポートされていない異常項目ライフサイクル状態です"
+  },
+  "manager.app.v1.list_issue_request.page_num.range": {
+    "other": "ページ番号は1～100000で指定してください"
+  },
+  "manager.app.v1.list_issue_request.page_size.range": {
+    "other": "1ページの件数は1～100で指定してください"
   },
   "manager.app.v1.list_alert_request.cluster_id.valid_id": {
     "other": "クラスター ID は正の整数で指定してください"
@@ -1582,5 +1690,56 @@
   },
   "legacy.error.aecb33707b723bb3": {
     "other": "クラスター接続設定が更新されました"
+  },
+  "legacy.error.999fea2a747194d7": {
+    "other": "異常項目が存在しないか、アクセス権限がありません"
+  },
+  "legacy.error.0f41be6381f9e554": {
+    "other": "異常項目IDの形式が無効です"
+  },
+  "legacy.error.e7fe1065f5b50412": {
+    "other": "異常項目投影サービスは一時的に利用できません"
+  },
+  "legacy.error.251b2f0e0cd6873b": {
+    "other": "クラスター ID は正の整数で指定してください"
+  },
+  "legacy.error.668d5ea849e7e0c1": {
+    "other": "クラスターが存在しないか、アクセス権限がありません"
+  },
+  "legacy.error.622c857cdbd833c0": {
+    "other": "エクスポート形式は json または markdown で指定してください"
+  },
+  "legacy.error.76c25cdc31ab55af": {
+    "other": "%s の再同期で resourceVersion が返されませんでした"
+  },
+  "legacy.error.7a6430d81fe39da7": {
+    "other": "手動処理できるのは永続化された異常項目のみです"
+  },
+  "legacy.error.b1706b5b954b5d11": {
+    "other": "異常項目を抑制するには理由を入力してください"
+  },
+  "legacy.error.532568bd5875958a": {
+    "other": "異常項目の処理状態が無効です"
+  },
+  "legacy.error.dc9fb25da9f36c12": {
+    "other": "クラスタ %d の長時間収集に失敗しました: %w"
+  },
+  "legacy.error.b00e65f25a6deafd": {
+    "other": "コレクターのリースが別のインスタンスに引き継がれました"
+  },
+  "legacy.error.544c5c5182245c6a": {
+    "other": "コレクターのリースが無効になりました"
+  },
+  "legacy.error.ae1885bf064102b7": {
+    "other": "トラフィックエッジリポジトリが初期化されていません"
+  },
+  "legacy.error.8ba8bb2531647470": {
+    "other": "脆弱性リポジトリが初期化されていません"
+  },
+  "legacy.error.c23579f5e408a4d4": {
+    "other": "デリバリードリフトリポジトリが初期化されていません"
+  },
+  "legacy.error.e7cfdafc684f18f2": {
+    "other": "オプション洞察リポジトリが初期化されていません"
   }
 }

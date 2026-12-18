@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package manager.admin.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// Admin 资源结构拓扑查询服务。
+service TopologyService {
+  // 查询授权集群的资源结构拓扑。
+  rpc GetTopology(GetTopologyRequest) returns (GetTopologyResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/kube/topology"
+    };
+  }
+}
+
+// 资源结构拓扑查询条件。
+message GetTopologyRequest {
+  string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_topology_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0"}
+  ];
+  string resource_uid = 2 [(gnostic.openapi.v3.property) = {description: "根资源UID，空表示返回集群拓扑边"}];
+  int32 max_items = 3 [
+    (gnostic.openapi.v3.property) = {description: "拓扑边和节点预算", default: {number: 200}},
+    (buf.validate.field).cel = {id: "manager.admin.v1.get_topology_request.max_items.range" message: "拓扑预算必须在1至500之间" expression: "this == 0 || (this > 0 && this <= 500)"}
+  ];
+}
+
+// 拓扑节点。
+message TopologyNode {
+  string id = 1 [(gnostic.openapi.v3.property) = {description: "资源索引ID"}];
+  string uid = 2 [(gnostic.openapi.v3.property) = {description: "资源UID"}];
+  string api_group = 3 [(gnostic.openapi.v3.property) = {description: "API组"}];
+  string kind = 4 [(gnostic.openapi.v3.property) = {description: "资源类型"}];
+  string namespace = 5 [(gnostic.openapi.v3.property) = {description: "命名空间"}];
+  string name = 6 [(gnostic.openapi.v3.property) = {description: "资源名称"}];
+  manager.common.v1.HealthStatus health_status = 7 [(gnostic.openapi.v3.property) = {description: "健康状态"}];
+  string health_reason = 8 [(gnostic.openapi.v3.property) = {description: "健康原因"}];
+  string observed_at = 9 [(gnostic.openapi.v3.property) = {description: "观测时间"}];
+}
+
+// 拓扑结构边。
+message TopologyEdge {
+  string from_uid = 1 [(gnostic.openapi.v3.property) = {description: "起点资源UID"}];
+  string to_uid = 2 [(gnostic.openapi.v3.property) = {description: "终点资源UID"}];
+  string relation_type = 3 [(gnostic.openapi.v3.property) = {description: "关系类型"}];
+  string source = 4 [(gnostic.openapi.v3.property) = {description: "关系来源"}];
+  string confidence = 5 [(gnostic.openapi.v3.property) = {description: "关系置信度"}];
+  string observed_at = 6 [(gnostic.openapi.v3.property) = {description: "观测时间"}];
+  string coverage_status = 7 [(gnostic.openapi.v3.property) = {description: "关系覆盖状态"}];
+}
+
+// 拓扑覆盖状态。
+message TopologyCoverage {
+  bool complete = 1 [(gnostic.openapi.v3.property) = {description: "覆盖是否完整"}];
+  bool rbac_withheld = 2 [(gnostic.openapi.v3.property) = {description: "是否存在权限隐藏"}];
+  bool truncated = 3 [(gnostic.openapi.v3.property) = {description: "是否因预算截断"}];
+  string limited_by = 4 [(gnostic.openapi.v3.property) = {description: "限制原因"}];
+  string generated_at = 5 [(gnostic.openapi.v3.property) = {description: "生成时间"}];
+}
+
+// 拓扑查询响应。
+message GetTopologyResponse {
+  repeated TopologyNode nodes = 1 [(gnostic.openapi.v3.property) = {description: "拓扑节点"}];
+  repeated TopologyEdge edges = 2 [(gnostic.openapi.v3.property) = {description: "拓扑结构边"}];
+  TopologyCoverage coverage = 3 [(gnostic.openapi.v3.property) = {description: "拓扑覆盖状态"}];
+  string generated_at = 4 [(gnostic.openapi.v3.property) = {description: "生成时间"}];
+}

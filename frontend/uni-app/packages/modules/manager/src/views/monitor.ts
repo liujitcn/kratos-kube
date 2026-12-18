@@ -1,12 +1,18 @@
-import { getCurrentLocale } from '@liujitcn/kratos-uni-app-core';
-import type { MonitorOverview as ResourceOverview, MonitorQuery as ListResourceRequest } from "../api/monitor";
+import { getCurrentLocale } from '@liujitcn/kratos-uni-app-core'
+import type {
+  MonitorOverview as ResourceOverview,
+  MonitorQuery as ListResourceRequest,
+} from '../api/monitor'
 
 /** 按当前语言格式化数值（千分位与小数分隔符随 locale 变化）。 */
 function formatNumber(value: number): string {
   try {
-    return new Intl.NumberFormat(getCurrentLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
+    return new Intl.NumberFormat(getCurrentLocale(), {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(value)
   } catch {
-    return value.toFixed(1);
+    return value.toFixed(1)
   }
 }
 
@@ -78,7 +84,8 @@ export function alertKey(status: number): string {
   return alert[status] || 'unknown'
 }
 export function resourceStatus(view: string, resource: ResourceOverview): string {
-  if (['alerts', 'active_alerts', 'history_alerts'].includes(view)) return severity[resource.severity] || 'unknown'
+  if (['alerts', 'active_alerts', 'history_alerts'].includes(view))
+    return severity[resource.severity] || 'unknown'
   if (view === 'events') return event[resource.status] || 'unknown'
   if (view === 'timeline') return change[resource.status] || 'unknown'
   return healthKey(resource.health_status)
@@ -141,12 +148,25 @@ export function versionHistory(
 /** 根据资源实际 API 组识别应用交付方式。 */
 export function deliveryMethod(resource: ResourceOverview): string {
   if (resource.api_group === 'helm.storage') return 'helm'
-  if (['argoproj.io/Application', 'kustomize.toolkit.fluxcd.io/Kustomization', 'helm.toolkit.fluxcd.io/HelmRelease'].includes(`${resource.api_group}/${resource.kind}`)) return 'gitops'
+  if (
+    [
+      'argoproj.io/Application',
+      'kustomize.toolkit.fluxcd.io/Kustomization',
+      'helm.toolkit.fluxcd.io/HelmRelease',
+    ].includes(`${resource.api_group}/${resource.kind}`)
+  )
+    return 'gitops'
   return 'manifest'
 }
 
 /** 解析控制器报告的资源同步差异。 */
-export function driftedResources(value: string): { group: string; kind: string; namespace: string; name: string; status: string }[] {
+export function driftedResources(value: string): {
+  group: string
+  kind: string
+  namespace: string
+  name: string
+  status: string
+}[] {
   if (!value) return []
   try {
     const records = JSON.parse(value)

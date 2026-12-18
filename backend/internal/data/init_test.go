@@ -15,8 +15,8 @@ import (
 // TestModelsMySQL 验证业务模型注册和空库自动建表，供独立 MySQL 集成测试使用。
 func TestModelsMySQL(t *testing.T) {
 	models := Models()
-	if len(models) != 18 {
-		t.Fatalf("业务模型数量 = %d，期望 18", len(models))
+	if len(models) != 27 {
+		t.Fatalf("业务模型数量 = %d，期望 27", len(models))
 	}
 	dsn := os.Getenv("KUBE_MODEL_TEST_MYSQL")
 	if dsn == "" {

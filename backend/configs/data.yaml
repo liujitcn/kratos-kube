@@ -17,3 +17,13 @@ data:
     queue:
         memory:
             pool_size: 1000
+        redis:
+            producer:
+                stream_max_length: 100000
+                approximate_max_length: true
+            consumer:
+                visibility_timeout: 30s
+                blocking_timeout: 5s
+                reclaim_interval: 60s
+                buffer_size: 128
+                concurrency: 4

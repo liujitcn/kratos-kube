@@ -6,11 +6,15 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"sync"
 	"time"
 
+	"github.com/liujitcn/kratos-core/sse"
 	kitgorm "github.com/liujitcn/kratos-kit/database/gorm"
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
+	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/stream"
 	"github.com/liujitcn/kube-kit/client"
 	"github.com/liujitcn/kube-kit/inventory"
 	"github.com/liujitcn/kube-kit/metrics"
@@ -31,8 +35,28 @@ const MonitorTaskName = "manager.kube.Monitor"
 
 // MonitorTask 定时采集已配置集群的资源状态。
 type MonitorTask struct {
-	db *gorm.DB
-	mu sync.Mutex
+	db                      *gorm.DB
+	eventBus                *stream.InsightEventBus
+	tx                      gendata.Transaction
+	issueInfoRepo           *gendata.IssueInfoRepository
+	issueOccurrenceRepo     *gendata.IssueOccurrenceRepository
+	issueEvidenceRepo       *gendata.IssueEvidenceRepository
+	issueAckRepo            *gendata.IssueAckRepository
+	clusterInfoRepo         *gendata.ClusterInfoRepository
+	resourceInfoRepo        *gendata.ResourceInfoRepository
+	resourceCollectionRepo  *gendata.ResourceCollectionRepository
+	resourceEdgeRepo        *gendata.ResourceEdgeRepository
+	alertRecordRepo         *gendata.AlertRecordRepository
+	assessmentItemRepo      *gendata.AssessmentItemRepository
+	trafficEdgeSnapshotRepo *gendata.TrafficEdgeSnapshotRepository
+	vulnerabilityRepo       *gendata.VulnerabilityRepository
+	deliveryDriftRepo       *gendata.DeliveryDriftRepository
+	collectorCheckpointRepo *gendata.CollectorCheckpointRepository
+	credentialRepo          *gendata.ClusterCredentialRepository
+	instanceID              string
+	mu                      sync.Mutex
+	projectionLocksMu       sync.Mutex
+	projectionLocks         map[int64]*sync.Mutex
 }
 
 type clusterRecord struct {
@@ -44,15 +68,70 @@ type clusterRecord struct {
 
 // NewMonitorTask 创建集群监控任务。
 func NewMonitorTask(databases map[string]*kitgorm.Client) *MonitorTask {
-	return &MonitorTask{db: databases[kitgorm.DefaultClientName].DB}
+	return newMonitorTask(databases, nil)
+}
+
+// NewMonitorTaskWithSSE 创建带实时刷新通知能力的集群监控任务。
+func NewMonitorTaskWithSSE(databases map[string]*kitgorm.Client, runtime *sse.SSE) *MonitorTask {
+	return NewMonitorTaskWithEventBus(databases, stream.NewInsightEventBus(runtime, nil))
+}
+
+// NewMonitorTaskWithEventBus 创建使用共享 集群洞察 事件总线的集群监控任务。
+func NewMonitorTaskWithEventBus(databases map[string]*kitgorm.Client, eventBus *stream.InsightEventBus) *MonitorTask {
+	return newMonitorTask(databases, eventBus)
+}
+
+// newMonitorTask 创建监控任务并装配所有 GORM Gen 生成 Repository。
+func newMonitorTask(databases map[string]*kitgorm.Client, eventBus *stream.InsightEventBus) *MonitorTask {
+	task := &MonitorTask{eventBus: eventBus, credentialRepo: monitorCredentialRepository(databases), instanceID: monitorInstanceID()}
+	client := databases[kitgorm.DefaultClientName]
+	if client == nil {
+		return task
+	}
+	task.db = client.DB
+	dataAccess, err := gendata.NewData(databases)
+	if err != nil {
+		return task
+	}
+	task.tx = gendata.NewTransaction(dataAccess)
+	task.issueInfoRepo = gendata.NewIssueInfoRepository(dataAccess)
+	task.issueOccurrenceRepo = gendata.NewIssueOccurrenceRepository(dataAccess)
+	task.issueEvidenceRepo = gendata.NewIssueEvidenceRepository(dataAccess)
+	task.issueAckRepo = gendata.NewIssueAckRepository(dataAccess)
+	task.clusterInfoRepo = gendata.NewClusterInfoRepository(dataAccess)
+	task.resourceInfoRepo = gendata.NewResourceInfoRepository(dataAccess)
+	task.resourceCollectionRepo = gendata.NewResourceCollectionRepository(dataAccess)
+	task.resourceEdgeRepo = gendata.NewResourceEdgeRepository(dataAccess)
+	task.alertRecordRepo = gendata.NewAlertRecordRepository(dataAccess)
+	task.assessmentItemRepo = gendata.NewAssessmentItemRepository(dataAccess)
+	task.trafficEdgeSnapshotRepo = gendata.NewTrafficEdgeSnapshotRepository(dataAccess)
+	task.vulnerabilityRepo = gendata.NewVulnerabilityRepository(dataAccess)
+	task.deliveryDriftRepo = gendata.NewDeliveryDriftRepository(dataAccess)
+	task.collectorCheckpointRepo = gendata.NewCollectorCheckpointRepository(dataAccess)
+	return task
+}
+
+// loadActiveClusters 查询当前租户范围内已启用的集群。
+func (s *MonitorTask) loadActiveClusters(ctx context.Context) ([]clusterRecord, error) {
+	var clusters []clusterRecord
+	err := s.db.WithContext(ctx).Table("cluster_info").Where(data.ActiveProjectCondition("cluster_info")).Where("status=1 AND deleted_at=0").Order("id").Find(&clusters).Error
+	return clusters, err
+}
+
+// monitorCredentialRepository 创建可选数据源使用的凭据仓储。
+func monitorCredentialRepository(databases map[string]*kitgorm.Client) *gendata.ClusterCredentialRepository {
+	dataAccess, err := gendata.NewData(databases)
+	if err != nil {
+		return nil
+	}
+	return gendata.NewClusterCredentialRepository(dataAccess)
 }
 
 // Exec 并发采集已启用的集群，独立保存每个集群的观测结果。
 func (s *MonitorTask) Exec(ctx context.Context, _ map[string]string) ([]string, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	var clusters []clusterRecord
-	err := s.db.WithContext(ctx).Table("cluster_info").Where(data.ActiveProjectCondition("cluster_info")).Where("status=1 AND deleted_at=0").Order("id").Find(&clusters).Error
+	clusters, err := s.loadActiveClusters(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -60,7 +139,7 @@ func (s *MonitorTask) Exec(ctx context.Context, _ map[string]string) ([]string, 
 		var plan resourceWatchPlan
 		err := errors.Join(s.collect(ctx, cluster, &plan), s.pruneHistory(ctx, cluster, time.Now()))
 		return plan, err
-	}, s.watchCluster)
+	}, func(context.Context, clusterRecord, resourceWatchPlan) error { return nil })
 }
 
 // watchCluster 等待本集群所有已提交的采集范围完成增量监听。
@@ -275,7 +354,11 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 	var cpuCapacity, memCapacity, cpuUsed, memUsed, cpuAllocated, memAllocated, cpuRequested, memRequested int64
 	var nodeCount, measuredNodes int
 	worst := 1
-	complete := snapshot.Complete()
+	complete := snapshot.Complete() && optional.Complete()
+	checkpointOwner := ""
+	if plan != nil {
+		checkpointOwner = plan.owner
+	}
 	for _, collection := range append(snapshot.Collections, optional.Collections...) {
 		if collection.Err == nil {
 			for _, obj := range collection.Items {
@@ -306,9 +389,16 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 			}
 		}
 		var resourceHealth int
-		resourceHealth, err = s.saveCollection(ctx, cluster, collection, observation, now)
+		resourceHealth, err = s.saveCollectionWithOwner(ctx, cluster, collection, observation, now, checkpointOwner)
 		if err != nil {
 			return err
+		}
+		if s.collectorCheckpointRepo != nil {
+			checkpointStatus, checkpointMessage := collectionCheckpointStatus(collection)
+			err = s.SaveCheckpoint(ctx, clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}, collection.Selection.Resource.GVR.Group, collection.Selection.Resource.GVR.Version, collection.Selection.Resource.Kind, collection.Selection.Namespace, collection.ResourceVersion, checkpointOwner, checkpointStatus, checkpointMessage, now, false)
+			if err != nil {
+				return err
+			}
 		}
 		if plan != nil && collection.Err == nil && collection.ResourceVersion != "" {
 			metadataOnly := !slices.ContainsFunc(dynamicSelections, func(selection inventory.Selection) bool {
@@ -367,10 +457,20 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 	defer cancelAlerts()
 	err = s.evaluateAlerts(alertCtx, cluster, now, eventErr == nil)
 	err = errors.Join(helmErr, eventErr, err)
+	if s.issueInfoRepo != nil {
+		clusterScope := clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}
+		err = errors.Join(err, s.ReconcileCluster(parent, clusterScope, complete, now), s.ReconcileResourceEdges(parent, clusterScope, now), s.ReconcileOptionalInsights(parent, clusterScope, now))
+		err = errors.Join(err, s.collectTraffic(parent, cluster, now))
+	}
 	if !complete {
 		err = errors.Join(err, fmt.Errorf("部分资源采集范围未完成"))
 	}
 	return err
+}
+
+// monitorInstanceID 生成当前进程的短期采集器标识。
+func monitorInstanceID() string {
+	return "monitor-" + strconv.FormatInt(time.Now().UnixNano(), 10)
 }
 
 // observeClusters 限制全量采集并发数，每个集群从开始采集时独立计算监听期限。

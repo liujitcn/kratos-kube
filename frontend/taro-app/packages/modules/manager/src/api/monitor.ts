@@ -1,13 +1,15 @@
 import type { ListResourceRequest, GetResourceRequest, ResourceOverview } from "../rpc/manager/app/v1/resource_info";
 import type { ListAlertRequest, AlertOverview } from "../rpc/manager/app/v1/alert_record";
+import type { IssueOverview, ListIssueRequest } from "../rpc/manager/app/v1/issue";
 import { clusterInfoService } from "./cluster-info";
 import { resourceInfoService } from "./resource-info";
 import { resourceEventService } from "./resource-event";
 import { resourceChangeService } from "./resource-change";
 import { alertRecordService } from "./alert-record";
 import { metricsService } from "./metrics";
+import { issueService } from "./issue";
 
-export type MonitorQuery = ListResourceRequest & Pick<ListAlertRequest, "severity">;
+export type MonitorQuery = ListResourceRequest & Pick<ListAlertRequest, "severity"> & Pick<ListIssueRequest, "lifecycle_status">;
 
 /** 将不同业务记录映射到监控页面的展示结构。 */
 export type MonitorOverview = ResourceOverview & Pick<AlertOverview, "severity" | "status" | "resource_name" | "resource_id"> & {
@@ -81,6 +83,23 @@ function toMonitorOverview(row: Partial<MonitorOverview>): MonitorOverview {
   };
 }
 
+/** 将移动端 Issue 摘要映射为监控页面的只读展示结构。 */
+function toIssueOverview(row: IssueOverview): MonitorOverview {
+  return toMonitorOverview({
+    id: row.id,
+    cluster_id: row.cluster_id,
+    cluster_name: row.cluster_name,
+    namespace: row.namespace,
+    kind: row.kind,
+    name: row.name,
+    severity: row.severity,
+    reason: row.lifecycle_status,
+    message: row.summary,
+    observed_at: row.observed_at,
+    health_status: row.lifecycle_status === "active" ? 4 : row.lifecycle_status === "recovered" ? 1 : 0,
+  });
+}
+
 /** 根据页面视图调用各业务表专属接口。 */
 export const monitorService = {
   ...clusterInfoService,
@@ -102,6 +121,18 @@ export const monitorService = {
       case "active_alerts": {
         const result = await alertRecordService.ListAlert({ ...filters, view, severity });
         return { resources: (result.alerts ?? []).map(toMonitorOverview), total: result.total };
+      }
+      case "issues": {
+        const result = await issueService.ListIssue({
+          cluster_id: filters.cluster_id,
+          namespace: filters.namespace,
+          kind: filters.kind,
+          keyword: filters.keyword,
+          lifecycle_status: request.lifecycle_status,
+          page_num: filters.page_num,
+          page_size: filters.page_size,
+        });
+        return { resources: (result.issues ?? []).map(toIssueOverview), total: result.total };
       }
       default:
         {
@@ -125,6 +156,10 @@ export const monitorService = {
       case "active_alerts": {
         const result = await alertRecordService.GetAlert(request);
         return { resource: result.alert ? toMonitorOverview(result.alert) : undefined };
+      }
+      case "issues": {
+        const result = await issueService.GetIssue({ id: request.id });
+        return { resource: result ? toIssueOverview(result) : undefined };
       }
       default:
         {

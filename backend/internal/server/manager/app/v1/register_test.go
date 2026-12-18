@@ -9,6 +9,7 @@ import (
 	"github.com/go-kratos/kratos/v3/transport/http"
 	"github.com/liujitcn/kratos-core/data"
 	"github.com/liujitcn/kratos-core/resource/biz"
+	"github.com/liujitcn/kratos-kit/transport/mcp"
 	"github.com/liujitcn/kratos-kube/backend/internal/openapi"
 	"github.com/liujitcn/kratos-kube/backend/migration"
 )
@@ -34,6 +35,8 @@ func TestMobileHTTPRoutes(t *testing.T) {
 		"GET /api/v1/app/kube/clusters",
 		"GET /api/v1/app/kube/event/{id}",
 		"GET /api/v1/app/kube/events",
+		"GET /api/v1/app/kube/issue/{id}",
+		"GET /api/v1/app/kube/issues",
 		"GET /api/v1/app/kube/metrics/trend",
 		"GET /api/v1/app/kube/pod/{id}/logs",
 		"GET /api/v1/app/kube/resource/{id}",
@@ -70,7 +73,31 @@ func TestMobileAPIPermissions(t *testing.T) {
 		}
 		operations[record.Operation] = true
 	}
-	if len(operations) != 11 {
-		t.Fatalf("移动端注册权限数为 %d，期望 11", len(operations))
+	if len(operations) != 13 {
+		t.Fatalf("移动端注册权限数为 %d，期望 13", len(operations))
+	}
+}
+
+// TestMobileMCPReadOnlyCatalog 验证移动端 MCP 只暴露 Issue 摘要查询工具。
+func TestMobileMCPReadOnlyCatalog(t *testing.T) {
+	server := mcp.NewServer()
+	(Services{}).RegisterMCP(server)
+	tools := server.MCPServer().ListTools()
+
+	for _, name := range []string{
+		"manager_app_v1_issue_service_list_issue",
+		"manager_app_v1_issue_service_get_issue",
+	} {
+		if tools[name] == nil {
+			t.Fatalf("MCP tool %q is not registered", name)
+		}
+	}
+	if len(tools) != 2 {
+		t.Fatalf("移动端 MCP 工具数为 %d，期望 2", len(tools))
+	}
+	for name := range tools {
+		if strings.Contains(name, "read_pod_log") || strings.Contains(name, "read_resource_manifest") {
+			t.Fatalf("sensitive MCP tool %q must not be in the mobile catalog", name)
+		}
 	}
 }

@@ -24,6 +24,9 @@ type Services struct {
 	OperationRecord    *v1.OperationRecordService
 	AssessmentTask     *v1.AssessmentTaskService
 	AssessmentItem     *v1.AssessmentItemService
+	Issue              *v1.IssueService
+	Topology           *v1.TopologyService
+	ClusterInsight     *v1.ClusterInsightService
 	Metrics            *v1.MetricsService
 	ClusterService     *v1.ClusterServiceService
 }
@@ -44,6 +47,9 @@ func (s Services) RegisterGRPC(srv grpc.ServiceRegistrar) {
 	adminv1.RegisterOperationRecordServiceServer(srv, s.OperationRecord)
 	adminv1.RegisterAssessmentTaskServiceServer(srv, s.AssessmentTask)
 	adminv1.RegisterAssessmentItemServiceServer(srv, s.AssessmentItem)
+	adminv1.RegisterIssueServiceServer(srv, s.Issue)
+	adminv1.RegisterTopologyServiceServer(srv, s.Topology)
+	adminv1.RegisterClusterInsightServiceServer(srv, s.ClusterInsight)
 	adminv1.RegisterMetricsServiceServer(srv, s.Metrics)
 	adminv1.RegisterClusterServiceServiceServer(srv, s.ClusterService)
 }
@@ -64,9 +70,35 @@ func (s Services) RegisterHTTP(srv *http.Server) {
 	adminv1.RegisterOperationRecordServiceHTTPServer(srv, s.OperationRecord)
 	adminv1.RegisterAssessmentTaskServiceHTTPServer(srv, s.AssessmentTask)
 	adminv1.RegisterAssessmentItemServiceHTTPServer(srv, s.AssessmentItem)
+	adminv1.RegisterIssueServiceHTTPServer(srv, s.Issue)
+	adminv1.RegisterTopologyServiceHTTPServer(srv, s.Topology)
+	adminv1.RegisterClusterInsightServiceHTTPServer(srv, s.ClusterInsight)
 	adminv1.RegisterMetricsServiceHTTPServer(srv, s.Metrics)
 	adminv1.RegisterClusterServiceServiceHTTPServer(srv, s.ClusterService)
 }
 
 // RegisterMCP 注册当前业务管理端的 MCP 工具。
-func (s Services) RegisterMCP(mcpSrv *mcp.Server) {}
+func (s Services) RegisterMCP(mcpSrv *mcp.Server) {
+	if mcpSrv == nil || mcpSrv.MCPServer() == nil {
+		return
+	}
+	adminv1.RegisterIssueServiceMCPTools(mcpSrv.MCPServer(), s.Issue)
+	adminv1.RegisterTopologyServiceMCPTools(mcpSrv.MCPServer(), s.Topology)
+	adminv1.RegisterClusterInsightServiceMCPTools(mcpSrv.MCPServer(), s.ClusterInsight)
+	adminv1.RegisterResourceInfoServiceOptionResourceNamespaceMCPTool(mcpSrv.MCPServer(), s.ResourceInfo)
+	adminv1.RegisterResourceInfoServicePageResourceInfoMCPTool(mcpSrv.MCPServer(), s.ResourceInfo)
+	adminv1.RegisterResourceInfoServiceGetResourceInfoMCPTool(mcpSrv.MCPServer(), s.ResourceInfo)
+	adminv1.RegisterResourceInfoServiceGetNamespaceStatisticsMCPTool(mcpSrv.MCPServer(), s.ResourceInfo)
+	adminv1.RegisterResourceEventServicePageResourceEventMCPTool(mcpSrv.MCPServer(), s.ResourceEvent)
+	adminv1.RegisterResourceEventServiceGetResourceEventMCPTool(mcpSrv.MCPServer(), s.ResourceEvent)
+	adminv1.RegisterResourceChangeServicePageResourceChangeMCPTool(mcpSrv.MCPServer(), s.ResourceChange)
+	adminv1.RegisterResourceChangeServiceGetResourceChangeMCPTool(mcpSrv.MCPServer(), s.ResourceChange)
+	adminv1.RegisterAlertRecordServicePageAlertRecordMCPTool(mcpSrv.MCPServer(), s.AlertRecord)
+	adminv1.RegisterAlertRecordServiceGetAlertRecordMCPTool(mcpSrv.MCPServer(), s.AlertRecord)
+	adminv1.RegisterAssessmentItemServicePageAssessmentItemMCPTool(mcpSrv.MCPServer(), s.AssessmentItem)
+	adminv1.RegisterAssessmentItemServiceGetAssessmentItemMCPTool(mcpSrv.MCPServer(), s.AssessmentItem)
+	adminv1.RegisterClusterStatusServicePageClusterStatusMCPTool(mcpSrv.MCPServer(), s.ClusterStatus)
+	adminv1.RegisterClusterStatusServiceGetClusterStatusMCPTool(mcpSrv.MCPServer(), s.ClusterStatus)
+	adminv1.RegisterResourceCollectionServicePageResourceCollectionMCPTool(mcpSrv.MCPServer(), s.ResourceCollection)
+	adminv1.RegisterResourceCollectionServiceGetResourceCollectionMCPTool(mcpSrv.MCPServer(), s.ResourceCollection)
+}

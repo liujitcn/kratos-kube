@@ -76,6 +76,20 @@ func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (Pr
 	assessmentTaskService := v1.NewAssessmentTaskService(assessmentTaskCase)
 	assessmentItemCase := admin.NewAssessmentItemCase(baseCase, assessmentItemRepository, clusterInfoRepository)
 	assessmentItemService := v1.NewAssessmentItemService(assessmentItemCase)
+	issueInfoRepository := data.NewIssueInfoRepository(dataData)
+	issueEvidenceRepository := data.NewIssueEvidenceRepository(dataData)
+	issueAckRepository := data.NewIssueAckRepository(dataData)
+	collectorCheckpointRepository := data.NewCollectorCheckpointRepository(dataData)
+	issueCase := admin.NewIssueCase(baseCase, clusterInfoRepository, alertRecordRepository, resourceInfoRepository, resourceEventRepository, resourceChangeRepository, assessmentItemRepository, issueInfoRepository, issueEvidenceRepository, issueAckRepository, collectorCheckpointRepository, transaction)
+	issueService := v1.NewIssueService(issueCase)
+	resourceEdgeRepository := data.NewResourceEdgeRepository(dataData)
+	topologyCase := admin.NewTopologyCase(baseCase, clusterInfoRepository, resourceInfoRepository, resourceEdgeRepository, collectorCheckpointRepository, resourceCollectionRepository)
+	topologyService := v1.NewTopologyService(topologyCase)
+	trafficEdgeSnapshotRepository := data.NewTrafficEdgeSnapshotRepository(dataData)
+	vulnerabilityRepository := data.NewVulnerabilityRepository(dataData)
+	deliveryDriftRepository := data.NewDeliveryDriftRepository(dataData)
+	clusterInsightCase := admin.NewClusterInsightCase(baseCase, clusterInfoRepository, trafficEdgeSnapshotRepository, vulnerabilityRepository, deliveryDriftRepository, resourceCollectionRepository)
+	clusterInsightService := v1.NewClusterInsightService(clusterInsightCase)
 	appResourceInfoCase := app.NewResourceInfoCase(baseCase, clusterInfoRepository, resourceInfoRepository, monitorTask)
 	metricsCase := app.NewMetricsCase(baseCase, clusterCredentialRepository, clusterDataSourceRepository, clusterInfoRepository, resourceInfoRepository, appResourceInfoCase)
 	adminMetricsCase := admin.NewMetricsCase(baseCase, metricsCase)
@@ -101,6 +115,9 @@ func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (Pr
 		OperationRecord:    operationRecordService,
 		AssessmentTask:     assessmentTaskService,
 		AssessmentItem:     assessmentItemService,
+		Issue:              issueService,
+		Topology:           topologyService,
+		ClusterInsight:     clusterInsightService,
 		Metrics:            metricsService,
 		ClusterService:     clusterServiceService,
 	}
@@ -113,6 +130,8 @@ func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (Pr
 	v1ResourceChangeService := v1_3.NewResourceChangeService(appResourceChangeCase)
 	appAlertRecordCase := app.NewAlertRecordCase(baseCase, alertRecordRepository, clusterInfoRepository)
 	v1AlertRecordService := v1_3.NewAlertRecordService(appAlertRecordCase)
+	appIssueCase := app.NewIssueCase(baseCase, clusterInfoRepository, issueInfoRepository)
+	v1IssueService := v1_3.NewIssueService(appIssueCase)
 	v1MetricsService := v1_3.NewMetricsService(metricsCase)
 	v1Services := &v1_4.Services{
 		ClusterInfo:    v1ClusterInfoService,
@@ -120,6 +139,7 @@ func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (Pr
 		ResourceEvent:  v1ResourceEventService,
 		ResourceChange: v1ResourceChangeService,
 		AlertRecord:    v1AlertRecordService,
+		Issue:          v1IssueService,
 		Metrics:        v1MetricsService,
 	}
 	projectModules := NewModules(services, v1Services)

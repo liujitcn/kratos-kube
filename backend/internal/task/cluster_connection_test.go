@@ -11,7 +11,7 @@ import (
 	projectI18n "github.com/liujitcn/kratos-kube/backend/internal/i18n"
 	"github.com/liujitcn/kube-kit/client"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/client-go/rest"
 )
@@ -51,7 +51,7 @@ func TestClusterReadError(t *testing.T) {
 	}{
 		{apierrors.NewUnauthorized("private-detail"), 403},
 		{apierrors.NewNotFound(schema.GroupResource{Resource: "pods"}, "private-detail"), 404},
-		{&apierrors.StatusError{ErrStatus: metav1.Status{Status: metav1.StatusFailure, Reason: metav1.StatusReasonGone, Code: http.StatusGone, Message: "private-detail"}}, 409},
+		{&apierrors.StatusError{ErrStatus: v1.Status{Status: v1.StatusFailure, Reason: v1.StatusReasonGone, Code: http.StatusGone, Message: "private-detail"}}, 409},
 		{apierrors.NewTooManyRequests("private-detail", 2), 429},
 		{apierrors.NewServiceUnavailable("private-detail"), 409},
 	} {

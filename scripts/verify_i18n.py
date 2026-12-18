@@ -127,7 +127,7 @@ def verify_mobile_views() -> None:
         module = re.search(r'''^\s*name:\s*['"]([^'"]+)['"]''', text, re.MULTILINE)
         if not module or module[1].split("/")[-1].split("-")[-1] != "kube":
             raise VerificationError(f"{src / entry} 的运行时模块名无法注册 kube.* 语言键")
-        views = dict(re.findall(r'''\b(HOME|KUBE_\w+):\s*['"](pages/kube/[^'"]+)['"]''', text))
+        views = dict(re.findall(r'''\b(HOME|\w+):\s*['"](pages/kube/[^'"]+)['"]''', text))
         if views != expected:
             raise VerificationError(f"{terminal} 移动端菜单和视图不匹配: {views.items() ^ expected.items()}")
         messages = json.loads((src / "locales" / f"{DEFAULT_LOCALE}.json").read_text(encoding="utf-8"))

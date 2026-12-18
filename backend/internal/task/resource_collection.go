@@ -15,6 +15,11 @@ import (
 
 // saveCollection 在同一事务内保存范围覆盖、资源摘要及观测版本。
 func (s *MonitorTask) saveCollection(ctx context.Context, cluster clusterRecord, collection inventory.Collection, observation resourceObservation, now time.Time) (int, error) {
+	return s.saveCollectionWithOwner(ctx, cluster, collection, observation, now, "")
+}
+
+// saveCollectionWithOwner 在采集器租约约束下保存范围覆盖、资源摘要及观测版本。
+func (s *MonitorTask) saveCollectionWithOwner(ctx context.Context, cluster clusterRecord, collection inventory.Collection, observation resourceObservation, now time.Time, owner string) (int, error) {
 	selection := collection.Selection.Resource
 	gvr := selection.GVR
 	scope := 1
@@ -28,13 +33,26 @@ func (s *MonitorTask) saveCollection(ctx context.Context, cluster clusterRecord,
 		if collection.Reason() == "Forbidden" || collection.Reason() == "Unauthorized" {
 			coverage["status"] = 4
 		}
-		return 7, s.db.WithContext(ctx).Table("resource_collection").Clauses(clause.OnConflict{DoUpdates: clause.Assignments(coverage)}).Create(coverage).Error
+		var err error
+		err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+			err = s.assertCollectorLease(tx, clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}, owner, now)
+			if err != nil {
+				return err
+			}
+			return tx.Table("resource_collection").Clauses(clause.OnConflict{DoUpdates: clause.Assignments(coverage)}).Create(coverage).Error
+		})
+		return 7, err
 	}
 	coverage["resource_version"] = collection.ResourceVersion
 	coverage["last_synced_at"] = now
 	worst := 1
-	err := s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		err := tx.Table("resource_collection").Clauses(clause.OnConflict{DoUpdates: clause.Assignments(coverage)}).Create(coverage).Error
+	var err error
+	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		err = s.assertCollectorLease(tx, clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}, owner, now)
+		if err != nil {
+			return err
+		}
+		err = tx.Table("resource_collection").Clauses(clause.OnConflict{DoUpdates: clause.Assignments(coverage)}).Create(coverage).Error
 		if err != nil {
 			return err
 		}
@@ -183,4 +201,8 @@ var monitorDeliverySelections = []inventory.Selection{
 	{Resource: inventory.Resource{GVR: schema.GroupVersionResource{Group: "argoproj.io", Version: "v1alpha1", Resource: "applications"}, Kind: "Application", Namespaced: true}},
 	{Resource: inventory.Resource{GVR: schema.GroupVersionResource{Group: "kustomize.toolkit.fluxcd.io", Version: "v1", Resource: "kustomizations"}, Kind: "Kustomization", Namespaced: true}},
 	{Resource: inventory.Resource{GVR: schema.GroupVersionResource{Group: "helm.toolkit.fluxcd.io", Version: "v2", Resource: "helmreleases"}, Kind: "HelmRelease", Namespaced: true}},
+	{Resource: inventory.Resource{GVR: schema.GroupVersionResource{Group: "aquasecurity.github.io", Version: "v1", Resource: "vulnerabilityreports"}, Kind: "VulnerabilityReport", Namespaced: true}},
+	{Resource: inventory.Resource{GVR: schema.GroupVersionResource{Group: "aquasecurity.github.io", Version: "v1", Resource: "clustervulnerabilityreports"}, Kind: "ClusterVulnerabilityReport"}},
+	{Resource: inventory.Resource{GVR: schema.GroupVersionResource{Group: "aquasecurity.github.io", Version: "v1alpha1", Resource: "vulnerabilityreports"}, Kind: "VulnerabilityReport", Namespaced: true}},
+	{Resource: inventory.Resource{GVR: schema.GroupVersionResource{Group: "aquasecurity.github.io", Version: "v1alpha1", Resource: "clustervulnerabilityreports"}, Kind: "ClusterVulnerabilityReport"}},
 }

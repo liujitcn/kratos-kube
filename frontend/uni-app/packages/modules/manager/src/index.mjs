@@ -60,7 +60,7 @@ export default defineKratosAppModule({
     KUBE_NODES: 'pages/kube/nodes/index',
     KUBE_NAMESPACES: 'pages/kube/namespaces/index',
     KUBE_RESOURCES: 'pages/kube/resources/index',
-    KUBE_ISSUES: 'pages/kube/issues/index',
+    ISSUES: 'pages/kube/issues/index',
     KUBE_MONITORING: 'pages/kube/monitoring/index',
     KUBE_CAPACITY: 'pages/kube/capacity/index',
     KUBE_TOPOLOGY: 'pages/kube/topology/index',
@@ -73,7 +73,7 @@ export default defineKratosAppModule({
     KUBE_RELEASE: 'pages/kube/release/index',
     KUBE_HELM: 'pages/kube/helm/index',
     KUBE_GITOPS: 'pages/kube/gitops/index',
-    KUBE_DELIVERY: 'pages/kube/delivery/index',
+    DELIVERY: 'pages/kube/delivery/index',
   },
   icons: {
     KUBE_CLUSTER_DEFAULT: 'static/tabs/cluster_default.png',

@@ -1,4 +1,31 @@
 {
+  "legacy.error.ca7baa45d2053d0e": {
+    "other": "开始时间必须为有效 RFC3339 时间"
+  },
+  "legacy.error.883a6c7d8fa16d55": {
+    "other": "结束时间必须为有效 RFC3339 时间"
+  },
+  "legacy.error.383413704dfd36fa": {
+    "other": "开始时间不能晚于结束时间"
+  },
+  "legacy.error.96e8789446505174": {
+    "other": "数据源凭据仓储不可用"
+  },
+  "legacy.error.48b29d283ce6a2c4": {
+    "other": "流量数据源配置为空"
+  },
+  "legacy.error.071a47c5c965d655": {
+    "other": "请求量查询不能为空"
+  },
+  "legacy.error.044356756a2e0ff5": {
+    "other": "请求方至少需要一个身份标签"
+  },
+  "legacy.error.1c6c2572cb8bf680": {
+    "other": "目标方至少需要一个身份标签"
+  },
+  "legacy.error.f81fc3885796b912": {
+    "other": "流量时间窗口不能为负数"
+  },
   "legacy.error.034ab4564163e183": {
     "other": "集群凭据不可用"
   },
@@ -824,6 +851,15 @@
   "manager.admin.v1.page_cluster_status_request.page_size.range": {
     "other": "每页数量必须在1至100之间"
   },
+  "manager.admin.v1.page_traffic_edge_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_vulnerability_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_delivery_drift_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
   "manager.admin.v1.capacity.cluster_id.required": {
     "other": "集群ID必须为有效正整数"
   },
@@ -965,6 +1001,57 @@
   "manager.admin.v1.get_resource_collection_request.id.valid_id": {
     "other": "待查询或操作记录ID必须为有效正整数"
   },
+  "manager.admin.v1.page_issue_request.tenant_id.valid_id": {
+    "other": "租户ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_issue_request.project_id.valid_id": {
+    "other": "项目ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_issue_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.page_issue_request.namespace.valid": {
+    "other": "命名空间必须为有效DNS标签或空字符串"
+  },
+  "manager.admin.v1.page_issue_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.admin.v1.page_issue_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
+  },
+  "manager.admin.v1.update_issue_handling_request.suppressed_reason": {
+    "other": "抑制异常项 必须填写原因"
+  },
+  "manager.admin.v1.update_issue_handling_request.status.value": {
+    "other": "人工处理状态必须为确认、抑制或待处理"
+  },
+  "manager.admin.v1.get_issue_context_request.max_items.range": {
+    "other": "证据条数必须在1至200之间"
+  },
+  "manager.admin.v1.get_issue_context_request.max_bytes.range": {
+    "other": "证据预算必须在1至1048576之间"
+  },
+  "manager.admin.v1.get_issue_context_request.time_window_seconds.range": {
+    "other": "时间窗口必须在1至604800秒之间"
+  },
+  "manager.admin.v1.export_issue_context_request.format.value": {
+    "other": "导出格式必须为json或markdown"
+  },
+  "manager.admin.v1.export_issue_context_request.max_items.range": {
+    "other": "证据条数必须在1至200之间"
+  },
+  "manager.admin.v1.export_issue_context_request.max_bytes.range": {
+    "other": "证据预算必须在1至1048576之间"
+  },
+  "manager.admin.v1.export_issue_context_request.time_window_seconds.range": {
+    "other": "时间窗口必须在1至604800秒之间"
+  },
+  "manager.admin.v1.get_topology_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.admin.v1.get_topology_request.max_items.range": {
+    "other": "拓扑预算必须在1至500之间"
+  },
   "manager.admin.v1.page_resource_event_request.tenant_id.valid_id": {
     "other": "租户ID必须为有效正整数"
   },
@@ -1084,6 +1171,27 @@
   },
   "manager.admin.v1.read_resource_manifest_request.id.valid_id": {
     "other": "待查询或操作记录ID必须为有效正整数"
+  },
+  "manager.app.v1.list_issue_request.cluster_id.valid_id": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "manager.app.v1.list_issue_request.namespace.valid": {
+    "other": "命名空间必须为有效DNS标签或空字符串"
+  },
+  "manager.app.v1.list_issue_request.kind.max_length": {
+    "other": "Kubernetes资源类型不能超过 128 个字符"
+  },
+  "manager.app.v1.list_issue_request.keyword.max_length": {
+    "other": "名称搜索关键词不能超过 253 个字符"
+  },
+  "manager.app.v1.list_issue_request.lifecycle_status.value": {
+    "other": "不支持的异常项生命周期状态"
+  },
+  "manager.app.v1.list_issue_request.page_num.range": {
+    "other": "页码必须在1至100000之间"
+  },
+  "manager.app.v1.list_issue_request.page_size.range": {
+    "other": "每页数量必须在1至100之间"
   },
   "manager.app.v1.list_alert_request.cluster_id.valid_id": {
     "other": "集群ID必须为有效正整数"
@@ -1582,5 +1690,56 @@
   },
   "legacy.error.aecb33707b723bb3": {
     "other": "集群连接配置已更新"
+  },
+  "legacy.error.999fea2a747194d7": {
+    "other": "异常项不存在或无访问权限"
+  },
+  "legacy.error.0f41be6381f9e554": {
+    "other": "异常项ID格式无效"
+  },
+  "legacy.error.e7fe1065f5b50412": {
+    "other": "异常项投影服务暂不可用"
+  },
+  "legacy.error.251b2f0e0cd6873b": {
+    "other": "集群ID必须为有效正整数"
+  },
+  "legacy.error.668d5ea849e7e0c1": {
+    "other": "集群不存在或无访问权限"
+  },
+  "legacy.error.622c857cdbd833c0": {
+    "other": "导出格式必须为json或markdown"
+  },
+  "legacy.error.76c25cdc31ab55af": {
+    "other": "%s 重同步未返回 resourceVersion"
+  },
+  "legacy.error.7a6430d81fe39da7": {
+    "other": "只有持久化异常项 支持人工处理"
+  },
+  "legacy.error.b1706b5b954b5d11": {
+    "other": "抑制异常项 必须填写原因"
+  },
+  "legacy.error.532568bd5875958a": {
+    "other": "人工处理状态无效"
+  },
+  "legacy.error.dc9fb25da9f36c12": {
+    "other": "集群 %d 长期采集失败: %w"
+  },
+  "legacy.error.b00e65f25a6deafd": {
+    "other": "采集器租约已被其他实例接管"
+  },
+  "legacy.error.544c5c5182245c6a": {
+    "other": "采集器租约已失效"
+  },
+  "legacy.error.ae1885bf064102b7": {
+    "other": "流量边仓储未初始化"
+  },
+  "legacy.error.8ba8bb2531647470": {
+    "other": "漏洞仓储未初始化"
+  },
+  "legacy.error.c23579f5e408a4d4": {
+    "other": "交付漂移仓储未初始化"
+  },
+  "legacy.error.e7cfdafc684f18f2": {
+    "other": "可选洞察仓储未初始化"
   }
 }

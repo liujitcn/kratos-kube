@@ -7,3 +7,5 @@
 - 监控请求封装在 `src/api/monitor.ts`，RPC 类型取自 `src/rpc`。 [监控 API](src/api/monitor.ts)
 
 从仓库根目录运行 `make -C frontend ts-uni-app` 和 `make -C frontend check-uni-app`。修改页面装配时与 Taro 同步核对入口、图标和空数据状态。 [uni-app 开发规则](../../../AGENTS.md) · [Taro 对应模块](../../../../taro-app/packages/modules/manager/README.md)
+
+该业务包只实现移动端查询和展示，权限范围由 `manager/app/v1` 后端服务决定；需要管理端配置、发布或高风险操作时，应回到管理端业务包处理。整体边界见[功能总览](../../../../../docs/功能总览.md)。

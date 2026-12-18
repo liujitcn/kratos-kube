@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package manager.app.v1;
+
+import "buf/validate/validate.proto";
+import "gnostic/openapi/v3/annotations.proto";
+import "google/api/annotations.proto";
+import "manager/common/v1/enums.proto";
+
+// App 异常项只读查询服务。
+service IssueService {
+  // 分页查询当前用户可见的活动异常项摘要。
+  rpc ListIssue(ListIssueRequest) returns (ListIssueResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/app/kube/issues"
+    };
+  }
+
+  // 查询当前用户可见的异常项摘要。
+  rpc GetIssue(GetIssueRequest) returns (IssueOverview) {
+    option (google.api.http) = {
+      get: "/api/v1/app/kube/issue/{id}"
+    };
+  }
+}
+
+// App 异常项列表查询条件。
+message ListIssueRequest {
+  string cluster_id = 1 [
+    (gnostic.openapi.v3.property) = {description: "集群ID"},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_issue_request.cluster_id.valid_id" message: "集群ID必须为有效正整数" expression: "this == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)"}
+  ];
+  string namespace = 2 [
+    (gnostic.openapi.v3.property) = {description: "命名空间"},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_issue_request.namespace.valid" message: "命名空间必须为有效DNS标签或空字符串" expression: "this == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))"}
+  ];
+  string kind = 3 [
+    (gnostic.openapi.v3.property) = {description: "资源类型"},
+    (buf.validate.field).string = {max_len: 128}
+  ];
+  string keyword = 4 [
+    (gnostic.openapi.v3.property) = {description: "关键词"},
+    (buf.validate.field).string = {max_len: 253}
+  ];
+  string lifecycle_status = 5 [
+    (gnostic.openapi.v3.property) = {description: "生命周期状态，默认active"},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_issue_request.lifecycle_status.value" message: "不支持的异常项生命周期状态" expression: "this in ['', 'active', 'recovered', 'unknown']"}
+  ];
+  int64 page_num = 101 [
+    (gnostic.openapi.v3.property) = {description: "当前页码", default: {number: 1}},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_issue_request.page_num.range" message: "页码必须在1至100000之间" expression: "this > 0 && this <= 100000"}
+  ];
+  int64 page_size = 102 [
+    (gnostic.openapi.v3.property) = {description: "每页数量", default: {number: 20}},
+    (buf.validate.field).cel = {id: "manager.app.v1.list_issue_request.page_size.range" message: "每页数量必须在1至100之间" expression: "this > 0 && this <= 100"}
+  ];
+}
+
+// App 异常项摘要。
+message IssueOverview {
+  string id = 1 [(gnostic.openapi.v3.property) = {description: "异常项稳定ID"}];
+  string cluster_id = 2 [(gnostic.openapi.v3.property) = {description: "集群ID"}];
+  string cluster_name = 3 [(gnostic.openapi.v3.property) = {description: "集群名称"}];
+  string namespace = 4 [(gnostic.openapi.v3.property) = {description: "命名空间"}];
+  string kind = 5 [(gnostic.openapi.v3.property) = {description: "资源类型"}];
+  string name = 6 [(gnostic.openapi.v3.property) = {description: "资源名称"}];
+  manager.common.v1.Severity severity = 7 [(gnostic.openapi.v3.property) = {description: "严重程度"}];
+  string lifecycle_status = 8 [(gnostic.openapi.v3.property) = {description: "生命周期状态"}];
+  string summary = 9 [(gnostic.openapi.v3.property) = {description: "脱敏诊断摘要"}];
+  string observed_at = 10 [(gnostic.openapi.v3.property) = {description: "最后观测时间"}];
+}
+
+// App 异常项列表响应。
+message ListIssueResponse {
+  repeated IssueOverview issues = 1 [(gnostic.openapi.v3.property) = {description: "异常项摘要列表"}];
+  int64 total = 2 [(gnostic.openapi.v3.property) = {description: "符合条件的异常项总数"}];
+}
+
+// App 异常项详情查询条件。
+message GetIssueRequest {
+  string id = 1 [
+    (gnostic.openapi.v3.property) = {description: "异常项稳定ID"},
+    (buf.validate.field).string = {min_len: 1, max_len: 32}
+  ];
+}

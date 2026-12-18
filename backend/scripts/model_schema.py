@@ -7,6 +7,10 @@ BACKEND = Path(__file__).resolve().parents[1]
 SCHEMA = BACKEND.parent / "docs/database/schema.mysql.sql"
 MODELS = BACKEND / "internal/data/gen/models"
 
+if not SCHEMA.exists():
+    print(f"未找到设计表文件 {SCHEMA}，跳过约束同步")
+    raise SystemExit(0)
+
 for table, definition in re.findall(r"CREATE TABLE `([^`]+)` \(\n(.*?)\n\) ENGINE=", SCHEMA.read_text(), re.S):
     model = MODELS / f"{table}.gen.go"
     if not model.exists():

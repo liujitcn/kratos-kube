@@ -4,6 +4,30 @@
   min-height: 0;
 }
 
+.kube-search-page {
+  > .table-search {
+    padding: 18px 18px 0;
+    margin-bottom: 0;
+
+    .el-form {
+      .el-form-item__content > * {
+        width: 100%;
+      }
+
+      .el-range-editor.el-input__wrapper {
+        padding: 0 10px;
+      }
+    }
+
+    .operation {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
+  }
+}
+
 .kube-detail-table {
   display: flex;
   flex-direction: column;
