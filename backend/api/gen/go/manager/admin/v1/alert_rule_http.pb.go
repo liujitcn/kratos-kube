@@ -37,10 +37,10 @@ type AlertRuleServiceHTTPServer interface {
 
 func RegisterAlertRuleServiceHTTPServer(s *http.Server, srv AlertRuleServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/alert-rule", _AlertRuleService_PageAlertRule0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/alert-rule/{id}", _AlertRuleService_GetAlertRule0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/alert-rule/save", _AlertRuleService_SaveAlertRule0_HTTP_Handler(srv))
-	r.Handle("DELETE", "/api/v1/admin/kube/alert-rule/{id}", _AlertRuleService_DeleteAlertRule0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/alert-rule", _AlertRuleService_PageAlertRule0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/alert-rule/{id}", _AlertRuleService_GetAlertRule0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/alert-rule/save", _AlertRuleService_SaveAlertRule0_HTTP_Handler(srv))
+	r.Handle("DELETE", "/api/v1/admin/manager/alert-rule/{id}", _AlertRuleService_DeleteAlertRule0_HTTP_Handler(srv))
 }
 
 func _AlertRuleService_PageAlertRule0_HTTP_Handler(srv AlertRuleServiceHTTPServer) func(ctx http.Context) error {
@@ -147,7 +147,7 @@ func NewAlertRuleServiceHTTPClient(client *http.Client) AlertRuleServiceHTTPClie
 // DeleteAlertRule 删除告警规则
 func (c *AlertRuleServiceHTTPClientImpl) DeleteAlertRule(ctx context.Context, in *DeleteAlertRuleRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/v1/admin/kube/alert-rule/{id}"
+	pattern := "/api/v1/admin/manager/alert-rule/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -164,7 +164,7 @@ func (c *AlertRuleServiceHTTPClientImpl) DeleteAlertRule(ctx context.Context, in
 // GetAlertRule 查询告警规则详情
 func (c *AlertRuleServiceHTTPClientImpl) GetAlertRule(ctx context.Context, in *GetAlertRuleRequest, opts ...http.CallOption) (*AlertRule, error) {
 	var out AlertRule
-	pattern := "/api/v1/admin/kube/alert-rule/{id}"
+	pattern := "/api/v1/admin/manager/alert-rule/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -181,7 +181,7 @@ func (c *AlertRuleServiceHTTPClientImpl) GetAlertRule(ctx context.Context, in *G
 // PageAlertRule 分页查询告警规则列表
 func (c *AlertRuleServiceHTTPClientImpl) PageAlertRule(ctx context.Context, in *PageAlertRuleRequest, opts ...http.CallOption) (*PageAlertRuleResponse, error) {
 	var out PageAlertRuleResponse
-	pattern := "/api/v1/admin/kube/alert-rule"
+	pattern := "/api/v1/admin/manager/alert-rule"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -198,7 +198,7 @@ func (c *AlertRuleServiceHTTPClientImpl) PageAlertRule(ctx context.Context, in *
 // SaveAlertRule 新增或更新告警规则
 func (c *AlertRuleServiceHTTPClientImpl) SaveAlertRule(ctx context.Context, in *SaveAlertRuleRequest, opts ...http.CallOption) (*AlertRule, error) {
 	var out AlertRule
-	pattern := "/api/v1/admin/kube/alert-rule/save"
+	pattern := "/api/v1/admin/manager/alert-rule/save"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

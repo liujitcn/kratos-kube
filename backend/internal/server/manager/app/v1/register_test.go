@@ -28,19 +28,19 @@ func TestMobileHTTPRoutes(t *testing.T) {
 	}
 	slices.Sort(routes)
 	want := []string{
-		"GET /api/v1/app/kube/alert/{id}",
-		"GET /api/v1/app/kube/alerts",
-		"GET /api/v1/app/kube/change/{id}",
-		"GET /api/v1/app/kube/changes",
-		"GET /api/v1/app/kube/clusters",
-		"GET /api/v1/app/kube/event/{id}",
-		"GET /api/v1/app/kube/events",
-		"GET /api/v1/app/kube/issue/{id}",
-		"GET /api/v1/app/kube/issues",
-		"GET /api/v1/app/kube/metrics/trend",
-		"GET /api/v1/app/kube/pod/{id}/logs",
-		"GET /api/v1/app/kube/resource/{id}",
-		"GET /api/v1/app/kube/resources",
+		"GET /api/v1/app/manager/alert/{id}",
+		"GET /api/v1/app/manager/alerts",
+		"GET /api/v1/app/manager/change/{id}",
+		"GET /api/v1/app/manager/changes",
+		"GET /api/v1/app/manager/clusters",
+		"GET /api/v1/app/manager/event/{id}",
+		"GET /api/v1/app/manager/events",
+		"GET /api/v1/app/manager/issue/{id}",
+		"GET /api/v1/app/manager/issues",
+		"GET /api/v1/app/manager/metrics/trend",
+		"GET /api/v1/app/manager/pod/{id}/logs",
+		"GET /api/v1/app/manager/resource/{id}",
+		"GET /api/v1/app/manager/resources",
 	}
 	if !slices.Equal(routes, want) {
 		t.Fatalf("移动端 HTTP 路由不匹配：%v", routes)
@@ -65,7 +65,7 @@ func TestMobileAPIPermissions(t *testing.T) {
 	}
 	operations := make(map[string]bool)
 	for _, record := range records {
-		if !strings.HasPrefix(record.Path, "/api/v1/app/kube/") {
+		if !strings.HasPrefix(record.Path, "/api/v1/app/manager/") {
 			continue
 		}
 		if !strings.HasPrefix(record.Operation, "/manager.app.v1.") || !strings.Contains(string(sql), `"`+record.Operation+`"`) {

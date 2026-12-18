@@ -375,9 +375,9 @@ const file_manager_app_v1_cluster_info_proto_rawDesc = "" +
 	"\x16collection_total_count\x18\x16 \x01(\x03B'\xbaG$\x92\x02!已登记资源采集范围总数R\x14collectionTotalCount\x12k\n" +
 	"\x17collection_synced_count\x18\x17 \x01(\x03B3\xbaG0\x92\x02-最近状态为已同步的采集范围数量R\x15collectionSyncedCount\"u\n" +
 	"\x13ListClusterResponse\x12^\n" +
-	"\bclusters\x18\x01 \x03(\v2\x1f.manager.app.v1.ClusterOverviewB!\xbaG\x1e\x92\x02\x1b已授权集群概况列表R\bclusters2\x8f\x01\n" +
-	"\x12ClusterInfoService\x12y\n" +
-	"\vListCluster\x12\".manager.app.v1.ListClusterRequest\x1a#.manager.app.v1.ListClusterResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/app/kube/clustersB\xc9\x01\n" +
+	"\bclusters\x18\x01 \x03(\v2\x1f.manager.app.v1.ClusterOverviewB!\xbaG\x1e\x92\x02\x1b已授权集群概况列表R\bclusters2\x92\x01\n" +
+	"\x12ClusterInfoService\x12|\n" +
+	"\vListCluster\x12\".manager.app.v1.ListClusterRequest\x1a#.manager.app.v1.ListClusterResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/app/manager/clustersB\xc9\x01\n" +
 	"\x12com.manager.app.v1B\x10ClusterInfoProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 
 var (

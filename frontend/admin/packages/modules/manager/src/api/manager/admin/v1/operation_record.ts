@@ -1,7 +1,7 @@
 import request from "@liujitcn/kratos-admin-core/request";
 import type { PageOperationRecordRequest, GetOperationRecordRequest, CreateManifestRequest, OperationRecord, OperationRecordService, PageOperationRecordResponse, RunWorkloadOperationRequest } from "../../../../rpc/manager/admin/v1/operation_record";
 
-const url = "/v1/admin/kube/operation-record";
+const url = "/v1/admin/manager/operation-record";
 
 export const operationRecordService: OperationRecordService = {
   PageOperationRecord(params) {

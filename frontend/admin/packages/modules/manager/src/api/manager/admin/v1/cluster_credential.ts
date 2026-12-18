@@ -2,7 +2,7 @@ import request from "@liujitcn/kratos-admin-core/request";
 import type { PageClusterCredentialRequest, GetClusterCredentialRequest, DeleteClusterCredentialRequest, ClusterCredential, ClusterCredentialService, PageClusterCredentialResponse, SaveClusterCredentialRequest } from "../../../../rpc/manager/admin/v1/cluster_credential";
 import type { Empty } from "../../../../rpc/google/protobuf/empty";
 
-const url = "/v1/admin/kube/cluster-credential";
+const url = "/v1/admin/manager/cluster-credential";
 
 export const clusterCredentialService: ClusterCredentialService = {
   PageClusterCredential(params) {

@@ -427,11 +427,11 @@ const file_manager_admin_v1_alert_action_proto_rawDesc = "" +
 	"3manager.admin.v1.create_alert_action_request.remark\x12$备注操作必须填写处理说明\x1a*this.action_type != 3 || this.remark != ''\"\xf3\x01\n" +
 	"\x15GetAlertActionRequest\x12\xd9\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xc8\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xa4\x01\xba\x01\xa0\x01\n" +
-	"5manager.admin.v1.get_alert_action_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xbc\x03\n" +
-	"\x12AlertActionService\x12\x8f\x01\n" +
-	"\x0fPageAlertAction\x12(.manager.admin.v1.PageAlertActionRequest\x1a).manager.admin.v1.PageAlertActionResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/admin/kube/alert-action\x12\x86\x01\n" +
-	"\x0eGetAlertAction\x12'.manager.admin.v1.GetAlertActionRequest\x1a\x1d.manager.admin.v1.AlertAction\",\x82\xd3\xe4\x93\x02&\x12$/api/v1/admin/kube/alert-action/{id}\x12\x8a\x01\n" +
-	"\x11CreateAlertAction\x12*.manager.admin.v1.CreateAlertActionRequest\x1a\x1d.manager.admin.v1.AlertAction\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/admin/kube/alert-actionB\xd7\x01\n" +
+	"5manager.admin.v1.get_alert_action_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xc5\x03\n" +
+	"\x12AlertActionService\x12\x92\x01\n" +
+	"\x0fPageAlertAction\x12(.manager.admin.v1.PageAlertActionRequest\x1a).manager.admin.v1.PageAlertActionResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/v1/admin/manager/alert-action\x12\x89\x01\n" +
+	"\x0eGetAlertAction\x12'.manager.admin.v1.GetAlertActionRequest\x1a\x1d.manager.admin.v1.AlertAction\"/\x82\xd3\xe4\x93\x02)\x12'/api/v1/admin/manager/alert-action/{id}\x12\x8d\x01\n" +
+	"\x11CreateAlertAction\x12*.manager.admin.v1.CreateAlertActionRequest\x1a\x1d.manager.admin.v1.AlertAction\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/v1/admin/manager/alert-actionB\xd7\x01\n" +
 	"\x14com.manager.admin.v1B\x10AlertActionProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

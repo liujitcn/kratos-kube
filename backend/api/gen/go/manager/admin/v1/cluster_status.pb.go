@@ -639,11 +639,11 @@ const file_manager_admin_v1_cluster_status_proto_rawDesc = "" +
 	"\x05items\x18\x04 \x03(\v2(.manager.admin.v1.CapacityRecommendationB?\xbaG<\x92\x029样本覆盖充分且有优化空间的工作负载建议R\x05items\"\xf7\x01\n" +
 	"\x17GetClusterStatusRequest\x12\xdb\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xca\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xa6\x01\xba\x01\xa2\x01\n" +
-	"7manager.admin.v1.get_cluster_status_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\x80\x04\n" +
-	"\x14ClusterStatusService\x12\x97\x01\n" +
-	"\x11PageClusterStatus\x12*.manager.admin.v1.PageClusterStatusRequest\x1a+.manager.admin.v1.PageClusterStatusResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/v1/admin/kube/cluster-status\x12\x8e\x01\n" +
-	"\x10GetClusterStatus\x12).manager.admin.v1.GetClusterStatusRequest\x1a\x1f.manager.admin.v1.ClusterStatus\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/kube/cluster-status/{id}\x12\xbc\x01\n" +
-	"\x1aGetCapacityRecommendations\x123.manager.admin.v1.GetCapacityRecommendationsRequest\x1a4.manager.admin.v1.GetCapacityRecommendationsResponse\"3\x82\xd3\xe4\x93\x02-\x12+/api/v1/admin/kube/capacity/recommendationsB\xd9\x01\n" +
+	"7manager.admin.v1.get_cluster_status_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\x89\x04\n" +
+	"\x14ClusterStatusService\x12\x9a\x01\n" +
+	"\x11PageClusterStatus\x12*.manager.admin.v1.PageClusterStatusRequest\x1a+.manager.admin.v1.PageClusterStatusResponse\",\x82\xd3\xe4\x93\x02&\x12$/api/v1/admin/manager/cluster-status\x12\x91\x01\n" +
+	"\x10GetClusterStatus\x12).manager.admin.v1.GetClusterStatusRequest\x1a\x1f.manager.admin.v1.ClusterStatus\"1\x82\xd3\xe4\x93\x02+\x12)/api/v1/admin/manager/cluster-status/{id}\x12\xbf\x01\n" +
+	"\x1aGetCapacityRecommendations\x123.manager.admin.v1.GetCapacityRecommendationsRequest\x1a4.manager.admin.v1.GetCapacityRecommendationsResponse\"6\x82\xd3\xe4\x93\x020\x12./api/v1/admin/manager/capacity/recommendationsB\xd9\x01\n" +
 	"\x14com.manager.admin.v1B\x12ClusterStatusProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

@@ -1,7 +1,7 @@
 import request from '@liujitcn/kratos-admin-core/request';
 import type { ClusterServiceService } from '../../../../rpc/manager/admin/v1/cluster_service';
 
-const url = '/v1/admin/kube/application';
+const url = '/v1/admin/manager/application';
 
 export const clusterServiceService: ClusterServiceService = {
   PageClusterService(params) { return request({ url, method: 'get', params }); },

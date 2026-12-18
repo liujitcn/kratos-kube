@@ -46,13 +46,13 @@ type ClusterInfoServiceHTTPServer interface {
 
 func RegisterClusterInfoServiceHTTPServer(s *http.Server, srv ClusterInfoServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/cluster-info/option", _ClusterInfoService_OptionClusterInfo0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/cluster-overview", _ClusterInfoService_ListClusterOverview0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/cluster-info", _ClusterInfoService_PageClusterInfo0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/cluster-info/{id}", _ClusterInfoService_GetClusterInfo0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/cluster-info/save", _ClusterInfoService_SaveClusterInfo0_HTTP_Handler(srv))
-	r.Handle("DELETE", "/api/v1/admin/kube/cluster-info/{id}", _ClusterInfoService_DeleteClusterInfo0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/cluster-info/{id}/test", _ClusterInfoService_TestClusterConnection0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-info/option", _ClusterInfoService_OptionClusterInfo0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-overview", _ClusterInfoService_ListClusterOverview0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-info", _ClusterInfoService_PageClusterInfo0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-info/{id}", _ClusterInfoService_GetClusterInfo0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/cluster-info/save", _ClusterInfoService_SaveClusterInfo0_HTTP_Handler(srv))
+	r.Handle("DELETE", "/api/v1/admin/manager/cluster-info/{id}", _ClusterInfoService_DeleteClusterInfo0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/cluster-info/{id}/test", _ClusterInfoService_TestClusterConnection0_HTTP_Handler(srv))
 }
 
 func _ClusterInfoService_OptionClusterInfo0_HTTP_Handler(srv ClusterInfoServiceHTTPServer) func(ctx http.Context) error {
@@ -225,7 +225,7 @@ func NewClusterInfoServiceHTTPClient(client *http.Client) ClusterInfoServiceHTTP
 // DeleteClusterInfo 删除集群
 func (c *ClusterInfoServiceHTTPClientImpl) DeleteClusterInfo(ctx context.Context, in *DeleteClusterInfoRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/v1/admin/kube/cluster-info/{id}"
+	pattern := "/api/v1/admin/manager/cluster-info/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -242,7 +242,7 @@ func (c *ClusterInfoServiceHTTPClientImpl) DeleteClusterInfo(ctx context.Context
 // GetClusterInfo 查询集群详情
 func (c *ClusterInfoServiceHTTPClientImpl) GetClusterInfo(ctx context.Context, in *GetClusterInfoRequest, opts ...http.CallOption) (*ClusterInfo, error) {
 	var out ClusterInfo
-	pattern := "/api/v1/admin/kube/cluster-info/{id}"
+	pattern := "/api/v1/admin/manager/cluster-info/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -259,7 +259,7 @@ func (c *ClusterInfoServiceHTTPClientImpl) GetClusterInfo(ctx context.Context, i
 // ListClusterOverview 查询已授权启用集群的监控总览。
 func (c *ClusterInfoServiceHTTPClientImpl) ListClusterOverview(ctx context.Context, in *ListClusterOverviewRequest, opts ...http.CallOption) (*ListClusterOverviewResponse, error) {
 	var out ListClusterOverviewResponse
-	pattern := "/api/v1/admin/kube/cluster-overview"
+	pattern := "/api/v1/admin/manager/cluster-overview"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -276,7 +276,7 @@ func (c *ClusterInfoServiceHTTPClientImpl) ListClusterOverview(ctx context.Conte
 // OptionClusterInfo 查询已授权集群的选项，包含历史记录所属的退役集群。
 func (c *ClusterInfoServiceHTTPClientImpl) OptionClusterInfo(ctx context.Context, in *OptionClusterInfoRequest, opts ...http.CallOption) (*OptionClusterInfoResponse, error) {
 	var out OptionClusterInfoResponse
-	pattern := "/api/v1/admin/kube/cluster-info/option"
+	pattern := "/api/v1/admin/manager/cluster-info/option"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -293,7 +293,7 @@ func (c *ClusterInfoServiceHTTPClientImpl) OptionClusterInfo(ctx context.Context
 // PageClusterInfo 分页查询集群列表
 func (c *ClusterInfoServiceHTTPClientImpl) PageClusterInfo(ctx context.Context, in *PageClusterInfoRequest, opts ...http.CallOption) (*PageClusterInfoResponse, error) {
 	var out PageClusterInfoResponse
-	pattern := "/api/v1/admin/kube/cluster-info"
+	pattern := "/api/v1/admin/manager/cluster-info"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -310,7 +310,7 @@ func (c *ClusterInfoServiceHTTPClientImpl) PageClusterInfo(ctx context.Context, 
 // SaveClusterInfo 新增或更新集群
 func (c *ClusterInfoServiceHTTPClientImpl) SaveClusterInfo(ctx context.Context, in *SaveClusterInfoRequest, opts ...http.CallOption) (*ClusterInfo, error) {
 	var out ClusterInfo
-	pattern := "/api/v1/admin/kube/cluster-info/save"
+	pattern := "/api/v1/admin/manager/cluster-info/save"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -328,7 +328,7 @@ func (c *ClusterInfoServiceHTTPClientImpl) SaveClusterInfo(ctx context.Context, 
 // TestClusterConnection 验证已登记集群的连接及实际身份。
 func (c *ClusterInfoServiceHTTPClientImpl) TestClusterConnection(ctx context.Context, in *TestClusterConnectionRequest, opts ...http.CallOption) (*TestClusterConnectionResponse, error) {
 	var out TestClusterConnectionResponse
-	pattern := "/api/v1/admin/kube/cluster-info/{id}/test"
+	pattern := "/api/v1/admin/manager/cluster-info/{id}/test"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

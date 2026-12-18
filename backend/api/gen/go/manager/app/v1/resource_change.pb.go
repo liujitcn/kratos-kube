@@ -439,11 +439,11 @@ const file_manager_app_v1_resource_change_proto_rawDesc = "" +
 	"\achanges\x18\x01 \x03(\v2\x1e.manager.app.v1.ChangeOverviewB\x12\xbaG\x0f\x92\x02\f变更列表R\achanges\x12\"\n" +
 	"\x05total\x18\x02 \x01(\x03B\f\xbaG\t\x92\x02\x06总数R\x05total\"Y\n" +
 	"\x11GetChangeResponse\x12D\n" +
-	"\x06change\x18\x01 \x01(\v2\x1e.manager.app.v1.ChangeOverviewB\f\xbaG\t\x92\x02\x06详情R\x06change2\x86\x02\n" +
-	"\x15ResourceChangeService\x12u\n" +
+	"\x06change\x18\x01 \x01(\v2\x1e.manager.app.v1.ChangeOverviewB\f\xbaG\t\x92\x02\x06详情R\x06change2\x8c\x02\n" +
+	"\x15ResourceChangeService\x12x\n" +
 	"\n" +
-	"ListChange\x12!.manager.app.v1.ListChangeRequest\x1a\".manager.app.v1.ListChangeResponse\" \x82\xd3\xe4\x93\x02\x1a\x12\x18/api/v1/app/kube/changes\x12v\n" +
-	"\tGetChange\x12 .manager.app.v1.GetChangeRequest\x1a!.manager.app.v1.GetChangeResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/app/kube/change/{id}B\xcc\x01\n" +
+	"ListChange\x12!.manager.app.v1.ListChangeRequest\x1a\".manager.app.v1.ListChangeResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/app/manager/changes\x12y\n" +
+	"\tGetChange\x12 .manager.app.v1.GetChangeRequest\x1a!.manager.app.v1.GetChangeResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/app/manager/change/{id}B\xcc\x01\n" +
 	"\x12com.manager.app.v1B\x13ResourceChangeProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 
 var (

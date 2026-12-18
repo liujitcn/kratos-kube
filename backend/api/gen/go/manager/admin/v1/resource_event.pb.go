@@ -533,10 +533,10 @@ const file_manager_admin_v1_resource_event_proto_rawDesc = "" +
 	"\x05total\x18\x02 \x01(\x03B'\xbaG$\x92\x02!符合查询条件的记录总数R\x05total\"\xf7\x01\n" +
 	"\x17GetResourceEventRequest\x12\xdb\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xca\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xa6\x01\xba\x01\xa2\x01\n" +
-	"7manager.admin.v1.get_resource_event_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xc1\x02\n" +
-	"\x14ResourceEventService\x12\x97\x01\n" +
-	"\x11PageResourceEvent\x12*.manager.admin.v1.PageResourceEventRequest\x1a+.manager.admin.v1.PageResourceEventResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/v1/admin/kube/resource-event\x12\x8e\x01\n" +
-	"\x10GetResourceEvent\x12).manager.admin.v1.GetResourceEventRequest\x1a\x1f.manager.admin.v1.ResourceEvent\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/kube/resource-event/{id}B\xd9\x01\n" +
+	"7manager.admin.v1.get_resource_event_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xc7\x02\n" +
+	"\x14ResourceEventService\x12\x9a\x01\n" +
+	"\x11PageResourceEvent\x12*.manager.admin.v1.PageResourceEventRequest\x1a+.manager.admin.v1.PageResourceEventResponse\",\x82\xd3\xe4\x93\x02&\x12$/api/v1/admin/manager/resource-event\x12\x91\x01\n" +
+	"\x10GetResourceEvent\x12).manager.admin.v1.GetResourceEventRequest\x1a\x1f.manager.admin.v1.ResourceEvent\"1\x82\xd3\xe4\x93\x02+\x12)/api/v1/admin/manager/resource-event/{id}B\xd9\x01\n" +
 	"\x14com.manager.admin.v1B\x12ResourceEventProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

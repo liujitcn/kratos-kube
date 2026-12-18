@@ -147,9 +147,9 @@ const file_manager_admin_v1_metrics_proto_rawDesc = "" +
 	">manager.admin.v1.get_metric_trend_request.resource_id.valid_id\x12&资源索引ID必须为有效正整数\x1aCthis == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)R\n" +
 	"resourceId\"g\n" +
 	"\x16GetMetricTrendResponse\x12M\n" +
-	"\x06series\x18\x01 \x03(\v2\x1b.manager.app.v1.MetricTrendB\x18\xbaG\x15\x92\x02\x12指标趋势序列R\x06series2\xa0\x01\n" +
-	"\x0eMetricsService\x12\x8d\x01\n" +
-	"\x0eGetMetricTrend\x12'.manager.admin.v1.GetMetricTrendRequest\x1a(.manager.admin.v1.GetMetricTrendResponse\"(\x82\xd3\xe4\x93\x02\"\x12 /api/v1/admin/kube/metrics/trendB\xd3\x01\n" +
+	"\x06series\x18\x01 \x03(\v2\x1b.manager.app.v1.MetricTrendB\x18\xbaG\x15\x92\x02\x12指标趋势序列R\x06series2\xa3\x01\n" +
+	"\x0eMetricsService\x12\x90\x01\n" +
+	"\x0eGetMetricTrend\x12'.manager.admin.v1.GetMetricTrendRequest\x1a(.manager.admin.v1.GetMetricTrendResponse\"+\x82\xd3\xe4\x93\x02%\x12#/api/v1/admin/manager/metrics/trendB\xd3\x01\n" +
 	"\x14com.manager.admin.v1B\fMetricsProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

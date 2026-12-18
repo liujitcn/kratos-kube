@@ -31,17 +31,17 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// Admin 集群洞察 Issue 查询服务。
+// Admin 集群洞察 异常项 查询服务。
 type IssueServiceClient interface {
-	// 分页查询当前可见的 Issue。
+	// 分页查询当前可见的 异常项。
 	PageIssue(ctx context.Context, in *PageIssueRequest, opts ...grpc.CallOption) (*PageIssueResponse, error)
-	// 查询单个 Issue 当前投影。
+	// 查询单个 异常项 当前投影。
 	GetIssue(ctx context.Context, in *GetIssueRequest, opts ...grpc.CallOption) (*Issue, error)
-	// 查询 Issue 的有界证据上下文。
+	// 查询 异常项 的有界证据上下文。
 	GetIssueContext(ctx context.Context, in *GetIssueContextRequest, opts ...grpc.CallOption) (*IssueContext, error)
-	// 导出 Issue 的有界调查证据包。
+	// 导出 异常项 的有界调查证据包。
 	ExportIssueContext(ctx context.Context, in *ExportIssueContextRequest, opts ...grpc.CallOption) (*IssueContextExport, error)
-	// 更新 Issue 的人工处理状态。
+	// 更新 异常项 的人工处理状态。
 	UpdateIssueHandling(ctx context.Context, in *UpdateIssueHandlingRequest, opts ...grpc.CallOption) (*Issue, error)
 }
 
@@ -107,17 +107,17 @@ func (c *issueServiceClient) UpdateIssueHandling(ctx context.Context, in *Update
 // All implementations must embed UnimplementedIssueServiceServer
 // for forward compatibility.
 //
-// Admin 集群洞察 Issue 查询服务。
+// Admin 集群洞察 异常项 查询服务。
 type IssueServiceServer interface {
-	// 分页查询当前可见的 Issue。
+	// 分页查询当前可见的 异常项。
 	PageIssue(context.Context, *PageIssueRequest) (*PageIssueResponse, error)
-	// 查询单个 Issue 当前投影。
+	// 查询单个 异常项 当前投影。
 	GetIssue(context.Context, *GetIssueRequest) (*Issue, error)
-	// 查询 Issue 的有界证据上下文。
+	// 查询 异常项 的有界证据上下文。
 	GetIssueContext(context.Context, *GetIssueContextRequest) (*IssueContext, error)
-	// 导出 Issue 的有界调查证据包。
+	// 导出 异常项 的有界调查证据包。
 	ExportIssueContext(context.Context, *ExportIssueContextRequest) (*IssueContextExport, error)
-	// 更新 Issue 的人工处理状态。
+	// 更新 异常项 的人工处理状态。
 	UpdateIssueHandling(context.Context, *UpdateIssueHandlingRequest) (*Issue, error)
 	mustEmbedUnimplementedIssueServiceServer()
 }

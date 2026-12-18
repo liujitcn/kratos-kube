@@ -1,7 +1,7 @@
 import request from "@liujitcn/kratos-admin-core/request";
 import type { PageAlertRecordRequest, GetAlertRecordRequest, AlertRecord, AlertRecordService, PageAlertRecordResponse } from "../../../../rpc/manager/admin/v1/alert_record";
 
-const url = "/v1/admin/kube/alert-record";
+const url = "/v1/admin/manager/alert-record";
 
 export const alertRecordService: AlertRecordService = {
   PageAlertRecord(params) {

@@ -30,8 +30,8 @@ type ResourceChangeServiceHTTPServer interface {
 
 func RegisterResourceChangeServiceHTTPServer(s *http.Server, srv ResourceChangeServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/app/kube/changes", _ResourceChangeService_ListChange0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/app/kube/change/{id}", _ResourceChangeService_GetChange0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/changes", _ResourceChangeService_ListChange0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/change/{id}", _ResourceChangeService_GetChange0_HTTP_Handler(srv))
 }
 
 func _ResourceChangeService_ListChange0_HTTP_Handler(srv ResourceChangeServiceHTTPServer) func(ctx http.Context) error {
@@ -93,7 +93,7 @@ func NewResourceChangeServiceHTTPClient(client *http.Client) ResourceChangeServi
 // GetChange 查询授权资源变更详情
 func (c *ResourceChangeServiceHTTPClientImpl) GetChange(ctx context.Context, in *GetChangeRequest, opts ...http.CallOption) (*GetChangeResponse, error) {
 	var out GetChangeResponse
-	pattern := "/api/v1/app/kube/change/{id}"
+	pattern := "/api/v1/app/manager/change/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -110,7 +110,7 @@ func (c *ResourceChangeServiceHTTPClientImpl) GetChange(ctx context.Context, in 
 // ListChange 查询授权变更记录。
 func (c *ResourceChangeServiceHTTPClientImpl) ListChange(ctx context.Context, in *ListChangeRequest, opts ...http.CallOption) (*ListChangeResponse, error) {
 	var out ListChangeResponse
-	pattern := "/api/v1/app/kube/changes"
+	pattern := "/api/v1/app/manager/changes"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

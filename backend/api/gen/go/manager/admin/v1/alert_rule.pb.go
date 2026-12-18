@@ -750,12 +750,12 @@ const file_manager_admin_v1_alert_rule_proto_rawDesc = "" +
 	"3manager.admin.v1.get_alert_rule_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id\"\xf5\x01\n" +
 	"\x16DeleteAlertRuleRequest\x12\xda\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xc9\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xa5\x01\xba\x01\xa1\x01\n" +
-	"6manager.admin.v1.delete_alert_rule_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xa3\x04\n" +
-	"\x10AlertRuleService\x12\x87\x01\n" +
-	"\rPageAlertRule\x12&.manager.admin.v1.PageAlertRuleRequest\x1a'.manager.admin.v1.PageAlertRuleResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/admin/kube/alert-rule\x12~\n" +
-	"\fGetAlertRule\x12%.manager.admin.v1.GetAlertRuleRequest\x1a\x1b.manager.admin.v1.AlertRule\"*\x82\xd3\xe4\x93\x02$\x12\"/api/v1/admin/kube/alert-rule/{id}\x12\x83\x01\n" +
-	"\rSaveAlertRule\x12&.manager.admin.v1.SaveAlertRuleRequest\x1a\x1b.manager.admin.v1.AlertRule\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/v1/admin/kube/alert-rule/save\x12\x7f\n" +
-	"\x0fDeleteAlertRule\x12(.manager.admin.v1.DeleteAlertRuleRequest\x1a\x16.google.protobuf.Empty\"*\x82\xd3\xe4\x93\x02$*\"/api/v1/admin/kube/alert-rule/{id}B\xd5\x01\n" +
+	"6manager.admin.v1.delete_alert_rule_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xb1\x04\n" +
+	"\x10AlertRuleService\x12\x8a\x01\n" +
+	"\rPageAlertRule\x12&.manager.admin.v1.PageAlertRuleRequest\x1a'.manager.admin.v1.PageAlertRuleResponse\"(\x82\xd3\xe4\x93\x02\"\x12 /api/v1/admin/manager/alert-rule\x12\x81\x01\n" +
+	"\fGetAlertRule\x12%.manager.admin.v1.GetAlertRuleRequest\x1a\x1b.manager.admin.v1.AlertRule\"-\x82\xd3\xe4\x93\x02'\x12%/api/v1/admin/manager/alert-rule/{id}\x12\x86\x01\n" +
+	"\rSaveAlertRule\x12&.manager.admin.v1.SaveAlertRuleRequest\x1a\x1b.manager.admin.v1.AlertRule\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/v1/admin/manager/alert-rule/save\x12\x82\x01\n" +
+	"\x0fDeleteAlertRule\x12(.manager.admin.v1.DeleteAlertRuleRequest\x1a\x16.google.protobuf.Empty\"-\x82\xd3\xe4\x93\x02'*%/api/v1/admin/manager/alert-rule/{id}B\xd5\x01\n" +
 	"\x14com.manager.admin.v1B\x0eAlertRuleProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

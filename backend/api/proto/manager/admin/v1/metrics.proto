@@ -12,7 +12,7 @@ service MetricsService {
   // 查询授权集群或资源指标趋势
   rpc GetMetricTrend(GetMetricTrendRequest) returns (GetMetricTrendResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/metrics/trend"
+      get: "/api/v1/admin/manager/metrics/trend"
     };
   }
 }

@@ -40,11 +40,11 @@ type ClusterDataSourceServiceHTTPServer interface {
 
 func RegisterClusterDataSourceServiceHTTPServer(s *http.Server, srv ClusterDataSourceServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/cluster-data-source", _ClusterDataSourceService_PageClusterDataSource0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/cluster-data-source/{id}", _ClusterDataSourceService_GetClusterDataSource0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/cluster-data-source/save", _ClusterDataSourceService_SaveClusterDataSource0_HTTP_Handler(srv))
-	r.Handle("DELETE", "/api/v1/admin/kube/cluster-data-source/{id}", _ClusterDataSourceService_DeleteClusterDataSource0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/cluster-cost", _ClusterDataSourceService_QueryClusterCost0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-data-source", _ClusterDataSourceService_PageClusterDataSource0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-data-source/{id}", _ClusterDataSourceService_GetClusterDataSource0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/cluster-data-source/save", _ClusterDataSourceService_SaveClusterDataSource0_HTTP_Handler(srv))
+	r.Handle("DELETE", "/api/v1/admin/manager/cluster-data-source/{id}", _ClusterDataSourceService_DeleteClusterDataSource0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-cost", _ClusterDataSourceService_QueryClusterCost0_HTTP_Handler(srv))
 }
 
 func _ClusterDataSourceService_PageClusterDataSource0_HTTP_Handler(srv ClusterDataSourceServiceHTTPServer) func(ctx http.Context) error {
@@ -172,7 +172,7 @@ func NewClusterDataSourceServiceHTTPClient(client *http.Client) ClusterDataSourc
 // DeleteClusterDataSource 删除集群数据源
 func (c *ClusterDataSourceServiceHTTPClientImpl) DeleteClusterDataSource(ctx context.Context, in *DeleteClusterDataSourceRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/v1/admin/kube/cluster-data-source/{id}"
+	pattern := "/api/v1/admin/manager/cluster-data-source/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -189,7 +189,7 @@ func (c *ClusterDataSourceServiceHTTPClientImpl) DeleteClusterDataSource(ctx con
 // GetClusterDataSource 查询集群数据源详情
 func (c *ClusterDataSourceServiceHTTPClientImpl) GetClusterDataSource(ctx context.Context, in *GetClusterDataSourceRequest, opts ...http.CallOption) (*ClusterDataSource, error) {
 	var out ClusterDataSource
-	pattern := "/api/v1/admin/kube/cluster-data-source/{id}"
+	pattern := "/api/v1/admin/manager/cluster-data-source/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -206,7 +206,7 @@ func (c *ClusterDataSourceServiceHTTPClientImpl) GetClusterDataSource(ctx contex
 // PageClusterDataSource 分页查询集群数据源列表
 func (c *ClusterDataSourceServiceHTTPClientImpl) PageClusterDataSource(ctx context.Context, in *PageClusterDataSourceRequest, opts ...http.CallOption) (*PageClusterDataSourceResponse, error) {
 	var out PageClusterDataSourceResponse
-	pattern := "/api/v1/admin/kube/cluster-data-source"
+	pattern := "/api/v1/admin/manager/cluster-data-source"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -223,7 +223,7 @@ func (c *ClusterDataSourceServiceHTTPClientImpl) PageClusterDataSource(ctx conte
 // QueryClusterCost 查询授权集群的成本及数据源状态。
 func (c *ClusterDataSourceServiceHTTPClientImpl) QueryClusterCost(ctx context.Context, in *QueryClusterCostRequest, opts ...http.CallOption) (*QueryClusterCostResponse, error) {
 	var out QueryClusterCostResponse
-	pattern := "/api/v1/admin/kube/cluster-cost"
+	pattern := "/api/v1/admin/manager/cluster-cost"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -240,7 +240,7 @@ func (c *ClusterDataSourceServiceHTTPClientImpl) QueryClusterCost(ctx context.Co
 // SaveClusterDataSource 新增或更新集群数据源
 func (c *ClusterDataSourceServiceHTTPClientImpl) SaveClusterDataSource(ctx context.Context, in *SaveClusterDataSourceRequest, opts ...http.CallOption) (*ClusterDataSource, error) {
 	var out ClusterDataSource
-	pattern := "/api/v1/admin/kube/cluster-data-source/save"
+	pattern := "/api/v1/admin/manager/cluster-data-source/save"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

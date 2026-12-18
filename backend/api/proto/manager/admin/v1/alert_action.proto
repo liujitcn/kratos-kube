@@ -12,21 +12,21 @@ service AlertActionService {
   // 分页查询告警处理记录列表
   rpc PageAlertAction(PageAlertActionRequest) returns (PageAlertActionResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/alert-action"
+      get: "/api/v1/admin/manager/alert-action"
     };
   }
 
   // 查询告警处理记录详情
   rpc GetAlertAction(GetAlertActionRequest) returns (AlertAction) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/alert-action/{id}"
+      get: "/api/v1/admin/manager/alert-action/{id}"
     };
   }
 
   // 创建告警处理记录
   rpc CreateAlertAction(CreateAlertActionRequest) returns (AlertAction) {
     option (google.api.http) = {
-      post: "/api/v1/admin/kube/alert-action"
+      post: "/api/v1/admin/manager/alert-action"
       body: "*"
     };
   }

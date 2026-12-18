@@ -728,12 +728,12 @@ const file_manager_admin_v1_operation_record_proto_rawDesc = "" +
 	"\t_replicas\"\xfb\x01\n" +
 	"\x19GetOperationRecordRequest\x12\xdd\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xcc\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xa8\x01\xba\x01\xa4\x01\n" +
-	"9manager.admin.v1.get_operation_record_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\x8f\x05\n" +
-	"\x16OperationRecordService\x12\x9f\x01\n" +
-	"\x13PageOperationRecord\x12,.manager.admin.v1.PageOperationRecordRequest\x1a-.manager.admin.v1.PageOperationRecordResponse\"+\x82\xd3\xe4\x93\x02%\x12#/api/v1/admin/kube/operation-record\x12\x96\x01\n" +
-	"\x12GetOperationRecord\x12+.manager.admin.v1.GetOperationRecordRequest\x1a!.manager.admin.v1.OperationRecord\"0\x82\xd3\xe4\x93\x02*\x12(/api/v1/admin/kube/operation-record/{id}\x12\x95\x01\n" +
-	"\x0eCreateManifest\x12'.manager.admin.v1.CreateManifestRequest\x1a!.manager.admin.v1.OperationRecord\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/v1/admin/kube/operation-record/manifest\x12\xa1\x01\n" +
-	"\x14RunWorkloadOperation\x12-.manager.admin.v1.RunWorkloadOperationRequest\x1a!.manager.admin.v1.OperationRecord\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/v1/admin/kube/operation-record/workloadB\xdb\x01\n" +
+	"9manager.admin.v1.get_operation_record_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\x9b\x05\n" +
+	"\x16OperationRecordService\x12\xa2\x01\n" +
+	"\x13PageOperationRecord\x12,.manager.admin.v1.PageOperationRecordRequest\x1a-.manager.admin.v1.PageOperationRecordResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/manager/operation-record\x12\x99\x01\n" +
+	"\x12GetOperationRecord\x12+.manager.admin.v1.GetOperationRecordRequest\x1a!.manager.admin.v1.OperationRecord\"3\x82\xd3\xe4\x93\x02-\x12+/api/v1/admin/manager/operation-record/{id}\x12\x98\x01\n" +
+	"\x0eCreateManifest\x12'.manager.admin.v1.CreateManifestRequest\x1a!.manager.admin.v1.OperationRecord\":\x82\xd3\xe4\x93\x024:\x01*\"//api/v1/admin/manager/operation-record/manifest\x12\xa4\x01\n" +
+	"\x14RunWorkloadOperation\x12-.manager.admin.v1.RunWorkloadOperationRequest\x1a!.manager.admin.v1.OperationRecord\":\x82\xd3\xe4\x93\x024:\x01*\"//api/v1/admin/manager/operation-record/workloadB\xdb\x01\n" +
 	"\x14com.manager.admin.v1B\x14OperationRecordProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

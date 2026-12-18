@@ -480,9 +480,9 @@ const file_manager_admin_v1_topology_proto_rawDesc = "" +
 	"\x05nodes\x18\x01 \x03(\v2\x1e.manager.admin.v1.TopologyNodeB\x12\xbaG\x0f\x92\x02\f拓扑节点R\x05nodes\x12K\n" +
 	"\x05edges\x18\x02 \x03(\v2\x1e.manager.admin.v1.TopologyEdgeB\x15\xbaG\x12\x92\x02\x0f拓扑结构边R\x05edges\x12X\n" +
 	"\bcoverage\x18\x03 \x01(\v2\".manager.admin.v1.TopologyCoverageB\x18\xbaG\x15\x92\x02\x12拓扑覆盖状态R\bcoverage\x125\n" +
-	"\fgenerated_at\x18\x04 \x01(\tB\x12\xbaG\x0f\x92\x02\f生成时间R\vgeneratedAt2\x92\x01\n" +
-	"\x0fTopologyService\x12\x7f\n" +
-	"\vGetTopology\x12$.manager.admin.v1.GetTopologyRequest\x1a%.manager.admin.v1.GetTopologyResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/admin/kube/topologyB\xd4\x01\n" +
+	"\fgenerated_at\x18\x04 \x01(\tB\x12\xbaG\x0f\x92\x02\f生成时间R\vgeneratedAt2\x96\x01\n" +
+	"\x0fTopologyService\x12\x82\x01\n" +
+	"\vGetTopology\x12$.manager.admin.v1.GetTopologyRequest\x1a%.manager.admin.v1.GetTopologyResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/admin/manager/topologyB\xd4\x01\n" +
 	"\x14com.manager.admin.v1B\rTopologyProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

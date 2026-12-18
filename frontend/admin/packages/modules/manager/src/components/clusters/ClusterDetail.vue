@@ -8,7 +8,7 @@
     <el-tabs v-model="active">
       <el-tab-pane name="overview" :label="t('manager.kube.tab.overview')">
         <div class="cluster-metrics">
-          <el-card v-for="item in metrics" :key="item.title" shadow="never">
+          <el-card v-for="item in metrics" :key="item.title" shadow="never" class="admin-page-card">
             <div class="metric-label">{{ t(`manager.kube.field.${item.title}`) }}</div>
             <strong>{{ item.value }}</strong>
           </el-card>
@@ -24,7 +24,7 @@
             <span v-else>—</span>
           </el-descriptions-item>
         </el-descriptions>
-        <el-card v-if="Number(row.status) === 1" shadow="never" class="cluster-trend">
+        <el-card v-if="Number(row.status) === 1" shadow="never" class="cluster-trend admin-page-card">
           <template #header>{{ t('manager.kube.tab.metrics') }}</template>
           <MetricTrend v-if="active === 'overview'" :cluster-id="row.id" />
         </el-card>

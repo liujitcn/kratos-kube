@@ -33,9 +33,9 @@ type ClusterStatusServiceHTTPServer interface {
 
 func RegisterClusterStatusServiceHTTPServer(s *http.Server, srv ClusterStatusServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/cluster-status", _ClusterStatusService_PageClusterStatus0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/cluster-status/{id}", _ClusterStatusService_GetClusterStatus0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/capacity/recommendations", _ClusterStatusService_GetCapacityRecommendations0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-status", _ClusterStatusService_PageClusterStatus0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-status/{id}", _ClusterStatusService_GetClusterStatus0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/capacity/recommendations", _ClusterStatusService_GetCapacityRecommendations0_HTTP_Handler(srv))
 }
 
 func _ClusterStatusService_PageClusterStatus0_HTTP_Handler(srv ClusterStatusServiceHTTPServer) func(ctx http.Context) error {
@@ -118,7 +118,7 @@ func NewClusterStatusServiceHTTPClient(client *http.Client) ClusterStatusService
 // GetCapacityRecommendations 分析指定集群最近24小时观测指标并查询容量优化建议。
 func (c *ClusterStatusServiceHTTPClientImpl) GetCapacityRecommendations(ctx context.Context, in *GetCapacityRecommendationsRequest, opts ...http.CallOption) (*GetCapacityRecommendationsResponse, error) {
 	var out GetCapacityRecommendationsResponse
-	pattern := "/api/v1/admin/kube/capacity/recommendations"
+	pattern := "/api/v1/admin/manager/capacity/recommendations"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -135,7 +135,7 @@ func (c *ClusterStatusServiceHTTPClientImpl) GetCapacityRecommendations(ctx cont
 // GetClusterStatus 查询集群状态详情
 func (c *ClusterStatusServiceHTTPClientImpl) GetClusterStatus(ctx context.Context, in *GetClusterStatusRequest, opts ...http.CallOption) (*ClusterStatus, error) {
 	var out ClusterStatus
-	pattern := "/api/v1/admin/kube/cluster-status/{id}"
+	pattern := "/api/v1/admin/manager/cluster-status/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -152,7 +152,7 @@ func (c *ClusterStatusServiceHTTPClientImpl) GetClusterStatus(ctx context.Contex
 // PageClusterStatus 分页查询集群状态列表
 func (c *ClusterStatusServiceHTTPClientImpl) PageClusterStatus(ctx context.Context, in *PageClusterStatusRequest, opts ...http.CallOption) (*PageClusterStatusResponse, error) {
 	var out PageClusterStatusResponse
-	pattern := "/api/v1/admin/kube/cluster-status"
+	pattern := "/api/v1/admin/manager/cluster-status"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

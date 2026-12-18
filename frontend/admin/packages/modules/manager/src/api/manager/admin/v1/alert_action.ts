@@ -1,7 +1,7 @@
 import request from "@liujitcn/kratos-admin-core/request";
 import type { PageAlertActionRequest, GetAlertActionRequest, AlertAction, AlertActionService, PageAlertActionResponse, CreateAlertActionRequest } from "../../../../rpc/manager/admin/v1/alert_action";
 
-const url = "/v1/admin/kube/alert-action";
+const url = "/v1/admin/manager/alert-action";
 
 export const alertActionService: AlertActionService = {
   PageAlertAction(params) {

@@ -12,7 +12,7 @@ service ClusterInfoService {
   // 查询授权集群概况。
   rpc ListCluster(ListClusterRequest) returns (ListClusterResponse) {
     option (google.api.http) = {
-      get: "/api/v1/app/kube/clusters"
+      get: "/api/v1/app/manager/clusters"
     };
   }
 }

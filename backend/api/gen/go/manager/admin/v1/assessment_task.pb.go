@@ -591,11 +591,11 @@ const file_manager_admin_v1_assessment_task_proto_rawDesc = "" +
 	".manager.admin.v1.run_assessment_request.target\x12?升级评估需要目标版本，资源诊断需要目标资源\x1a\xa8\x01(this.assessment_type == 1 && this.target_version != '' && this.resource_id == '') || (this.assessment_type == 2 && this.resource_id != '' && this.target_version == '')\"\xf9\x01\n" +
 	"\x18GetAssessmentTaskRequest\x12\xdc\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xcb\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xa7\x01\xba\x01\xa3\x01\n" +
-	"8manager.admin.v1.get_assessment_task_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xd9\x03\n" +
-	"\x15AssessmentTaskService\x12\x9b\x01\n" +
-	"\x12PageAssessmentTask\x12+.manager.admin.v1.PageAssessmentTaskRequest\x1a,.manager.admin.v1.PageAssessmentTaskResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/v1/admin/kube/assessment-task\x12\x92\x01\n" +
-	"\x11GetAssessmentTask\x12*.manager.admin.v1.GetAssessmentTaskRequest\x1a .manager.admin.v1.AssessmentTask\"/\x82\xd3\xe4\x93\x02)\x12'/api/v1/admin/kube/assessment-task/{id}\x12\x8c\x01\n" +
-	"\rRunAssessment\x12&.manager.admin.v1.RunAssessmentRequest\x1a .manager.admin.v1.AssessmentTask\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/v1/admin/kube/assessment-task/runB\xda\x01\n" +
+	"8manager.admin.v1.get_assessment_task_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xe2\x03\n" +
+	"\x15AssessmentTaskService\x12\x9e\x01\n" +
+	"\x12PageAssessmentTask\x12+.manager.admin.v1.PageAssessmentTaskRequest\x1a,.manager.admin.v1.PageAssessmentTaskResponse\"-\x82\xd3\xe4\x93\x02'\x12%/api/v1/admin/manager/assessment-task\x12\x95\x01\n" +
+	"\x11GetAssessmentTask\x12*.manager.admin.v1.GetAssessmentTaskRequest\x1a .manager.admin.v1.AssessmentTask\"2\x82\xd3\xe4\x93\x02,\x12*/api/v1/admin/manager/assessment-task/{id}\x12\x8f\x01\n" +
+	"\rRunAssessment\x12&.manager.admin.v1.RunAssessmentRequest\x1a .manager.admin.v1.AssessmentTask\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/v1/admin/manager/assessment-task/runB\xda\x01\n" +
 	"\x14com.manager.admin.v1B\x13AssessmentTaskProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

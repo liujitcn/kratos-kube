@@ -36,10 +36,10 @@ type OperationRecordServiceHTTPServer interface {
 
 func RegisterOperationRecordServiceHTTPServer(s *http.Server, srv OperationRecordServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/operation-record", _OperationRecordService_PageOperationRecord0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/operation-record/{id}", _OperationRecordService_GetOperationRecord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/operation-record/manifest", _OperationRecordService_CreateManifest0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/operation-record/workload", _OperationRecordService_RunWorkloadOperation0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/operation-record", _OperationRecordService_PageOperationRecord0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/operation-record/{id}", _OperationRecordService_GetOperationRecord0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/operation-record/manifest", _OperationRecordService_CreateManifest0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/operation-record/workload", _OperationRecordService_RunWorkloadOperation0_HTTP_Handler(srv))
 }
 
 func _OperationRecordService_PageOperationRecord0_HTTP_Handler(srv OperationRecordServiceHTTPServer) func(ctx http.Context) error {
@@ -143,7 +143,7 @@ func NewOperationRecordServiceHTTPClient(client *http.Client) OperationRecordSer
 // CreateManifest 创建指定集群和命名空间内的部署资源并保存运维审计。
 func (c *OperationRecordServiceHTTPClientImpl) CreateManifest(ctx context.Context, in *CreateManifestRequest, opts ...http.CallOption) (*OperationRecord, error) {
 	var out OperationRecord
-	pattern := "/api/v1/admin/kube/operation-record/manifest"
+	pattern := "/api/v1/admin/manager/operation-record/manifest"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -161,7 +161,7 @@ func (c *OperationRecordServiceHTTPClientImpl) CreateManifest(ctx context.Contex
 // GetOperationRecord 查询运维操作记录详情
 func (c *OperationRecordServiceHTTPClientImpl) GetOperationRecord(ctx context.Context, in *GetOperationRecordRequest, opts ...http.CallOption) (*OperationRecord, error) {
 	var out OperationRecord
-	pattern := "/api/v1/admin/kube/operation-record/{id}"
+	pattern := "/api/v1/admin/manager/operation-record/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -178,7 +178,7 @@ func (c *OperationRecordServiceHTTPClientImpl) GetOperationRecord(ctx context.Co
 // PageOperationRecord 分页查询运维操作记录列表
 func (c *OperationRecordServiceHTTPClientImpl) PageOperationRecord(ctx context.Context, in *PageOperationRecordRequest, opts ...http.CallOption) (*PageOperationRecordResponse, error) {
 	var out PageOperationRecordResponse
-	pattern := "/api/v1/admin/kube/operation-record"
+	pattern := "/api/v1/admin/manager/operation-record"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -195,7 +195,7 @@ func (c *OperationRecordServiceHTTPClientImpl) PageOperationRecord(ctx context.C
 // RunWorkloadOperation 执行已确认版本的工作负载操作并保存审计记录。
 func (c *OperationRecordServiceHTTPClientImpl) RunWorkloadOperation(ctx context.Context, in *RunWorkloadOperationRequest, opts ...http.CallOption) (*OperationRecord, error) {
 	var out OperationRecord
-	pattern := "/api/v1/admin/kube/operation-record/workload"
+	pattern := "/api/v1/admin/manager/operation-record/workload"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

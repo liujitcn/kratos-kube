@@ -10,59 +10,59 @@ import "google/protobuf/empty.proto";
 service ClusterServiceService {
   // 分页查询平台应用。
   rpc PageClusterService(PageClusterServiceRequest) returns (PageClusterServiceResponse) {
-    option (google.api.http) = {get: "/api/v1/admin/kube/application"};
+    option (google.api.http) = {get: "/api/v1/admin/manager/application"};
   }
   // 查询部署实例的历史发布记录。
   rpc ListClusterServiceReleases(ListClusterServiceReleasesRequest) returns (ListClusterServiceReleasesResponse) {
-    option (google.api.http) = {get: "/api/v1/admin/kube/application/release"};
+    option (google.api.http) = {get: "/api/v1/admin/manager/application/release"};
   }
   // 查询应用、版本和部署实例。
   rpc GetClusterService(GetClusterServiceRequest) returns (ClusterServiceDetail) {
-    option (google.api.http) = {get: "/api/v1/admin/kube/application/{id}"};
+    option (google.api.http) = {get: "/api/v1/admin/manager/application/{id}"};
   }
   // 登记已发现的外部应用及其来源版本。
   rpc RegisterDiscoveredClusterService(RegisterDiscoveredClusterServiceRequest) returns (ClusterServiceDetail) {
-    option (google.api.http) = {post: "/api/v1/admin/kube/application/discovered/register" body: "*"};
+    option (google.api.http) = {post: "/api/v1/admin/manager/application/discovered/register" body: "*"};
   }
   // 从实际交付来源同步已观测版本。
   rpc SyncDiscoveredClusterService(GetClusterServiceRequest) returns (ClusterServiceDetail) {
-    option (google.api.http) = {post: "/api/v1/admin/kube/application/{id}/sync" body: "*"};
+    option (google.api.http) = {post: "/api/v1/admin/manager/application/{id}/sync" body: "*"};
   }
   // 保存应用定义。
   rpc SaveClusterService(SaveClusterServiceRequest) returns (ClusterService) {
-    option (google.api.http) = {post: "/api/v1/admin/kube/application/save" body: "*"};
+    option (google.api.http) = {post: "/api/v1/admin/manager/application/save" body: "*"};
   }
   // 删除没有部署实例的应用。
   rpc DeleteClusterService(GetClusterServiceRequest) returns (google.protobuf.Empty) {
-    option (google.api.http) = {delete: "/api/v1/admin/kube/application/{id}"};
+    option (google.api.http) = {delete: "/api/v1/admin/manager/application/{id}"};
   }
   // 解析多资源 YAML 并预览资源列表。
   rpc PreviewClusterServiceManifest(PreviewClusterServiceManifestRequest) returns (ClusterServiceResources) {
-    option (google.api.http) = {post: "/api/v1/admin/kube/application/manifest/preview" body: "*"};
+    option (google.api.http) = {post: "/api/v1/admin/manager/application/manifest/preview" body: "*"};
   }
   // 保存应用草稿版本，可由现有版本复制或由完整清单创建。
   rpc SaveClusterServiceVersion(SaveClusterServiceVersionRequest) returns (ClusterServiceVersion) {
-    option (google.api.http) = {post: "/api/v1/admin/kube/application/version/save" body: "*"};
+    option (google.api.http) = {post: "/api/v1/admin/manager/application/version/save" body: "*"};
   }
   // 比较同一应用两个版本的资源快照。
   rpc CompareClusterServiceVersion(CompareClusterServiceVersionRequest) returns (CompareClusterServiceVersionResponse) {
-    option (google.api.http) = {get: "/api/v1/admin/kube/application/version/compare"};
+    option (google.api.http) = {get: "/api/v1/admin/manager/application/version/compare"};
   }
   // 查询版本资源配置。
   rpc GetClusterServiceVersion(GetClusterServiceVersionRequest) returns (ClusterServiceVersionDetail) {
-    option (google.api.http) = {get: "/api/v1/admin/kube/application/version/{id}"};
+    option (google.api.http) = {get: "/api/v1/admin/manager/application/version/{id}"};
   }
   // 冻结草稿并发布版本。
   rpc PublishClusterServiceVersion(GetClusterServiceVersionRequest) returns (ClusterServiceVersion) {
-    option (google.api.http) = {post: "/api/v1/admin/kube/application/version/{id}/publish" body: "*"};
+    option (google.api.http) = {post: "/api/v1/admin/manager/application/version/{id}/publish" body: "*"};
   }
   // 预检应用首次部署、升级、回滚或卸载。
   rpc PreviewClusterServiceRelease(ClusterServiceReleaseRequest) returns (ClusterServiceReleaseResult) {
-    option (google.api.http) = {post: "/api/v1/admin/kube/application/release/preview" body: "*"};
+    option (google.api.http) = {post: "/api/v1/admin/manager/application/release/preview" body: "*"};
   }
   // 执行已预检的应用发布。
   rpc RunClusterServiceRelease(ClusterServiceReleaseRequest) returns (ClusterServiceReleaseResult) {
-    option (google.api.http) = {post: "/api/v1/admin/kube/application/release/run" body: "*"};
+    option (google.api.http) = {post: "/api/v1/admin/manager/application/release/run" body: "*"};
   }
 }
 

@@ -12,35 +12,35 @@ service IssueService {
   // 分页查询当前可见的 异常项。
   rpc PageIssue(PageIssueRequest) returns (PageIssueResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/issues"
+      get: "/api/v1/admin/manager/issues"
     };
   }
 
   // 查询单个 异常项 当前投影。
   rpc GetIssue(GetIssueRequest) returns (Issue) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/issues/{id}"
+      get: "/api/v1/admin/manager/issues/{id}"
     };
   }
 
   // 查询 异常项 的有界证据上下文。
   rpc GetIssueContext(GetIssueContextRequest) returns (IssueContext) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/issues/{id}/context"
+      get: "/api/v1/admin/manager/issues/{id}/context"
     };
   }
 
   // 导出 异常项 的有界调查证据包。
   rpc ExportIssueContext(ExportIssueContextRequest) returns (IssueContextExport) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/issues/{id}/context/export"
+      get: "/api/v1/admin/manager/issues/{id}/context/export"
     };
   }
 
   // 更新 异常项 的人工处理状态。
   rpc UpdateIssueHandling(UpdateIssueHandlingRequest) returns (Issue) {
     option (google.api.http) = {
-      post: "/api/v1/admin/kube/issues/{id}/handling"
+      post: "/api/v1/admin/manager/issues/{id}/handling"
       body: "*"
     };
   }

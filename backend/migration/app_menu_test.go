@@ -14,7 +14,7 @@ func TestMobileMenuNames(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	pattern := regexp.MustCompile(`VALUES \((\d+), \d+, 2, 'app/kube/[^']+', '([^']+)'`)
+	pattern := regexp.MustCompile(`VALUES \((\d+), \d+, 2, 'app/manager/[^']+', '([^']+)'`)
 	menus := pattern.FindAllStringSubmatch(string(data), -1)
 	if len(menus) == 0 {
 		t.Fatal("未找到移动端 Kubernetes 菜单")
@@ -35,9 +35,9 @@ func TestClusterOperationMenuMigration(t *testing.T) {
 	for _, required := range []string{
 		"`parent_id` = 0, `sort` = 31", "WHERE `id` = 20050000", "`sort` = 32", "WHERE `id` = 80300000",
 		"`parent_id` = 20050100, `type` = 3, `path` = 'kube:cluster:connection'",
-		"`parent_id` = 20050000, `type` = 2, `path` = 'kube/namespaces'",
-		"`parent_id` = 20050000, `type` = 2, `path` = 'kube/nodes'",
-		"(80201040, 20050000, 1, '', '', 'Layout'", "(80201041, 80201040, 2, 'kube/cluster-status'", "(80201042, 80201040, 2, 'kube/resource-collection'", "'manager/clusters/index'", "'manager/clusters/resource-collection/index'",
+		"`parent_id` = 20050000, `type` = 2, `path` = 'manager/namespaces'",
+		"`parent_id` = 20050000, `type` = 2, `path` = 'manager/nodes'",
+		"(80201040, 20050000, 1, '', '', 'Layout'", "(80201041, 80201040, 2, 'manager/cluster-status'", "(80201042, 80201040, 2, 'manager/resource-collection'", "'manager/clusters/index'", "'manager/clusters/resource-collection/index'",
 		"80201011, 80201012, 80201013, 80201021, 80201022, 80201031, 80201032",
 		"JSON_ARRAY_APPEND(`menus`, '$', 20050000)", "WHERE `id` = 80200000",
 	} {
@@ -59,19 +59,19 @@ func TestRouteLevelPageMenuMigration(t *testing.T) {
 	}
 	for _, required := range []string{
 		"(80401000, 80400000, 1, '', '', 'Layout'",
-		"(80401001, 80400000, 2, 'kube/releases/managed'",
+		"(80401001, 80400000, 2, 'manager/releases/managed'",
 		"(80401050, 80400000, 1, '', '', 'Layout'",
-		"(80401051, 80401050, 2, 'kube/releases'",
-		"(80401052, 80401050, 2, 'kube/releases/manifest'",
-		"(80402000, 80401050, 2, 'kube/helm'",
-		"(80403000, 80401050, 2, 'kube/gitops'",
+		"(80401051, 80401050, 2, 'manager/releases'",
+		"(80401052, 80401050, 2, 'manager/releases/manifest'",
+		"(80402000, 80401050, 2, 'manager/helm'",
+		"(80403000, 80401050, 2, 'manager/gitops'",
 		"(80505000, 80500000, 1, '', '', 'Layout'",
-		"(80505001, 80505000, 2, 'kube/alerts'",
-		"(80505002, 80505000, 2, 'kube/alerts/rules'",
-		"(80505003, 80505000, 2, 'kube/alerts/actions'",
+		"(80505001, 80505000, 2, 'manager/alerts'",
+		"(80505002, 80505000, 2, 'manager/alerts/rules'",
+		"(80505003, 80505000, 2, 'manager/alerts/actions'",
 		"(80602000, 80600000, 1, '', '', 'Layout'",
-		"(80602001, 80602000, 2, 'kube/upgrade'",
-		"(80602002, 80602000, 2, 'kube/upgrade/items'",
+		"(80602001, 80602000, 2, 'manager/upgrade'",
+		"(80602002, 80602000, 2, 'manager/upgrade/items'",
 	} {
 		if !strings.Contains(string(data), required) {
 			t.Errorf("默认菜单缺少 %s", required)
@@ -79,9 +79,9 @@ func TestRouteLevelPageMenuMigration(t *testing.T) {
 	}
 	for _, required := range []string{
 		"(80308000, 80300000, 1, '', '', 'Layout'",
-		"(80308001, 80308000, 2, 'kube/insights'",
-		"(80308002, 80308000, 2, 'kube/insights/vulnerabilities'",
-		"(80308003, 80308000, 2, 'kube/insights/drift'",
+		"(80308001, 80308000, 2, 'manager/insights'",
+		"(80308002, 80308000, 2, 'manager/insights/vulnerabilities'",
+		"(80308003, 80308000, 2, 'manager/insights/drift'",
 	} {
 		if !strings.Contains(string(update), required) {
 			t.Errorf("更新菜单缺少 %s", required)

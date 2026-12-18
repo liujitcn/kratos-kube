@@ -12,14 +12,14 @@ service AlertRecordService {
   // 分页查询告警记录列表
   rpc PageAlertRecord(PageAlertRecordRequest) returns (PageAlertRecordResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/alert-record"
+      get: "/api/v1/admin/manager/alert-record"
     };
   }
 
   // 查询告警记录详情
   rpc GetAlertRecord(GetAlertRecordRequest) returns (AlertRecord) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/alert-record/{id}"
+      get: "/api/v1/admin/manager/alert-record/{id}"
     };
   }
 }

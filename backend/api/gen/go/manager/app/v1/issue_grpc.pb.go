@@ -28,11 +28,11 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// App Issue只读查询服务。
+// App 异常项只读查询服务。
 type IssueServiceClient interface {
-	// 分页查询当前用户可见的活动Issue摘要。
+	// 分页查询当前用户可见的活动异常项摘要。
 	ListIssue(ctx context.Context, in *ListIssueRequest, opts ...grpc.CallOption) (*ListIssueResponse, error)
-	// 查询当前用户可见的Issue摘要。
+	// 查询当前用户可见的异常项摘要。
 	GetIssue(ctx context.Context, in *GetIssueRequest, opts ...grpc.CallOption) (*IssueOverview, error)
 }
 
@@ -68,11 +68,11 @@ func (c *issueServiceClient) GetIssue(ctx context.Context, in *GetIssueRequest, 
 // All implementations must embed UnimplementedIssueServiceServer
 // for forward compatibility.
 //
-// App Issue只读查询服务。
+// App 异常项只读查询服务。
 type IssueServiceServer interface {
-	// 分页查询当前用户可见的活动Issue摘要。
+	// 分页查询当前用户可见的活动异常项摘要。
 	ListIssue(context.Context, *ListIssueRequest) (*ListIssueResponse, error)
-	// 查询当前用户可见的Issue摘要。
+	// 查询当前用户可见的异常项摘要。
 	GetIssue(context.Context, *GetIssueRequest) (*IssueOverview, error)
 	mustEmbedUnimplementedIssueServiceServer()
 }

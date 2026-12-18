@@ -12,14 +12,14 @@ service AssessmentItemService {
   // 分页查询评估检查项列表
   rpc PageAssessmentItem(PageAssessmentItemRequest) returns (PageAssessmentItemResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/assessment-item"
+      get: "/api/v1/admin/manager/assessment-item"
     };
   }
 
   // 查询评估检查项详情
   rpc GetAssessmentItem(GetAssessmentItemRequest) returns (AssessmentItem) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/assessment-item/{id}"
+      get: "/api/v1/admin/manager/assessment-item/{id}"
     };
   }
 }

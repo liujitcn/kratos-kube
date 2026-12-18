@@ -14,11 +14,11 @@
       </template>
     </SearchForm>
     <div class="capacity-stats">
-      <el-card shadow="never"><el-statistic :title="t('manager.kube.cpu_capacity')" :value="statistic('cpu_allocatable_millicores', 1000)" /></el-card>
-      <el-card shadow="never"><el-statistic :title="t('manager.kube.pending_pod_count')" :value="statistic('pending_pod_count', 1)" /></el-card>
-      <el-card shadow="never"><el-statistic :title="t('manager.kube.capacity_warning_count')" :value="warnings" /></el-card>
+      <el-card shadow="never" class="admin-page-card"><el-statistic :title="t('manager.kube.cpu_capacity')" :value="statistic('cpu_allocatable_millicores', 1000)" /></el-card>
+      <el-card shadow="never" class="admin-page-card"><el-statistic :title="t('manager.kube.pending_pod_count')" :value="statistic('pending_pod_count', 1)" /></el-card>
+      <el-card shadow="never" class="admin-page-card"><el-statistic :title="t('manager.kube.capacity_warning_count')" :value="warnings" /></el-card>
     </div>
-    <el-card shadow="never">
+    <el-card shadow="never" class="admin-page-card">
       <div class="no-card kube-inline-table">
         <ProTable row-key="id" :data="visibleRows" :pagination="false" :tool-button="false" :columns="[
           { prop: 'project_id', label: scope.scopeLabel.value, minWidth: 180 },
@@ -29,7 +29,7 @@
           { prop: 'memory_requested', label: t('manager.kube.memory_requested') },
           { prop: 'memory_usage', label: t('manager.kube.memory_usage') },
           { prop: 'synced', label: t('manager.kube.field.last_synced_at') },
-          { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
+          { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
             { label: t('manager.kube.capacity_recommendations'), type: 'primary', link: true, onClick: ({ row }) => openRecommendations(row.id) }
           ] }
         ]">

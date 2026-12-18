@@ -1,7 +1,7 @@
 import request from "@liujitcn/kratos-admin-core/request";
 import type { PageResourceEventRequest, GetResourceEventRequest, PageResourceEventResponse, ResourceEvent, ResourceEventService } from "../../../../rpc/manager/admin/v1/resource_event";
 
-const url = "/v1/admin/kube/resource-event";
+const url = "/v1/admin/manager/resource-event";
 
 export const resourceEventService: ResourceEventService = {
   PageResourceEvent(params) {

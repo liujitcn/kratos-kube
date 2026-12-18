@@ -27,7 +27,7 @@ type TopologyServiceHTTPServer interface {
 
 func RegisterTopologyServiceHTTPServer(s *http.Server, srv TopologyServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/topology", _TopologyService_GetTopology0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/topology", _TopologyService_GetTopology0_HTTP_Handler(srv))
 }
 
 func _TopologyService_GetTopology0_HTTP_Handler(srv TopologyServiceHTTPServer) func(ctx http.Context) error {
@@ -65,7 +65,7 @@ func NewTopologyServiceHTTPClient(client *http.Client) TopologyServiceHTTPClient
 // GetTopology 查询授权集群的资源结构拓扑。
 func (c *TopologyServiceHTTPClientImpl) GetTopology(ctx context.Context, in *GetTopologyRequest, opts ...http.CallOption) (*GetTopologyResponse, error) {
 	var out GetTopologyResponse
-	pattern := "/api/v1/admin/kube/topology"
+	pattern := "/api/v1/admin/manager/topology"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

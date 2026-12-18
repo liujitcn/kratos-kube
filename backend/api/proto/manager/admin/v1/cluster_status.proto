@@ -12,21 +12,21 @@ service ClusterStatusService {
   // 分页查询集群状态列表
   rpc PageClusterStatus(PageClusterStatusRequest) returns (PageClusterStatusResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/cluster-status"
+      get: "/api/v1/admin/manager/cluster-status"
     };
   }
 
   // 查询集群状态详情
   rpc GetClusterStatus(GetClusterStatusRequest) returns (ClusterStatus) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/cluster-status/{id}"
+      get: "/api/v1/admin/manager/cluster-status/{id}"
     };
   }
 
   // 分析指定集群最近24小时观测指标并查询容量优化建议。
   rpc GetCapacityRecommendations(GetCapacityRecommendationsRequest) returns (GetCapacityRecommendationsResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/capacity/recommendations"
+      get: "/api/v1/admin/manager/capacity/recommendations"
     };
   }
 }

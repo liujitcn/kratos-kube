@@ -37,10 +37,10 @@ type ClusterCredentialServiceHTTPServer interface {
 
 func RegisterClusterCredentialServiceHTTPServer(s *http.Server, srv ClusterCredentialServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/cluster-credential", _ClusterCredentialService_PageClusterCredential0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/cluster-credential/{id}", _ClusterCredentialService_GetClusterCredential0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/cluster-credential/save", _ClusterCredentialService_SaveClusterCredential0_HTTP_Handler(srv))
-	r.Handle("DELETE", "/api/v1/admin/kube/cluster-credential/{id}", _ClusterCredentialService_DeleteClusterCredential0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-credential", _ClusterCredentialService_PageClusterCredential0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/cluster-credential/{id}", _ClusterCredentialService_GetClusterCredential0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/cluster-credential/save", _ClusterCredentialService_SaveClusterCredential0_HTTP_Handler(srv))
+	r.Handle("DELETE", "/api/v1/admin/manager/cluster-credential/{id}", _ClusterCredentialService_DeleteClusterCredential0_HTTP_Handler(srv))
 }
 
 func _ClusterCredentialService_PageClusterCredential0_HTTP_Handler(srv ClusterCredentialServiceHTTPServer) func(ctx http.Context) error {
@@ -147,7 +147,7 @@ func NewClusterCredentialServiceHTTPClient(client *http.Client) ClusterCredentia
 // DeleteClusterCredential 删除集群凭据
 func (c *ClusterCredentialServiceHTTPClientImpl) DeleteClusterCredential(ctx context.Context, in *DeleteClusterCredentialRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/v1/admin/kube/cluster-credential/{id}"
+	pattern := "/api/v1/admin/manager/cluster-credential/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -164,7 +164,7 @@ func (c *ClusterCredentialServiceHTTPClientImpl) DeleteClusterCredential(ctx con
 // GetClusterCredential 查询集群凭据详情
 func (c *ClusterCredentialServiceHTTPClientImpl) GetClusterCredential(ctx context.Context, in *GetClusterCredentialRequest, opts ...http.CallOption) (*ClusterCredential, error) {
 	var out ClusterCredential
-	pattern := "/api/v1/admin/kube/cluster-credential/{id}"
+	pattern := "/api/v1/admin/manager/cluster-credential/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -181,7 +181,7 @@ func (c *ClusterCredentialServiceHTTPClientImpl) GetClusterCredential(ctx contex
 // PageClusterCredential 分页查询集群凭据列表
 func (c *ClusterCredentialServiceHTTPClientImpl) PageClusterCredential(ctx context.Context, in *PageClusterCredentialRequest, opts ...http.CallOption) (*PageClusterCredentialResponse, error) {
 	var out PageClusterCredentialResponse
-	pattern := "/api/v1/admin/kube/cluster-credential"
+	pattern := "/api/v1/admin/manager/cluster-credential"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -198,7 +198,7 @@ func (c *ClusterCredentialServiceHTTPClientImpl) PageClusterCredential(ctx conte
 // SaveClusterCredential 新增或更新集群凭据
 func (c *ClusterCredentialServiceHTTPClientImpl) SaveClusterCredential(ctx context.Context, in *SaveClusterCredentialRequest, opts ...http.CallOption) (*ClusterCredential, error) {
 	var out ClusterCredential
-	pattern := "/api/v1/admin/kube/cluster-credential/save"
+	pattern := "/api/v1/admin/manager/cluster-credential/save"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

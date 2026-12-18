@@ -33,9 +33,9 @@ type AssessmentTaskServiceHTTPServer interface {
 
 func RegisterAssessmentTaskServiceHTTPServer(s *http.Server, srv AssessmentTaskServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/assessment-task", _AssessmentTaskService_PageAssessmentTask0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/assessment-task/{id}", _AssessmentTaskService_GetAssessmentTask0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/assessment-task/run", _AssessmentTaskService_RunAssessment0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/assessment-task", _AssessmentTaskService_PageAssessmentTask0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/assessment-task/{id}", _AssessmentTaskService_GetAssessmentTask0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/assessment-task/run", _AssessmentTaskService_RunAssessment0_HTTP_Handler(srv))
 }
 
 func _AssessmentTaskService_PageAssessmentTask0_HTTP_Handler(srv AssessmentTaskServiceHTTPServer) func(ctx http.Context) error {
@@ -118,7 +118,7 @@ func NewAssessmentTaskServiceHTTPClient(client *http.Client) AssessmentTaskServi
 // GetAssessmentTask 查询评估任务详情
 func (c *AssessmentTaskServiceHTTPClientImpl) GetAssessmentTask(ctx context.Context, in *GetAssessmentTaskRequest, opts ...http.CallOption) (*AssessmentTask, error) {
 	var out AssessmentTask
-	pattern := "/api/v1/admin/kube/assessment-task/{id}"
+	pattern := "/api/v1/admin/manager/assessment-task/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -135,7 +135,7 @@ func (c *AssessmentTaskServiceHTTPClientImpl) GetAssessmentTask(ctx context.Cont
 // PageAssessmentTask 分页查询评估任务列表
 func (c *AssessmentTaskServiceHTTPClientImpl) PageAssessmentTask(ctx context.Context, in *PageAssessmentTaskRequest, opts ...http.CallOption) (*PageAssessmentTaskResponse, error) {
 	var out PageAssessmentTaskResponse
-	pattern := "/api/v1/admin/kube/assessment-task"
+	pattern := "/api/v1/admin/manager/assessment-task"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -152,7 +152,7 @@ func (c *AssessmentTaskServiceHTTPClientImpl) PageAssessmentTask(ctx context.Con
 // RunAssessment 执行升级评估或资源诊断。
 func (c *AssessmentTaskServiceHTTPClientImpl) RunAssessment(ctx context.Context, in *RunAssessmentRequest, opts ...http.CallOption) (*AssessmentTask, error) {
 	var out AssessmentTask
-	pattern := "/api/v1/admin/kube/assessment-task/run"
+	pattern := "/api/v1/admin/manager/assessment-task/run"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

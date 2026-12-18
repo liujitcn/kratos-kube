@@ -3,9 +3,9 @@ import type { IssueService } from '../rpc/manager/app/v1/issue'
 
 export const issueService: IssueService = {
   ListIssue(request) {
-    return http({ url: '/v1/app/kube/issues', method: 'GET', data: { ...request } })
+    return http({ url: '/v1/app/manager/issues', method: 'GET', data: { ...request } })
   },
   GetIssue(request) {
-    return http({ url: `/v1/app/kube/issue/${encodeURIComponent(request.id)}`, method: 'GET' })
+    return http({ url: `/v1/app/manager/issue/${encodeURIComponent(request.id)}`, method: 'GET' })
   },
 }

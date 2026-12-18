@@ -7,7 +7,7 @@
 /* eslint-disable */
 import type { Severity } from "../../common/v1/enums";
 
-/** Issue 分类。 */
+/** 异常项 分类。 */
 export enum IssueCategory {
   /** ISSUE_CATEGORY_UNSPECIFIED - 未指定 */
   ISSUE_CATEGORY_UNSPECIFIED = 0,
@@ -19,7 +19,7 @@ export enum IssueCategory {
   ISSUE_CATEGORY_ASSESSMENT = 3,
 }
 
-/** Issue 生命周期状态。 */
+/** 异常项 生命周期状态。 */
 export enum IssueLifecycleStatus {
   /** ISSUE_LIFECYCLE_STATUS_UNSPECIFIED - 未指定 */
   ISSUE_LIFECYCLE_STATUS_UNSPECIFIED = 0,
@@ -31,7 +31,7 @@ export enum IssueLifecycleStatus {
   ISSUE_LIFECYCLE_STATUS_UNKNOWN = 3,
 }
 
-/** Issue 人工处理状态。 */
+/** 异常项 人工处理状态。 */
 export enum IssueHandlingStatus {
   /** ISSUE_HANDLING_STATUS_UNSPECIFIED - 未指定 */
   ISSUE_HANDLING_STATUS_UNSPECIFIED = 0,
@@ -43,7 +43,7 @@ export enum IssueHandlingStatus {
   ISSUE_HANDLING_STATUS_SUPPRESSED = 3,
 }
 
-/** 当前 Issue 投影。 */
+/** 当前 异常项 投影。 */
 export interface Issue {
   id: string;
   tenant_id: string;
@@ -74,7 +74,7 @@ export interface Issue {
   updated_at: string;
 }
 
-/** Issue 证据引用。 */
+/** 异常项 证据引用。 */
 export interface IssueEvidence {
   type: string;
   source: string;
@@ -88,7 +88,7 @@ export interface IssueEvidence {
   truncated: boolean;
 }
 
-/** Issue 调查覆盖范围。 */
+/** 异常项 调查覆盖范围。 */
 export interface IssueCoverage {
   complete: boolean;
   rbac_withheld: boolean;
@@ -97,14 +97,14 @@ export interface IssueCoverage {
   generated_at: string;
 }
 
-/** Issue 有界调查上下文。 */
+/** 异常项 有界调查上下文。 */
 export interface IssueContext {
   issue: Issue | undefined;
   evidence: IssueEvidence[];
   coverage: IssueCoverage | undefined;
 }
 
-/** Issue 分页查询条件。 */
+/** 异常项 分页查询条件。 */
 export interface PageIssueRequest {
   tenant_id: string;
   project_id: string;
@@ -119,18 +119,18 @@ export interface PageIssueRequest {
   page_size: number;
 }
 
-/** Issue 分页查询响应。 */
+/** 异常项 分页查询响应。 */
 export interface PageIssueResponse {
   issues: Issue[];
   total: number;
 }
 
-/** 查询 Issue 请求。 */
+/** 查询 异常项 请求。 */
 export interface GetIssueRequest {
   id: string;
 }
 
-/** 查询 Issue 上下文请求。 */
+/** 查询 异常项 上下文请求。 */
 export interface GetIssueContextRequest {
   id: string;
   max_items: number;
@@ -139,7 +139,7 @@ export interface GetIssueContextRequest {
   resource_kinds: string[];
 }
 
-/** Issue调查证据包导出请求。 */
+/** 异常项调查证据包导出请求。 */
 export interface ExportIssueContextRequest {
   id: string;
   format: string;
@@ -149,14 +149,14 @@ export interface ExportIssueContextRequest {
   resource_kinds: string[];
 }
 
-/** 更新 Issue 人工处理状态请求。 */
+/** 更新 异常项 人工处理状态请求。 */
 export interface UpdateIssueHandlingRequest {
   id: string;
   status: IssueHandlingStatus;
   reason: string;
 }
 
-/** Issue调查证据包导出响应。 */
+/** 异常项调查证据包导出响应。 */
 export interface IssueContextExport {
   format: string;
   filename: string;
@@ -164,16 +164,16 @@ export interface IssueContextExport {
   coverage: IssueCoverage | undefined;
 }
 
-/** Admin 集群洞察 Issue 查询服务。 */
+/** Admin 集群洞察 异常项 查询服务。 */
 export interface IssueService {
-  /** 分页查询当前可见的 Issue。 */
+  /** 分页查询当前可见的 异常项。 */
   PageIssue(request: PageIssueRequest): Promise<PageIssueResponse>;
-  /** 查询单个 Issue 当前投影。 */
+  /** 查询单个 异常项 当前投影。 */
   GetIssue(request: GetIssueRequest): Promise<Issue>;
-  /** 查询 Issue 的有界证据上下文。 */
+  /** 查询 异常项 的有界证据上下文。 */
   GetIssueContext(request: GetIssueContextRequest): Promise<IssueContext>;
-  /** 导出 Issue 的有界调查证据包。 */
+  /** 导出 异常项 的有界调查证据包。 */
   ExportIssueContext(request: ExportIssueContextRequest): Promise<IssueContextExport>;
-  /** 更新 Issue 的人工处理状态。 */
+  /** 更新 异常项 的人工处理状态。 */
   UpdateIssueHandling(request: UpdateIssueHandlingRequest): Promise<Issue>;
 }

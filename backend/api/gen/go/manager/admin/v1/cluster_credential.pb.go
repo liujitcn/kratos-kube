@@ -556,12 +556,12 @@ const file_manager_admin_v1_cluster_credential_proto_rawDesc = "" +
 	";manager.admin.v1.get_cluster_credential_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id\"\x85\x02\n" +
 	"\x1eDeleteClusterCredentialRequest\x12\xe2\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xd1\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xad\x01\xba\x01\xa9\x01\n" +
-	">manager.admin.v1.delete_cluster_credential_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xa5\x05\n" +
-	"\x18ClusterCredentialService\x12\xa7\x01\n" +
-	"\x15PageClusterCredential\x12..manager.admin.v1.PageClusterCredentialRequest\x1a/.manager.admin.v1.PageClusterCredentialResponse\"-\x82\xd3\xe4\x93\x02'\x12%/api/v1/admin/kube/cluster-credential\x12\x9e\x01\n" +
-	"\x14GetClusterCredential\x12-.manager.admin.v1.GetClusterCredentialRequest\x1a#.manager.admin.v1.ClusterCredential\"2\x82\xd3\xe4\x93\x02,\x12*/api/v1/admin/kube/cluster-credential/{id}\x12\xa3\x01\n" +
-	"\x15SaveClusterCredential\x12..manager.admin.v1.SaveClusterCredentialRequest\x1a#.manager.admin.v1.ClusterCredential\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/v1/admin/kube/cluster-credential/save\x12\x97\x01\n" +
-	"\x17DeleteClusterCredential\x120.manager.admin.v1.DeleteClusterCredentialRequest\x1a\x16.google.protobuf.Empty\"2\x82\xd3\xe4\x93\x02,**/api/v1/admin/kube/cluster-credential/{id}B\xdd\x01\n" +
+	">manager.admin.v1.delete_cluster_credential_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xb1\x05\n" +
+	"\x18ClusterCredentialService\x12\xaa\x01\n" +
+	"\x15PageClusterCredential\x12..manager.admin.v1.PageClusterCredentialRequest\x1a/.manager.admin.v1.PageClusterCredentialResponse\"0\x82\xd3\xe4\x93\x02*\x12(/api/v1/admin/manager/cluster-credential\x12\xa1\x01\n" +
+	"\x14GetClusterCredential\x12-.manager.admin.v1.GetClusterCredentialRequest\x1a#.manager.admin.v1.ClusterCredential\"5\x82\xd3\xe4\x93\x02/\x12-/api/v1/admin/manager/cluster-credential/{id}\x12\xa6\x01\n" +
+	"\x15SaveClusterCredential\x12..manager.admin.v1.SaveClusterCredentialRequest\x1a#.manager.admin.v1.ClusterCredential\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/v1/admin/manager/cluster-credential/save\x12\x9a\x01\n" +
+	"\x17DeleteClusterCredential\x120.manager.admin.v1.DeleteClusterCredentialRequest\x1a\x16.google.protobuf.Empty\"5\x82\xd3\xe4\x93\x02/*-/api/v1/admin/manager/cluster-credential/{id}B\xdd\x01\n" +
 	"\x14com.manager.admin.v1B\x16ClusterCredentialProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

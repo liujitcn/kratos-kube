@@ -27,7 +27,7 @@ type MetricsServiceHTTPServer interface {
 
 func RegisterMetricsServiceHTTPServer(s *http.Server, srv MetricsServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/app/kube/metrics/trend", _MetricsService_GetMetricTrend0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/metrics/trend", _MetricsService_GetMetricTrend0_HTTP_Handler(srv))
 }
 
 func _MetricsService_GetMetricTrend0_HTTP_Handler(srv MetricsServiceHTTPServer) func(ctx http.Context) error {
@@ -65,7 +65,7 @@ func NewMetricsServiceHTTPClient(client *http.Client) MetricsServiceHTTPClient {
 // GetMetricTrend 查询授权集群指标趋势。
 func (c *MetricsServiceHTTPClientImpl) GetMetricTrend(ctx context.Context, in *GetMetricTrendRequest, opts ...http.CallOption) (*GetMetricTrendResponse, error) {
 	var out GetMetricTrendResponse
-	pattern := "/api/v1/app/kube/metrics/trend"
+	pattern := "/api/v1/app/manager/metrics/trend"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

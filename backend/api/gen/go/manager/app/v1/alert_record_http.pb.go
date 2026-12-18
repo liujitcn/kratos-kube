@@ -30,8 +30,8 @@ type AlertRecordServiceHTTPServer interface {
 
 func RegisterAlertRecordServiceHTTPServer(s *http.Server, srv AlertRecordServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/app/kube/alerts", _AlertRecordService_ListAlert0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/app/kube/alert/{id}", _AlertRecordService_GetAlert0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/alerts", _AlertRecordService_ListAlert0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/alert/{id}", _AlertRecordService_GetAlert0_HTTP_Handler(srv))
 }
 
 func _AlertRecordService_ListAlert0_HTTP_Handler(srv AlertRecordServiceHTTPServer) func(ctx http.Context) error {
@@ -93,7 +93,7 @@ func NewAlertRecordServiceHTTPClient(client *http.Client) AlertRecordServiceHTTP
 // GetAlert 查询授权告警记录详情
 func (c *AlertRecordServiceHTTPClientImpl) GetAlert(ctx context.Context, in *GetAlertRequest, opts ...http.CallOption) (*GetAlertResponse, error) {
 	var out GetAlertResponse
-	pattern := "/api/v1/app/kube/alert/{id}"
+	pattern := "/api/v1/app/manager/alert/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -110,7 +110,7 @@ func (c *AlertRecordServiceHTTPClientImpl) GetAlert(ctx context.Context, in *Get
 // ListAlert 查询授权告警列表。
 func (c *AlertRecordServiceHTTPClientImpl) ListAlert(ctx context.Context, in *ListAlertRequest, opts ...http.CallOption) (*ListAlertResponse, error) {
 	var out ListAlertResponse
-	pattern := "/api/v1/app/kube/alerts"
+	pattern := "/api/v1/app/manager/alerts"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

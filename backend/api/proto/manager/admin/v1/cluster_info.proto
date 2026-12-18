@@ -15,35 +15,35 @@ service ClusterInfoService {
   // 查询已授权集群的选项，包含历史记录所属的退役集群。
   rpc OptionClusterInfo(OptionClusterInfoRequest) returns (OptionClusterInfoResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/cluster-info/option"
+      get: "/api/v1/admin/manager/cluster-info/option"
     };
   }
 
   // 查询已授权启用集群的监控总览。
   rpc ListClusterOverview(ListClusterOverviewRequest) returns (ListClusterOverviewResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/cluster-overview"
+      get: "/api/v1/admin/manager/cluster-overview"
     };
   }
 
   // 分页查询集群列表
   rpc PageClusterInfo(PageClusterInfoRequest) returns (PageClusterInfoResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/cluster-info"
+      get: "/api/v1/admin/manager/cluster-info"
     };
   }
 
   // 查询集群详情
   rpc GetClusterInfo(GetClusterInfoRequest) returns (ClusterInfo) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/cluster-info/{id}"
+      get: "/api/v1/admin/manager/cluster-info/{id}"
     };
   }
 
   // 新增或更新集群
   rpc SaveClusterInfo(SaveClusterInfoRequest) returns (ClusterInfo) {
     option (google.api.http) = {
-      post: "/api/v1/admin/kube/cluster-info/save"
+      post: "/api/v1/admin/manager/cluster-info/save"
       body: "*"
     };
   }
@@ -51,14 +51,14 @@ service ClusterInfoService {
   // 删除集群
   rpc DeleteClusterInfo(DeleteClusterInfoRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = {
-      delete: "/api/v1/admin/kube/cluster-info/{id}"
+      delete: "/api/v1/admin/manager/cluster-info/{id}"
     };
   }
 
   // 验证已登记集群的连接及实际身份。
   rpc TestClusterConnection(TestClusterConnectionRequest) returns (TestClusterConnectionResponse) {
     option (google.api.http) = {
-      post: "/api/v1/admin/kube/cluster-info/{id}/test"
+      post: "/api/v1/admin/manager/cluster-info/{id}/test"
       body: "*"
     };
   }

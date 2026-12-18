@@ -13,17 +13,17 @@ import (
 	server "github.com/mark3labs/mcp-go/server"
 )
 
-// RegisterIssueServiceMCPTools 注册App Issue只读查询服务的 MCP Tool。
+// RegisterIssueServiceMCPTools 注册App 异常项只读查询服务的 MCP Tool。
 func RegisterIssueServiceMCPTools(mcpServer *server.MCPServer, issueServiceServer IssueServiceServer) {
 	RegisterIssueServiceListIssueMCPTool(mcpServer, issueServiceServer)
 	RegisterIssueServiceGetIssueMCPTool(mcpServer, issueServiceServer)
 }
 
-// RegisterIssueServiceListIssueMCPTool 注册分页查询当前用户可见的活动Issue摘要的 MCP Tool。
+// RegisterIssueServiceListIssueMCPTool 注册分页查询当前用户可见的活动异常项摘要的 MCP Tool。
 func RegisterIssueServiceListIssueMCPTool(mcpServer *server.MCPServer, issueServiceServer IssueServiceServer) {
 	mcpServer.AddTool(
 		mcp.NewTool("manager_app_v1_issue_service_list_issue",
-			mcp.WithDescription("分页查询当前用户可见的活动Issue摘要。"),
+			mcp.WithDescription("分页查询当前用户可见的活动异常项摘要。"),
 			mcp.WithInputSchema[*ListIssueRequest](),
 			mcp.WithOutputSchema[*ListIssueResponse](),
 		),
@@ -43,11 +43,11 @@ func RegisterIssueServiceListIssueMCPTool(mcpServer *server.MCPServer, issueServ
 	)
 }
 
-// RegisterIssueServiceGetIssueMCPTool 注册查询当前用户可见的Issue摘要的 MCP Tool。
+// RegisterIssueServiceGetIssueMCPTool 注册查询当前用户可见的异常项摘要的 MCP Tool。
 func RegisterIssueServiceGetIssueMCPTool(mcpServer *server.MCPServer, issueServiceServer IssueServiceServer) {
 	mcpServer.AddTool(
 		mcp.NewTool("manager_app_v1_issue_service_get_issue",
-			mcp.WithDescription("查询当前用户可见的Issue摘要。"),
+			mcp.WithDescription("查询当前用户可见的异常项摘要。"),
 			mcp.WithInputSchema[*GetIssueRequest](),
 			mcp.WithOutputSchema[*IssueOverview](),
 		),

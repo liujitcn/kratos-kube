@@ -59,7 +59,7 @@ async function register() {
   try {
     const detail = await clusterServiceService.RegisterDiscoveredClusterService(registration);
     registerVisible.value = false;
-    await router.push({ path: "/kube/releases/managed", query: { application_id: detail.application?.id ?? "" } });
+    await router.push({ path: "/manager/releases/managed", query: { application_id: detail.application?.id ?? "" } });
   } finally {
     registering.value = false;
   }

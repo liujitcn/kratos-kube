@@ -1505,16 +1505,16 @@ const file_manager_admin_v1_resource_info_proto_rawDesc = "" +
 	"=manager.admin.v1.get_namespace_statistics_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id\"\xff\x01\n" +
 	"\x1bReadResourceManifestRequest\x12\xdf\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xce\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xaa\x01\xba\x01\xa6\x01\n" +
-	";manager.admin.v1.read_resource_manifest_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\x8d\t\n" +
-	"\x13ResourceInfoService\x12\xb9\x01\n" +
-	"\x17OptionResourceNamespace\x120.manager.admin.v1.OptionResourceNamespaceRequest\x1a1.manager.admin.v1.OptionResourceNamespaceResponse\"9\x82\xd3\xe4\x93\x023\x121/api/v1/admin/kube/resource-info/namespace-option\x12\x93\x01\n" +
-	"\x10PageResourceInfo\x12).manager.admin.v1.PageResourceInfoRequest\x1a*.manager.admin.v1.PageResourceInfoResponse\"(\x82\xd3\xe4\x93\x02\"\x12 /api/v1/admin/kube/resource-info\x12\x8a\x01\n" +
-	"\x0fGetResourceInfo\x12(.manager.admin.v1.GetResourceInfoRequest\x1a\x1e.manager.admin.v1.ResourceInfo\"-\x82\xd3\xe4\x93\x02'\x12%/api/v1/admin/kube/resource-info/{id}\x12\xbf\x01\n" +
-	"\x16GetNamespaceStatistics\x12/.manager.admin.v1.GetNamespaceStatisticsRequest\x1a0.manager.admin.v1.GetNamespaceStatisticsResponse\"B\x82\xd3\xe4\x93\x02<\x12:/api/v1/admin/kube/resource-info/{id}/namespace-statistics\x12\xad\x01\n" +
-	"\x14ReadResourceManifest\x12-.manager.admin.v1.ReadResourceManifestRequest\x1a..manager.admin.v1.ReadResourceManifestResponse\"6\x82\xd3\xe4\x93\x020\x12./api/v1/admin/kube/resource-info/{id}/manifest\x12\x96\x01\n" +
-	"\x10CompareResources\x12).manager.admin.v1.CompareResourcesRequest\x1a*.manager.admin.v1.CompareResourcesResponse\"+\x82\xd3\xe4\x93\x02%\x12#/api/v1/admin/kube/resource-compare\x12\x8b\x01\n" +
+	";manager.admin.v1.read_resource_manifest_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xa2\t\n" +
+	"\x13ResourceInfoService\x12\xbc\x01\n" +
+	"\x17OptionResourceNamespace\x120.manager.admin.v1.OptionResourceNamespaceRequest\x1a1.manager.admin.v1.OptionResourceNamespaceResponse\"<\x82\xd3\xe4\x93\x026\x124/api/v1/admin/manager/resource-info/namespace-option\x12\x96\x01\n" +
+	"\x10PageResourceInfo\x12).manager.admin.v1.PageResourceInfoRequest\x1a*.manager.admin.v1.PageResourceInfoResponse\"+\x82\xd3\xe4\x93\x02%\x12#/api/v1/admin/manager/resource-info\x12\x8d\x01\n" +
+	"\x0fGetResourceInfo\x12(.manager.admin.v1.GetResourceInfoRequest\x1a\x1e.manager.admin.v1.ResourceInfo\"0\x82\xd3\xe4\x93\x02*\x12(/api/v1/admin/manager/resource-info/{id}\x12\xc2\x01\n" +
+	"\x16GetNamespaceStatistics\x12/.manager.admin.v1.GetNamespaceStatisticsRequest\x1a0.manager.admin.v1.GetNamespaceStatisticsResponse\"E\x82\xd3\xe4\x93\x02?\x12=/api/v1/admin/manager/resource-info/{id}/namespace-statistics\x12\xb0\x01\n" +
+	"\x14ReadResourceManifest\x12-.manager.admin.v1.ReadResourceManifestRequest\x1a..manager.admin.v1.ReadResourceManifestResponse\"9\x82\xd3\xe4\x93\x023\x121/api/v1/admin/manager/resource-info/{id}/manifest\x12\x99\x01\n" +
+	"\x10CompareResources\x12).manager.admin.v1.CompareResourcesRequest\x1a*.manager.admin.v1.CompareResourcesResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/manager/resource-compare\x12\x8e\x01\n" +
 	"\n" +
-	"ReadPodLog\x12#.manager.admin.v1.ReadPodLogRequest\x1a$.manager.admin.v1.ReadPodLogResponse\"2\x82\xd3\xe4\x93\x02,\x12*/api/v1/admin/kube/resource-info/{id}/logsB\xd8\x01\n" +
+	"ReadPodLog\x12#.manager.admin.v1.ReadPodLogRequest\x1a$.manager.admin.v1.ReadPodLogResponse\"5\x82\xd3\xe4\x93\x02/\x12-/api/v1/admin/manager/resource-info/{id}/logsB\xd8\x01\n" +
 	"\x14com.manager.admin.v1B\x11ResourceInfoProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

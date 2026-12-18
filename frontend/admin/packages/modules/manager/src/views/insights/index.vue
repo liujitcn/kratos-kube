@@ -1,72 +1,46 @@
 <template>
-  <el-card shadow="never" class="insight-card" v-loading="loading">
-    <SearchForm
-      :columns="searchColumns"
-      :search-param="searchParam"
+  <div class="table-box insight-page">
+    <ProTable
+      ref="table"
+      row-key="id"
+      :columns="activeColumns"
+      :request-api="requestApi"
+      :request-auto="false"
+      :init-param="{ page_size: 20 }"
       :search-col="{ xs: 1, sm: 2, md: 2, lg: 4, xl: 4 }"
-      :search="resetAndLoad"
-      :reset="resetSearch"
+      :tool-button="false"
+      :data-callback="handleResponse"
     >
-      <template #cluster="{ searchParam: params }">
-        <ClusterScopeSelect v-model="params.cluster" :scope="scope" />
+      <template #tableHeader>
+        <el-alert
+          v-if="coverage && !coverage.complete"
+          class="coverage-alert"
+          type="warning"
+          :closable="false"
+          show-icon
+          :title="coverageMessage"
+        />
       </template>
-    </SearchForm>
-
-    <el-alert
-      v-if="coverage && !coverage.complete"
-      class="coverage-alert"
-      type="warning"
-      :closable="false"
-      show-icon
-      :title="coverageMessage"
-    />
-
-    <ProTable
-      v-if="activeTab === 'traffic'"
-      row-key="id"
-      :data="trafficRows"
-      :pagination="false"
-      :tool-button="false"
-      :columns="trafficColumns"
-    />
-    <ProTable
-      v-else-if="activeTab === 'vulnerabilities'"
-      row-key="id"
-      :data="vulnerabilityRows"
-      :pagination="false"
-      :tool-button="false"
-      :columns="vulnerabilityColumns"
-    />
-    <ProTable v-else row-key="id" :data="driftRows" :pagination="false" :tool-button="false" :columns="driftColumns" />
-
-    <div class="pagination">
-      <el-pagination
-        v-model:current-page="pageNum"
-        v-model:page-size="pageSize"
-        :total="total"
-        :page-sizes="[20, 50, 100]"
-        layout="total, sizes, prev, pager, next"
-        @current-change="load"
-        @size-change="resetAndLoad"
-      />
-    </div>
-  </el-card>
+    </ProTable>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { computed, h, onMounted, reactive, ref, watch } from "vue";
+import { computed, h, onMounted, ref, watch } from "vue";
 import { ElTag } from "element-plus";
 import { t } from "@liujitcn/kratos-admin-core";
 import { useRoute } from "vue-router";
-import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
-import type { ColumnProps } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
+import type { ColumnProps, ProTableInstance, SearchRenderScope } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
 import ClusterScopeSelect from "../../components/clusters/ClusterScopeSelect.vue";
 import { useClusterScope } from "../../components/clusters/cluster-scope";
 import { clusterInsightService } from "../../api/manager/admin/v1/cluster_insight";
 import type {
   DeliveryDrift,
   InsightCoverage,
+  PageDeliveryDriftResponse,
+  PageTrafficEdgeResponse,
+  PageVulnerabilityResponse,
   TrafficEdgeSnapshot,
   Vulnerability
 } from "../../rpc/manager/admin/v1/cluster_insight";
@@ -83,34 +57,49 @@ function defaultTimeRange(): [Date, Date] {
 
 const route = useRoute();
 const scope = useClusterScope();
+const table = ref<ProTableInstance>();
 const activeTab = computed<InsightTab>(() => {
   if (route.path.endsWith("/vulnerabilities")) return "vulnerabilities";
   if (route.path.endsWith("/drift")) return "drift";
   return "traffic";
 });
-const searchParam = reactive({
-  cluster: "",
-  namespace: "",
-  timeRange: defaultTimeRange()
-});
-const pageNum = ref(1);
-const pageSize = ref(20);
-const total = ref(0);
-const loading = ref(false);
 const coverage = ref<InsightCoverage>();
-const trafficRows = ref<TrafficEdgeSnapshot[]>([]);
-const vulnerabilityRows = ref<Vulnerability[]>([]);
-const driftRows = ref<DeliveryDrift[]>([]);
-let generation = 0;
 
-const searchColumns = computed(() => [
-  { prop: "cluster", label: scope.scopeLabel.value },
-  { prop: "namespace", label: t("manager.kube.field.namespace"), search: { el: "input" as const } },
+/** 将标准搜索表单中的集群选择器绑定到 ProTable 的搜索参数。 */
+function renderClusterSearch({ searchParam }: SearchRenderScope) {
+  return h(ClusterScopeSelect, {
+    scope,
+    modelValue: String(searchParam.cluster || ""),
+    "onUpdate:modelValue": (value: string | undefined) => { searchParam.cluster = value ?? ""; }
+  });
+}
+
+renderClusterSearch.inheritAttrs = false;
+
+const searchColumns = computed<ColumnProps[]>(() => [
+  {
+    prop: "cluster",
+    label: scope.scopeLabel.value,
+    isShow: false,
+    isSetting: false,
+    search: { key: "cluster", order: 1, render: renderClusterSearch }
+  },
+  {
+    prop: "namespace",
+    label: t("manager.kube.field.namespace"),
+    isShow: false,
+    isSetting: false,
+    search: { el: "input", order: 2 }
+  },
   {
     prop: "timeRange",
     label: t("manager.kube.insight.time_window"),
+    isShow: false,
+    isSetting: false,
     search: {
-      el: "date-picker" as const,
+      el: "date-picker",
+      order: 3,
+      defaultValue: defaultTimeRange(),
       props: {
         type: "datetimerange",
         rangeSeparator: "-",
@@ -175,6 +164,11 @@ const driftColumns: ColumnProps[] = [
   { prop: "last_observed_at", label: t("manager.kube.insight.last_observed_at"), minWidth: 180 }
 ];
 
+const activeColumns = computed<ColumnProps[]>(() => {
+  const columns = activeTab.value === "traffic" ? trafficColumns : activeTab.value === "vulnerabilities" ? vulnerabilityColumns : driftColumns;
+  return [...columns, ...searchColumns.value];
+});
+
 const coverageMessage = computed(() => {
   if (!coverage.value) return "";
   const reason = coverage.value.limited_by ? ` (${coverage.value.limited_by})` : "";
@@ -184,82 +178,42 @@ const coverageMessage = computed(() => {
   return `${t("manager.kube.insight.incomplete")}${reason}`;
 });
 
-function requestTimes() {
-  return { from_time: searchParam.timeRange?.[0]?.toISOString() ?? "", to_time: searchParam.timeRange?.[1]?.toISOString() ?? "" };
+function requestTimes(value: unknown) {
+  const range = Array.isArray(value) ? value : [];
+  const toISOString = (item: unknown) => item instanceof Date ? item.toISOString() : typeof item === "string" ? item : "";
+  return { from_time: toISOString(range[0]), to_time: toISOString(range[1]) };
 }
 
-async function load() {
-  const current = ++generation;
-  if (!searchParam.cluster) {
-    total.value = 0;
-    coverage.value = undefined;
-    trafficRows.value = [];
-    vulnerabilityRows.value = [];
-    driftRows.value = [];
-    return;
+type InsightResponse = PageTrafficEdgeResponse | PageVulnerabilityResponse | PageDeliveryDriftResponse;
+
+/** 根据当前洞察页面调用对应分页接口，交给 ProTable 统一管理分页参数。 */
+async function requestApi(params: Record<string, any>): Promise<InsightResponse> {
+  const base = {
+    cluster_id: String(params.cluster || ""),
+    namespace: String(params.namespace || ""),
+    page_num: Number(params.page_num || 1),
+    page_size: Number(params.page_size || 20)
+  };
+  if (!base.cluster_id) return { items: [], total: 0, coverage: undefined };
+  if (activeTab.value === "traffic") {
+    return clusterInsightService.PageTrafficEdge({ ...base, resource_uid: "", source: "", ...requestTimes(params.timeRange) });
   }
-  loading.value = true;
-  try {
-    const base = {
-      cluster_id: searchParam.cluster,
-      namespace: searchParam.namespace,
-      page_num: pageNum.value,
-      page_size: pageSize.value
-    };
-    if (activeTab.value === "traffic") {
-      const result = await clusterInsightService.PageTrafficEdge({ ...base, resource_uid: "", source: "", ...requestTimes() });
-      if (current !== generation) return;
-      trafficRows.value = result.items ?? [];
-      total.value = result.total ?? 0;
-      coverage.value = result.coverage;
-    } else if (activeTab.value === "vulnerabilities") {
-      const result = await clusterInsightService.PageVulnerability({
-        ...base,
-        resource_uid: "",
-        image: "",
-        severity: "",
-        freshness: ""
-      });
-      if (current !== generation) return;
-      vulnerabilityRows.value = result.items ?? [];
-      total.value = result.total ?? 0;
-      coverage.value = result.coverage;
-    } else {
-      const result = await clusterInsightService.PageDeliveryDrift({
-        ...base,
-        resource_uid: "",
-        source_type: "",
-        drift_status: "",
-        ...requestTimes()
-      });
-      if (current !== generation) return;
-      driftRows.value = result.items ?? [];
-      total.value = result.total ?? 0;
-      coverage.value = result.coverage;
-    }
-  } finally {
-    if (current === generation) loading.value = false;
+  if (activeTab.value === "vulnerabilities") {
+    return clusterInsightService.PageVulnerability({ ...base, resource_uid: "", image: "", severity: "", freshness: "" });
   }
+  return clusterInsightService.PageDeliveryDrift({
+    ...base,
+    resource_uid: "",
+    source_type: "",
+    drift_status: "",
+    ...requestTimes(params.timeRange)
+  });
 }
 
-function resetAndLoad() {
-  pageNum.value = 1;
-  return load();
-}
-
-/** 重置集群洞察筛选条件并重新加载默认时间范围。 */
-function resetSearch() {
-  searchParam.cluster = scope.clusters.value[0]?.id ?? "";
-  searchParam.namespace = "";
-  searchParam.timeRange = defaultTimeRange();
-  pageNum.value = 1;
-  return load();
-}
-
-/** 在 集群洞察 菜单切换后重新加载对应的洞察数据。 */
-function reloadForRoute() {
-  pageNum.value = 1;
-  return load();
+/** 将洞察接口的 items/total/coverage 响应转换为 ProTable 标准分页结构。 */
+function handleResponse(response: InsightResponse) {
+  coverage.value = response.coverage;
+  return { list: response.items ?? [], total: response.total ?? 0 };
 }
 
 function endpoint(name: string, namespaceValue: string, kind: string) {
@@ -321,24 +275,18 @@ function severityType(value: string): "success" | "warning" | "danger" | "info" 
 
 onMounted(async () => {
   await scope.load();
-  searchParam.cluster = scope.clusters.value[0]?.id ?? "";
-  await load();
+  await table.value?.getTableList();
 });
 
-watch(() => route.path, reloadForRoute);
+watch(() => route.path, () => {
+  coverage.value = undefined;
+  table.value?.handleCurrentChange(1);
+});
 </script>
 
 <style scoped>
-.insight-card {
-  min-height: 560px;
-}
 .coverage-alert {
-  margin-bottom: 12px;
-}
-.pagination {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 16px;
+  margin: 0;
 }
 :deep(.el-table small),
 small {

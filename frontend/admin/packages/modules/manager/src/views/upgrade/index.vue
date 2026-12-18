@@ -1,6 +1,6 @@
 <template>
   <div v-if="!isItemsView" class="upgrade-page">
-    <el-card shadow="never" v-if="BUTTONS['kube:assessment:run']">
+    <el-card shadow="never" class="admin-page-card" v-if="BUTTONS['kube:assessment:run']">
       <el-space wrap>
         <ClusterScopeSelect v-model="cluster" :scope="scope" :allowed-ids="clusters.map(item => item.id)" style="width: 250px" />
         <el-input v-model="version" placeholder="v1.38.0" style="width: 180px" />
@@ -48,7 +48,7 @@ async function run() {
     const result = await assessmentTaskService.RunAssessment({ cluster_id: cluster.value, assessment_type: 1, target_version: version.value, resource_id: '' });
     if (Number(result.status) === 3) {
       ElMessage.success(t('common.message.success'));
-      await router.push({ path: '/kube/upgrade/items', query: { assessment_id: result.id } });
+      await router.push({ path: '/manager/upgrade/items', query: { assessment_id: result.id } });
     }
     else ElMessage.error(result.error_message);
   } finally { running.value = false; }

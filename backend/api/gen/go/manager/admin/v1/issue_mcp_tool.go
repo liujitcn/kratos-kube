@@ -13,7 +13,7 @@ import (
 	server "github.com/mark3labs/mcp-go/server"
 )
 
-// RegisterIssueServiceMCPTools 注册Admin 集群洞察 Issue 查询服务的 MCP Tool。
+// RegisterIssueServiceMCPTools 注册Admin 集群洞察 异常项 查询服务的 MCP Tool。
 func RegisterIssueServiceMCPTools(mcpServer *server.MCPServer, issueServiceServer IssueServiceServer) {
 	RegisterIssueServicePageIssueMCPTool(mcpServer, issueServiceServer)
 	RegisterIssueServiceGetIssueMCPTool(mcpServer, issueServiceServer)
@@ -22,11 +22,11 @@ func RegisterIssueServiceMCPTools(mcpServer *server.MCPServer, issueServiceServe
 	RegisterIssueServiceUpdateIssueHandlingMCPTool(mcpServer, issueServiceServer)
 }
 
-// RegisterIssueServicePageIssueMCPTool 注册分页查询当前可见的 Issue的 MCP Tool。
+// RegisterIssueServicePageIssueMCPTool 注册分页查询当前可见的 异常项的 MCP Tool。
 func RegisterIssueServicePageIssueMCPTool(mcpServer *server.MCPServer, issueServiceServer IssueServiceServer) {
 	mcpServer.AddTool(
 		mcp.NewTool("manager_admin_v1_issue_service_page_issue",
-			mcp.WithDescription("分页查询当前可见的 Issue。"),
+			mcp.WithDescription("分页查询当前可见的 异常项。"),
 			mcp.WithInputSchema[*PageIssueRequest](),
 			mcp.WithOutputSchema[*PageIssueResponse](),
 		),
@@ -46,11 +46,11 @@ func RegisterIssueServicePageIssueMCPTool(mcpServer *server.MCPServer, issueServ
 	)
 }
 
-// RegisterIssueServiceGetIssueMCPTool 注册查询单个 Issue 当前投影的 MCP Tool。
+// RegisterIssueServiceGetIssueMCPTool 注册查询单个 异常项 当前投影的 MCP Tool。
 func RegisterIssueServiceGetIssueMCPTool(mcpServer *server.MCPServer, issueServiceServer IssueServiceServer) {
 	mcpServer.AddTool(
 		mcp.NewTool("manager_admin_v1_issue_service_get_issue",
-			mcp.WithDescription("查询单个 Issue 当前投影。"),
+			mcp.WithDescription("查询单个 异常项 当前投影。"),
 			mcp.WithInputSchema[*GetIssueRequest](),
 			mcp.WithOutputSchema[*Issue](),
 		),
@@ -70,11 +70,11 @@ func RegisterIssueServiceGetIssueMCPTool(mcpServer *server.MCPServer, issueServi
 	)
 }
 
-// RegisterIssueServiceGetIssueContextMCPTool 注册查询 Issue 的有界证据上下文的 MCP Tool。
+// RegisterIssueServiceGetIssueContextMCPTool 注册查询 异常项 的有界证据上下文的 MCP Tool。
 func RegisterIssueServiceGetIssueContextMCPTool(mcpServer *server.MCPServer, issueServiceServer IssueServiceServer) {
 	mcpServer.AddTool(
 		mcp.NewTool("manager_admin_v1_issue_service_get_issue_context",
-			mcp.WithDescription("查询 Issue 的有界证据上下文。"),
+			mcp.WithDescription("查询 异常项 的有界证据上下文。"),
 			mcp.WithInputSchema[*GetIssueContextRequest](),
 			mcp.WithOutputSchema[*IssueContext](),
 		),
@@ -94,11 +94,11 @@ func RegisterIssueServiceGetIssueContextMCPTool(mcpServer *server.MCPServer, iss
 	)
 }
 
-// RegisterIssueServiceExportIssueContextMCPTool 注册导出 Issue 的有界调查证据包的 MCP Tool。
+// RegisterIssueServiceExportIssueContextMCPTool 注册导出 异常项 的有界调查证据包的 MCP Tool。
 func RegisterIssueServiceExportIssueContextMCPTool(mcpServer *server.MCPServer, issueServiceServer IssueServiceServer) {
 	mcpServer.AddTool(
 		mcp.NewTool("manager_admin_v1_issue_service_export_issue_context",
-			mcp.WithDescription("导出 Issue 的有界调查证据包。"),
+			mcp.WithDescription("导出 异常项 的有界调查证据包。"),
 			mcp.WithInputSchema[*ExportIssueContextRequest](),
 			mcp.WithOutputSchema[*IssueContextExport](),
 		),
@@ -118,11 +118,11 @@ func RegisterIssueServiceExportIssueContextMCPTool(mcpServer *server.MCPServer, 
 	)
 }
 
-// RegisterIssueServiceUpdateIssueHandlingMCPTool 注册更新 Issue 的人工处理状态的 MCP Tool。
+// RegisterIssueServiceUpdateIssueHandlingMCPTool 注册更新 异常项 的人工处理状态的 MCP Tool。
 func RegisterIssueServiceUpdateIssueHandlingMCPTool(mcpServer *server.MCPServer, issueServiceServer IssueServiceServer) {
 	mcpServer.AddTool(
 		mcp.NewTool("manager_admin_v1_issue_service_update_issue_handling",
-			mcp.WithDescription("更新 Issue 的人工处理状态。"),
+			mcp.WithDescription("更新 异常项 的人工处理状态。"),
 			mcp.WithInputSchema[*UpdateIssueHandlingRequest](),
 			mcp.WithOutputSchema[*Issue](),
 		),

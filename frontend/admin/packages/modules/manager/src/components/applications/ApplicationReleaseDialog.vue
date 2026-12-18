@@ -17,7 +17,7 @@
       <el-form-item v-if="request.action !== 'uninstall'" :label="label('version')"><el-select v-model="request.version_id" style="width:100%"><el-option v-for="item in versions.filter(row => row.status === 2)" :key="item.id" :label="item.version" :value="item.id" /></el-select></el-form-item>
     </el-form>
     <el-alert v-if="result || preview" :type="(result || preview)?.status === 3 ? 'success' : 'warning'" :title="statusMessage" :closable="false" />
-    <div v-if="result || preview" class="no-card kube-inline-table">
+    <div v-if="result || preview" class="kube-inline-table">
       <ApplicationReleaseItems :items="(result || preview)?.items || []" />
     </div>
     <template #footer><el-button :disabled="running" @click="visible=false">{{ t('common.action.close') }}</el-button><el-button v-if="!result" :loading="running" :disabled="!valid" @click="loadPreview">{{ label('preview') }}</el-button><el-button v-if="!result" type="primary" :loading="running" :disabled="preview?.status !== 3" @click="execute()">{{ label('confirm_release') }}</el-button><el-button v-if="result?.status === 2" :loading="running" @click="execute(true)">{{ label('recheck_release') }}</el-button></template>

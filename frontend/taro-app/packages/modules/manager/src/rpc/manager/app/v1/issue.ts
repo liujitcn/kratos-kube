@@ -7,7 +7,7 @@
 /* eslint-disable */
 import type { Severity } from "../../common/v1/enums";
 
-/** App Issue列表查询条件。 */
+/** App 异常项列表查询条件。 */
 export interface ListIssueRequest {
   cluster_id: string;
   namespace: string;
@@ -18,7 +18,7 @@ export interface ListIssueRequest {
   page_size: number;
 }
 
-/** App Issue摘要。 */
+/** App 异常项摘要。 */
 export interface IssueOverview {
   id: string;
   cluster_id: string;
@@ -32,21 +32,21 @@ export interface IssueOverview {
   observed_at: string;
 }
 
-/** App Issue列表响应。 */
+/** App 异常项列表响应。 */
 export interface ListIssueResponse {
   issues: IssueOverview[];
   total: number;
 }
 
-/** App Issue详情查询条件。 */
+/** App 异常项详情查询条件。 */
 export interface GetIssueRequest {
   id: string;
 }
 
-/** App Issue只读查询服务。 */
+/** App 异常项只读查询服务。 */
 export interface IssueService {
-  /** 分页查询当前用户可见的活动Issue摘要。 */
+  /** 分页查询当前用户可见的活动异常项摘要。 */
   ListIssue(request: ListIssueRequest): Promise<ListIssueResponse>;
-  /** 查询当前用户可见的Issue摘要。 */
+  /** 查询当前用户可见的异常项摘要。 */
   GetIssue(request: GetIssueRequest): Promise<IssueOverview>;
 }

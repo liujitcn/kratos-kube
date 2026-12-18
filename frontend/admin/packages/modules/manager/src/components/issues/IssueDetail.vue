@@ -24,7 +24,7 @@
     <el-empty v-if="!loading && !context?.evidence?.length" :description="t('manager.kube.no_issue_evidence')" />
     <el-timeline v-else>
       <el-timeline-item v-for="item in context?.evidence ?? []" :key="`${item.type}:${item.source_ref}`" :timestamp="item.observed_at" placement="top">
-        <el-card shadow="never">
+        <el-card shadow="never" class="admin-page-card">
           <div class="evidence-title">{{ item.type }} · {{ item.source }}</div>
           <div class="evidence-summary">{{ item.summary || '—' }}</div>
           <div class="evidence-meta">{{ item.source_ref }}<span v-if="item.resource_version"> · rv={{ item.resource_version }}</span></div>

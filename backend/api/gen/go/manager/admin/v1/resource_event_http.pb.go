@@ -30,8 +30,8 @@ type ResourceEventServiceHTTPServer interface {
 
 func RegisterResourceEventServiceHTTPServer(s *http.Server, srv ResourceEventServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/resource-event", _ResourceEventService_PageResourceEvent0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/resource-event/{id}", _ResourceEventService_GetResourceEvent0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-event", _ResourceEventService_PageResourceEvent0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-event/{id}", _ResourceEventService_GetResourceEvent0_HTTP_Handler(srv))
 }
 
 func _ResourceEventService_PageResourceEvent0_HTTP_Handler(srv ResourceEventServiceHTTPServer) func(ctx http.Context) error {
@@ -93,7 +93,7 @@ func NewResourceEventServiceHTTPClient(client *http.Client) ResourceEventService
 // GetResourceEvent 查询资源事件详情
 func (c *ResourceEventServiceHTTPClientImpl) GetResourceEvent(ctx context.Context, in *GetResourceEventRequest, opts ...http.CallOption) (*ResourceEvent, error) {
 	var out ResourceEvent
-	pattern := "/api/v1/admin/kube/resource-event/{id}"
+	pattern := "/api/v1/admin/manager/resource-event/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -110,7 +110,7 @@ func (c *ResourceEventServiceHTTPClientImpl) GetResourceEvent(ctx context.Contex
 // PageResourceEvent 分页查询资源事件列表
 func (c *ResourceEventServiceHTTPClientImpl) PageResourceEvent(ctx context.Context, in *PageResourceEventRequest, opts ...http.CallOption) (*PageResourceEventResponse, error) {
 	var out PageResourceEventResponse
-	pattern := "/api/v1/admin/kube/resource-event"
+	pattern := "/api/v1/admin/manager/resource-event"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

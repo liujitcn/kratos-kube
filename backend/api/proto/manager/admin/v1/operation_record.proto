@@ -12,21 +12,21 @@ service OperationRecordService {
   // 分页查询运维操作记录列表
   rpc PageOperationRecord(PageOperationRecordRequest) returns (PageOperationRecordResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/operation-record"
+      get: "/api/v1/admin/manager/operation-record"
     };
   }
 
   // 查询运维操作记录详情
   rpc GetOperationRecord(GetOperationRecordRequest) returns (OperationRecord) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/operation-record/{id}"
+      get: "/api/v1/admin/manager/operation-record/{id}"
     };
   }
 
   // 创建指定集群和命名空间内的部署资源并保存运维审计。
   rpc CreateManifest(CreateManifestRequest) returns (OperationRecord) {
     option (google.api.http) = {
-      post: "/api/v1/admin/kube/operation-record/manifest"
+      post: "/api/v1/admin/manager/operation-record/manifest"
       body: "*"
     };
   }
@@ -34,7 +34,7 @@ service OperationRecordService {
   // 执行已确认版本的工作负载操作并保存审计记录。
   rpc RunWorkloadOperation(RunWorkloadOperationRequest) returns (OperationRecord) {
     option (google.api.http) = {
-      post: "/api/v1/admin/kube/operation-record/workload"
+      post: "/api/v1/admin/manager/operation-record/workload"
       body: "*"
     };
   }

@@ -992,12 +992,12 @@ const file_manager_app_v1_resource_info_proto_rawDesc = "" +
 	"\tresources\x18\x01 \x03(\v2 .manager.app.v1.ResourceOverviewB\x12\xbaG\x0f\x92\x02\f资源列表R\tresources\x12\"\n" +
 	"\x05total\x18\x02 \x01(\x03B\f\xbaG\t\x92\x02\x06总数R\x05total\"a\n" +
 	"\x13GetResourceResponse\x12J\n" +
-	"\bresource\x18\x01 \x01(\v2 .manager.app.v1.ResourceOverviewB\f\xbaG\t\x92\x02\x06详情R\bresource2\x91\x03\n" +
-	"\x13ResourceInfoService\x12}\n" +
-	"\fListResource\x12#.manager.app.v1.ListResourceRequest\x1a$.manager.app.v1.ListResourceResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v1/app/kube/resources\x12~\n" +
-	"\vGetResource\x12\".manager.app.v1.GetResourceRequest\x1a#.manager.app.v1.GetResourceResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/app/kube/resource/{id}\x12{\n" +
+	"\bresource\x18\x01 \x01(\v2 .manager.app.v1.ResourceOverviewB\f\xbaG\t\x92\x02\x06详情R\bresource2\x9c\x03\n" +
+	"\x13ResourceInfoService\x12\x80\x01\n" +
+	"\fListResource\x12#.manager.app.v1.ListResourceRequest\x1a$.manager.app.v1.ListResourceResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/app/manager/resources\x12\x81\x01\n" +
+	"\vGetResource\x12\".manager.app.v1.GetResourceRequest\x1a#.manager.app.v1.GetResourceResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/v1/app/manager/resource/{id}\x12~\n" +
 	"\n" +
-	"ReadPodLog\x12!.manager.app.v1.ReadPodLogRequest\x1a\".manager.app.v1.ReadPodLogResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/app/kube/pod/{id}/logsB\xca\x01\n" +
+	"ReadPodLog\x12!.manager.app.v1.ReadPodLogRequest\x1a\".manager.app.v1.ReadPodLogResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/v1/app/manager/pod/{id}/logsB\xca\x01\n" +
 	"\x12com.manager.app.v1B\x11ResourceInfoProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 
 var (

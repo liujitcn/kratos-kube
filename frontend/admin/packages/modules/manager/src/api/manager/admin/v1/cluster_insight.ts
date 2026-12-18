@@ -9,7 +9,7 @@ import type {
   ClusterInsightService,
 } from "../../../../rpc/manager/admin/v1/cluster_insight";
 
-const url = "/v1/admin/kube/insights";
+const url = "/v1/admin/manager/insights";
 
 /** 管理端 集群洞察 可选数据源洞察查询接口。 */
 export const clusterInsightService: ClusterInsightService = {

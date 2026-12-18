@@ -67,20 +67,20 @@ type ClusterServiceServiceHTTPServer interface {
 
 func RegisterClusterServiceServiceHTTPServer(s *http.Server, srv ClusterServiceServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/application", _ClusterServiceService_PageClusterService0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/application/release", _ClusterServiceService_ListClusterServiceReleases0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/application/{id}", _ClusterServiceService_GetClusterService0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/application/discovered/register", _ClusterServiceService_RegisterDiscoveredClusterService0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/application/{id}/sync", _ClusterServiceService_SyncDiscoveredClusterService0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/application/save", _ClusterServiceService_SaveClusterService0_HTTP_Handler(srv))
-	r.Handle("DELETE", "/api/v1/admin/kube/application/{id}", _ClusterServiceService_DeleteClusterService0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/application/manifest/preview", _ClusterServiceService_PreviewClusterServiceManifest0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/application/version/save", _ClusterServiceService_SaveClusterServiceVersion0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/application/version/compare", _ClusterServiceService_CompareClusterServiceVersion0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/application/version/{id}", _ClusterServiceService_GetClusterServiceVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/application/version/{id}/publish", _ClusterServiceService_PublishClusterServiceVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/application/release/preview", _ClusterServiceService_PreviewClusterServiceRelease0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/application/release/run", _ClusterServiceService_RunClusterServiceRelease0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/application", _ClusterServiceService_PageClusterService0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/application/release", _ClusterServiceService_ListClusterServiceReleases0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/application/{id}", _ClusterServiceService_GetClusterService0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/application/discovered/register", _ClusterServiceService_RegisterDiscoveredClusterService0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/application/{id}/sync", _ClusterServiceService_SyncDiscoveredClusterService0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/application/save", _ClusterServiceService_SaveClusterService0_HTTP_Handler(srv))
+	r.Handle("DELETE", "/api/v1/admin/manager/application/{id}", _ClusterServiceService_DeleteClusterService0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/application/manifest/preview", _ClusterServiceService_PreviewClusterServiceManifest0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/application/version/save", _ClusterServiceService_SaveClusterServiceVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/application/version/compare", _ClusterServiceService_CompareClusterServiceVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/application/version/{id}", _ClusterServiceService_GetClusterServiceVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/application/version/{id}/publish", _ClusterServiceService_PublishClusterServiceVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/application/release/preview", _ClusterServiceService_PreviewClusterServiceRelease0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/application/release/run", _ClusterServiceService_RunClusterServiceRelease0_HTTP_Handler(srv))
 }
 
 func _ClusterServiceService_PageClusterService0_HTTP_Handler(srv ClusterServiceServiceHTTPServer) func(ctx http.Context) error {
@@ -406,7 +406,7 @@ func NewClusterServiceServiceHTTPClient(client *http.Client) ClusterServiceServi
 // CompareClusterServiceVersion 比较同一应用两个版本的资源快照。
 func (c *ClusterServiceServiceHTTPClientImpl) CompareClusterServiceVersion(ctx context.Context, in *CompareClusterServiceVersionRequest, opts ...http.CallOption) (*CompareClusterServiceVersionResponse, error) {
 	var out CompareClusterServiceVersionResponse
-	pattern := "/api/v1/admin/kube/application/version/compare"
+	pattern := "/api/v1/admin/manager/application/version/compare"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -423,7 +423,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) CompareClusterServiceVersion(ctx c
 // DeleteClusterService 删除没有部署实例的应用。
 func (c *ClusterServiceServiceHTTPClientImpl) DeleteClusterService(ctx context.Context, in *GetClusterServiceRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/v1/admin/kube/application/{id}"
+	pattern := "/api/v1/admin/manager/application/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -440,7 +440,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) DeleteClusterService(ctx context.C
 // GetClusterService 查询应用、版本和部署实例。
 func (c *ClusterServiceServiceHTTPClientImpl) GetClusterService(ctx context.Context, in *GetClusterServiceRequest, opts ...http.CallOption) (*ClusterServiceDetail, error) {
 	var out ClusterServiceDetail
-	pattern := "/api/v1/admin/kube/application/{id}"
+	pattern := "/api/v1/admin/manager/application/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -457,7 +457,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) GetClusterService(ctx context.Cont
 // GetClusterServiceVersion 查询版本资源配置。
 func (c *ClusterServiceServiceHTTPClientImpl) GetClusterServiceVersion(ctx context.Context, in *GetClusterServiceVersionRequest, opts ...http.CallOption) (*ClusterServiceVersionDetail, error) {
 	var out ClusterServiceVersionDetail
-	pattern := "/api/v1/admin/kube/application/version/{id}"
+	pattern := "/api/v1/admin/manager/application/version/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -474,7 +474,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) GetClusterServiceVersion(ctx conte
 // ListClusterServiceReleases 查询部署实例的历史发布记录。
 func (c *ClusterServiceServiceHTTPClientImpl) ListClusterServiceReleases(ctx context.Context, in *ListClusterServiceReleasesRequest, opts ...http.CallOption) (*ListClusterServiceReleasesResponse, error) {
 	var out ListClusterServiceReleasesResponse
-	pattern := "/api/v1/admin/kube/application/release"
+	pattern := "/api/v1/admin/manager/application/release"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -491,7 +491,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) ListClusterServiceReleases(ctx con
 // PageClusterService 分页查询平台应用。
 func (c *ClusterServiceServiceHTTPClientImpl) PageClusterService(ctx context.Context, in *PageClusterServiceRequest, opts ...http.CallOption) (*PageClusterServiceResponse, error) {
 	var out PageClusterServiceResponse
-	pattern := "/api/v1/admin/kube/application"
+	pattern := "/api/v1/admin/manager/application"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -508,7 +508,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) PageClusterService(ctx context.Con
 // PreviewClusterServiceManifest 解析多资源 YAML 并预览资源列表。
 func (c *ClusterServiceServiceHTTPClientImpl) PreviewClusterServiceManifest(ctx context.Context, in *PreviewClusterServiceManifestRequest, opts ...http.CallOption) (*ClusterServiceResources, error) {
 	var out ClusterServiceResources
-	pattern := "/api/v1/admin/kube/application/manifest/preview"
+	pattern := "/api/v1/admin/manager/application/manifest/preview"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -526,7 +526,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) PreviewClusterServiceManifest(ctx 
 // PreviewClusterServiceRelease 预检应用首次部署、升级、回滚或卸载。
 func (c *ClusterServiceServiceHTTPClientImpl) PreviewClusterServiceRelease(ctx context.Context, in *ClusterServiceReleaseRequest, opts ...http.CallOption) (*ClusterServiceReleaseResult, error) {
 	var out ClusterServiceReleaseResult
-	pattern := "/api/v1/admin/kube/application/release/preview"
+	pattern := "/api/v1/admin/manager/application/release/preview"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -544,7 +544,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) PreviewClusterServiceRelease(ctx c
 // PublishClusterServiceVersion 冻结草稿并发布版本。
 func (c *ClusterServiceServiceHTTPClientImpl) PublishClusterServiceVersion(ctx context.Context, in *GetClusterServiceVersionRequest, opts ...http.CallOption) (*ClusterServiceVersion, error) {
 	var out ClusterServiceVersion
-	pattern := "/api/v1/admin/kube/application/version/{id}/publish"
+	pattern := "/api/v1/admin/manager/application/version/{id}/publish"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -562,7 +562,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) PublishClusterServiceVersion(ctx c
 // RegisterDiscoveredClusterService 登记已发现的外部应用及其来源版本。
 func (c *ClusterServiceServiceHTTPClientImpl) RegisterDiscoveredClusterService(ctx context.Context, in *RegisterDiscoveredClusterServiceRequest, opts ...http.CallOption) (*ClusterServiceDetail, error) {
 	var out ClusterServiceDetail
-	pattern := "/api/v1/admin/kube/application/discovered/register"
+	pattern := "/api/v1/admin/manager/application/discovered/register"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -580,7 +580,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) RegisterDiscoveredClusterService(c
 // RunClusterServiceRelease 执行已预检的应用发布。
 func (c *ClusterServiceServiceHTTPClientImpl) RunClusterServiceRelease(ctx context.Context, in *ClusterServiceReleaseRequest, opts ...http.CallOption) (*ClusterServiceReleaseResult, error) {
 	var out ClusterServiceReleaseResult
-	pattern := "/api/v1/admin/kube/application/release/run"
+	pattern := "/api/v1/admin/manager/application/release/run"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -598,7 +598,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) RunClusterServiceRelease(ctx conte
 // SaveClusterService 保存应用定义。
 func (c *ClusterServiceServiceHTTPClientImpl) SaveClusterService(ctx context.Context, in *SaveClusterServiceRequest, opts ...http.CallOption) (*ClusterService, error) {
 	var out ClusterService
-	pattern := "/api/v1/admin/kube/application/save"
+	pattern := "/api/v1/admin/manager/application/save"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -616,7 +616,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) SaveClusterService(ctx context.Con
 // SaveClusterServiceVersion 保存应用草稿版本，可由现有版本复制或由完整清单创建。
 func (c *ClusterServiceServiceHTTPClientImpl) SaveClusterServiceVersion(ctx context.Context, in *SaveClusterServiceVersionRequest, opts ...http.CallOption) (*ClusterServiceVersion, error) {
 	var out ClusterServiceVersion
-	pattern := "/api/v1/admin/kube/application/version/save"
+	pattern := "/api/v1/admin/manager/application/version/save"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -634,7 +634,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) SaveClusterServiceVersion(ctx cont
 // SyncDiscoveredClusterService 从实际交付来源同步已观测版本。
 func (c *ClusterServiceServiceHTTPClientImpl) SyncDiscoveredClusterService(ctx context.Context, in *GetClusterServiceRequest, opts ...http.CallOption) (*ClusterServiceDetail, error) {
 	var out ClusterServiceDetail
-	pattern := "/api/v1/admin/kube/application/{id}/sync"
+	pattern := "/api/v1/admin/manager/application/{id}/sync"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

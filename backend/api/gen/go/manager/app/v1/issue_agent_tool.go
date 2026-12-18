@@ -13,7 +13,7 @@ import (
 	utils "github.com/cloudwego/eino/components/tool/utils"
 )
 
-// NewIssueServiceAgentTools 创建App Issue只读查询服务的 Agent Tool。
+// NewIssueServiceAgentTools 创建App 异常项只读查询服务的 Agent Tool。
 func NewIssueServiceAgentTools(issueServiceServer IssueServiceServer) ([]tool.InvokableTool, error) {
 	var ts []tool.InvokableTool
 	var err error
@@ -32,11 +32,11 @@ func NewIssueServiceAgentTools(issueServiceServer IssueServiceServer) ([]tool.In
 	return ts, nil
 }
 
-// NewIssueServiceListIssueAgentTool 创建分页查询当前用户可见的活动Issue摘要的 Agent Tool。
+// NewIssueServiceListIssueAgentTool 创建分页查询当前用户可见的活动异常项摘要的 Agent Tool。
 func NewIssueServiceListIssueAgentTool(issueServiceServer IssueServiceServer) (tool.InvokableTool, error) {
 	return utils.InferTool[*ListIssueRequest, *ListIssueResponse](
 		"manager_app_v1_issue_service_list_issue",
-		"分页查询当前用户可见的活动Issue摘要。",
+		"分页查询当前用户可见的活动异常项摘要。",
 		func(ctx context.Context, req *ListIssueRequest) (*ListIssueResponse, error) {
 			if req == nil {
 				req = &ListIssueRequest{}
@@ -46,11 +46,11 @@ func NewIssueServiceListIssueAgentTool(issueServiceServer IssueServiceServer) (t
 	)
 }
 
-// NewIssueServiceGetIssueAgentTool 创建查询当前用户可见的Issue摘要的 Agent Tool。
+// NewIssueServiceGetIssueAgentTool 创建查询当前用户可见的异常项摘要的 Agent Tool。
 func NewIssueServiceGetIssueAgentTool(issueServiceServer IssueServiceServer) (tool.InvokableTool, error) {
 	return utils.InferTool[*GetIssueRequest, *IssueOverview](
 		"manager_app_v1_issue_service_get_issue",
-		"查询当前用户可见的Issue摘要。",
+		"查询当前用户可见的异常项摘要。",
 		func(ctx context.Context, req *GetIssueRequest) (*IssueOverview, error) {
 			if req == nil {
 				req = &GetIssueRequest{}

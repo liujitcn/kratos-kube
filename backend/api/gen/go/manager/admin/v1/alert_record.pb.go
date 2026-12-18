@@ -586,10 +586,10 @@ const file_manager_admin_v1_alert_record_proto_rawDesc = "" +
 	"\x05total\x18\x02 \x01(\x03B'\xbaG$\x92\x02!符合查询条件的记录总数R\x05total\"\xf3\x01\n" +
 	"\x15GetAlertRecordRequest\x12\xd9\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xc8\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xa4\x01\xba\x01\xa0\x01\n" +
-	"5manager.admin.v1.get_alert_record_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xaf\x02\n" +
-	"\x12AlertRecordService\x12\x8f\x01\n" +
-	"\x0fPageAlertRecord\x12(.manager.admin.v1.PageAlertRecordRequest\x1a).manager.admin.v1.PageAlertRecordResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/admin/kube/alert-record\x12\x86\x01\n" +
-	"\x0eGetAlertRecord\x12'.manager.admin.v1.GetAlertRecordRequest\x1a\x1d.manager.admin.v1.AlertRecord\",\x82\xd3\xe4\x93\x02&\x12$/api/v1/admin/kube/alert-record/{id}B\xd7\x01\n" +
+	"5manager.admin.v1.get_alert_record_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xb5\x02\n" +
+	"\x12AlertRecordService\x12\x92\x01\n" +
+	"\x0fPageAlertRecord\x12(.manager.admin.v1.PageAlertRecordRequest\x1a).manager.admin.v1.PageAlertRecordResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/v1/admin/manager/alert-record\x12\x89\x01\n" +
+	"\x0eGetAlertRecord\x12'.manager.admin.v1.GetAlertRecordRequest\x1a\x1d.manager.admin.v1.AlertRecord\"/\x82\xd3\xe4\x93\x02)\x12'/api/v1/admin/manager/alert-record/{id}B\xd7\x01\n" +
 	"\x14com.manager.admin.v1B\x10AlertRecordProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

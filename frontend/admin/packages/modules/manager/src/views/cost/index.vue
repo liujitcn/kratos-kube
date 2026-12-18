@@ -4,12 +4,12 @@
       <template #cluster><ClusterScopeSelect v-model="clusterId" :scope="scope" :allowed-ids="clusters.map(source => source.cluster_id)" @change="load" /></template>
     </SearchForm>
     <div class="cost-stats">
-      <el-card shadow="never"><el-statistic :title="t('manager.kube.cost_total')" :value="total" :precision="2" /></el-card>
-      <el-card shadow="never"><el-statistic :title="t('manager.kube.cost_daily')" :value="total / duration" :precision="2" /></el-card>
-      <el-card shadow="never"><el-statistic :title="t('manager.kube.cost_connected')" :value="connected" /></el-card>
+      <el-card shadow="never" class="admin-page-card"><el-statistic :title="t('manager.kube.cost_total')" :value="total" :precision="2" /></el-card>
+      <el-card shadow="never" class="admin-page-card"><el-statistic :title="t('manager.kube.cost_daily')" :value="total / duration" :precision="2" /></el-card>
+      <el-card shadow="never" class="admin-page-card"><el-statistic :title="t('manager.kube.cost_connected')" :value="connected" /></el-card>
     </div>
     <el-alert v-if="sources.some(item => item.enabled && Number(item.connection_status) !== 2)" type="warning" :closable="false" :title="t('manager.kube.cost_partial')" />
-    <el-card shadow="never">
+    <el-card shadow="never" class="admin-page-card">
       <template #header>{{ t('manager.kube.cost_breakdown') }}</template>
       <div class="no-card kube-inline-table">
         <ProTable row-key="rowKey" :data="keyedRows(items, 'cluster_id', 'namespace')" :pagination="false" :tool-button="false" :columns="[
@@ -21,7 +21,7 @@
         </ProTable>
       </div>
     </el-card>
-    <el-card shadow="never">
+    <el-card shadow="never" class="admin-page-card">
       <template #header>{{ t('manager.kube.cost_sources') }}</template>
       <div class="no-card kube-inline-table">
         <ProTable row-key="cluster_id" :data="sources" :pagination="false" :tool-button="false" :columns="[

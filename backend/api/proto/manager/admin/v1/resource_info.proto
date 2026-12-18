@@ -12,49 +12,49 @@ service ResourceInfoService {
   // 查询授权集群内已观测的命名空间选项。
   rpc OptionResourceNamespace(OptionResourceNamespaceRequest) returns (OptionResourceNamespaceResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-info/namespace-option"
+      get: "/api/v1/admin/manager/resource-info/namespace-option"
     };
   }
 
   // 分页查询资源索引列表
   rpc PageResourceInfo(PageResourceInfoRequest) returns (PageResourceInfoResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-info"
+      get: "/api/v1/admin/manager/resource-info"
     };
   }
 
   // 查询资源索引详情
   rpc GetResourceInfo(GetResourceInfoRequest) returns (ResourceInfo) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-info/{id}"
+      get: "/api/v1/admin/manager/resource-info/{id}"
     };
   }
 
   // 查询已授权命名空间内各类型活动资源统计。
   rpc GetNamespaceStatistics(GetNamespaceStatisticsRequest) returns (GetNamespaceStatisticsResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-info/{id}/namespace-statistics"
+      get: "/api/v1/admin/manager/resource-info/{id}/namespace-statistics"
     };
   }
 
   // 读取已授权资源的实时脱敏清单、配置键和自定义资源字段结构。
   rpc ReadResourceManifest(ReadResourceManifestRequest) returns (ReadResourceManifestResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-info/{id}/manifest"
+      get: "/api/v1/admin/manager/resource-info/{id}/manifest"
     };
   }
 
   // 对比同类型的两个授权资源。
   rpc CompareResources(CompareResourcesRequest) returns (CompareResourcesResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-compare"
+      get: "/api/v1/admin/manager/resource-compare"
     };
   }
 
   // 查询指定 Pod 的日志快照。
   rpc ReadPodLog(ReadPodLogRequest) returns (ReadPodLogResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-info/{id}/logs"
+      get: "/api/v1/admin/manager/resource-info/{id}/logs"
     };
   }
 }

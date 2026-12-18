@@ -1141,15 +1141,15 @@ const file_manager_admin_v1_cluster_info_proto_rawDesc = "" +
 	"8manager.admin.v1.delete_cluster_info_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id\"\x81\x02\n" +
 	"\x1cTestClusterConnectionRequest\x12\xe0\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xcf\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xab\x01\xba\x01\xa7\x01\n" +
-	"<manager.admin.v1.test_cluster_connection_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xb7\b\n" +
-	"\x12ClusterInfoService\x12\x9c\x01\n" +
-	"\x11OptionClusterInfo\x12*.manager.admin.v1.OptionClusterInfoRequest\x1a+.manager.admin.v1.OptionClusterInfoResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/kube/cluster-info/option\x12\x9f\x01\n" +
-	"\x13ListClusterOverview\x12,.manager.admin.v1.ListClusterOverviewRequest\x1a-.manager.admin.v1.ListClusterOverviewResponse\"+\x82\xd3\xe4\x93\x02%\x12#/api/v1/admin/kube/cluster-overview\x12\x8f\x01\n" +
-	"\x0fPageClusterInfo\x12(.manager.admin.v1.PageClusterInfoRequest\x1a).manager.admin.v1.PageClusterInfoResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/admin/kube/cluster-info\x12\x86\x01\n" +
-	"\x0eGetClusterInfo\x12'.manager.admin.v1.GetClusterInfoRequest\x1a\x1d.manager.admin.v1.ClusterInfo\",\x82\xd3\xe4\x93\x02&\x12$/api/v1/admin/kube/cluster-info/{id}\x12\x8b\x01\n" +
-	"\x0fSaveClusterInfo\x12(.manager.admin.v1.SaveClusterInfoRequest\x1a\x1d.manager.admin.v1.ClusterInfo\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/v1/admin/kube/cluster-info/save\x12\x85\x01\n" +
-	"\x11DeleteClusterInfo\x12*.manager.admin.v1.DeleteClusterInfoRequest\x1a\x16.google.protobuf.Empty\",\x82\xd3\xe4\x93\x02&*$/api/v1/admin/kube/cluster-info/{id}\x12\xae\x01\n" +
-	"\x15TestClusterConnection\x12..manager.admin.v1.TestClusterConnectionRequest\x1a/.manager.admin.v1.TestClusterConnectionResponse\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/v1/admin/kube/cluster-info/{id}/testB\xd7\x01\n" +
+	"<manager.admin.v1.test_cluster_connection_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xcc\b\n" +
+	"\x12ClusterInfoService\x12\x9f\x01\n" +
+	"\x11OptionClusterInfo\x12*.manager.admin.v1.OptionClusterInfoRequest\x1a+.manager.admin.v1.OptionClusterInfoResponse\"1\x82\xd3\xe4\x93\x02+\x12)/api/v1/admin/manager/cluster-info/option\x12\xa2\x01\n" +
+	"\x13ListClusterOverview\x12,.manager.admin.v1.ListClusterOverviewRequest\x1a-.manager.admin.v1.ListClusterOverviewResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/manager/cluster-overview\x12\x92\x01\n" +
+	"\x0fPageClusterInfo\x12(.manager.admin.v1.PageClusterInfoRequest\x1a).manager.admin.v1.PageClusterInfoResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/v1/admin/manager/cluster-info\x12\x89\x01\n" +
+	"\x0eGetClusterInfo\x12'.manager.admin.v1.GetClusterInfoRequest\x1a\x1d.manager.admin.v1.ClusterInfo\"/\x82\xd3\xe4\x93\x02)\x12'/api/v1/admin/manager/cluster-info/{id}\x12\x8e\x01\n" +
+	"\x0fSaveClusterInfo\x12(.manager.admin.v1.SaveClusterInfoRequest\x1a\x1d.manager.admin.v1.ClusterInfo\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/v1/admin/manager/cluster-info/save\x12\x88\x01\n" +
+	"\x11DeleteClusterInfo\x12*.manager.admin.v1.DeleteClusterInfoRequest\x1a\x16.google.protobuf.Empty\"/\x82\xd3\xe4\x93\x02)*'/api/v1/admin/manager/cluster-info/{id}\x12\xb1\x01\n" +
+	"\x15TestClusterConnection\x12..manager.admin.v1.TestClusterConnectionRequest\x1a/.manager.admin.v1.TestClusterConnectionResponse\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/v1/admin/manager/cluster-info/{id}/testB\xd7\x01\n" +
 	"\x14com.manager.admin.v1B\x10ClusterInfoProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

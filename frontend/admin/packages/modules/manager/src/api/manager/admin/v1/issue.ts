@@ -1,7 +1,7 @@
 import request from "@liujitcn/kratos-admin-core/request";
 import type { ExportIssueContextRequest, GetIssueContextRequest, GetIssueRequest, Issue, IssueContext, IssueContextExport, IssueService, PageIssueRequest, PageIssueResponse, UpdateIssueHandlingRequest } from "../../../../rpc/manager/admin/v1/issue";
 
-const url = "/v1/admin/kube/issues";
+const url = "/v1/admin/manager/issues";
 
 export const issueService: IssueService = {
   PageIssue(params) {

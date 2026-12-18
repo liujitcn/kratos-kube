@@ -1,7 +1,7 @@
 import request from "@liujitcn/kratos-admin-core/request";
 import type { PageClusterStatusRequest, GetClusterStatusRequest, ClusterStatus, ClusterStatusService, GetCapacityRecommendationsRequest, GetCapacityRecommendationsResponse, PageClusterStatusResponse } from "../../../../rpc/manager/admin/v1/cluster_status";
 
-const url = "/v1/admin/kube/cluster-status";
+const url = "/v1/admin/manager/cluster-status";
 
 export const clusterStatusService: ClusterStatusService = {
   PageClusterStatus(params) {
@@ -11,6 +11,6 @@ export const clusterStatusService: ClusterStatusService = {
     return request<GetClusterStatusRequest, ClusterStatus>({ url: `${url}/${encodeURIComponent(params.id)}`, method: "get" });
   },
   GetCapacityRecommendations(params) {
-    return request<GetCapacityRecommendationsRequest, GetCapacityRecommendationsResponse>({ url: "/v1/admin/kube/capacity/recommendations", method: "get", params });
+    return request<GetCapacityRecommendationsRequest, GetCapacityRecommendationsResponse>({ url: "/v1/admin/manager/capacity/recommendations", method: "get", params });
   },
 };

@@ -30,8 +30,8 @@ type ResourceEventServiceHTTPServer interface {
 
 func RegisterResourceEventServiceHTTPServer(s *http.Server, srv ResourceEventServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/app/kube/events", _ResourceEventService_ListEvent0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/app/kube/event/{id}", _ResourceEventService_GetEvent0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/events", _ResourceEventService_ListEvent0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/event/{id}", _ResourceEventService_GetEvent0_HTTP_Handler(srv))
 }
 
 func _ResourceEventService_ListEvent0_HTTP_Handler(srv ResourceEventServiceHTTPServer) func(ctx http.Context) error {
@@ -93,7 +93,7 @@ func NewResourceEventServiceHTTPClient(client *http.Client) ResourceEventService
 // GetEvent 查询授权资源事件详情
 func (c *ResourceEventServiceHTTPClientImpl) GetEvent(ctx context.Context, in *GetEventRequest, opts ...http.CallOption) (*GetEventResponse, error) {
 	var out GetEventResponse
-	pattern := "/api/v1/app/kube/event/{id}"
+	pattern := "/api/v1/app/manager/event/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -110,7 +110,7 @@ func (c *ResourceEventServiceHTTPClientImpl) GetEvent(ctx context.Context, in *G
 // ListEvent 查询授权事件列表。
 func (c *ResourceEventServiceHTTPClientImpl) ListEvent(ctx context.Context, in *ListEventRequest, opts ...http.CallOption) (*ListEventResponse, error) {
 	var out ListEventResponse
-	pattern := "/api/v1/app/kube/events"
+	pattern := "/api/v1/app/manager/events"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

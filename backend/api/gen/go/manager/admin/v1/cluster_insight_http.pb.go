@@ -33,9 +33,9 @@ type ClusterInsightServiceHTTPServer interface {
 
 func RegisterClusterInsightServiceHTTPServer(s *http.Server, srv ClusterInsightServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/insights/traffic", _ClusterInsightService_PageTrafficEdge0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/insights/vulnerabilities", _ClusterInsightService_PageVulnerability0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/insights/drift", _ClusterInsightService_PageDeliveryDrift0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/insights/traffic", _ClusterInsightService_PageTrafficEdge0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/insights/vulnerabilities", _ClusterInsightService_PageVulnerability0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/insights/drift", _ClusterInsightService_PageDeliveryDrift0_HTTP_Handler(srv))
 }
 
 func _ClusterInsightService_PageTrafficEdge0_HTTP_Handler(srv ClusterInsightServiceHTTPServer) func(ctx http.Context) error {
@@ -115,7 +115,7 @@ func NewClusterInsightServiceHTTPClient(client *http.Client) ClusterInsightServi
 // PageDeliveryDrift 分页查询 Helm/GitOps 期望状态与观测状态的漂移时间线。
 func (c *ClusterInsightServiceHTTPClientImpl) PageDeliveryDrift(ctx context.Context, in *PageDeliveryDriftRequest, opts ...http.CallOption) (*PageDeliveryDriftResponse, error) {
 	var out PageDeliveryDriftResponse
-	pattern := "/api/v1/admin/kube/insights/drift"
+	pattern := "/api/v1/admin/manager/insights/drift"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -132,7 +132,7 @@ func (c *ClusterInsightServiceHTTPClientImpl) PageDeliveryDrift(ctx context.Cont
 // PageTrafficEdge 分页查询时间窗口内的服务流量边。
 func (c *ClusterInsightServiceHTTPClientImpl) PageTrafficEdge(ctx context.Context, in *PageTrafficEdgeRequest, opts ...http.CallOption) (*PageTrafficEdgeResponse, error) {
 	var out PageTrafficEdgeResponse
-	pattern := "/api/v1/admin/kube/insights/traffic"
+	pattern := "/api/v1/admin/manager/insights/traffic"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -149,7 +149,7 @@ func (c *ClusterInsightServiceHTTPClientImpl) PageTrafficEdge(ctx context.Contex
 // PageVulnerability 分页查询镜像和工作负载漏洞结果。
 func (c *ClusterInsightServiceHTTPClientImpl) PageVulnerability(ctx context.Context, in *PageVulnerabilityRequest, opts ...http.CallOption) (*PageVulnerabilityResponse, error) {
 	var out PageVulnerabilityResponse
-	pattern := "/api/v1/admin/kube/insights/vulnerabilities"
+	pattern := "/api/v1/admin/manager/insights/vulnerabilities"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

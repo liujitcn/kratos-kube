@@ -33,9 +33,9 @@ type AlertActionServiceHTTPServer interface {
 
 func RegisterAlertActionServiceHTTPServer(s *http.Server, srv AlertActionServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/alert-action", _AlertActionService_PageAlertAction0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/alert-action/{id}", _AlertActionService_GetAlertAction0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/alert-action", _AlertActionService_CreateAlertAction0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/alert-action", _AlertActionService_PageAlertAction0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/alert-action/{id}", _AlertActionService_GetAlertAction0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/alert-action", _AlertActionService_CreateAlertAction0_HTTP_Handler(srv))
 }
 
 func _AlertActionService_PageAlertAction0_HTTP_Handler(srv AlertActionServiceHTTPServer) func(ctx http.Context) error {
@@ -118,7 +118,7 @@ func NewAlertActionServiceHTTPClient(client *http.Client) AlertActionServiceHTTP
 // CreateAlertAction 创建告警处理记录
 func (c *AlertActionServiceHTTPClientImpl) CreateAlertAction(ctx context.Context, in *CreateAlertActionRequest, opts ...http.CallOption) (*AlertAction, error) {
 	var out AlertAction
-	pattern := "/api/v1/admin/kube/alert-action"
+	pattern := "/api/v1/admin/manager/alert-action"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -136,7 +136,7 @@ func (c *AlertActionServiceHTTPClientImpl) CreateAlertAction(ctx context.Context
 // GetAlertAction 查询告警处理记录详情
 func (c *AlertActionServiceHTTPClientImpl) GetAlertAction(ctx context.Context, in *GetAlertActionRequest, opts ...http.CallOption) (*AlertAction, error) {
 	var out AlertAction
-	pattern := "/api/v1/admin/kube/alert-action/{id}"
+	pattern := "/api/v1/admin/manager/alert-action/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -153,7 +153,7 @@ func (c *AlertActionServiceHTTPClientImpl) GetAlertAction(ctx context.Context, i
 // PageAlertAction 分页查询告警处理记录列表
 func (c *AlertActionServiceHTTPClientImpl) PageAlertAction(ctx context.Context, in *PageAlertActionRequest, opts ...http.CallOption) (*PageAlertActionResponse, error) {
 	var out PageAlertActionResponse
-	pattern := "/api/v1/admin/kube/alert-action"
+	pattern := "/api/v1/admin/manager/alert-action"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

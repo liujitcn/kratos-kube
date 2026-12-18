@@ -12,14 +12,14 @@ service ResourceEventService {
   // 分页查询资源事件列表
   rpc PageResourceEvent(PageResourceEventRequest) returns (PageResourceEventResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-event"
+      get: "/api/v1/admin/manager/resource-event"
     };
   }
 
   // 查询资源事件详情
   rpc GetResourceEvent(GetResourceEventRequest) returns (ResourceEvent) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-event/{id}"
+      get: "/api/v1/admin/manager/resource-event/{id}"
     };
   }
 }

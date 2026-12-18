@@ -33,9 +33,9 @@ type ResourceInfoServiceHTTPServer interface {
 
 func RegisterResourceInfoServiceHTTPServer(s *http.Server, srv ResourceInfoServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/app/kube/resources", _ResourceInfoService_ListResource0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/app/kube/resource/{id}", _ResourceInfoService_GetResource0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/app/kube/pod/{id}/logs", _ResourceInfoService_ReadPodLog0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/resources", _ResourceInfoService_ListResource0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/resource/{id}", _ResourceInfoService_GetResource0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/pod/{id}/logs", _ResourceInfoService_ReadPodLog0_HTTP_Handler(srv))
 }
 
 func _ResourceInfoService_ListResource0_HTTP_Handler(srv ResourceInfoServiceHTTPServer) func(ctx http.Context) error {
@@ -121,7 +121,7 @@ func NewResourceInfoServiceHTTPClient(client *http.Client) ResourceInfoServiceHT
 // GetResource 查询授权资源索引详情
 func (c *ResourceInfoServiceHTTPClientImpl) GetResource(ctx context.Context, in *GetResourceRequest, opts ...http.CallOption) (*GetResourceResponse, error) {
 	var out GetResourceResponse
-	pattern := "/api/v1/app/kube/resource/{id}"
+	pattern := "/api/v1/app/manager/resource/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -138,7 +138,7 @@ func (c *ResourceInfoServiceHTTPClientImpl) GetResource(ctx context.Context, in 
 // ListResource 查询授权资源列表。
 func (c *ResourceInfoServiceHTTPClientImpl) ListResource(ctx context.Context, in *ListResourceRequest, opts ...http.CallOption) (*ListResourceResponse, error) {
 	var out ListResourceResponse
-	pattern := "/api/v1/app/kube/resources"
+	pattern := "/api/v1/app/manager/resources"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -155,7 +155,7 @@ func (c *ResourceInfoServiceHTTPClientImpl) ListResource(ctx context.Context, in
 // ReadPodLog 查询授权 Pod 日志快照。
 func (c *ResourceInfoServiceHTTPClientImpl) ReadPodLog(ctx context.Context, in *ReadPodLogRequest, opts ...http.CallOption) (*ReadPodLogResponse, error) {
 	var out ReadPodLogResponse
-	pattern := "/api/v1/app/kube/pod/{id}/logs"
+	pattern := "/api/v1/app/manager/pod/{id}/logs"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

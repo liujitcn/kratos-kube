@@ -114,13 +114,13 @@ def verify_mobile_views() -> None:
     """校验移动端运行时翻译命名空间、菜单视图键与实际页面的对应关系。"""
     expected = {"HOME": "pages/kube/home/index"}
     for line in (SQL_DIR / "default_data.up.sql").read_text(encoding="utf-8").splitlines():
-        if "`base_menu`" not in line or "'app/kube/" not in line:
+        if "`base_menu`" not in line or "'app/manager/" not in line:
             continue
         values = parse_sql_values(line)
         if not values or len(values) < 8 or not values[3] or not values[7]:
             raise VerificationError("移动端菜单缺少路径或元数据")
         view_key = json.loads(values[7])["app"]["view_key"]
-        expected[view_key] = "pages/" + values[3].removeprefix("app/") + "/index"
+        expected[view_key] = "pages/kube/" + values[3].removeprefix("app/manager/") + "/index"
     for terminal, entry, suffix in [("uni-app", "index.mjs", ".uvue"), ("taro-app", "index.ts", ".tsx")]:
         src = ROOT / "frontend" / terminal / "packages/modules/manager/src"
         text = (src / entry).read_text(encoding="utf-8")

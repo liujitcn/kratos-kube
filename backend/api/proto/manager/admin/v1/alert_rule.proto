@@ -14,21 +14,21 @@ service AlertRuleService {
   // 分页查询告警规则列表
   rpc PageAlertRule(PageAlertRuleRequest) returns (PageAlertRuleResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/alert-rule"
+      get: "/api/v1/admin/manager/alert-rule"
     };
   }
 
   // 查询告警规则详情
   rpc GetAlertRule(GetAlertRuleRequest) returns (AlertRule) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/alert-rule/{id}"
+      get: "/api/v1/admin/manager/alert-rule/{id}"
     };
   }
 
   // 新增或更新告警规则
   rpc SaveAlertRule(SaveAlertRuleRequest) returns (AlertRule) {
     option (google.api.http) = {
-      post: "/api/v1/admin/kube/alert-rule/save"
+      post: "/api/v1/admin/manager/alert-rule/save"
       body: "*"
     };
   }
@@ -36,7 +36,7 @@ service AlertRuleService {
   // 删除告警规则
   rpc DeleteAlertRule(DeleteAlertRuleRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = {
-      delete: "/api/v1/admin/kube/alert-rule/{id}"
+      delete: "/api/v1/admin/manager/alert-rule/{id}"
     };
   }
 }

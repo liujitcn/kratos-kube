@@ -139,7 +139,7 @@ test('升级评估页面由 base_menu 子菜单切换，不保留内容区互跳
   const source = readFileSync(new URL('views/upgrade/index.vue', src), 'utf8');
   assert.doesNotMatch(source, /assessment-header/);
   assert.doesNotMatch(source, /manager\.kube\.tab\.assessment_(task|item)/);
-  assert.doesNotMatch(source, /router\.push\('\/kube\/upgrade'\)/);
+  assert.doesNotMatch(source, /router\.push\('\/manager\/upgrade'\)/);
 });
 
 test('容量页租户集群和容量状态各占一列，不用固定宽度填充搜索栅格', () => {

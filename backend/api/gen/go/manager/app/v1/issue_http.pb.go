@@ -22,16 +22,16 @@ const OperationIssueServiceGetIssue = "/manager.app.v1.IssueService/GetIssue"
 const OperationIssueServiceListIssue = "/manager.app.v1.IssueService/ListIssue"
 
 type IssueServiceHTTPServer interface {
-	// GetIssue 查询当前用户可见的Issue摘要。
+	// GetIssue 查询当前用户可见的异常项摘要。
 	GetIssue(context.Context, *GetIssueRequest) (*IssueOverview, error)
-	// ListIssue 分页查询当前用户可见的活动Issue摘要。
+	// ListIssue 分页查询当前用户可见的活动异常项摘要。
 	ListIssue(context.Context, *ListIssueRequest) (*ListIssueResponse, error)
 }
 
 func RegisterIssueServiceHTTPServer(s *http.Server, srv IssueServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/app/kube/issues", _IssueService_ListIssue0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/app/kube/issue/{id}", _IssueService_GetIssue0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/issues", _IssueService_ListIssue0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/app/manager/issue/{id}", _IssueService_GetIssue0_HTTP_Handler(srv))
 }
 
 func _IssueService_ListIssue0_HTTP_Handler(srv IssueServiceHTTPServer) func(ctx http.Context) error {
@@ -76,9 +76,9 @@ func _IssueService_GetIssue0_HTTP_Handler(srv IssueServiceHTTPServer) func(ctx h
 }
 
 type IssueServiceHTTPClient interface {
-	// GetIssue 查询当前用户可见的Issue摘要。
+	// GetIssue 查询当前用户可见的异常项摘要。
 	GetIssue(ctx context.Context, req *GetIssueRequest, opts ...http.CallOption) (rsp *IssueOverview, err error)
-	// ListIssue 分页查询当前用户可见的活动Issue摘要。
+	// ListIssue 分页查询当前用户可见的活动异常项摘要。
 	ListIssue(ctx context.Context, req *ListIssueRequest, opts ...http.CallOption) (rsp *ListIssueResponse, err error)
 }
 
@@ -90,10 +90,10 @@ func NewIssueServiceHTTPClient(client *http.Client) IssueServiceHTTPClient {
 	return &IssueServiceHTTPClientImpl{client}
 }
 
-// GetIssue 查询当前用户可见的Issue摘要。
+// GetIssue 查询当前用户可见的异常项摘要。
 func (c *IssueServiceHTTPClientImpl) GetIssue(ctx context.Context, in *GetIssueRequest, opts ...http.CallOption) (*IssueOverview, error) {
 	var out IssueOverview
-	pattern := "/api/v1/app/kube/issue/{id}"
+	pattern := "/api/v1/app/manager/issue/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -107,10 +107,10 @@ func (c *IssueServiceHTTPClientImpl) GetIssue(ctx context.Context, in *GetIssueR
 	return &out, nil
 }
 
-// ListIssue 分页查询当前用户可见的活动Issue摘要。
+// ListIssue 分页查询当前用户可见的活动异常项摘要。
 func (c *IssueServiceHTTPClientImpl) ListIssue(ctx context.Context, in *ListIssueRequest, opts ...http.CallOption) (*ListIssueResponse, error) {
 	var out ListIssueResponse
-	pattern := "/api/v1/app/kube/issues"
+	pattern := "/api/v1/app/manager/issues"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

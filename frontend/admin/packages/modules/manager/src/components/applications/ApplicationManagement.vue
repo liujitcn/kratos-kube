@@ -1,10 +1,6 @@
 <template>
-  <div class="applications">
-    <ProTable ref="table" row-key="id" :columns="applicationColumns" :request-api="requestApplications" :tool-button="['setting', 'search']" :request-auto="false">
-      <template #tableHeader>
-        <el-button v-if="BUTTONS['kube:application:save']" type="primary" @click="openForm(false)">{{ label('create') }}</el-button>
-        <el-button v-if="BUTTONS['kube:application:save']" @click="openForm(true)">{{ label('import_yaml') }}</el-button>
-      </template>
+  <div class="applications kube-search-page">
+    <ProTable ref="table" row-key="id" :columns="applicationColumns" :request-api="requestApplications" :header-actions="applicationHeaderActions" :tool-button="['setting', 'search']" :request-auto="false">
       <template #project="{ row }">{{ scope.label(row) }}</template>
       <template #source="{ row }">{{ label(`source_${row.source}`) }}</template>
       <template #status="{ row }"><el-tag :type="row.status === 1 ? 'success' : 'info'">{{ label(row.status === 1 ? 'active' : 'inactive') }}</el-tag></template>
@@ -32,7 +28,7 @@
       append-to-body
       destroy-on-close
     >
-      <div class="no-card kube-inline-table">
+      <div class="kube-inline-table">
         <ProTable row-key="identity_hash" :data="importPreview" :pagination="false" :tool-button="false" :columns="[
           { prop: 'kind', label: label('kind') },
           { prop: 'name', label: label('name') },
@@ -64,31 +60,39 @@
               <el-select v-model="resourceVersion" :placeholder="label('version')" @change="loadResourceVersion">
                 <el-option v-for="item in detail.versions" :key="item.id" :label="item.version" :value="item.id" />
               </el-select>
-              <el-button v-if="!external && BUTTONS['kube:application:version'] && snapshot?.version" class="toolbar" @click="openVersionEditor(snapshot.version, snapshot.version.status === 1)">{{ label(snapshot.version.status === 1 ? 'edit_draft' : 'copy_version') }}</el-button>
             </template>
           </SearchForm>
           <el-tabs v-model="resourceCategory"><el-tab-pane v-for="item in categories" :key="item" :label="label(item)" :name="item" /></el-tabs>
-          <div class="no-card kube-inline-table">
-            <ProTable row-key="identity_hash" :data="filteredResources" :pagination="false" :tool-button="false" :columns="[
+          <div class="kube-inline-table">
+            <ProTable row-key="identity_hash" :data="filteredResources" :pagination="false" :tool-button="['setting', 'search']" :header-actions="resourceHeaderActions" :columns="[
               { prop: 'kind', label: label('kind'), width: 180 },
               { prop: 'name', label: label('name') },
               { prop: 'api_version', label: label('api_version') },
-              { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
+              { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
                 { label: 'YAML', type: 'primary', link: true, onClick: ({ row }) => showYaml(row.manifest) }
               ] }
             ]" />
           </div>
         </el-tab-pane>
         <el-tab-pane :label="label('versions')" name="versions">
-          <el-button v-if="external && BUTTONS['kube:application:version']" :loading="saving" @click="syncExternal">{{ label('sync_external') }}</el-button>
-          <el-space wrap class="toolbar"><el-button v-if="!external && BUTTONS['kube:application:version']" type="primary" @click="openVersionEditor()">{{ label('new_version') }}</el-button><el-select v-model="compareFrom" :placeholder="label('source_version')" style="width:180px"><el-option v-for="item in detail.versions" :key="item.id" :label="item.version" :value="item.id" /></el-select><el-select v-model="compareTo" :placeholder="label('target_version')" style="width:180px"><el-option v-for="item in detail.versions" :key="item.id" :label="item.version" :value="item.id" /></el-select><el-button :disabled="!compareFrom || !compareTo || compareFrom === compareTo" @click="compareVersions">{{ label('compare') }}</el-button></el-space>
-          <div class="no-card kube-inline-table">
-            <ProTable row-key="id" :data="detail.versions" :pagination="false" :tool-button="false" :columns="[
+          <SearchForm :columns="[
+            { prop: 'source_version', label: label('source_version') },
+            { prop: 'target_version', label: label('target_version') }
+          ]" :search-col="2" :search="() => {}" :reset="() => {}" :show-operation="false">
+            <template #source_version>
+              <el-select v-model="compareFrom" :placeholder="label('source_version')" style="width:180px"><el-option v-for="item in detail.versions" :key="item.id" :label="item.version" :value="item.id" /></el-select>
+            </template>
+            <template #target_version>
+              <el-select v-model="compareTo" :placeholder="label('target_version')" style="width:180px"><el-option v-for="item in detail.versions" :key="item.id" :label="item.version" :value="item.id" /></el-select>
+            </template>
+          </SearchForm>
+          <div class="kube-inline-table application-version-table">
+            <ProTable row-key="id" :data="detail.versions" :pagination="false" :tool-button="['setting', 'search']" :header-actions="versionHeaderActions" :columns="[
               { prop: 'version', label: label('version'), width: 140 },
               { prop: 'remark', label: label('remark') },
               { prop: 'status', label: label('status'), width: 120 },
               { prop: 'created_at', label: label('created_at'), render: ({ row }) => displayTime(row.created_at), minWidth: 190 },
-              { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
+              { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
                 { label: label('resources'), type: 'primary', link: true, onClick: ({ row }) => selectVersion(row.id) },
                 { label: label('edit_draft'), type: 'primary', link: true, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version']) && (row.status===1)), onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
                 { label: label('copy_version'), type: 'primary', link: true, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version']) && (row.status!==1)), onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
@@ -100,15 +104,14 @@
           </div>
         </el-tab-pane>
         <el-tab-pane :label="label('deployments')" name="deployments">
-          <el-space class="toolbar"><el-button v-if="!external && BUTTONS['kube:operation:deploy']" type="primary" :disabled="!published.length" @click="openRelease()">{{ label('deploy') }}</el-button></el-space>
-          <div class="no-card kube-inline-table">
-            <ProTable row-key="id" :data="detail.deployments" :pagination="false" :tool-button="false" :columns="[
+          <div class="kube-inline-table">
+            <ProTable row-key="id" :data="detail.deployments" :pagination="false" :tool-button="false" :header-actions="deploymentHeaderActions" :columns="[
               { prop: 'cluster', label: label('cluster') },
               { prop: 'namespace', label: label('namespace') },
               { prop: 'current_version', label: label('current_version') },
               { prop: 'desired_version', label: label('desired_version') },
               { prop: 'status', label: label('status') },
-              { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
+              { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
                 { label: label('runtime_resources'), type: 'primary', link: true, onClick: ({ row }) => { runtimeDeploymentId=row.id;active='runtime' } },
                 { label: label('release'), type: 'primary', link: true, hidden: ({ row }) => !((!external && BUTTONS['kube:operation:deploy'] && row.status!==6)), onClick: ({ row, $index }) => openRelease(row as ClusterServiceDeployment) },
                 { label: label('release_history'), type: 'primary', link: true, onClick: ({ row }) => selectHistory(row.id) }
@@ -143,14 +146,14 @@
               </el-select>
             </template>
           </SearchForm>
-          <div class="no-card kube-inline-table toolbar">
+          <div class="kube-inline-table">
             <ProTable row-key="id" :data="history" :pagination="false" :tool-button="false" :columns="[
               { prop: 'version', label: label('version') },
               { prop: 'action', label: label('action') },
               { prop: 'status', label: label('status') },
               { prop: 'created_at', label: label('created_at'), render: ({ row }) => displayTime(row.created_at), minWidth: 180 },
               { prop: 'error_message', label: label('message') },
-              { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
+              { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
                 { label: t('common.action.detail'), type: 'primary', link: true, onClick: ({ row }) => { releaseItems=row.items ?? []; historyVisible=true } }
               ] }
             ]">
@@ -176,7 +179,7 @@
       append-to-body
       destroy-on-close
     >
-      <div class="no-card kube-inline-table">
+      <div class="kube-inline-table">
         <ProTable row-key="identity_hash" :data="differences" :pagination="false" :tool-button="false" :columns="[
           { prop: 'kind', label: label('kind') },
           { prop: 'name', label: label('name') },
@@ -200,7 +203,7 @@
       append-to-body
       destroy-on-close
     >
-      <div class="no-card kube-inline-table">
+      <div class="kube-inline-table">
         <ApplicationReleaseItems :items="releaseItems" />
       </div>
     </ProDrawer>
@@ -211,7 +214,7 @@
 import { displayTime } from '../shared/display-fields';
 import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
-import type { ColumnProps, ProTableInstance, SearchRenderScope } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
+import type { ColumnProps, HeaderActionProps, ProTableInstance, SearchRenderScope } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
 import { computed, h, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessageBox, ElOption, ElSelect } from 'element-plus';
 import { t } from '@liujitcn/kratos-admin-core';
@@ -239,24 +242,31 @@ const owners = computed(() => scope.projects.value.map(item => ({ value: `${item
 const owner = ref('');
 const table = ref<ProTableInstance>();
 const renderProjectSearch = ({ searchParam }: SearchRenderScope) => h(ClusterScopeSelect, {
-  scope, project: true, modelValue: String(searchParam.scopeValue || ''),
-  'onUpdate:modelValue': value => { searchParam.scopeValue = value; },
+  scope, project: true, modelValue: String(searchParam.tenant_project_tree_value || ''),
+  'onUpdate:modelValue': value => { searchParam.tenant_project_tree_value = value; },
 });
 renderProjectSearch.inheritAttrs = false;
 const applicationColumns = computed<ColumnProps[]>(() => [
-  { prop: 'project', label: scope.scopeLabel.value, minWidth: 160, search: { key: 'scopeValue', render: renderProjectSearch } },
-  { prop: 'name', label: label('name'), minWidth: 160, search: { el: 'input', key: 'keyword', label: label('search') } },
+  { prop: 'project', label: scope.scopeLabel.value, minWidth: 160, search: { key: 'tenant_project_tree_value', render: renderProjectSearch } },
+  { prop: 'name', label: label('name'), minWidth: 160, search: { el: 'input', key: 'keyword', label: t('manager.kube.field.keyword') } },
   { prop: 'code', label: label('code'), minWidth: 130 },
   { prop: 'source', label: label('source'), minWidth: 110 },
   { prop: 'latest_version', label: label('latest_version'), minWidth: 110 },
   { prop: 'deployment_count', label: label('deployments'), width: 110 },
   { prop: 'status', label: label('status'), width: 100 },
-  { prop: 'operation', label: t('common.field.action'), cellType: 'actions', actions: [
+  { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
     { label: t('common.action.detail'), type: 'primary', link: true, onClick: ({ row }) => openDetail(row.id) },
     { label: t('common.action.edit'), type: 'primary', link: true, hidden: () => !BUTTONS.value['kube:application:save'], onClick: ({ row }) => openForm(false, row as ClusterService) },
     { label: t('common.action.delete'), type: 'danger', link: true, hidden: () => !BUTTONS.value['kube:application:delete'], onClick: ({ row }) => remove(row as ClusterService) },
   ] },
 ]);
+const applicationHeaderActions = computed<HeaderActionProps[]>(() => {
+  if (!BUTTONS.value['kube:application:save']) return [];
+  return [
+    { label: label('create'), type: 'primary', onClick: () => openForm(false) },
+    { label: label('import_yaml'), onClick: () => openForm(true) },
+  ];
+});
 const formVisible=ref(false); const importMode=ref(false); const saving=ref(false);
 const form=reactive<SaveClusterServiceRequest>({id:'',tenant_id:'',project_id:'',code:'',name:'',remark:'',status:1,initial_version:'',manifest_content_secret:''});
 const importPreview=ref<ClusterServiceResource[]>([]);
@@ -267,6 +277,22 @@ const published=computed(()=>detail.value?.versions.filter(item=>item.status===2
 const resourceVersion=ref(''); const snapshot=ref<ClusterServiceVersionDetail>(); const resourceCategory=ref('all');
 const categories=['all','workloads','network','config','storage','custom'];
 const filteredResources=computed(()=> (snapshot.value?.resources ?? []).filter(row => resourceCategory.value==='all' || category(row.kind)===resourceCategory.value));
+const resourceHeaderActions = computed<HeaderActionProps[]>(() => {
+  if (external.value || !BUTTONS.value['kube:application:version'] || !snapshot.value?.version) return [];
+  const version = snapshot.value.version;
+  return [{ label: label(version.status === 1 ? 'edit_draft' : 'copy_version'), onClick: () => openVersionEditor(version, version.status === 1) }];
+});
+const deploymentHeaderActions = computed<HeaderActionProps[]>(() => {
+  if (external.value || !BUTTONS.value['kube:operation:deploy']) return [];
+  return [{ label: label('deploy'), type: 'primary', disabled: () => !published.value.length, onClick: () => openRelease() }];
+});
+const versionHeaderActions = computed<HeaderActionProps[]>(() => {
+  const actions: HeaderActionProps[] = [];
+  if (external.value && BUTTONS.value['kube:application:version']) actions.push({ label: label('sync_external'), onClick: syncExternal });
+  if (!external.value && BUTTONS.value['kube:application:version']) actions.push({ label: label('new_version'), type: 'primary', onClick: () => openVersionEditor() });
+  actions.push({ label: label('compare'), disabled: () => !compareFrom.value || !compareTo.value || compareFrom.value === compareTo.value, onClick: compareVersions });
+  return actions;
+});
 const editorVisible=ref(false); const editorSnapshot=ref<ClusterServiceVersionDetail>(); const editingDraft=ref(false);
 const releaseVisible=ref(false); const releaseDeployment=ref<ClusterServiceDeployment>();
 const yamlVisible=ref(false); const yaml=ref('');
@@ -321,9 +347,9 @@ onMounted(async () => {
   await load();
   if (props.initialApplicationId) await openDetail(props.initialApplicationId);
 });
-async function requestApplications(params: { scopeValue?: string; keyword?: string; page_num: number; page_size: number }) {
-  const { scopeValue, keyword = '', page_num, page_size } = params;
-  const response = await api.PageClusterService({ ...scope.normalize(scopeValue), keyword, page_num, page_size });
+async function requestApplications(params: { tenant_project_tree_value?: string; keyword?: string; page_num: number; page_size: number }) {
+  const { tenant_project_tree_value, keyword = '', page_num, page_size } = params;
+  const response = await api.PageClusterService({ ...scope.normalize(tenant_project_tree_value), keyword, page_num, page_size });
   return { data: { list: response.applications ?? [], total: Number(response.total ?? 0) } };
 }
 async function load() { await table.value?.getTableList(); }
@@ -379,6 +405,6 @@ function showYaml(value:string){yaml.value=value;yamlVisible.value=true;}
 function category(kind:string){if(['Deployment','StatefulSet','DaemonSet','Job','CronJob','Pod','HorizontalPodAutoscaler'].includes(kind))return 'workloads';if(['Service','Ingress','HTTPRoute','NetworkPolicy'].includes(kind))return 'network';if(['ConfigMap','Secret','ServiceAccount'].includes(kind))return 'config';if(['PersistentVolumeClaim'].includes(kind))return 'storage';return 'custom';}
 </script>
 <style scoped>
-.runtime-table{display:flex;flex:1;flex-direction:column;height:440px;min-height:0;}.runtime-table :deep(.table-box),.runtime-table :deep(.table-main){min-height:0;}.applications{height:100%;display:flex;flex-direction:column;gap:12px;min-height:0;}.toolbar{margin-block:8px;}
+.runtime-table{display:flex;flex:1;flex-direction:column;height:440px;min-height:0;}.runtime-table :deep(.table-box),.runtime-table :deep(.table-main){min-height:0;}.applications{height:100%;display:flex;flex-direction:column;gap:12px;min-height:0;}.application-version-table{margin-top:12px;}.toolbar{margin-block:8px;}
 .yaml { margin: 0; padding: 12px; white-space: pre-wrap; background: var(--el-fill-color-light); }
 </style>

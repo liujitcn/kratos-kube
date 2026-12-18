@@ -12,7 +12,7 @@ service TopologyService {
   // 查询授权集群的资源结构拓扑。
   rpc GetTopology(GetTopologyRequest) returns (GetTopologyResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/topology"
+      get: "/api/v1/admin/manager/topology"
     };
   }
 }

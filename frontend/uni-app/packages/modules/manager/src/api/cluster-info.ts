@@ -3,6 +3,6 @@ import type { ClusterInfoService } from '../rpc/manager/app/v1/cluster_info'
 
 export const clusterInfoService: ClusterInfoService = {
   ListCluster() {
-    return http({ url: '/v1/app/kube/clusters', method: 'GET' })
+    return http({ url: '/v1/app/manager/clusters', method: 'GET' })
   },
 }

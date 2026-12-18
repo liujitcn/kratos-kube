@@ -45,13 +45,13 @@ type ResourceInfoServiceHTTPServer interface {
 
 func RegisterResourceInfoServiceHTTPServer(s *http.Server, srv ResourceInfoServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/resource-info/namespace-option", _ResourceInfoService_OptionResourceNamespace0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/resource-info", _ResourceInfoService_PageResourceInfo0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/resource-info/{id}", _ResourceInfoService_GetResourceInfo0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/resource-info/{id}/namespace-statistics", _ResourceInfoService_GetNamespaceStatistics0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/resource-info/{id}/manifest", _ResourceInfoService_ReadResourceManifest0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/resource-compare", _ResourceInfoService_CompareResources0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/resource-info/{id}/logs", _ResourceInfoService_ReadPodLog0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-info/namespace-option", _ResourceInfoService_OptionResourceNamespace0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-info", _ResourceInfoService_PageResourceInfo0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-info/{id}", _ResourceInfoService_GetResourceInfo0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-info/{id}/namespace-statistics", _ResourceInfoService_GetNamespaceStatistics0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-info/{id}/manifest", _ResourceInfoService_ReadResourceManifest0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-compare", _ResourceInfoService_CompareResources0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-info/{id}/logs", _ResourceInfoService_ReadPodLog0_HTTP_Handler(srv))
 }
 
 func _ResourceInfoService_OptionResourceNamespace0_HTTP_Handler(srv ResourceInfoServiceHTTPServer) func(ctx http.Context) error {
@@ -227,7 +227,7 @@ func NewResourceInfoServiceHTTPClient(client *http.Client) ResourceInfoServiceHT
 // CompareResources 对比同类型的两个授权资源。
 func (c *ResourceInfoServiceHTTPClientImpl) CompareResources(ctx context.Context, in *CompareResourcesRequest, opts ...http.CallOption) (*CompareResourcesResponse, error) {
 	var out CompareResourcesResponse
-	pattern := "/api/v1/admin/kube/resource-compare"
+	pattern := "/api/v1/admin/manager/resource-compare"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -244,7 +244,7 @@ func (c *ResourceInfoServiceHTTPClientImpl) CompareResources(ctx context.Context
 // GetNamespaceStatistics 查询已授权命名空间内各类型活动资源统计。
 func (c *ResourceInfoServiceHTTPClientImpl) GetNamespaceStatistics(ctx context.Context, in *GetNamespaceStatisticsRequest, opts ...http.CallOption) (*GetNamespaceStatisticsResponse, error) {
 	var out GetNamespaceStatisticsResponse
-	pattern := "/api/v1/admin/kube/resource-info/{id}/namespace-statistics"
+	pattern := "/api/v1/admin/manager/resource-info/{id}/namespace-statistics"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -261,7 +261,7 @@ func (c *ResourceInfoServiceHTTPClientImpl) GetNamespaceStatistics(ctx context.C
 // GetResourceInfo 查询资源索引详情
 func (c *ResourceInfoServiceHTTPClientImpl) GetResourceInfo(ctx context.Context, in *GetResourceInfoRequest, opts ...http.CallOption) (*ResourceInfo, error) {
 	var out ResourceInfo
-	pattern := "/api/v1/admin/kube/resource-info/{id}"
+	pattern := "/api/v1/admin/manager/resource-info/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -278,7 +278,7 @@ func (c *ResourceInfoServiceHTTPClientImpl) GetResourceInfo(ctx context.Context,
 // OptionResourceNamespace 查询授权集群内已观测的命名空间选项。
 func (c *ResourceInfoServiceHTTPClientImpl) OptionResourceNamespace(ctx context.Context, in *OptionResourceNamespaceRequest, opts ...http.CallOption) (*OptionResourceNamespaceResponse, error) {
 	var out OptionResourceNamespaceResponse
-	pattern := "/api/v1/admin/kube/resource-info/namespace-option"
+	pattern := "/api/v1/admin/manager/resource-info/namespace-option"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -295,7 +295,7 @@ func (c *ResourceInfoServiceHTTPClientImpl) OptionResourceNamespace(ctx context.
 // PageResourceInfo 分页查询资源索引列表
 func (c *ResourceInfoServiceHTTPClientImpl) PageResourceInfo(ctx context.Context, in *PageResourceInfoRequest, opts ...http.CallOption) (*PageResourceInfoResponse, error) {
 	var out PageResourceInfoResponse
-	pattern := "/api/v1/admin/kube/resource-info"
+	pattern := "/api/v1/admin/manager/resource-info"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -312,7 +312,7 @@ func (c *ResourceInfoServiceHTTPClientImpl) PageResourceInfo(ctx context.Context
 // ReadPodLog 查询指定 Pod 的日志快照。
 func (c *ResourceInfoServiceHTTPClientImpl) ReadPodLog(ctx context.Context, in *ReadPodLogRequest, opts ...http.CallOption) (*ReadPodLogResponse, error) {
 	var out ReadPodLogResponse
-	pattern := "/api/v1/admin/kube/resource-info/{id}/logs"
+	pattern := "/api/v1/admin/manager/resource-info/{id}/logs"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -329,7 +329,7 @@ func (c *ResourceInfoServiceHTTPClientImpl) ReadPodLog(ctx context.Context, in *
 // ReadResourceManifest 读取已授权资源的实时脱敏清单、配置键和自定义资源字段结构。
 func (c *ResourceInfoServiceHTTPClientImpl) ReadResourceManifest(ctx context.Context, in *ReadResourceManifestRequest, opts ...http.CallOption) (*ReadResourceManifestResponse, error) {
 	var out ReadResourceManifestResponse
-	pattern := "/api/v1/admin/kube/resource-info/{id}/manifest"
+	pattern := "/api/v1/admin/manager/resource-info/{id}/manifest"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

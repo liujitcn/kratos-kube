@@ -30,8 +30,8 @@ type ResourceChangeServiceHTTPServer interface {
 
 func RegisterResourceChangeServiceHTTPServer(s *http.Server, srv ResourceChangeServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/resource-change", _ResourceChangeService_PageResourceChange0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/resource-change/{id}", _ResourceChangeService_GetResourceChange0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-change", _ResourceChangeService_PageResourceChange0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-change/{id}", _ResourceChangeService_GetResourceChange0_HTTP_Handler(srv))
 }
 
 func _ResourceChangeService_PageResourceChange0_HTTP_Handler(srv ResourceChangeServiceHTTPServer) func(ctx http.Context) error {
@@ -93,7 +93,7 @@ func NewResourceChangeServiceHTTPClient(client *http.Client) ResourceChangeServi
 // GetResourceChange 查询资源变更详情
 func (c *ResourceChangeServiceHTTPClientImpl) GetResourceChange(ctx context.Context, in *GetResourceChangeRequest, opts ...http.CallOption) (*ResourceChange, error) {
 	var out ResourceChange
-	pattern := "/api/v1/admin/kube/resource-change/{id}"
+	pattern := "/api/v1/admin/manager/resource-change/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -110,7 +110,7 @@ func (c *ResourceChangeServiceHTTPClientImpl) GetResourceChange(ctx context.Cont
 // PageResourceChange 分页查询资源变更列表
 func (c *ResourceChangeServiceHTTPClientImpl) PageResourceChange(ctx context.Context, in *PageResourceChangeRequest, opts ...http.CallOption) (*PageResourceChangeResponse, error) {
 	var out PageResourceChangeResponse
-	pattern := "/api/v1/admin/kube/resource-change"
+	pattern := "/api/v1/admin/manager/resource-change"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

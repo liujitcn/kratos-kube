@@ -3,6 +3,6 @@ import type { GetMetricTrendRequest, GetMetricTrendResponse, MetricsService } fr
 
 export const metricsService: MetricsService = {
   GetMetricTrend(params) {
-    return request<GetMetricTrendRequest, GetMetricTrendResponse>({ url: "/v1/admin/kube/metrics/trend", method: "get", params });
+    return request<GetMetricTrendRequest, GetMetricTrendResponse>({ url: "/v1/admin/manager/metrics/trend", method: "get", params });
   },
 };

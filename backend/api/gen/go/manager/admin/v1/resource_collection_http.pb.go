@@ -30,8 +30,8 @@ type ResourceCollectionServiceHTTPServer interface {
 
 func RegisterResourceCollectionServiceHTTPServer(s *http.Server, srv ResourceCollectionServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/resource-collection", _ResourceCollectionService_PageResourceCollection0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/resource-collection/{id}", _ResourceCollectionService_GetResourceCollection0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-collection", _ResourceCollectionService_PageResourceCollection0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/resource-collection/{id}", _ResourceCollectionService_GetResourceCollection0_HTTP_Handler(srv))
 }
 
 func _ResourceCollectionService_PageResourceCollection0_HTTP_Handler(srv ResourceCollectionServiceHTTPServer) func(ctx http.Context) error {
@@ -93,7 +93,7 @@ func NewResourceCollectionServiceHTTPClient(client *http.Client) ResourceCollect
 // GetResourceCollection 查询资源采集状态详情
 func (c *ResourceCollectionServiceHTTPClientImpl) GetResourceCollection(ctx context.Context, in *GetResourceCollectionRequest, opts ...http.CallOption) (*ResourceCollection, error) {
 	var out ResourceCollection
-	pattern := "/api/v1/admin/kube/resource-collection/{id}"
+	pattern := "/api/v1/admin/manager/resource-collection/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -110,7 +110,7 @@ func (c *ResourceCollectionServiceHTTPClientImpl) GetResourceCollection(ctx cont
 // PageResourceCollection 分页查询资源采集状态列表
 func (c *ResourceCollectionServiceHTTPClientImpl) PageResourceCollection(ctx context.Context, in *PageResourceCollectionRequest, opts ...http.CallOption) (*PageResourceCollectionResponse, error) {
 	var out PageResourceCollectionResponse
-	pattern := "/api/v1/admin/kube/resource-collection"
+	pattern := "/api/v1/admin/manager/resource-collection"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

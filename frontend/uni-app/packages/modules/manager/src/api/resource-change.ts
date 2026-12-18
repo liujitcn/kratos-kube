@@ -3,9 +3,9 @@ import type { ResourceChangeService } from '../rpc/manager/app/v1/resource_chang
 
 export const resourceChangeService: ResourceChangeService = {
   ListChange(request) {
-    return http({ url: '/v1/app/kube/changes', method: 'GET', data: { ...request } })
+    return http({ url: '/v1/app/manager/changes', method: 'GET', data: { ...request } })
   },
   GetChange(request) {
-    return http({ url: `/v1/app/kube/change/${encodeURIComponent(request.id)}`, method: 'GET' })
+    return http({ url: `/v1/app/manager/change/${encodeURIComponent(request.id)}`, method: 'GET' })
   },
 }

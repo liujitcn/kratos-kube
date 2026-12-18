@@ -12,14 +12,14 @@ service ResourceChangeService {
   // 分页查询资源变更列表
   rpc PageResourceChange(PageResourceChangeRequest) returns (PageResourceChangeResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-change"
+      get: "/api/v1/admin/manager/resource-change"
     };
   }
 
   // 查询资源变更详情
   rpc GetResourceChange(GetResourceChangeRequest) returns (ResourceChange) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-change/{id}"
+      get: "/api/v1/admin/manager/resource-change/{id}"
     };
   }
 }

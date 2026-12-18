@@ -1461,11 +1461,11 @@ const file_manager_admin_v1_cluster_insight_proto_rawDesc = "" +
 	"\x19PageDeliveryDriftResponse\x12L\n" +
 	"\x05items\x18\x01 \x03(\v2\x1f.manager.admin.v1.DeliveryDriftB\x15\xbaG\x12\x92\x02\x0f漂移时间线R\x05items\x12\"\n" +
 	"\x05total\x18\x02 \x01(\x03B\f\xbaG\t\x92\x02\x06总数R\x05total\x12Q\n" +
-	"\bcoverage\x18\x03 \x01(\v2!.manager.admin.v1.InsightCoverageB\x12\xbaG\x0f\x92\x02\f覆盖状态R\bcoverage2\xeb\x03\n" +
-	"\x15ClusterInsightService\x12\x93\x01\n" +
-	"\x0fPageTrafficEdge\x12(.manager.admin.v1.PageTrafficEdgeRequest\x1a).manager.admin.v1.PageTrafficEdgeResponse\"+\x82\xd3\xe4\x93\x02%\x12#/api/v1/admin/kube/insights/traffic\x12\xa1\x01\n" +
-	"\x11PageVulnerability\x12*.manager.admin.v1.PageVulnerabilityRequest\x1a+.manager.admin.v1.PageVulnerabilityResponse\"3\x82\xd3\xe4\x93\x02-\x12+/api/v1/admin/kube/insights/vulnerabilities\x12\x97\x01\n" +
-	"\x11PageDeliveryDrift\x12*.manager.admin.v1.PageDeliveryDriftRequest\x1a+.manager.admin.v1.PageDeliveryDriftResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/v1/admin/kube/insights/driftB\xda\x01\n" +
+	"\bcoverage\x18\x03 \x01(\v2!.manager.admin.v1.InsightCoverageB\x12\xbaG\x0f\x92\x02\f覆盖状态R\bcoverage2\xf4\x03\n" +
+	"\x15ClusterInsightService\x12\x96\x01\n" +
+	"\x0fPageTrafficEdge\x12(.manager.admin.v1.PageTrafficEdgeRequest\x1a).manager.admin.v1.PageTrafficEdgeResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/manager/insights/traffic\x12\xa4\x01\n" +
+	"\x11PageVulnerability\x12*.manager.admin.v1.PageVulnerabilityRequest\x1a+.manager.admin.v1.PageVulnerabilityResponse\"6\x82\xd3\xe4\x93\x020\x12./api/v1/admin/manager/insights/vulnerabilities\x12\x9a\x01\n" +
+	"\x11PageDeliveryDrift\x12*.manager.admin.v1.PageDeliveryDriftRequest\x1a+.manager.admin.v1.PageDeliveryDriftResponse\",\x82\xd3\xe4\x93\x02&\x12$/api/v1/admin/manager/insights/driftB\xda\x01\n" +
 	"\x14com.manager.admin.v1B\x13ClusterInsightProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

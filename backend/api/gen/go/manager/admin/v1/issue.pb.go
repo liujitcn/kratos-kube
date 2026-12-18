@@ -26,7 +26,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Issue 分类。
+// 异常项 分类。
 type IssueCategory int32
 
 const (
@@ -79,7 +79,7 @@ func (IssueCategory) EnumDescriptor() ([]byte, []int) {
 	return file_manager_admin_v1_issue_proto_rawDescGZIP(), []int{0}
 }
 
-// Issue 生命周期状态。
+// 异常项 生命周期状态。
 type IssueLifecycleStatus int32
 
 const (
@@ -132,7 +132,7 @@ func (IssueLifecycleStatus) EnumDescriptor() ([]byte, []int) {
 	return file_manager_admin_v1_issue_proto_rawDescGZIP(), []int{1}
 }
 
-// Issue 人工处理状态。
+// 异常项 人工处理状态。
 type IssueHandlingStatus int32
 
 const (
@@ -185,7 +185,7 @@ func (IssueHandlingStatus) EnumDescriptor() ([]byte, []int) {
 	return file_manager_admin_v1_issue_proto_rawDescGZIP(), []int{2}
 }
 
-// 当前 Issue 投影。
+// 当前 异常项 投影。
 type Issue struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -438,7 +438,7 @@ func (x *Issue) GetUpdatedAt() string {
 	return ""
 }
 
-// Issue 证据引用。
+// 异常项 证据引用。
 type IssueEvidence struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Type            string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -555,7 +555,7 @@ func (x *IssueEvidence) GetTruncated() bool {
 	return false
 }
 
-// Issue 调查覆盖范围。
+// 异常项 调查覆盖范围。
 type IssueCoverage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Complete      bool                   `protobuf:"varint,1,opt,name=complete,proto3" json:"complete,omitempty"`
@@ -632,7 +632,7 @@ func (x *IssueCoverage) GetGeneratedAt() string {
 	return ""
 }
 
-// Issue 有界调查上下文。
+// 异常项 有界调查上下文。
 type IssueContext struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Issue         *Issue                 `protobuf:"bytes,1,opt,name=issue,proto3" json:"issue,omitempty"`
@@ -693,7 +693,7 @@ func (x *IssueContext) GetCoverage() *IssueCoverage {
 	return nil
 }
 
-// Issue 分页查询条件。
+// 异常项 分页查询条件。
 type PageIssueRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	TenantId        string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
@@ -818,7 +818,7 @@ func (x *PageIssueRequest) GetPageSize() int64 {
 	return 0
 }
 
-// Issue 分页查询响应。
+// 异常项 分页查询响应。
 type PageIssueResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Issues        []*Issue               `protobuf:"bytes,1,rep,name=issues,proto3" json:"issues,omitempty"`
@@ -871,7 +871,7 @@ func (x *PageIssueResponse) GetTotal() int64 {
 	return 0
 }
 
-// 查询 Issue 请求。
+// 查询 异常项 请求。
 type GetIssueRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -916,7 +916,7 @@ func (x *GetIssueRequest) GetId() string {
 	return ""
 }
 
-// 查询 Issue 上下文请求。
+// 查询 异常项 上下文请求。
 type GetIssueContextRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -993,7 +993,7 @@ func (x *GetIssueContextRequest) GetResourceKinds() []string {
 	return nil
 }
 
-// Issue调查证据包导出请求。
+// 异常项调查证据包导出请求。
 type ExportIssueContextRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1078,7 +1078,7 @@ func (x *ExportIssueContextRequest) GetResourceKinds() []string {
 	return nil
 }
 
-// 更新 Issue 人工处理状态请求。
+// 更新 异常项 人工处理状态请求。
 type UpdateIssueHandlingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1139,7 +1139,7 @@ func (x *UpdateIssueHandlingRequest) GetReason() string {
 	return ""
 }
 
-// Issue调查证据包导出响应。
+// 异常项调查证据包导出响应。
 type IssueContextExport struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Format        string                 `protobuf:"bytes,1,opt,name=format,proto3" json:"format,omitempty"`
@@ -1212,9 +1212,9 @@ var File_manager_admin_v1_issue_proto protoreflect.FileDescriptor
 
 const file_manager_admin_v1_issue_proto_rawDesc = "" +
 	"\n" +
-	"\x1cmanager/admin/v1/issue.proto\x12\x10manager.admin.v1\x1a\x1bbuf/validate/validate.proto\x1a$gnostic/openapi/v3/annotations.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1dmanager/common/v1/enums.proto\"\xfc\f\n" +
-	"\x05Issue\x12#\n" +
-	"\x02id\x18\x01 \x01(\tB\x13\xbaG\x10\x92\x02\rIssue稳定IDR\x02id\x12+\n" +
+	"\x1cmanager/admin/v1/issue.proto\x12\x10manager.admin.v1\x1a\x1bbuf/validate/validate.proto\x1a$gnostic/openapi/v3/annotations.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1dmanager/common/v1/enums.proto\"\x88\r\n" +
+	"\x05Issue\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x17\xbaG\x14\x92\x02\x11异常项稳定IDR\x02id\x12+\n" +
 	"\ttenant_id\x18\x02 \x01(\tB\x0e\xbaG\v\x92\x02\b租户IDR\btenantId\x12-\n" +
 	"\n" +
 	"project_id\x18\x03 \x01(\tB\x0e\xbaG\v\x92\x02\b项目IDR\tprojectId\x12-\n" +
@@ -1224,14 +1224,14 @@ const file_manager_admin_v1_issue_proto_rawDesc = "" +
 	"\tapi_group\x18\x06 \x01(\tB\x12\xbaG\x0f\x92\x02\f资源API组R\bapiGroup\x12&\n" +
 	"\x04kind\x18\a \x01(\tB\x12\xbaG\x0f\x92\x02\f资源类型R\x04kind\x126\n" +
 	"\tnamespace\x18\b \x01(\tB\x18\xbaG\x15\x92\x02\x12资源命名空间R\tnamespace\x12&\n" +
-	"\x04name\x18\t \x01(\tB\x12\xbaG\x0f\x92\x02\f资源名称R\x04name\x12N\n" +
+	"\x04name\x18\t \x01(\tB\x12\xbaG\x0f\x92\x02\f资源名称R\x04name\x12R\n" +
 	"\bcategory\x18\n" +
-	" \x01(\x0e2\x1f.manager.admin.v1.IssueCategoryB\x11\xbaG\x0e\x92\x02\vIssue分类R\bcategory\x12&\n" +
+	" \x01(\x0e2\x1f.manager.admin.v1.IssueCategoryB\x15\xbaG\x12\x92\x02\x0f异常项分类R\bcategory\x12&\n" +
 	"\x04code\x18\v \x01(\tB\x12\xbaG\x0f\x92\x02\f诊断编码R\x04code\x12K\n" +
 	"\bseverity\x18\f \x01(\x0e2\x1b.manager.common.v1.SeverityB\x12\xbaG\x0f\x92\x02\f严重程度R\bseverity\x12k\n" +
 	"\x10lifecycle_status\x18\r \x01(\x0e2&.manager.admin.v1.IssueLifecycleStatusB\x18\xbaG\x15\x92\x02\x12生命周期状态R\x0flifecycleStatus\x12h\n" +
-	"\x0fhandling_status\x18\x0e \x01(\x0e2%.manager.admin.v1.IssueHandlingStatusB\x18\xbaG\x15\x92\x02\x12人工处理状态R\x0ehandlingStatus\x123\n" +
-	"\vfingerprint\x18\x0f \x01(\tB\x11\xbaG\x0e\x92\x02\vIssue指纹R\vfingerprint\x12@\n" +
+	"\x0fhandling_status\x18\x0e \x01(\x0e2%.manager.admin.v1.IssueHandlingStatusB\x18\xbaG\x15\x92\x02\x12人工处理状态R\x0ehandlingStatus\x127\n" +
+	"\vfingerprint\x18\x0f \x01(\tB\x15\xbaG\x12\x92\x02\x0f异常项指纹R\vfingerprint\x12@\n" +
 	"\x10detector_version\x18\x10 \x01(\tB\x15\xbaG\x12\x92\x02\x0f检测器版本R\x0fdetectorVersion\x12D\n" +
 	"\x11first_observed_at\x18\x11 \x01(\tB\x18\xbaG\x15\x92\x02\x12首次观测时间R\x0ffirstObservedAt\x12B\n" +
 	"\x10last_observed_at\x18\x12 \x01(\tB\x18\xbaG\x15\x92\x02\x12最后观测时间R\x0elastObservedAt\x12D\n" +
@@ -1268,11 +1268,11 @@ const file_manager_admin_v1_issue_proto_rawDesc = "" +
 	"\ttruncated\x18\x03 \x01(\bB\x1b\xbaG\x18\x92\x02\x15是否因预算截断R\ttruncated\x121\n" +
 	"\n" +
 	"limited_by\x18\x04 \x01(\tB\x12\xbaG\x0f\x92\x02\f限制原因R\tlimitedBy\x125\n" +
-	"\fgenerated_at\x18\x05 \x01(\tB\x12\xbaG\x0f\x92\x02\f生成时间R\vgeneratedAt\"\xfe\x01\n" +
-	"\fIssueContext\x12F\n" +
-	"\x05issue\x18\x01 \x01(\v2\x17.manager.admin.v1.IssueB\x17\xbaG\x14\x92\x02\x11Issue当前投影R\x05issue\x12O\n" +
+	"\fgenerated_at\x18\x05 \x01(\tB\x12\xbaG\x0f\x92\x02\f生成时间R\vgeneratedAt\"\x82\x02\n" +
+	"\fIssueContext\x12J\n" +
+	"\x05issue\x18\x01 \x01(\v2\x17.manager.admin.v1.IssueB\x1b\xbaG\x18\x92\x02\x15异常项当前投影R\x05issue\x12O\n" +
 	"\bevidence\x18\x02 \x03(\v2\x1f.manager.admin.v1.IssueEvidenceB\x12\xbaG\x0f\x92\x02\f证据引用R\bevidence\x12U\n" +
-	"\bcoverage\x18\x03 \x01(\v2\x1f.manager.admin.v1.IssueCoverageB\x18\xbaG\x15\x92\x02\x12证据覆盖范围R\bcoverage\"\xf1\f\n" +
+	"\bcoverage\x18\x03 \x01(\v2\x1f.manager.admin.v1.IssueCoverageB\x18\xbaG\x15\x92\x02\x12证据覆盖范围R\bcoverage\"\xf5\f\n" +
 	"\x10PageIssueRequest\x12\xd3\x01\n" +
 	"\ttenant_id\x18\x01 \x01(\tB\xb5\x01\xbaG\v\x92\x02\b租户ID\xbaH\xa3\x01\xba\x01\x9f\x01\n" +
 	"6manager.admin.v1.page_issue_request.tenant_id.valid_id\x12 租户ID必须为有效正整数\x1aCthis == '' || (this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0)R\btenantId\x12\xd6\x01\n" +
@@ -1285,8 +1285,8 @@ const file_manager_admin_v1_issue_proto_rawDesc = "" +
 	"\tnamespace\x18\x04 \x01(\tB\xda\x01\xbaG\x0f\x92\x02\f命名空间\xbaH\xc4\x01\xba\x01\xc0\x01\n" +
 	"3manager.admin.v1.page_issue_request.namespace.valid\x123命名空间必须为有效DNS标签或空字符串\x1aTthis == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))H\x00R\tnamespace\x88\x01\x01\x12&\n" +
 	"\x04kind\x18\x05 \x01(\tB\x12\xbaG\x0f\x92\x02\f资源类型R\x04kind\x12)\n" +
-	"\akeyword\x18\x06 \x01(\tB\x0f\xbaG\f\x92\x02\t关键词R\akeyword\x12N\n" +
-	"\bcategory\x18\a \x01(\x0e2\x1f.manager.admin.v1.IssueCategoryB\x11\xbaG\x0e\x92\x02\vIssue分类R\bcategory\x12K\n" +
+	"\akeyword\x18\x06 \x01(\tB\x0f\xbaG\f\x92\x02\t关键词R\akeyword\x12R\n" +
+	"\bcategory\x18\a \x01(\x0e2\x1f.manager.admin.v1.IssueCategoryB\x15\xbaG\x12\x92\x02\x0f异常项分类R\bcategory\x12K\n" +
 	"\bseverity\x18\b \x01(\x0e2\x1b.manager.common.v1.SeverityB\x12\xbaG\x0f\x92\x02\f严重程度R\bseverity\x12k\n" +
 	"\x10lifecycle_status\x18\t \x01(\x0e2&.manager.admin.v1.IssueLifecycleStatusB\x18\xbaG\x15\x92\x02\x12生命周期状态R\x0flifecycleStatus\x12\xb1\x01\n" +
 	"\bpage_num\x18e \x01(\x03B\x95\x01\xbaG\x1b\x8a\x02\t\t\x00\x00\x00\x00\x00\x00\xf0?\x92\x02\f当前页码\xbaHt\xba\x01q\n" +
@@ -1294,23 +1294,23 @@ const file_manager_admin_v1_issue_proto_rawDesc = "" +
 	"\tpage_size\x18f \x01(\x03B\x96\x01\xbaG\x1b\x8a\x02\t\t\x00\x00\x00\x00\x00\x004@\x92\x02\f每页数量\xbaHu\xba\x01r\n" +
 	"3manager.admin.v1.page_issue_request.page_size.range\x12\"每页数量必须在1至100之间\x1a\x17this > 0 && this <= 100R\bpageSizeB\f\n" +
 	"\n" +
-	"_namespace\"\x92\x01\n" +
-	"\x11PageIssueResponse\x12E\n" +
-	"\x06issues\x18\x01 \x03(\v2\x17.manager.admin.v1.IssueB\x14\xbaG\x11\x92\x02\x0e当前页IssueR\x06issues\x126\n" +
-	"\x05total\x18\x02 \x01(\x03B \xbaG\x1d\x92\x02\x1a符合条件的Issue总数R\x05total\"@\n" +
-	"\x0fGetIssueRequest\x12-\n" +
-	"\x02id\x18\x01 \x01(\tB\x1d\xbaG\x10\x92\x02\rIssue稳定ID\xbaH\ar\x05\x10\x03\x18\x80\x01R\x02id\"\xb8\x06\n" +
-	"\x16GetIssueContextRequest\x12-\n" +
-	"\x02id\x18\x01 \x01(\tB\x1d\xbaG\x10\x92\x02\rIssue稳定ID\xbaH\ar\x05\x10\x03\x18\x80\x01R\x02id\x12\xd2\x01\n" +
+	"_namespace\"\x9a\x01\n" +
+	"\x11PageIssueResponse\x12I\n" +
+	"\x06issues\x18\x01 \x03(\v2\x17.manager.admin.v1.IssueB\x18\xbaG\x15\x92\x02\x12当前页异常项R\x06issues\x12:\n" +
+	"\x05total\x18\x02 \x01(\x03B$\xbaG!\x92\x02\x1e符合条件的异常项总数R\x05total\"D\n" +
+	"\x0fGetIssueRequest\x121\n" +
+	"\x02id\x18\x01 \x01(\tB!\xbaG\x14\x92\x02\x11异常项稳定ID\xbaH\ar\x05\x10\x03\x18\x80\x01R\x02id\"\xbc\x06\n" +
+	"\x16GetIssueContextRequest\x121\n" +
+	"\x02id\x18\x01 \x01(\tB!\xbaG\x14\x92\x02\x11异常项稳定ID\xbaH\ar\x05\x10\x03\x18\x80\x01R\x02id\x12\xd2\x01\n" +
 	"\tmax_items\x18\x02 \x01(\x05B\xb4\x01\xbaG!\x8a\x02\t\t\x00\x00\x00\x00\x00\x00I@\x92\x02\x12证据最大条数\xbaH\x8c\x01\xba\x01\x88\x01\n" +
 	":manager.admin.v1.get_issue_context_request.max_items.range\x12\"证据条数必须在1至200之间\x1a&this == 0 || (this > 0 && this <= 200)R\bmaxItems\x12\xdd\x01\n" +
 	"\tmax_bytes\x18\x03 \x01(\x05B\xbf\x01\xbaG$\x8a\x02\t\t\x00\x00\x00\x00\x00\x00\x10A\x92\x02\x15证据最大字节数\xbaH\x94\x01\xba\x01\x90\x01\n" +
 	":manager.admin.v1.get_issue_context_request.max_bytes.range\x12&证据预算必须在1至1048576之间\x1a*this == 0 || (this > 0 && this <= 1048576)R\bmaxBytes\x12\xf8\x01\n" +
 	"\x13time_window_seconds\x18\x04 \x01(\x05B\xc7\x01\xbaG!\x8a\x02\t\t\x00\x00\x00\x00\x00\x18\xf5@\x92\x02\x12向前查询秒数\xbaH\x9f\x01\xba\x01\x9b\x01\n" +
 	"Dmanager.admin.v1.get_issue_context_request.time_window_seconds.range\x12(时间窗口必须在1至604800秒之间\x1a)this == 0 || (this > 0 && this <= 604800)R\x11timeWindowSeconds\x12?\n" +
-	"\x0eresource_kinds\x18\x05 \x03(\tB\x18\xbaG\x15\x92\x02\x12限制资源类型R\rresourceKinds\"\x8c\b\n" +
-	"\x19ExportIssueContextRequest\x12-\n" +
-	"\x02id\x18\x01 \x01(\tB\x1d\xbaG\x10\x92\x02\rIssue稳定ID\xbaH\ar\x05\x10\x03\x18\x80\x01R\x02id\x12\xc5\x01\n" +
+	"\x0eresource_kinds\x18\x05 \x03(\tB\x18\xbaG\x15\x92\x02\x12限制资源类型R\rresourceKinds\"\x90\b\n" +
+	"\x19ExportIssueContextRequest\x121\n" +
+	"\x02id\x18\x01 \x01(\tB!\xbaG\x14\x92\x02\x11异常项稳定ID\xbaH\ar\x05\x10\x03\x18\x80\x01R\x02id\x12\xc5\x01\n" +
 	"\x06format\x18\x02 \x01(\tB\xac\x01\xbaG!\x92\x02\x1e导出格式，json或markdown\xbaH\x84\x01\xba\x01\x80\x01\n" +
 	":manager.admin.v1.export_issue_context_request.format.value\x12$导出格式必须为json或markdown\x1a\x1cthis in ['json', 'markdown']R\x06format\x12\xd5\x01\n" +
 	"\tmax_items\x18\x03 \x01(\x05B\xb7\x01\xbaG!\x8a\x02\t\t\x00\x00\x00\x00\x00\x00I@\x92\x02\x12证据最大条数\xbaH\x8f\x01\xba\x01\x8b\x01\n" +
@@ -1319,13 +1319,13 @@ const file_manager_admin_v1_issue_proto_rawDesc = "" +
 	"=manager.admin.v1.export_issue_context_request.max_bytes.range\x12&证据预算必须在1至1048576之间\x1a*this == 0 || (this > 0 && this <= 1048576)R\bmaxBytes\x12\xfb\x01\n" +
 	"\x13time_window_seconds\x18\x05 \x01(\x05B\xca\x01\xbaG!\x8a\x02\t\t\x00\x00\x00\x00\x00\x18\xf5@\x92\x02\x12向前查询秒数\xbaH\xa2\x01\xba\x01\x9e\x01\n" +
 	"Gmanager.admin.v1.export_issue_context_request.time_window_seconds.range\x12(时间窗口必须在1至604800秒之间\x1a)this == 0 || (this > 0 && this <= 604800)R\x11timeWindowSeconds\x12?\n" +
-	"\x0eresource_kinds\x18\x06 \x03(\tB\x18\xbaG\x15\x92\x02\x12限制资源类型R\rresourceKinds\"\x83\x04\n" +
-	"\x1aUpdateIssueHandlingRequest\x12-\n" +
-	"\x02id\x18\x01 \x01(\tB\x1d\xbaG\x10\x92\x02\rIssue稳定ID\xbaH\ar\x05\x10\x03\x18\x80\x01R\x02id\x12\xe8\x01\n" +
+	"\x0eresource_kinds\x18\x06 \x03(\tB\x18\xbaG\x15\x92\x02\x12限制资源类型R\rresourceKinds\"\x8a\x04\n" +
+	"\x1aUpdateIssueHandlingRequest\x121\n" +
+	"\x02id\x18\x01 \x01(\tB!\xbaG\x14\x92\x02\x11异常项稳定ID\xbaH\ar\x05\x10\x03\x18\x80\x01R\x02id\x12\xe8\x01\n" +
 	"\x06status\x18\x02 \x01(\x0e2%.manager.admin.v1.IssueHandlingStatusB\xa8\x01\xbaG\x15\x92\x02\x12人工处理状态\xbaH\x8c\x01\xba\x01\x88\x01\n" +
 	";manager.admin.v1.update_issue_handling_request.status.value\x126人工处理状态必须为确认、抑制或待处理\x1a\x11this in [1, 2, 3]R\x06status\x122\n" +
-	"\x06reason\x18\x03 \x01(\tB\x1a\xbaG\x0f\x92\x02\f处理原因\xbaH\x05r\x03\x18\xf4\x03R\x06reason:\x96\x01\xbaH\x92\x01\x1a\x8f\x01\n" +
-	"@manager.admin.v1.update_issue_handling_request.suppressed_reason\x12\x1f抑制 Issue 必须填写原因\x1a*this.status != 3 || this.reason.size() > 0\"\x81\x02\n" +
+	"\x06reason\x18\x03 \x01(\tB\x1a\xbaG\x0f\x92\x02\f处理原因\xbaH\x05r\x03\x18\xf4\x03R\x06reason:\x99\x01\xbaH\x95\x01\x1a\x92\x01\n" +
+	"@manager.admin.v1.update_issue_handling_request.suppressed_reason\x12\"抑制异常项 必须填写原因\x1a*this.status != 3 || this.reason.size() > 0\"\x81\x02\n" +
 	"\x12IssueContextExport\x12*\n" +
 	"\x06format\x18\x01 \x01(\tB\x12\xbaG\x0f\x92\x02\f导出格式R\x06format\x121\n" +
 	"\bfilename\x18\x02 \x01(\tB\x15\xbaG\x12\x92\x02\x0f建议文件名R\bfilename\x125\n" +
@@ -1345,13 +1345,13 @@ const file_manager_admin_v1_issue_proto_rawDesc = "" +
 	"!ISSUE_HANDLING_STATUS_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aISSUE_HANDLING_STATUS_OPEN\x10\x01\x12&\n" +
 	"\"ISSUE_HANDLING_STATUS_ACKNOWLEDGED\x10\x02\x12$\n" +
-	" ISSUE_HANDLING_STATUS_SUPPRESSED\x10\x032\xb9\x05\n" +
-	"\fIssueService\x12w\n" +
-	"\tPageIssue\x12\".manager.admin.v1.PageIssueRequest\x1a#.manager.admin.v1.PageIssueResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/admin/kube/issues\x12n\n" +
-	"\bGetIssue\x12!.manager.admin.v1.GetIssueRequest\x1a\x17.manager.admin.v1.Issue\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/admin/kube/issues/{id}\x12\x8b\x01\n" +
-	"\x0fGetIssueContext\x12(.manager.admin.v1.GetIssueContextRequest\x1a\x1e.manager.admin.v1.IssueContext\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/kube/issues/{id}/context\x12\x9e\x01\n" +
-	"\x12ExportIssueContext\x12+.manager.admin.v1.ExportIssueContextRequest\x1a$.manager.admin.v1.IssueContextExport\"5\x82\xd3\xe4\x93\x02/\x12-/api/v1/admin/kube/issues/{id}/context/export\x12\x90\x01\n" +
-	"\x13UpdateIssueHandling\x12,.manager.admin.v1.UpdateIssueHandlingRequest\x1a\x17.manager.admin.v1.Issue\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/v1/admin/kube/issues/{id}/handlingB\xd1\x01\n" +
+	" ISSUE_HANDLING_STATUS_SUPPRESSED\x10\x032\xc8\x05\n" +
+	"\fIssueService\x12z\n" +
+	"\tPageIssue\x12\".manager.admin.v1.PageIssueRequest\x1a#.manager.admin.v1.PageIssueResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/admin/manager/issues\x12q\n" +
+	"\bGetIssue\x12!.manager.admin.v1.GetIssueRequest\x1a\x17.manager.admin.v1.Issue\")\x82\xd3\xe4\x93\x02#\x12!/api/v1/admin/manager/issues/{id}\x12\x8e\x01\n" +
+	"\x0fGetIssueContext\x12(.manager.admin.v1.GetIssueContextRequest\x1a\x1e.manager.admin.v1.IssueContext\"1\x82\xd3\xe4\x93\x02+\x12)/api/v1/admin/manager/issues/{id}/context\x12\xa1\x01\n" +
+	"\x12ExportIssueContext\x12+.manager.admin.v1.ExportIssueContextRequest\x1a$.manager.admin.v1.IssueContextExport\"8\x82\xd3\xe4\x93\x022\x120/api/v1/admin/manager/issues/{id}/context/export\x12\x93\x01\n" +
+	"\x13UpdateIssueHandling\x12,.manager.admin.v1.UpdateIssueHandlingRequest\x1a\x17.manager.admin.v1.Issue\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/v1/admin/manager/issues/{id}/handlingB\xd1\x01\n" +
 	"\x14com.manager.admin.v1B\n" +
 	"IssueProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 

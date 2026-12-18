@@ -1,7 +1,7 @@
 import request from "@liujitcn/kratos-admin-core/request";
 import type { PageResourceChangeRequest, GetResourceChangeRequest, PageResourceChangeResponse, ResourceChange, ResourceChangeService } from "../../../../rpc/manager/admin/v1/resource_change";
 
-const url = "/v1/admin/kube/resource-change";
+const url = "/v1/admin/manager/resource-change";
 
 export const resourceChangeService: ResourceChangeService = {
   PageResourceChange(params) {

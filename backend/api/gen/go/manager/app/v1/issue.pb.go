@@ -26,7 +26,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// App Issue列表查询条件。
+// App 异常项列表查询条件。
 type ListIssueRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	ClusterId       string                 `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
@@ -119,7 +119,7 @@ func (x *ListIssueRequest) GetPageSize() int64 {
 	return 0
 }
 
-// App Issue摘要。
+// App 异常项摘要。
 type IssueOverview struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -236,7 +236,7 @@ func (x *IssueOverview) GetObservedAt() string {
 	return ""
 }
 
-// App Issue列表响应。
+// App 异常项列表响应。
 type ListIssueResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Issues        []*IssueOverview       `protobuf:"bytes,1,rep,name=issues,proto3" json:"issues,omitempty"`
@@ -289,7 +289,7 @@ func (x *ListIssueResponse) GetTotal() int64 {
 	return 0
 }
 
-// App Issue详情查询条件。
+// App 异常项详情查询条件。
 type GetIssueRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -338,7 +338,7 @@ var File_manager_app_v1_issue_proto protoreflect.FileDescriptor
 
 const file_manager_app_v1_issue_proto_rawDesc = "" +
 	"\n" +
-	"\x1amanager/app/v1/issue.proto\x12\x0emanager.app.v1\x1a\x1bbuf/validate/validate.proto\x1a$gnostic/openapi/v3/annotations.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1dmanager/common/v1/enums.proto\"\x9a\t\n" +
+	"\x1amanager/app/v1/issue.proto\x12\x0emanager.app.v1\x1a\x1bbuf/validate/validate.proto\x1a$gnostic/openapi/v3/annotations.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1dmanager/common/v1/enums.proto\"\x9e\t\n" +
 	"\x10ListIssueRequest\x12\xd4\x01\n" +
 	"\n" +
 	"cluster_id\x18\x01 \x01(\tB\xb4\x01\xbaG\v\x92\x02\b集群ID\xbaH\xa2\x01\xba\x01\x9e\x01\n" +
@@ -346,15 +346,15 @@ const file_manager_app_v1_issue_proto_rawDesc = "" +
 	"\tnamespace\x18\x02 \x01(\tB\xd8\x01\xbaG\x0f\x92\x02\f命名空间\xbaH\xc2\x01\xba\x01\xbe\x01\n" +
 	"1manager.app.v1.list_issue_request.namespace.valid\x123命名空间必须为有效DNS标签或空字符串\x1aTthis == '' || (this.size() <= 63 && this.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'))R\tnamespace\x12.\n" +
 	"\x04kind\x18\x03 \x01(\tB\x1a\xbaG\x0f\x92\x02\f资源类型\xbaH\x05r\x03\x18\x80\x01R\x04kind\x121\n" +
-	"\akeyword\x18\x04 \x01(\tB\x17\xbaG\f\x92\x02\t关键词\xbaH\x05r\x03\x18\xfd\x01R\akeyword\x12\xea\x01\n" +
-	"\x10lifecycle_status\x18\x05 \x01(\tB\xbe\x01\xbaG$\x92\x02!生命周期状态，默认active\xbaH\x93\x01\xba\x01\x8f\x01\n" +
-	"8manager.app.v1.list_issue_request.lifecycle_status.value\x12#不支持的Issue生命周期状态\x1a.this in ['', 'active', 'recovered', 'unknown']R\x0flifecycleStatus\x12\xaf\x01\n" +
+	"\akeyword\x18\x04 \x01(\tB\x17\xbaG\f\x92\x02\t关键词\xbaH\x05r\x03\x18\xfd\x01R\akeyword\x12\xee\x01\n" +
+	"\x10lifecycle_status\x18\x05 \x01(\tB\xc2\x01\xbaG$\x92\x02!生命周期状态，默认active\xbaH\x97\x01\xba\x01\x93\x01\n" +
+	"8manager.app.v1.list_issue_request.lifecycle_status.value\x12'不支持的异常项生命周期状态\x1a.this in ['', 'active', 'recovered', 'unknown']R\x0flifecycleStatus\x12\xaf\x01\n" +
 	"\bpage_num\x18e \x01(\x03B\x93\x01\xbaG\x1b\x8a\x02\t\t\x00\x00\x00\x00\x00\x00\xf0?\x92\x02\f当前页码\xbaHr\xba\x01o\n" +
 	"0manager.app.v1.list_issue_request.page_num.range\x12\x1f页码必须在1至100000之间\x1a\x1athis > 0 && this <= 100000R\apageNum\x12\xb2\x01\n" +
 	"\tpage_size\x18f \x01(\x03B\x94\x01\xbaG\x1b\x8a\x02\t\t\x00\x00\x00\x00\x00\x004@\x92\x02\f每页数量\xbaHs\xba\x01p\n" +
-	"1manager.app.v1.list_issue_request.page_size.range\x12\"每页数量必须在1至100之间\x1a\x17this > 0 && this <= 100R\bpageSize\"\x9d\x04\n" +
-	"\rIssueOverview\x12#\n" +
-	"\x02id\x18\x01 \x01(\tB\x13\xbaG\x10\x92\x02\rIssue稳定IDR\x02id\x12-\n" +
+	"1manager.app.v1.list_issue_request.page_size.range\x12\"每页数量必须在1至100之间\x1a\x17this > 0 && this <= 100R\bpageSize\"\xa1\x04\n" +
+	"\rIssueOverview\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x17\xbaG\x14\x92\x02\x11异常项稳定IDR\x02id\x12-\n" +
 	"\n" +
 	"cluster_id\x18\x02 \x01(\tB\x0e\xbaG\v\x92\x02\b集群IDR\tclusterId\x125\n" +
 	"\fcluster_name\x18\x03 \x01(\tB\x12\xbaG\x0f\x92\x02\f集群名称R\vclusterName\x120\n" +
@@ -366,15 +366,15 @@ const file_manager_app_v1_issue_proto_rawDesc = "" +
 	"\asummary\x18\t \x01(\tB\x18\xbaG\x15\x92\x02\x12脱敏诊断摘要R\asummary\x129\n" +
 	"\vobserved_at\x18\n" +
 	" \x01(\tB\x18\xbaG\x15\x92\x02\x12最后观测时间R\n" +
-	"observedAt\"\x9b\x01\n" +
-	"\x11ListIssueResponse\x12N\n" +
-	"\x06issues\x18\x01 \x03(\v2\x1d.manager.app.v1.IssueOverviewB\x17\xbaG\x14\x92\x02\x11Issue摘要列表R\x06issues\x126\n" +
-	"\x05total\x18\x02 \x01(\x03B \xbaG\x1d\x92\x02\x1a符合条件的Issue总数R\x05total\"?\n" +
-	"\x0fGetIssueRequest\x12,\n" +
-	"\x02id\x18\x01 \x01(\tB\x1c\xbaG\x10\x92\x02\rIssue稳定ID\xbaH\x06r\x04\x10\x01\x18 R\x02id2\xf2\x01\n" +
-	"\fIssueService\x12q\n" +
-	"\tListIssue\x12 .manager.app.v1.ListIssueRequest\x1a!.manager.app.v1.ListIssueResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/app/kube/issues\x12o\n" +
-	"\bGetIssue\x12\x1f.manager.app.v1.GetIssueRequest\x1a\x1d.manager.app.v1.IssueOverview\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/app/kube/issue/{id}B\xc3\x01\n" +
+	"observedAt\"\xa3\x01\n" +
+	"\x11ListIssueResponse\x12R\n" +
+	"\x06issues\x18\x01 \x03(\v2\x1d.manager.app.v1.IssueOverviewB\x1b\xbaG\x18\x92\x02\x15异常项摘要列表R\x06issues\x12:\n" +
+	"\x05total\x18\x02 \x01(\x03B$\xbaG!\x92\x02\x1e符合条件的异常项总数R\x05total\"C\n" +
+	"\x0fGetIssueRequest\x120\n" +
+	"\x02id\x18\x01 \x01(\tB \xbaG\x14\x92\x02\x11异常项稳定ID\xbaH\x06r\x04\x10\x01\x18 R\x02id2\xf8\x01\n" +
+	"\fIssueService\x12t\n" +
+	"\tListIssue\x12 .manager.app.v1.ListIssueRequest\x1a!.manager.app.v1.ListIssueResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v1/app/manager/issues\x12r\n" +
+	"\bGetIssue\x12\x1f.manager.app.v1.GetIssueRequest\x1a\x1d.manager.app.v1.IssueOverview\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/app/manager/issue/{id}B\xc3\x01\n" +
 	"\x12com.manager.app.v1B\n" +
 	"IssueProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 

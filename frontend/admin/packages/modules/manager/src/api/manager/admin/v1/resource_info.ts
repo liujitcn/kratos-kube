@@ -1,7 +1,7 @@
 import request from "@liujitcn/kratos-admin-core/request";
 import type { PageResourceInfoRequest, GetNamespaceStatisticsRequest, ReadResourceManifestRequest, GetResourceInfoRequest, PageResourceInfoResponse, OptionResourceNamespaceRequest, OptionResourceNamespaceResponse, ResourceInfo, ResourceInfoService, ReadPodLogRequest, ReadPodLogResponse, CompareResourcesRequest, CompareResourcesResponse, GetNamespaceStatisticsResponse, ReadResourceManifestResponse } from "../../../../rpc/manager/admin/v1/resource_info";
 
-const url = "/v1/admin/kube/resource-info";
+const url = "/v1/admin/manager/resource-info";
 
 export const resourceInfoService: ResourceInfoService = {
   OptionResourceNamespace(params) {
@@ -17,7 +17,7 @@ export const resourceInfoService: ResourceInfoService = {
     return request<ReadResourceManifestRequest, ReadResourceManifestResponse>({ url: `${url}/${encodeURIComponent(params.id)}/manifest`, method: "get" });
   },
   CompareResources(params) {
-    return request<CompareResourcesRequest, CompareResourcesResponse>({ url: "/v1/admin/kube/resource-compare", method: "get", params });
+    return request<CompareResourcesRequest, CompareResourcesResponse>({ url: "/v1/admin/manager/resource-compare", method: "get", params });
   },
   ReadPodLog(params) {
     return request<ReadPodLogRequest, ReadPodLogResponse>({ url: `${url}/${encodeURIComponent(params.id)}/logs`, method: "get", params: { ...params } });

@@ -12,14 +12,14 @@ service ResourceCollectionService {
   // 分页查询资源采集状态列表
   rpc PageResourceCollection(PageResourceCollectionRequest) returns (PageResourceCollectionResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-collection"
+      get: "/api/v1/admin/manager/resource-collection"
     };
   }
 
   // 查询资源采集状态详情
   rpc GetResourceCollection(GetResourceCollectionRequest) returns (ResourceCollection) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/resource-collection/{id}"
+      get: "/api/v1/admin/manager/resource-collection/{id}"
     };
   }
 }

@@ -12,14 +12,14 @@ service IssueService {
   // 分页查询当前用户可见的活动异常项摘要。
   rpc ListIssue(ListIssueRequest) returns (ListIssueResponse) {
     option (google.api.http) = {
-      get: "/api/v1/app/kube/issues"
+      get: "/api/v1/app/manager/issues"
     };
   }
 
   // 查询当前用户可见的异常项摘要。
   rpc GetIssue(GetIssueRequest) returns (IssueOverview) {
     option (google.api.http) = {
-      get: "/api/v1/app/kube/issue/{id}"
+      get: "/api/v1/app/manager/issue/{id}"
     };
   }
 }

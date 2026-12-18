@@ -30,8 +30,8 @@ type AssessmentItemServiceHTTPServer interface {
 
 func RegisterAssessmentItemServiceHTTPServer(s *http.Server, srv AssessmentItemServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/assessment-item", _AssessmentItemService_PageAssessmentItem0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/assessment-item/{id}", _AssessmentItemService_GetAssessmentItem0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/assessment-item", _AssessmentItemService_PageAssessmentItem0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/assessment-item/{id}", _AssessmentItemService_GetAssessmentItem0_HTTP_Handler(srv))
 }
 
 func _AssessmentItemService_PageAssessmentItem0_HTTP_Handler(srv AssessmentItemServiceHTTPServer) func(ctx http.Context) error {
@@ -93,7 +93,7 @@ func NewAssessmentItemServiceHTTPClient(client *http.Client) AssessmentItemServi
 // GetAssessmentItem 查询评估检查项详情
 func (c *AssessmentItemServiceHTTPClientImpl) GetAssessmentItem(ctx context.Context, in *GetAssessmentItemRequest, opts ...http.CallOption) (*AssessmentItem, error) {
 	var out AssessmentItem
-	pattern := "/api/v1/admin/kube/assessment-item/{id}"
+	pattern := "/api/v1/admin/manager/assessment-item/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -110,7 +110,7 @@ func (c *AssessmentItemServiceHTTPClientImpl) GetAssessmentItem(ctx context.Cont
 // PageAssessmentItem 分页查询评估检查项列表
 func (c *AssessmentItemServiceHTTPClientImpl) PageAssessmentItem(ctx context.Context, in *PageAssessmentItemRequest, opts ...http.CallOption) (*PageAssessmentItemResponse, error) {
 	var out PageAssessmentItemResponse
-	pattern := "/api/v1/admin/kube/assessment-item"
+	pattern := "/api/v1/admin/manager/assessment-item"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

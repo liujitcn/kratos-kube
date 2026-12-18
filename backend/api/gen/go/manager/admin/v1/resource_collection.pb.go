@@ -455,10 +455,10 @@ const file_manager_admin_v1_resource_collection_proto_rawDesc = "" +
 	"\x05total\x18\x02 \x01(\x03B'\xbaG$\x92\x02!符合查询条件的记录总数R\x05total\"\x81\x02\n" +
 	"\x1cGetResourceCollectionRequest\x12\xe0\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xcf\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xab\x01\xba\x01\xa7\x01\n" +
-	"<manager.admin.v1.get_resource_collection_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xee\x02\n" +
-	"\x19ResourceCollectionService\x12\xab\x01\n" +
-	"\x16PageResourceCollection\x12/.manager.admin.v1.PageResourceCollectionRequest\x1a0.manager.admin.v1.PageResourceCollectionResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/kube/resource-collection\x12\xa2\x01\n" +
-	"\x15GetResourceCollection\x12..manager.admin.v1.GetResourceCollectionRequest\x1a$.manager.admin.v1.ResourceCollection\"3\x82\xd3\xe4\x93\x02-\x12+/api/v1/admin/kube/resource-collection/{id}B\xde\x01\n" +
+	"<manager.admin.v1.get_resource_collection_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xf4\x02\n" +
+	"\x19ResourceCollectionService\x12\xae\x01\n" +
+	"\x16PageResourceCollection\x12/.manager.admin.v1.PageResourceCollectionRequest\x1a0.manager.admin.v1.PageResourceCollectionResponse\"1\x82\xd3\xe4\x93\x02+\x12)/api/v1/admin/manager/resource-collection\x12\xa5\x01\n" +
+	"\x15GetResourceCollection\x12..manager.admin.v1.GetResourceCollectionRequest\x1a$.manager.admin.v1.ResourceCollection\"6\x82\xd3\xe4\x93\x020\x12./api/v1/admin/manager/resource-collection/{id}B\xde\x01\n" +
 	"\x14com.manager.admin.v1B\x17ResourceCollectionProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

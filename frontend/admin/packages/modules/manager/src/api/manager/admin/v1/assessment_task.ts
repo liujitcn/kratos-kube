@@ -1,7 +1,7 @@
 import request from "@liujitcn/kratos-admin-core/request";
 import type { PageAssessmentTaskRequest, GetAssessmentTaskRequest, AssessmentTask, AssessmentTaskService, PageAssessmentTaskResponse, RunAssessmentRequest } from "../../../../rpc/manager/admin/v1/assessment_task";
 
-const url = "/v1/admin/kube/assessment-task";
+const url = "/v1/admin/manager/assessment-task";
 
 export const assessmentTaskService: AssessmentTaskService = {
   PageAssessmentTask(params) {

@@ -13,7 +13,7 @@ import (
 	utils "github.com/cloudwego/eino/components/tool/utils"
 )
 
-// NewIssueServiceAgentTools 创建Admin 集群洞察 Issue 查询服务的 Agent Tool。
+// NewIssueServiceAgentTools 创建Admin 集群洞察 异常项 查询服务的 Agent Tool。
 func NewIssueServiceAgentTools(issueServiceServer IssueServiceServer) ([]tool.InvokableTool, error) {
 	var ts []tool.InvokableTool
 	var err error
@@ -50,11 +50,11 @@ func NewIssueServiceAgentTools(issueServiceServer IssueServiceServer) ([]tool.In
 	return ts, nil
 }
 
-// NewIssueServicePageIssueAgentTool 创建分页查询当前可见的 Issue的 Agent Tool。
+// NewIssueServicePageIssueAgentTool 创建分页查询当前可见的 异常项的 Agent Tool。
 func NewIssueServicePageIssueAgentTool(issueServiceServer IssueServiceServer) (tool.InvokableTool, error) {
 	return utils.InferTool[*PageIssueRequest, *PageIssueResponse](
 		"manager_admin_v1_issue_service_page_issue",
-		"分页查询当前可见的 Issue。",
+		"分页查询当前可见的 异常项。",
 		func(ctx context.Context, req *PageIssueRequest) (*PageIssueResponse, error) {
 			if req == nil {
 				req = &PageIssueRequest{}
@@ -64,11 +64,11 @@ func NewIssueServicePageIssueAgentTool(issueServiceServer IssueServiceServer) (t
 	)
 }
 
-// NewIssueServiceGetIssueAgentTool 创建查询单个 Issue 当前投影的 Agent Tool。
+// NewIssueServiceGetIssueAgentTool 创建查询单个 异常项 当前投影的 Agent Tool。
 func NewIssueServiceGetIssueAgentTool(issueServiceServer IssueServiceServer) (tool.InvokableTool, error) {
 	return utils.InferTool[*GetIssueRequest, *Issue](
 		"manager_admin_v1_issue_service_get_issue",
-		"查询单个 Issue 当前投影。",
+		"查询单个 异常项 当前投影。",
 		func(ctx context.Context, req *GetIssueRequest) (*Issue, error) {
 			if req == nil {
 				req = &GetIssueRequest{}
@@ -78,11 +78,11 @@ func NewIssueServiceGetIssueAgentTool(issueServiceServer IssueServiceServer) (to
 	)
 }
 
-// NewIssueServiceGetIssueContextAgentTool 创建查询 Issue 的有界证据上下文的 Agent Tool。
+// NewIssueServiceGetIssueContextAgentTool 创建查询 异常项 的有界证据上下文的 Agent Tool。
 func NewIssueServiceGetIssueContextAgentTool(issueServiceServer IssueServiceServer) (tool.InvokableTool, error) {
 	return utils.InferTool[*GetIssueContextRequest, *IssueContext](
 		"manager_admin_v1_issue_service_get_issue_context",
-		"查询 Issue 的有界证据上下文。",
+		"查询 异常项 的有界证据上下文。",
 		func(ctx context.Context, req *GetIssueContextRequest) (*IssueContext, error) {
 			if req == nil {
 				req = &GetIssueContextRequest{}
@@ -92,11 +92,11 @@ func NewIssueServiceGetIssueContextAgentTool(issueServiceServer IssueServiceServ
 	)
 }
 
-// NewIssueServiceExportIssueContextAgentTool 创建导出 Issue 的有界调查证据包的 Agent Tool。
+// NewIssueServiceExportIssueContextAgentTool 创建导出 异常项 的有界调查证据包的 Agent Tool。
 func NewIssueServiceExportIssueContextAgentTool(issueServiceServer IssueServiceServer) (tool.InvokableTool, error) {
 	return utils.InferTool[*ExportIssueContextRequest, *IssueContextExport](
 		"manager_admin_v1_issue_service_export_issue_context",
-		"导出 Issue 的有界调查证据包。",
+		"导出 异常项 的有界调查证据包。",
 		func(ctx context.Context, req *ExportIssueContextRequest) (*IssueContextExport, error) {
 			if req == nil {
 				req = &ExportIssueContextRequest{}
@@ -106,11 +106,11 @@ func NewIssueServiceExportIssueContextAgentTool(issueServiceServer IssueServiceS
 	)
 }
 
-// NewIssueServiceUpdateIssueHandlingAgentTool 创建更新 Issue 的人工处理状态的 Agent Tool。
+// NewIssueServiceUpdateIssueHandlingAgentTool 创建更新 异常项 的人工处理状态的 Agent Tool。
 func NewIssueServiceUpdateIssueHandlingAgentTool(issueServiceServer IssueServiceServer) (tool.InvokableTool, error) {
 	return utils.InferTool[*UpdateIssueHandlingRequest, *Issue](
 		"manager_admin_v1_issue_service_update_issue_handling",
-		"更新 Issue 的人工处理状态。",
+		"更新 异常项 的人工处理状态。",
 		func(ctx context.Context, req *UpdateIssueHandlingRequest) (*Issue, error) {
 			if req == nil {
 				req = &UpdateIssueHandlingRequest{}

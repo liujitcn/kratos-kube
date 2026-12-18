@@ -2,7 +2,7 @@ import request from "@liujitcn/kratos-admin-core/request";
 import type { OptionClusterInfoRequest, PageClusterInfoRequest, ListClusterOverviewRequest, ListClusterOverviewResponse, GetClusterInfoRequest, TestClusterConnectionRequest, DeleteClusterInfoRequest, ClusterInfo, ClusterInfoService, PageClusterInfoResponse, OptionClusterInfoResponse, SaveClusterInfoRequest, TestClusterConnectionResponse } from "../../../../rpc/manager/admin/v1/cluster_info";
 import type { Empty } from "../../../../rpc/google/protobuf/empty";
 
-const url = "/v1/admin/kube/cluster-info";
+const url = "/v1/admin/manager/cluster-info";
 
 export const clusterInfoService: ClusterInfoService = {
   OptionClusterInfo(params) {
@@ -12,7 +12,7 @@ export const clusterInfoService: ClusterInfoService = {
     return request<PageClusterInfoRequest, PageClusterInfoResponse>({ url, method: "get", params: { tenant_id: params.tenant_id, project_id: params.project_id, cluster_id: params.cluster_id, keyword: params.keyword, status: params.status, page_num: params.page_num, page_size: params.page_size } });
   },
   ListClusterOverview(params) {
-    return request<ListClusterOverviewRequest, ListClusterOverviewResponse>({ url: "/v1/admin/kube/cluster-overview", method: "get", params });
+    return request<ListClusterOverviewRequest, ListClusterOverviewResponse>({ url: "/v1/admin/manager/cluster-overview", method: "get", params });
   },
   GetClusterInfo(params) {
     return request<GetClusterInfoRequest, ClusterInfo>({ url: `${url}/${encodeURIComponent(params.id)}`, method: "get" });

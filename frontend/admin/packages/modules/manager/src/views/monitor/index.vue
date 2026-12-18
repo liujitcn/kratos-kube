@@ -3,7 +3,7 @@
     <SearchForm :columns="[{ prop: 'cluster', label: scope.scopeLabel.value }]" :search-col="{ xs: 1, sm: 2, md: 2, lg: 3, xl: 4 }" :search="search" :reset="resetSearch" :show-operation="true">
       <template #cluster><ClusterScopeSelect v-model="selectedClusterId" :scope="scope" /></template>
     </SearchForm>
-    <el-card shadow="never">
+    <el-card shadow="never" class="admin-page-card">
       <MetricTrend :cluster-id="clusterId" :fallback-series="fallbackSeries" />
     </el-card>
   </div>

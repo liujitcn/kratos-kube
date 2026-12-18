@@ -2115,22 +2115,22 @@ const file_manager_admin_v1_cluster_service_proto_rawDesc = "" +
 	"\x05items\x18\t \x03(\v2+.manager.admin.v1.ClusterServiceReleaseItemR\x05items\"\x85\x01\n" +
 	"\"ListClusterServiceReleasesResponse\x12I\n" +
 	"\breleases\x18\x01 \x03(\v2-.manager.admin.v1.ClusterServiceReleaseRecordR\breleases\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total2\xae\x13\n" +
-	"\x15ClusterServiceService\x12\x97\x01\n" +
-	"\x12PageClusterService\x12+.manager.admin.v1.PageClusterServiceRequest\x1a,.manager.admin.v1.PageClusterServiceResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/admin/kube/application\x12\xb7\x01\n" +
-	"\x1aListClusterServiceReleases\x123.manager.admin.v1.ListClusterServiceReleasesRequest\x1a4.manager.admin.v1.ListClusterServiceReleasesResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/kube/application/release\x12\x94\x01\n" +
-	"\x11GetClusterService\x12*.manager.admin.v1.GetClusterServiceRequest\x1a&.manager.admin.v1.ClusterServiceDetail\"+\x82\xd3\xe4\x93\x02%\x12#/api/v1/admin/kube/application/{id}\x12\xc4\x01\n" +
-	" RegisterDiscoveredClusterService\x129.manager.admin.v1.RegisterDiscoveredClusterServiceRequest\x1a&.manager.admin.v1.ClusterServiceDetail\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/v1/admin/kube/application/discovered/register\x12\xa7\x01\n" +
-	"\x1cSyncDiscoveredClusterService\x12*.manager.admin.v1.GetClusterServiceRequest\x1a&.manager.admin.v1.ClusterServiceDetail\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/v1/admin/kube/application/{id}/sync\x12\x93\x01\n" +
-	"\x12SaveClusterService\x12+.manager.admin.v1.SaveClusterServiceRequest\x1a .manager.admin.v1.ClusterService\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/v1/admin/kube/application/save\x12\x87\x01\n" +
-	"\x14DeleteClusterService\x12*.manager.admin.v1.GetClusterServiceRequest\x1a\x16.google.protobuf.Empty\"+\x82\xd3\xe4\x93\x02%*#/api/v1/admin/kube/application/{id}\x12\xbe\x01\n" +
-	"\x1dPreviewClusterServiceManifest\x126.manager.admin.v1.PreviewClusterServiceManifestRequest\x1a).manager.admin.v1.ClusterServiceResources\":\x82\xd3\xe4\x93\x024:\x01*\"//api/v1/admin/kube/application/manifest/preview\x12\xb0\x01\n" +
-	"\x19SaveClusterServiceVersion\x122.manager.admin.v1.SaveClusterServiceVersionRequest\x1a'.manager.admin.v1.ClusterServiceVersion\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/v1/admin/kube/application/version/save\x12\xc5\x01\n" +
-	"\x1cCompareClusterServiceVersion\x125.manager.admin.v1.CompareClusterServiceVersionRequest\x1a6.manager.admin.v1.CompareClusterServiceVersionResponse\"6\x82\xd3\xe4\x93\x020\x12./api/v1/admin/kube/application/version/compare\x12\xb1\x01\n" +
-	"\x18GetClusterServiceVersion\x121.manager.admin.v1.GetClusterServiceVersionRequest\x1a-.manager.admin.v1.ClusterServiceVersionDetail\"3\x82\xd3\xe4\x93\x02-\x12+/api/v1/admin/kube/application/version/{id}\x12\xba\x01\n" +
-	"\x1cPublishClusterServiceVersion\x121.manager.admin.v1.GetClusterServiceVersionRequest\x1a'.manager.admin.v1.ClusterServiceVersion\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/v1/admin/kube/application/version/{id}/publish\x12\xb8\x01\n" +
-	"\x1cPreviewClusterServiceRelease\x12..manager.admin.v1.ClusterServiceReleaseRequest\x1a-.manager.admin.v1.ClusterServiceReleaseResult\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/v1/admin/kube/application/release/preview\x12\xb0\x01\n" +
-	"\x18RunClusterServiceRelease\x12..manager.admin.v1.ClusterServiceReleaseRequest\x1a-.manager.admin.v1.ClusterServiceReleaseResult\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/v1/admin/kube/application/release/runB\xda\x01\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total2\xd8\x13\n" +
+	"\x15ClusterServiceService\x12\x9a\x01\n" +
+	"\x12PageClusterService\x12+.manager.admin.v1.PageClusterServiceRequest\x1a,.manager.admin.v1.PageClusterServiceResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/v1/admin/manager/application\x12\xba\x01\n" +
+	"\x1aListClusterServiceReleases\x123.manager.admin.v1.ListClusterServiceReleasesRequest\x1a4.manager.admin.v1.ListClusterServiceReleasesResponse\"1\x82\xd3\xe4\x93\x02+\x12)/api/v1/admin/manager/application/release\x12\x97\x01\n" +
+	"\x11GetClusterService\x12*.manager.admin.v1.GetClusterServiceRequest\x1a&.manager.admin.v1.ClusterServiceDetail\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/manager/application/{id}\x12\xc7\x01\n" +
+	" RegisterDiscoveredClusterService\x129.manager.admin.v1.RegisterDiscoveredClusterServiceRequest\x1a&.manager.admin.v1.ClusterServiceDetail\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/v1/admin/manager/application/discovered/register\x12\xaa\x01\n" +
+	"\x1cSyncDiscoveredClusterService\x12*.manager.admin.v1.GetClusterServiceRequest\x1a&.manager.admin.v1.ClusterServiceDetail\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/v1/admin/manager/application/{id}/sync\x12\x96\x01\n" +
+	"\x12SaveClusterService\x12+.manager.admin.v1.SaveClusterServiceRequest\x1a .manager.admin.v1.ClusterService\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/v1/admin/manager/application/save\x12\x8a\x01\n" +
+	"\x14DeleteClusterService\x12*.manager.admin.v1.GetClusterServiceRequest\x1a\x16.google.protobuf.Empty\".\x82\xd3\xe4\x93\x02(*&/api/v1/admin/manager/application/{id}\x12\xc1\x01\n" +
+	"\x1dPreviewClusterServiceManifest\x126.manager.admin.v1.PreviewClusterServiceManifestRequest\x1a).manager.admin.v1.ClusterServiceResources\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/v1/admin/manager/application/manifest/preview\x12\xb3\x01\n" +
+	"\x19SaveClusterServiceVersion\x122.manager.admin.v1.SaveClusterServiceVersionRequest\x1a'.manager.admin.v1.ClusterServiceVersion\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/v1/admin/manager/application/version/save\x12\xc8\x01\n" +
+	"\x1cCompareClusterServiceVersion\x125.manager.admin.v1.CompareClusterServiceVersionRequest\x1a6.manager.admin.v1.CompareClusterServiceVersionResponse\"9\x82\xd3\xe4\x93\x023\x121/api/v1/admin/manager/application/version/compare\x12\xb4\x01\n" +
+	"\x18GetClusterServiceVersion\x121.manager.admin.v1.GetClusterServiceVersionRequest\x1a-.manager.admin.v1.ClusterServiceVersionDetail\"6\x82\xd3\xe4\x93\x020\x12./api/v1/admin/manager/application/version/{id}\x12\xbd\x01\n" +
+	"\x1cPublishClusterServiceVersion\x121.manager.admin.v1.GetClusterServiceVersionRequest\x1a'.manager.admin.v1.ClusterServiceVersion\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/v1/admin/manager/application/version/{id}/publish\x12\xbb\x01\n" +
+	"\x1cPreviewClusterServiceRelease\x12..manager.admin.v1.ClusterServiceReleaseRequest\x1a-.manager.admin.v1.ClusterServiceReleaseResult\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/v1/admin/manager/application/release/preview\x12\xb3\x01\n" +
+	"\x18RunClusterServiceRelease\x12..manager.admin.v1.ClusterServiceReleaseRequest\x1a-.manager.admin.v1.ClusterServiceReleaseResult\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/v1/admin/manager/application/release/runB\xda\x01\n" +
 	"\x14com.manager.admin.v1B\x13ClusterServiceProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

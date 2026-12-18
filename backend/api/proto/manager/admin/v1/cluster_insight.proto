@@ -11,21 +11,21 @@ service ClusterInsightService {
   // 分页查询时间窗口内的服务流量边。
   rpc PageTrafficEdge(PageTrafficEdgeRequest) returns (PageTrafficEdgeResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/insights/traffic"
+      get: "/api/v1/admin/manager/insights/traffic"
     };
   }
 
   // 分页查询镜像和工作负载漏洞结果。
   rpc PageVulnerability(PageVulnerabilityRequest) returns (PageVulnerabilityResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/insights/vulnerabilities"
+      get: "/api/v1/admin/manager/insights/vulnerabilities"
     };
   }
 
   // 分页查询 Helm/GitOps 期望状态与观测状态的漂移时间线。
   rpc PageDeliveryDrift(PageDeliveryDriftRequest) returns (PageDeliveryDriftResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/insights/drift"
+      get: "/api/v1/admin/manager/insights/drift"
     };
   }
 }

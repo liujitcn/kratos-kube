@@ -14,21 +14,21 @@ service ClusterDataSourceService {
   // 分页查询集群数据源列表
   rpc PageClusterDataSource(PageClusterDataSourceRequest) returns (PageClusterDataSourceResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/cluster-data-source"
+      get: "/api/v1/admin/manager/cluster-data-source"
     };
   }
 
   // 查询集群数据源详情
   rpc GetClusterDataSource(GetClusterDataSourceRequest) returns (ClusterDataSource) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/cluster-data-source/{id}"
+      get: "/api/v1/admin/manager/cluster-data-source/{id}"
     };
   }
 
   // 新增或更新集群数据源
   rpc SaveClusterDataSource(SaveClusterDataSourceRequest) returns (ClusterDataSource) {
     option (google.api.http) = {
-      post: "/api/v1/admin/kube/cluster-data-source/save"
+      post: "/api/v1/admin/manager/cluster-data-source/save"
       body: "*"
     };
   }
@@ -36,14 +36,14 @@ service ClusterDataSourceService {
   // 删除集群数据源
   rpc DeleteClusterDataSource(DeleteClusterDataSourceRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = {
-      delete: "/api/v1/admin/kube/cluster-data-source/{id}"
+      delete: "/api/v1/admin/manager/cluster-data-source/{id}"
     };
   }
 
   // 查询授权集群的成本及数据源状态。
   rpc QueryClusterCost(QueryClusterCostRequest) returns (QueryClusterCostResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/cluster-cost"
+      get: "/api/v1/admin/manager/cluster-cost"
     };
   }
 }

@@ -25,25 +25,25 @@ const OperationIssueServicePageIssue = "/manager.admin.v1.IssueService/PageIssue
 const OperationIssueServiceUpdateIssueHandling = "/manager.admin.v1.IssueService/UpdateIssueHandling"
 
 type IssueServiceHTTPServer interface {
-	// ExportIssueContext 导出 Issue 的有界调查证据包。
+	// ExportIssueContext 导出 异常项 的有界调查证据包。
 	ExportIssueContext(context.Context, *ExportIssueContextRequest) (*IssueContextExport, error)
-	// GetIssue 查询单个 Issue 当前投影。
+	// GetIssue 查询单个 异常项 当前投影。
 	GetIssue(context.Context, *GetIssueRequest) (*Issue, error)
-	// GetIssueContext 查询 Issue 的有界证据上下文。
+	// GetIssueContext 查询 异常项 的有界证据上下文。
 	GetIssueContext(context.Context, *GetIssueContextRequest) (*IssueContext, error)
-	// PageIssue 分页查询当前可见的 Issue。
+	// PageIssue 分页查询当前可见的 异常项。
 	PageIssue(context.Context, *PageIssueRequest) (*PageIssueResponse, error)
-	// UpdateIssueHandling 更新 Issue 的人工处理状态。
+	// UpdateIssueHandling 更新 异常项 的人工处理状态。
 	UpdateIssueHandling(context.Context, *UpdateIssueHandlingRequest) (*Issue, error)
 }
 
 func RegisterIssueServiceHTTPServer(s *http.Server, srv IssueServiceHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/v1/admin/kube/issues", _IssueService_PageIssue0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/issues/{id}", _IssueService_GetIssue0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/issues/{id}/context", _IssueService_GetIssueContext0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/v1/admin/kube/issues/{id}/context/export", _IssueService_ExportIssueContext0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/v1/admin/kube/issues/{id}/handling", _IssueService_UpdateIssueHandling0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/issues", _IssueService_PageIssue0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/issues/{id}", _IssueService_GetIssue0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/issues/{id}/context", _IssueService_GetIssueContext0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/v1/admin/manager/issues/{id}/context/export", _IssueService_ExportIssueContext0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/v1/admin/manager/issues/{id}/handling", _IssueService_UpdateIssueHandling0_HTTP_Handler(srv))
 }
 
 func _IssueService_PageIssue0_HTTP_Handler(srv IssueServiceHTTPServer) func(ctx http.Context) error {
@@ -154,15 +154,15 @@ func _IssueService_UpdateIssueHandling0_HTTP_Handler(srv IssueServiceHTTPServer)
 }
 
 type IssueServiceHTTPClient interface {
-	// ExportIssueContext 导出 Issue 的有界调查证据包。
+	// ExportIssueContext 导出 异常项 的有界调查证据包。
 	ExportIssueContext(ctx context.Context, req *ExportIssueContextRequest, opts ...http.CallOption) (rsp *IssueContextExport, err error)
-	// GetIssue 查询单个 Issue 当前投影。
+	// GetIssue 查询单个 异常项 当前投影。
 	GetIssue(ctx context.Context, req *GetIssueRequest, opts ...http.CallOption) (rsp *Issue, err error)
-	// GetIssueContext 查询 Issue 的有界证据上下文。
+	// GetIssueContext 查询 异常项 的有界证据上下文。
 	GetIssueContext(ctx context.Context, req *GetIssueContextRequest, opts ...http.CallOption) (rsp *IssueContext, err error)
-	// PageIssue 分页查询当前可见的 Issue。
+	// PageIssue 分页查询当前可见的 异常项。
 	PageIssue(ctx context.Context, req *PageIssueRequest, opts ...http.CallOption) (rsp *PageIssueResponse, err error)
-	// UpdateIssueHandling 更新 Issue 的人工处理状态。
+	// UpdateIssueHandling 更新 异常项 的人工处理状态。
 	UpdateIssueHandling(ctx context.Context, req *UpdateIssueHandlingRequest, opts ...http.CallOption) (rsp *Issue, err error)
 }
 
@@ -174,10 +174,10 @@ func NewIssueServiceHTTPClient(client *http.Client) IssueServiceHTTPClient {
 	return &IssueServiceHTTPClientImpl{client}
 }
 
-// ExportIssueContext 导出 Issue 的有界调查证据包。
+// ExportIssueContext 导出 异常项 的有界调查证据包。
 func (c *IssueServiceHTTPClientImpl) ExportIssueContext(ctx context.Context, in *ExportIssueContextRequest, opts ...http.CallOption) (*IssueContextExport, error) {
 	var out IssueContextExport
-	pattern := "/api/v1/admin/kube/issues/{id}/context/export"
+	pattern := "/api/v1/admin/manager/issues/{id}/context/export"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -191,10 +191,10 @@ func (c *IssueServiceHTTPClientImpl) ExportIssueContext(ctx context.Context, in 
 	return &out, nil
 }
 
-// GetIssue 查询单个 Issue 当前投影。
+// GetIssue 查询单个 异常项 当前投影。
 func (c *IssueServiceHTTPClientImpl) GetIssue(ctx context.Context, in *GetIssueRequest, opts ...http.CallOption) (*Issue, error) {
 	var out Issue
-	pattern := "/api/v1/admin/kube/issues/{id}"
+	pattern := "/api/v1/admin/manager/issues/{id}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -208,10 +208,10 @@ func (c *IssueServiceHTTPClientImpl) GetIssue(ctx context.Context, in *GetIssueR
 	return &out, nil
 }
 
-// GetIssueContext 查询 Issue 的有界证据上下文。
+// GetIssueContext 查询 异常项 的有界证据上下文。
 func (c *IssueServiceHTTPClientImpl) GetIssueContext(ctx context.Context, in *GetIssueContextRequest, opts ...http.CallOption) (*IssueContext, error) {
 	var out IssueContext
-	pattern := "/api/v1/admin/kube/issues/{id}/context"
+	pattern := "/api/v1/admin/manager/issues/{id}/context"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -225,10 +225,10 @@ func (c *IssueServiceHTTPClientImpl) GetIssueContext(ctx context.Context, in *Ge
 	return &out, nil
 }
 
-// PageIssue 分页查询当前可见的 Issue。
+// PageIssue 分页查询当前可见的 异常项。
 func (c *IssueServiceHTTPClientImpl) PageIssue(ctx context.Context, in *PageIssueRequest, opts ...http.CallOption) (*PageIssueResponse, error) {
 	var out PageIssueResponse
-	pattern := "/api/v1/admin/kube/issues"
+	pattern := "/api/v1/admin/manager/issues"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -242,10 +242,10 @@ func (c *IssueServiceHTTPClientImpl) PageIssue(ctx context.Context, in *PageIssu
 	return &out, nil
 }
 
-// UpdateIssueHandling 更新 Issue 的人工处理状态。
+// UpdateIssueHandling 更新 异常项 的人工处理状态。
 func (c *IssueServiceHTTPClientImpl) UpdateIssueHandling(ctx context.Context, in *UpdateIssueHandlingRequest, opts ...http.CallOption) (*Issue, error) {
 	var out Issue
-	pattern := "/api/v1/admin/kube/issues/{id}/handling"
+	pattern := "/api/v1/admin/manager/issues/{id}/handling"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

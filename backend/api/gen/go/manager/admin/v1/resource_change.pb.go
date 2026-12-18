@@ -503,10 +503,10 @@ const file_manager_admin_v1_resource_change_proto_rawDesc = "" +
 	"\x05total\x18\x02 \x01(\x03B'\xbaG$\x92\x02!符合查询条件的记录总数R\x05total\"\xf9\x01\n" +
 	"\x18GetResourceChangeRequest\x12\xdc\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xcb\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xa7\x01\xba\x01\xa3\x01\n" +
-	"8manager.admin.v1.get_resource_change_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xca\x02\n" +
-	"\x15ResourceChangeService\x12\x9b\x01\n" +
-	"\x12PageResourceChange\x12+.manager.admin.v1.PageResourceChangeRequest\x1a,.manager.admin.v1.PageResourceChangeResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/v1/admin/kube/resource-change\x12\x92\x01\n" +
-	"\x11GetResourceChange\x12*.manager.admin.v1.GetResourceChangeRequest\x1a .manager.admin.v1.ResourceChange\"/\x82\xd3\xe4\x93\x02)\x12'/api/v1/admin/kube/resource-change/{id}B\xda\x01\n" +
+	"8manager.admin.v1.get_resource_change_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xd0\x02\n" +
+	"\x15ResourceChangeService\x12\x9e\x01\n" +
+	"\x12PageResourceChange\x12+.manager.admin.v1.PageResourceChangeRequest\x1a,.manager.admin.v1.PageResourceChangeResponse\"-\x82\xd3\xe4\x93\x02'\x12%/api/v1/admin/manager/resource-change\x12\x95\x01\n" +
+	"\x11GetResourceChange\x12*.manager.admin.v1.GetResourceChangeRequest\x1a .manager.admin.v1.ResourceChange\"2\x82\xd3\xe4\x93\x02,\x12*/api/v1/admin/manager/resource-change/{id}B\xda\x01\n" +
 	"\x14com.manager.admin.v1B\x13ResourceChangeProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

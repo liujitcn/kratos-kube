@@ -1006,13 +1006,13 @@ const file_manager_admin_v1_cluster_data_source_proto_rawDesc = "" +
 	"<manager.admin.v1.get_cluster_data_source_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id\"\x86\x02\n" +
 	"\x1eDeleteClusterDataSourceRequest\x12\xe3\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\xd2\x01\xbaG\x1d\x92\x02\x1a待查询或操作记录ID\xbaH\xae\x01\xba\x01\xaa\x01\n" +
-	"?manager.admin.v1.delete_cluster_data_source_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xbe\x06\n" +
-	"\x18ClusterDataSourceService\x12\xa8\x01\n" +
-	"\x15PageClusterDataSource\x12..manager.admin.v1.PageClusterDataSourceRequest\x1a/.manager.admin.v1.PageClusterDataSourceResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/admin/kube/cluster-data-source\x12\x9f\x01\n" +
-	"\x14GetClusterDataSource\x12-.manager.admin.v1.GetClusterDataSourceRequest\x1a#.manager.admin.v1.ClusterDataSource\"3\x82\xd3\xe4\x93\x02-\x12+/api/v1/admin/kube/cluster-data-source/{id}\x12\xa4\x01\n" +
-	"\x15SaveClusterDataSource\x12..manager.admin.v1.SaveClusterDataSourceRequest\x1a#.manager.admin.v1.ClusterDataSource\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/v1/admin/kube/cluster-data-source/save\x12\x98\x01\n" +
-	"\x17DeleteClusterDataSource\x120.manager.admin.v1.DeleteClusterDataSourceRequest\x1a\x16.google.protobuf.Empty\"3\x82\xd3\xe4\x93\x02-*+/api/v1/admin/kube/cluster-data-source/{id}\x12\x92\x01\n" +
-	"\x10QueryClusterCost\x12).manager.admin.v1.QueryClusterCostRequest\x1a*.manager.admin.v1.QueryClusterCostResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/admin/kube/cluster-costB\xdd\x01\n" +
+	"?manager.admin.v1.delete_cluster_data_source_request.id.valid_id\x122待查询或操作记录ID必须为有效正整数\x1a3this.matches('^[1-9][0-9]{0,18}$') && int(this) > 0R\x02id2\xcd\x06\n" +
+	"\x18ClusterDataSourceService\x12\xab\x01\n" +
+	"\x15PageClusterDataSource\x12..manager.admin.v1.PageClusterDataSourceRequest\x1a/.manager.admin.v1.PageClusterDataSourceResponse\"1\x82\xd3\xe4\x93\x02+\x12)/api/v1/admin/manager/cluster-data-source\x12\xa2\x01\n" +
+	"\x14GetClusterDataSource\x12-.manager.admin.v1.GetClusterDataSourceRequest\x1a#.manager.admin.v1.ClusterDataSource\"6\x82\xd3\xe4\x93\x020\x12./api/v1/admin/manager/cluster-data-source/{id}\x12\xa7\x01\n" +
+	"\x15SaveClusterDataSource\x12..manager.admin.v1.SaveClusterDataSourceRequest\x1a#.manager.admin.v1.ClusterDataSource\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/v1/admin/manager/cluster-data-source/save\x12\x9b\x01\n" +
+	"\x17DeleteClusterDataSource\x120.manager.admin.v1.DeleteClusterDataSourceRequest\x1a\x16.google.protobuf.Empty\"6\x82\xd3\xe4\x93\x020*./api/v1/admin/manager/cluster-data-source/{id}\x12\x95\x01\n" +
+	"\x10QueryClusterCost\x12).manager.admin.v1.QueryClusterCostRequest\x1a*.manager.admin.v1.QueryClusterCostResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/v1/admin/manager/cluster-costB\xdd\x01\n" +
 	"\x14com.manager.admin.v1B\x16ClusterDataSourceProtoP\x01ZKgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1;adminv1\xa2\x02\x03MAX\xaa\x02\x10Manager.Admin.V1\xca\x02\x10Manager\\Admin\\V1\xe2\x02\x1cManager\\Admin\\V1\\GPBMetadata\xea\x02\x12Manager::Admin::V1b\x06proto3"
 
 var (

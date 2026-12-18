@@ -497,10 +497,10 @@ const file_manager_app_v1_alert_record_proto_rawDesc = "" +
 	"\x06alerts\x18\x01 \x03(\v2\x1d.manager.app.v1.AlertOverviewB\x12\xbaG\x0f\x92\x02\f告警列表R\x06alerts\x12\"\n" +
 	"\x05total\x18\x02 \x01(\x03B\f\xbaG\t\x92\x02\x06总数R\x05total\"U\n" +
 	"\x10GetAlertResponse\x12A\n" +
-	"\x05alert\x18\x01 \x01(\v2\x1d.manager.app.v1.AlertOverviewB\f\xbaG\t\x92\x02\x06详情R\x05alert2\xfb\x01\n" +
-	"\x12AlertRecordService\x12q\n" +
-	"\tListAlert\x12 .manager.app.v1.ListAlertRequest\x1a!.manager.app.v1.ListAlertResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/app/kube/alerts\x12r\n" +
-	"\bGetAlert\x12\x1f.manager.app.v1.GetAlertRequest\x1a .manager.app.v1.GetAlertResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/app/kube/alert/{id}B\xc9\x01\n" +
+	"\x05alert\x18\x01 \x01(\v2\x1d.manager.app.v1.AlertOverviewB\f\xbaG\t\x92\x02\x06详情R\x05alert2\x81\x02\n" +
+	"\x12AlertRecordService\x12t\n" +
+	"\tListAlert\x12 .manager.app.v1.ListAlertRequest\x1a!.manager.app.v1.ListAlertResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v1/app/manager/alerts\x12u\n" +
+	"\bGetAlert\x12\x1f.manager.app.v1.GetAlertRequest\x1a .manager.app.v1.GetAlertResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/app/manager/alert/{id}B\xc9\x01\n" +
 	"\x12com.manager.app.v1B\x10AlertRecordProtoP\x01ZGgithub.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1;appv1\xa2\x02\x03MAX\xaa\x02\x0eManager.App.V1\xca\x02\x0eManager\\App\\V1\xe2\x02\x1aManager\\App\\V1\\GPBMetadata\xea\x02\x10Manager::App::V1b\x06proto3"
 
 var (

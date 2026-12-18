@@ -12,21 +12,21 @@ service AssessmentTaskService {
   // 分页查询评估任务列表
   rpc PageAssessmentTask(PageAssessmentTaskRequest) returns (PageAssessmentTaskResponse) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/assessment-task"
+      get: "/api/v1/admin/manager/assessment-task"
     };
   }
 
   // 查询评估任务详情
   rpc GetAssessmentTask(GetAssessmentTaskRequest) returns (AssessmentTask) {
     option (google.api.http) = {
-      get: "/api/v1/admin/kube/assessment-task/{id}"
+      get: "/api/v1/admin/manager/assessment-task/{id}"
     };
   }
 
   // 执行升级评估或资源诊断。
   rpc RunAssessment(RunAssessmentRequest) returns (AssessmentTask) {
     option (google.api.http) = {
-      post: "/api/v1/admin/kube/assessment-task/run"
+      post: "/api/v1/admin/manager/assessment-task/run"
       body: "*"
     };
   }

@@ -1,7 +1,7 @@
 import request from "@liujitcn/kratos-admin-core/request";
 import type { PageResourceCollectionRequest, GetResourceCollectionRequest, PageResourceCollectionResponse, ResourceCollection, ResourceCollectionService } from "../../../../rpc/manager/admin/v1/resource_collection";
 
-const url = "/v1/admin/kube/resource-collection";
+const url = "/v1/admin/manager/resource-collection";
 
 export const resourceCollectionService: ResourceCollectionService = {
   PageResourceCollection(params) {

@@ -3,7 +3,7 @@ import type { PageAlertRuleRequest, GetAlertRuleRequest, DeleteAlertRuleRequest,
 
 import type { Empty } from "../../../../rpc/google/protobuf/empty";
 
-const url = "/v1/admin/kube/alert-rule";
+const url = "/v1/admin/manager/alert-rule";
 
 export const alertRuleService: AlertRuleService = {
   PageAlertRule(params) {
