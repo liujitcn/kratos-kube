@@ -39,10 +39,10 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80308001, 'en-US', 'Service traffic');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80308002, 'en-US', 'Vulnerability scan');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80308003, 'en-US', 'Delivery drift');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80400000, 'en-US', 'Application delivery');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80400000, 'en-US', 'Application management');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401000, 'en-US', 'Application management');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401001, 'en-US', 'Platform applications');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401050, 'en-US', 'Discovered resources');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401001, 'en-US', 'Platform-managed applications');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401050, 'en-US', 'Cluster-discovered applications');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401051, 'en-US', 'All applications');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401052, 'en-US', 'Manifest');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401011, 'en-US', 'Deploy application');
@@ -95,3 +95,9 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401013, 'en-US', 'Delete application');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401014, 'en-US', 'Manage application versions');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_dict_item.label', 12802, 'en-US', 'Cluster management');
+
+-- Keep application-management labels aligned with the two visible entry points.
+UPDATE `base_i18n` SET `name` = 'Application management' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'Platform-managed applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'Cluster-discovered applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'All applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'en-US';

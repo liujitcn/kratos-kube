@@ -3,6 +3,7 @@ package migration
 import (
 	"io/fs"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -58,8 +59,8 @@ func TestRouteLevelPageMenuMigration(t *testing.T) {
 	}
 	for _, required := range []string{
 		"(80401000, 80400000, 1, '', '', 'Layout'",
-		"(80401001, 80401000, 2, 'kube/releases/managed'",
-		"(80401050, 80401000, 1, '', '', 'Layout'",
+		"(80401001, 80400000, 2, 'kube/releases/managed'",
+		"(80401050, 80400000, 1, '', '', 'Layout'",
 		"(80401051, 80401050, 2, 'kube/releases'",
 		"(80401052, 80401050, 2, 'kube/releases/manifest'",
 		"(80402000, 80401050, 2, 'kube/helm'",
@@ -84,6 +85,75 @@ func TestRouteLevelPageMenuMigration(t *testing.T) {
 	} {
 		if !strings.Contains(string(update), required) {
 			t.Errorf("更新菜单缺少 %s", required)
+		}
+	}
+	for _, required := range []string{
+		"JSON_SET(`meta`, '$.title', '应用管理')",
+		"WHERE `id` = 80401000 AND `deleted_at` = 0",
+		"`parent_id` = 80400000, `type` = 2",
+		"JSON_SET(`meta`, '$.title', '平台托管应用')",
+		"`parent_id` = 80400000, `type` = 1, `path` = '', `name` = '', `component` = 'Layout'",
+		"`meta` = '{\"icon\":\"Box\",\"title\":\"集群发现应用\",\"always_show\":true}'",
+		"`parent_id` = 80401050, `type` = 2, `status` = 1",
+		"WHERE `id` = 80401051 AND `deleted_at` = 0",
+		"WHERE `id` = 80401050 AND `deleted_at` = 0",
+		"WHERE `id` IN (80401052, 80402000, 80403000) AND `deleted_at` = 0",
+		"WHERE `id` = 80401011 AND `deleted_at` = 0",
+		"WHERE `id` IN (80401012, 80401013, 80401014) AND `deleted_at` = 0",
+	} {
+		if !strings.Contains(string(update), required) {
+			t.Errorf("应用管理菜单迁移缺少 %s", required)
+		}
+	}
+}
+
+// TestMenuDepthConstraint 验证可见菜单最多三级，第四级只能是按钮权限。
+func TestMenuDepthConstraint(t *testing.T) {
+	data, err := fs.ReadFile(Assets(), "v0.0.1/mysql/default_data.up.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	type menu struct {
+		id     int
+		parent int
+		typeID int
+	}
+	pattern := regexp.MustCompile(`VALUES \((\d+),\s*(\d+),\s*(\d+),`)
+	menus := make(map[int]menu)
+	for _, match := range pattern.FindAllStringSubmatch(string(data), -1) {
+		var id, parent, typeID int
+		id, err = strconv.Atoi(match[1])
+		if err != nil {
+			t.Fatalf("解析菜单编号 %q 失败: %v", match[1], err)
+		}
+		parent, err = strconv.Atoi(match[2])
+		if err != nil {
+			t.Fatalf("解析父菜单编号 %q 失败: %v", match[2], err)
+		}
+		typeID, err = strconv.Atoi(match[3])
+		if err != nil {
+			t.Fatalf("解析菜单类型 %q 失败: %v", match[3], err)
+		}
+		menus[id] = menu{id: id, parent: parent, typeID: typeID}
+	}
+
+	for _, current := range menus {
+		depth := 1
+		visited := map[int]bool{current.id: true}
+		parentID := current.parent
+		for parentID != 0 {
+			parent, ok := menus[parentID]
+			if !ok || visited[parent.id] {
+				break
+			}
+			visited[parent.id] = true
+			depth++
+			parentID = parent.parent
+		}
+
+		if depth > 4 || (depth == 4 && current.typeID != 3) {
+			t.Errorf("菜单 %d 层级为 %d，要求最多三级菜单且第四级只能是按钮", current.id, depth)
 		}
 	}
 }

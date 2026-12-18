@@ -94,11 +94,7 @@ UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80308003) WHERE `
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80400000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80400000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401001) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401001 AS JSON));
-UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401050) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401050 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401051) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401051 AS JSON));
-UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401052) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401052 AS JSON));
-UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80402000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80402000 AS JSON));
-UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80403000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80403000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80500000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80500000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80501000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80501000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80501010) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80501010 AS JSON));
@@ -178,3 +174,56 @@ ALTER TABLE `resource_edge`
 UPDATE `issue_info`
 SET `fingerprint` = SHA2(CONCAT(`tenant_id`, CHAR(0), `project_id`, CHAR(0), `cluster_id`, CHAR(0), `resource_uid`, CHAR(0), LOWER(TRIM(`kind`)), CHAR(0), `category`, CHAR(0), LOWER(TRIM(`code`))), 256)
 WHERE `detector_version` = 'reconciler-v1';
+
+-- 统一应用管理菜单层级：可见菜单最多三级，第四级仅保留按钮权限。
+UPDATE `base_menu`
+SET `meta` = JSON_SET(`meta`, '$.title', '应用管理'), `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
+WHERE `id` = 80400000 AND `deleted_at` = 0;
+UPDATE `base_menu`
+SET `status` = 2, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
+WHERE `id` = 80401000 AND `deleted_at` = 0;
+UPDATE `base_menu`
+SET `parent_id` = 80400000, `type` = 2,
+    `meta` = JSON_SET(`meta`, '$.title', '平台托管应用'), `sort` = 1, `status` = 1,
+    `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
+WHERE `id` = 80401001 AND `deleted_at` = 0;
+UPDATE `base_menu`
+SET `parent_id` = 80400000, `type` = 1, `path` = '', `name` = '', `component` = 'Layout', `redirect` = '',
+    `meta` = '{"icon":"Box","title":"集群发现应用","always_show":true}', `api` = '[]',
+    `sort` = 2, `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
+WHERE `id` = 80401050 AND `deleted_at` = 0;
+UPDATE `base_menu`
+SET `status` = 2, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
+WHERE `id` = 80401051 AND `deleted_at` = 0;
+UPDATE `base_menu`
+SET `parent_id` = 80401050, `type` = 2, `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
+WHERE `id` IN (80401052, 80402000, 80403000) AND `deleted_at` = 0;
+UPDATE `base_menu`
+SET `parent_id` = 80401001, `type` = 3, `path` = 'kube:operation:deploy', `name` = '', `component` = '', `redirect` = '',
+    `meta` = '{"title":"部署应用"}', `sort` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
+WHERE `id` = 80401011 AND `deleted_at` = 0;
+UPDATE `base_menu`
+SET `parent_id` = 80401001, `type` = 3, `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
+WHERE `id` IN (80401012, 80401013, 80401014) AND `deleted_at` = 0;
+
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401050) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401050 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401052) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401052 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80402000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80402000 AS JSON));
+UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80403000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80403000 AS JSON));
+
+UPDATE `base_i18n` SET `name` = '平台托管应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = '应用管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = '集群发现应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = '全部应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = 'Platform-managed applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'Application management' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'Cluster-discovered applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'All applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = '平台託管應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '應用管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '叢集發現應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '全部應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = 'プラットフォーム管理アプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'アプリケーション管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'クラスター検出アプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'すべてのアプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'ja-JP';

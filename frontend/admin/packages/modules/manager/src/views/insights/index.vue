@@ -1,47 +1,86 @@
 <template>
   <el-card shadow="never" class="insight-card" v-loading="loading">
-    <el-form inline @submit.prevent="load">
-      <el-form-item :label="scope.scopeLabel.value">
-        <ClusterScopeSelect v-model="clusterId" :scope="scope" @change="resetAndLoad" />
-      </el-form-item>
-      <el-form-item :label="t('manager.kube.field.namespace')">
-        <el-input v-model="namespace" clearable :placeholder="t('manager.kube.field.namespace')" @keyup.enter="resetAndLoad" />
-      </el-form-item>
-      <el-form-item :label="t('manager.kube.insight.time_window')">
-        <el-date-picker v-model="timeRange" type="datetimerange" range-separator="-" :start-placeholder="t('manager.kube.insight.from')" :end-placeholder="t('manager.kube.insight.to')" />
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="resetAndLoad">{{ t('common.action.search') }}</el-button>
-      </el-form-item>
-    </el-form>
+    <SearchForm
+      :columns="searchColumns"
+      :search-param="searchParam"
+      :search-col="{ xs: 1, sm: 2, md: 2, lg: 4, xl: 4 }"
+      :search="resetAndLoad"
+      :reset="resetSearch"
+    >
+      <template #cluster="{ searchParam: params }">
+        <ClusterScopeSelect v-model="params.cluster" :scope="scope" />
+      </template>
+    </SearchForm>
 
-    <el-alert v-if="coverage && !coverage.complete" class="coverage-alert" type="warning" :closable="false" show-icon :title="coverageMessage" />
+    <el-alert
+      v-if="coverage && !coverage.complete"
+      class="coverage-alert"
+      type="warning"
+      :closable="false"
+      show-icon
+      :title="coverageMessage"
+    />
 
-    <ProTable v-if="activeTab === 'traffic'" row-key="id" :data="trafficRows" :pagination="false" :tool-button="false" :columns="trafficColumns" />
-    <ProTable v-else-if="activeTab === 'vulnerabilities'" row-key="id" :data="vulnerabilityRows" :pagination="false" :tool-button="false" :columns="vulnerabilityColumns" />
+    <ProTable
+      v-if="activeTab === 'traffic'"
+      row-key="id"
+      :data="trafficRows"
+      :pagination="false"
+      :tool-button="false"
+      :columns="trafficColumns"
+    />
+    <ProTable
+      v-else-if="activeTab === 'vulnerabilities'"
+      row-key="id"
+      :data="vulnerabilityRows"
+      :pagination="false"
+      :tool-button="false"
+      :columns="vulnerabilityColumns"
+    />
     <ProTable v-else row-key="id" :data="driftRows" :pagination="false" :tool-button="false" :columns="driftColumns" />
 
     <div class="pagination">
-      <el-pagination v-model:current-page="pageNum" v-model:page-size="pageSize" :total="total" :page-sizes="[20, 50, 100]" layout="total, sizes, prev, pager, next" @current-change="load" @size-change="resetAndLoad" />
+      <el-pagination
+        v-model:current-page="pageNum"
+        v-model:page-size="pageSize"
+        :total="total"
+        :page-sizes="[20, 50, 100]"
+        layout="total, sizes, prev, pager, next"
+        @current-change="load"
+        @size-change="resetAndLoad"
+      />
     </div>
   </el-card>
 </template>
 
 <script setup lang="ts">
-import { computed, h, onMounted, ref, watch } from "vue";
+import { computed, h, onMounted, reactive, ref, watch } from "vue";
 import { ElTag } from "element-plus";
 import { t } from "@liujitcn/kratos-admin-core";
 import { useRoute } from "vue-router";
+import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import type { ColumnProps } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
 import ClusterScopeSelect from "../../components/clusters/ClusterScopeSelect.vue";
 import { useClusterScope } from "../../components/clusters/cluster-scope";
 import { clusterInsightService } from "../../api/manager/admin/v1/cluster_insight";
-import type { DeliveryDrift, InsightCoverage, TrafficEdgeSnapshot, Vulnerability } from "../../rpc/manager/admin/v1/cluster_insight";
+import type {
+  DeliveryDrift,
+  InsightCoverage,
+  TrafficEdgeSnapshot,
+  Vulnerability
+} from "../../rpc/manager/admin/v1/cluster_insight";
 
 defineOptions({ name: "集群洞察" });
 
 type InsightTab = "traffic" | "vulnerabilities" | "drift";
+
+/** 创建默认的最近一小时查询时间范围。 */
+function defaultTimeRange(): [Date, Date] {
+  const now = new Date();
+  return [new Date(now.getTime() - 60 * 60 * 1000), now];
+}
+
 const route = useRoute();
 const scope = useClusterScope();
 const activeTab = computed<InsightTab>(() => {
@@ -49,10 +88,11 @@ const activeTab = computed<InsightTab>(() => {
   if (route.path.endsWith("/drift")) return "drift";
   return "traffic";
 });
-const clusterId = ref("");
-const namespace = ref("");
-const now = new Date();
-const timeRange = ref<[Date, Date]>([new Date(now.getTime() - 60 * 60 * 1000), now]);
+const searchParam = reactive({
+  cluster: "",
+  namespace: "",
+  timeRange: defaultTimeRange()
+});
 const pageNum = ref(1);
 const pageSize = ref(20);
 const total = ref(0);
@@ -63,32 +103,76 @@ const vulnerabilityRows = ref<Vulnerability[]>([]);
 const driftRows = ref<DeliveryDrift[]>([]);
 let generation = 0;
 
+const searchColumns = computed(() => [
+  { prop: "cluster", label: scope.scopeLabel.value },
+  { prop: "namespace", label: t("manager.kube.field.namespace"), search: { el: "input" as const } },
+  {
+    prop: "timeRange",
+    label: t("manager.kube.insight.time_window"),
+    search: {
+      el: "date-picker" as const,
+      props: {
+        type: "datetimerange",
+        rangeSeparator: "-",
+        startPlaceholder: t("manager.kube.insight.from"),
+        endPlaceholder: t("manager.kube.insight.to")
+      }
+    }
+  }
+]);
+
 const trafficColumns: ColumnProps[] = [
   { label: t("manager.kube.insight.edge"), minWidth: 270, render: ({ row }) => edgeCell(row as TrafficEdgeSnapshot) },
   { prop: "request_count", label: t("manager.kube.insight.request_count"), width: 120 },
-  { label: t("manager.kube.insight.error_rate"), width: 120, render: ({ row }) => percent((row as TrafficEdgeSnapshot).error_rate) },
-  { label: t("manager.kube.insight.latency"), minWidth: 220, render: ({ row }) => `P50 ${number((row as TrafficEdgeSnapshot).latency_p50_ms)} / P95 ${number((row as TrafficEdgeSnapshot).latency_p95_ms)} / P99 ${number((row as TrafficEdgeSnapshot).latency_p99_ms)}` },
+  {
+    label: t("manager.kube.insight.error_rate"),
+    width: 120,
+    render: ({ row }) => percent((row as TrafficEdgeSnapshot).error_rate)
+  },
+  {
+    label: t("manager.kube.insight.latency"),
+    minWidth: 220,
+    render: ({ row }) =>
+      `P50 ${number((row as TrafficEdgeSnapshot).latency_p50_ms)} / P95 ${number((row as TrafficEdgeSnapshot).latency_p95_ms)} / P99 ${number((row as TrafficEdgeSnapshot).latency_p99_ms)}`
+  },
   { label: t("manager.kube.field.status"), width: 120, render: ({ row }) => statusCell((row as TrafficEdgeSnapshot).status) },
-  { prop: "observed_at", label: t("manager.kube.field.observed_at"), minWidth: 180 },
+  { prop: "observed_at", label: t("manager.kube.field.observed_at"), minWidth: 180 }
 ];
 
 const vulnerabilityColumns: ColumnProps[] = [
-  { label: t("manager.kube.insight.resource"), minWidth: 190, render: ({ row }) => resourceCell((row as Vulnerability).kind, (row as Vulnerability).name, (row as Vulnerability).namespace) },
+  {
+    label: t("manager.kube.insight.resource"),
+    minWidth: 190,
+    render: ({ row }) => resourceCell((row as Vulnerability).kind, (row as Vulnerability).name, (row as Vulnerability).namespace)
+  },
   { prop: "image", label: t("manager.kube.insight.image"), minWidth: 220, showOverflowTooltip: true },
   { prop: "vulnerability_id", label: t("manager.kube.insight.vulnerability_id"), width: 160 },
-  { label: t("manager.kube.field.severity"), width: 110, render: ({ row }) => h(ElTag, { type: severityType((row as Vulnerability).severity) }, () => (row as Vulnerability).severity || "—") },
+  {
+    label: t("manager.kube.field.severity"),
+    width: 110,
+    render: ({ row }) =>
+      h(ElTag, { type: severityType((row as Vulnerability).severity) }, () => (row as Vulnerability).severity || "—")
+  },
   { label: t("manager.kube.insight.package"), minWidth: 180, render: ({ row }) => packageCell(row as Vulnerability) },
   { prop: "scanned_at", label: t("manager.kube.insight.scanned_at"), minWidth: 180 },
-  { label: t("manager.kube.field.status"), width: 110, render: ({ row }) => statusCell((row as Vulnerability).freshness) },
+  { label: t("manager.kube.field.status"), width: 110, render: ({ row }) => statusCell((row as Vulnerability).freshness) }
 ];
 
 const driftColumns: ColumnProps[] = [
-  { label: t("manager.kube.insight.resource"), minWidth: 190, render: ({ row }) => resourceCell((row as DeliveryDrift).kind, (row as DeliveryDrift).name, (row as DeliveryDrift).namespace) },
+  {
+    label: t("manager.kube.insight.resource"),
+    minWidth: 190,
+    render: ({ row }) => resourceCell((row as DeliveryDrift).kind, (row as DeliveryDrift).name, (row as DeliveryDrift).namespace)
+  },
   { prop: "source_type", label: t("manager.kube.insight.source_type"), width: 170 },
-  { label: t("manager.kube.insight.version_compare"), minWidth: 240, render: ({ row }) => `${(row as DeliveryDrift).expected_version || "—"} → ${(row as DeliveryDrift).observed_version || "—"}` },
+  {
+    label: t("manager.kube.insight.version_compare"),
+    minWidth: 240,
+    render: ({ row }) => `${(row as DeliveryDrift).expected_version || "—"} → ${(row as DeliveryDrift).observed_version || "—"}`
+  },
   { label: t("manager.kube.field.status"), width: 120, render: ({ row }) => statusCell((row as DeliveryDrift).drift_status) },
   { prop: "first_detected_at", label: t("manager.kube.insight.first_detected_at"), minWidth: 180 },
-  { prop: "last_observed_at", label: t("manager.kube.insight.last_observed_at"), minWidth: 180 },
+  { prop: "last_observed_at", label: t("manager.kube.insight.last_observed_at"), minWidth: 180 }
 ];
 
 const coverageMessage = computed(() => {
@@ -101,12 +185,12 @@ const coverageMessage = computed(() => {
 });
 
 function requestTimes() {
-  return { from_time: timeRange.value?.[0]?.toISOString() ?? "", to_time: timeRange.value?.[1]?.toISOString() ?? "" };
+  return { from_time: searchParam.timeRange?.[0]?.toISOString() ?? "", to_time: searchParam.timeRange?.[1]?.toISOString() ?? "" };
 }
 
 async function load() {
   const current = ++generation;
-  if (!clusterId.value) {
+  if (!searchParam.cluster) {
     total.value = 0;
     coverage.value = undefined;
     trafficRows.value = [];
@@ -116,7 +200,12 @@ async function load() {
   }
   loading.value = true;
   try {
-    const base = { cluster_id: clusterId.value, namespace: namespace.value, page_num: pageNum.value, page_size: pageSize.value };
+    const base = {
+      cluster_id: searchParam.cluster,
+      namespace: searchParam.namespace,
+      page_num: pageNum.value,
+      page_size: pageSize.value
+    };
     if (activeTab.value === "traffic") {
       const result = await clusterInsightService.PageTrafficEdge({ ...base, resource_uid: "", source: "", ...requestTimes() });
       if (current !== generation) return;
@@ -124,13 +213,25 @@ async function load() {
       total.value = result.total ?? 0;
       coverage.value = result.coverage;
     } else if (activeTab.value === "vulnerabilities") {
-      const result = await clusterInsightService.PageVulnerability({ ...base, resource_uid: "", image: "", severity: "", freshness: "" });
+      const result = await clusterInsightService.PageVulnerability({
+        ...base,
+        resource_uid: "",
+        image: "",
+        severity: "",
+        freshness: ""
+      });
       if (current !== generation) return;
       vulnerabilityRows.value = result.items ?? [];
       total.value = result.total ?? 0;
       coverage.value = result.coverage;
     } else {
-      const result = await clusterInsightService.PageDeliveryDrift({ ...base, resource_uid: "", source_type: "", drift_status: "", ...requestTimes() });
+      const result = await clusterInsightService.PageDeliveryDrift({
+        ...base,
+        resource_uid: "",
+        source_type: "",
+        drift_status: "",
+        ...requestTimes()
+      });
       if (current !== generation) return;
       driftRows.value = result.items ?? [];
       total.value = result.total ?? 0;
@@ -142,6 +243,15 @@ async function load() {
 }
 
 function resetAndLoad() {
+  pageNum.value = 1;
+  return load();
+}
+
+/** 重置集群洞察筛选条件并重新加载默认时间范围。 */
+function resetSearch() {
+  searchParam.cluster = scope.clusters.value[0]?.id ?? "";
+  searchParam.namespace = "";
+  searchParam.timeRange = defaultTimeRange();
   pageNum.value = 1;
   return load();
 }
@@ -158,22 +268,22 @@ function endpoint(name: string, namespaceValue: string, kind: string) {
 
 function edgeCell(row: TrafficEdgeSnapshot) {
   return h("div", [
-    h("div", `${endpoint(row.from_name, row.from_namespace, row.from_kind)} → ${endpoint(row.to_name, row.to_namespace, row.to_kind)}`),
-    h("small", row.source || "—"),
+    h(
+      "div",
+      `${endpoint(row.from_name, row.from_namespace, row.from_kind)} → ${endpoint(row.to_name, row.to_namespace, row.to_kind)}`
+    ),
+    h("small", row.source || "—")
   ]);
 }
 
 function resourceCell(primary: string, secondary: string, tertiary: string, separator = " / ") {
-  return h("div", [
-    h("div", `${primary || "—"}${secondary ? `${separator}${secondary}` : ""}`),
-    h("small", tertiary || "—"),
-  ]);
+  return h("div", [h("div", `${primary || "—"}${secondary ? `${separator}${secondary}` : ""}`), h("small", tertiary || "—")]);
 }
 
 function packageCell(row: Vulnerability) {
   return h("div", [
     h("div", row.package_name || "—"),
-    h("small", `${row.installed_version || "—"} → ${row.fixed_version || "—"}`),
+    h("small", `${row.installed_version || "—"} → ${row.fixed_version || "—"}`)
   ]);
 }
 
@@ -211,7 +321,7 @@ function severityType(value: string): "success" | "warning" | "danger" | "info" 
 
 onMounted(async () => {
   await scope.load();
-  clusterId.value = scope.clusters.value[0]?.id ?? "";
+  searchParam.cluster = scope.clusters.value[0]?.id ?? "";
   await load();
 });
 
@@ -219,8 +329,21 @@ watch(() => route.path, reloadForRoute);
 </script>
 
 <style scoped>
-.insight-card { min-height: 560px; }
-.coverage-alert { margin-bottom: 12px; }
-.pagination { display: flex; justify-content: flex-end; margin-top: 16px; }
-:deep(.el-table small), small { display: block; color: var(--el-text-color-secondary); margin-top: 3px; }
+.insight-card {
+  min-height: 560px;
+}
+.coverage-alert {
+  margin-bottom: 12px;
+}
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+:deep(.el-table small),
+small {
+  display: block;
+  color: var(--el-text-color-secondary);
+  margin-top: 3px;
+}
 </style>
