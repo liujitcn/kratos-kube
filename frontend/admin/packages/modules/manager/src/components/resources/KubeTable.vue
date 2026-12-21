@@ -14,7 +14,7 @@
       <el-descriptions direction="horizontal" v-else :column="actionResult ? 1 : 2" border>
         <el-descriptions-item v-if="detailScope" :label="scope.scopeLabel.value">{{ detailScope }}</el-descriptions-item>
         <el-descriptions-item v-for="(value, key) in detailFields" :key="key" :label="fieldLabel(String(key))">
-          <pre class="detail-value">{{ enumLabel(config.title, String(key), value) ?? displayValue(value, String(key)) }}</pre>
+          <pre class="detail-value" :class="{ 'detail-json': isStructuredValue(value) }">{{ enumLabel(config.title, String(key), value) ?? displayValue(value, String(key)) }}</pre>
         </el-descriptions-item>
       </el-descriptions>
     </ProDrawer>
@@ -214,6 +214,11 @@ const formFields = computed<ProFormField[]>(() => {
   return fields;
 });
 function fieldLabel(key: string) { return t(`manager.kube.field.${key}`); }
+/** 判断详情字段是否为结构化 JSON（对象或 JSON 字符串），用于套用代码块样式。 */
+function isStructuredValue(value: unknown) {
+  if (value != null && typeof value === 'object') return true;
+  return typeof value === 'string' && /^\s*[[{]/.test(value);
+}
 /** 根据表格配置生成统一的搜索项。 */
 function columnSearch(field: string): SearchProps | undefined {
   const configured = props.config.searchConfig?.[field];
@@ -349,6 +354,24 @@ async function remove(id: string) {
   font-family: inherit;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+.detail-value.detail-json {
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 240px;
+  margin: 0;
+  padding: 8px 10px;
+  overflow: auto;
+  font-family: var(--el-font-family-mono, monospace);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  color: var(--el-text-color-primary);
+  background: var(--el-fill-color-light);
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: var(--el-border-radius-base);
 }
 .kubeconfig-hint {
   box-sizing: border-box;
