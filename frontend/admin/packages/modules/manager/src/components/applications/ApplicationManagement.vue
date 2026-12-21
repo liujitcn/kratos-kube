@@ -146,7 +146,7 @@
               </el-select>
             </template>
           </SearchForm>
-          <div class="kube-inline-table">
+          <div class="kube-inline-table release-history-table">
             <ProTable row-key="id" :data="history" :pagination="false" :tool-button="false" :columns="[
               { prop: 'version', label: label('version') },
               { prop: 'action', label: label('action') },
@@ -405,6 +405,6 @@ function showYaml(value:string){yaml.value=value;yamlVisible.value=true;}
 function category(kind:string){if(['Deployment','StatefulSet','DaemonSet','Job','CronJob','Pod','HorizontalPodAutoscaler'].includes(kind))return 'workloads';if(['Service','Ingress','HTTPRoute','NetworkPolicy'].includes(kind))return 'network';if(['ConfigMap','Secret','ServiceAccount'].includes(kind))return 'config';if(['PersistentVolumeClaim'].includes(kind))return 'storage';return 'custom';}
 </script>
 <style scoped>
-.runtime-table{display:flex;flex:1;flex-direction:column;height:440px;min-height:0;}.runtime-table :deep(.table-box),.runtime-table :deep(.table-main){min-height:0;}.applications{height:100%;display:flex;flex-direction:column;gap:12px;min-height:0;}.application-version-table{margin-top:12px;}.toolbar{margin-block:8px;}
+.runtime-table{display:flex;flex:1;flex-direction:column;height:440px;min-height:0;}.runtime-table :deep(.table-box),.runtime-table :deep(.table-main){min-height:0;}.applications{height:100%;display:flex;flex-direction:column;gap:12px;min-height:0;}.application-version-table,.release-history-table{margin-top:12px;}.toolbar{margin-block:8px;}
 .yaml { margin: 0; padding: 12px; white-space: pre-wrap; background: var(--el-fill-color-light); }
 </style>
