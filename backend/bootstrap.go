@@ -46,13 +46,26 @@ func ProvideResources(adminResources backend.AdminResources) module.Resources {
 
 // ProvideModules 在业务根包内完成项目模块构造，并合并 Admin 的协议模块。
 func ProvideModules(adminModules backend.AdminModules, baseCase *biz.BaseCase, databases map[string]*gorm.Client) (module.Modules, func(), error) {
-	projectModules, cleanup, err := projectModule.BuildModules(baseCase, databases)
+	assembly, cleanup, err := projectModule.BuildModules(baseCase, databases)
 	if err != nil {
 		return nil, nil, err
 	}
-	modules := make(module.Modules, 0, len(adminModules)+len(projectModules))
+	err = adminModules.RegisterAIResponseBlockRule(backend.AIResponseBlockRule{
+		ToolName: projectModule.InputFormToolName,
+		Build:    projectModule.BuildInputFormResponseBlock,
+	})
+	if err != nil {
+		cleanup()
+		return nil, nil, err
+	}
+	err = adminModules.RegisterAgentTools("admin", assembly.AgentTools...)
+	if err != nil {
+		cleanup()
+		return nil, nil, err
+	}
+	modules := make(module.Modules, 0, len(adminModules)+len(assembly.Modules))
 	modules = append(modules, module.Modules(adminModules)...)
-	modules = append(modules, projectModules...)
+	modules = append(modules, module.Modules(assembly.Modules)...)
 	return modules, cleanup, nil
 }
 

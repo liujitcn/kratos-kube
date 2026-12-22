@@ -9,22 +9,22 @@ import (
 	"github.com/liujitcn/kratos-core/errorsx"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"gorm.io/gen/field"
 )
 
 // TopologyCase 提供授权集群的结构拓扑查询。
 type TopologyCase struct {
 	*biz.BaseCase
-	clusterInfoRepo  *gendata.ClusterInfoRepository
-	resourceInfoRepo *gendata.ResourceInfoRepository
-	resourceEdgeRepo *gendata.ResourceEdgeRepository
-	checkpointRepo   *gendata.CollectorCheckpointRepository
-	collectionRepo   *gendata.ResourceCollectionRepository
+	clusterInfoRepo  *data.ClusterInfoRepository
+	resourceInfoRepo *data.ResourceInfoRepository
+	resourceEdgeRepo *data.ResourceEdgeRepository
+	checkpointRepo   *data.CollectorCheckpointRepository
+	collectionRepo   *data.ResourceCollectionRepository
 }
 
 // NewTopologyCase 创建结构拓扑查询用例。
-func NewTopologyCase(baseCase *biz.BaseCase, clusterInfoRepo *gendata.ClusterInfoRepository, resourceInfoRepo *gendata.ResourceInfoRepository, resourceEdgeRepo *gendata.ResourceEdgeRepository, checkpointRepo *gendata.CollectorCheckpointRepository, collectionRepo *gendata.ResourceCollectionRepository) *TopologyCase {
+func NewTopologyCase(baseCase *biz.BaseCase, clusterInfoRepo *data.ClusterInfoRepository, resourceInfoRepo *data.ResourceInfoRepository, resourceEdgeRepo *data.ResourceEdgeRepository, checkpointRepo *data.CollectorCheckpointRepository, collectionRepo *data.ResourceCollectionRepository) *TopologyCase {
 	return &TopologyCase{BaseCase: baseCase, clusterInfoRepo: clusterInfoRepo, resourceInfoRepo: resourceInfoRepo, resourceEdgeRepo: resourceEdgeRepo, checkpointRepo: checkpointRepo, collectionRepo: collectionRepo}
 }
 

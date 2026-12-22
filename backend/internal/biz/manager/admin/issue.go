@@ -819,11 +819,11 @@ func issueBefore(left, right *adminv1.Issue) bool {
 func parseIssueID(value string) (string, int64, error) {
 	source, idText, ok := strings.Cut(value, ":")
 	if !ok || (source != "issue" && source != "alert" && source != "resource" && source != "assessment") {
-        return "", 0, errorsx.InvalidArgument("异常项ID格式无效")
+		return "", 0, errorsx.InvalidArgument("异常项ID格式无效")
 	}
 	id, err := strconv.ParseInt(idText, 10, 64)
 	if err != nil || id <= 0 {
-        return "", 0, errorsx.InvalidArgument("异常项ID格式无效")
+		return "", 0, errorsx.InvalidArgument("异常项ID格式无效")
 	}
 	return source, id, nil
 }

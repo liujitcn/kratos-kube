@@ -23,10 +23,10 @@ import (
 // Injectors from wire.go:
 
 // BuildModules 通过内部 Wire 装配当前项目的协议模块。
-func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (ProjectModules, func(), error) {
+func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (ProjectAssembly, func(), error) {
 	dataData, err := data.NewData(databases)
 	if err != nil {
-		return nil, nil, err
+		return ProjectAssembly{}, nil, err
 	}
 	clusterCredentialRepository := data.NewClusterCredentialRepository(dataData)
 	clusterDataSourceRepository := data.NewClusterDataSourceRepository(dataData)
@@ -34,7 +34,7 @@ func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (Pr
 	transaction := data.NewTransaction(dataData)
 	platformReferences, err := data2.NewPlatformReferences(databases)
 	if err != nil {
-		return nil, nil, err
+		return ProjectAssembly{}, nil, err
 	}
 	clusterCredentialCase := admin.NewClusterCredentialCase(baseCase, clusterCredentialRepository, clusterDataSourceRepository, clusterInfoRepository, transaction, platformReferences)
 	clusterCredentialService := v1.NewClusterCredentialService(clusterCredentialCase)
@@ -142,7 +142,10 @@ func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (Pr
 		Issue:          v1IssueService,
 		Metrics:        v1MetricsService,
 	}
-	projectModules := NewModules(services, v1Services)
-	return projectModules, func() {
+	projectAssembly, err := NewModules(services, v1Services)
+	if err != nil {
+		return ProjectAssembly{}, nil, err
+	}
+	return projectAssembly, func() {
 	}, nil
 }

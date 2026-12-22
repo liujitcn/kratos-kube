@@ -107,6 +107,72 @@ func TestRouteLevelPageMenuMigration(t *testing.T) {
 	}
 }
 
+// TestKubernetesAiShortcutMigration 验证顶部 AI 助手包含 Kubernetes 查询与受控运维快捷入口。
+func TestKubernetesAiShortcutMigration(t *testing.T) {
+	data, err := fs.ReadFile(Assets(), "v0.0.2/mysql/default_data_update.up.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	content := string(data)
+	for _, required := range []string{
+		"kubernetes-cluster-overview",
+		"kubernetes-recent-issues",
+		"kubernetes-workload-diagnosis",
+		"kubernetes-workload-operation",
+		"kubernetes-application-deploy",
+		"集群健康概览",
+		"最近异常项",
+		"工作负载排查",
+		"扩缩容或重启",
+		"YAML 部署应用",
+		"禁止直接执行部署",
+		"只有我明确确认后，才调用受控操作工具执行",
+		"manager_admin_v1_cluster_service_service_page_cluster_service",
+		"manager_admin_v1_cluster_service_service_preview_cluster_service_manifest",
+		"manager_admin_v1_cluster_service_service_save_cluster_service",
+		"manager_admin_v1_cluster_service_service_save_cluster_service_version",
+		"manager_admin_v1_cluster_service_service_publish_cluster_service_version",
+		"manager_admin_v1_cluster_service_service_preview_cluster_service_release",
+		"manager_admin_v1_cluster_service_service_run_cluster_service_release",
+		"manager_admin_ai_request_input_form",
+		"/manager.admin.v1.AiAssistantService/RequestInputForm",
+		"只负责向用户展示结构化输入表单，不执行任何 Kubernetes 或其他业务写操作",
+		"expected_plan_digest",
+		"JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0",
+	} {
+		if !strings.Contains(content, required) {
+			t.Errorf("AI 助手快捷入口迁移缺少 %s", required)
+		}
+	}
+
+	insertCount := 0
+	updateCount := 0
+	for _, line := range strings.Split(content, "\n") {
+		line = strings.TrimSpace(line)
+		if strings.HasPrefix(line, "INSERT IGNORE INTO") {
+			insertCount++
+			if !strings.Contains(line, "VALUES") || !strings.HasSuffix(line, ";") {
+				t.Errorf("快捷入口 SQL 必须在一行内完成: %s", line)
+			}
+		}
+		if strings.HasPrefix(line, "UPDATE `base_api`") {
+			updateCount++
+			if !strings.HasSuffix(line, ";") {
+				t.Errorf("工具提示词 SQL 必须在一行内完成: %s", line)
+			}
+		}
+	}
+	if insertCount != 5 {
+		t.Fatalf("快捷入口 SQL 数量为 %d，期望 5 条", insertCount)
+	}
+	if updateCount != 11 {
+		t.Fatalf("工具提示词更新 SQL 数量为 %d，期望 11 条", updateCount)
+	}
+	if !strings.Contains(content, "INSERT INTO `base_api`") || !strings.Contains(content, "WHERE NOT EXISTS (SELECT 1 FROM `base_api`") {
+		t.Fatal("表单工具必须使用幂等 base_api 插入 SQL")
+	}
+}
+
 // TestMenuDepthConstraint 验证可见菜单最多三级，第四级只能是按钮权限。
 func TestMenuDepthConstraint(t *testing.T) {
 	data, err := fs.ReadFile(Assets(), "v0.0.1/mysql/default_data.up.sql")

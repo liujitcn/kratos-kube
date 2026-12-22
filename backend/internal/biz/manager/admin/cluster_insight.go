@@ -8,7 +8,7 @@ import (
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-core/errorsx"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 	"gorm.io/gen"
 	"gorm.io/gen/field"
@@ -19,11 +19,11 @@ const clusterInsightPageSize = 100
 // ClusterInsightCase 提供 集群洞察 可选数据源洞察查询。
 type ClusterInsightCase struct {
 	*biz.BaseCase
-	clusterInfoRepo        *gendata.ClusterInfoRepository
-	trafficEdgeRepo        *gendata.TrafficEdgeSnapshotRepository
-	vulnerabilityRepo      *gendata.VulnerabilityRepository
-	deliveryDriftRepo      *gendata.DeliveryDriftRepository
-	resourceCollectionRepo *gendata.ResourceCollectionRepository
+	clusterInfoRepo        *data.ClusterInfoRepository
+	trafficEdgeRepo        *data.TrafficEdgeSnapshotRepository
+	vulnerabilityRepo      *data.VulnerabilityRepository
+	deliveryDriftRepo      *data.DeliveryDriftRepository
+	resourceCollectionRepo *data.ResourceCollectionRepository
 }
 
 type insightScope struct {
@@ -41,7 +41,7 @@ type insightCoverage struct {
 }
 
 // NewClusterInsightCase 创建 集群洞察 可选数据源洞察查询用例。
-func NewClusterInsightCase(baseCase *biz.BaseCase, clusterInfoRepo *gendata.ClusterInfoRepository, trafficEdgeRepo *gendata.TrafficEdgeSnapshotRepository, vulnerabilityRepo *gendata.VulnerabilityRepository, deliveryDriftRepo *gendata.DeliveryDriftRepository, resourceCollectionRepo *gendata.ResourceCollectionRepository) *ClusterInsightCase {
+func NewClusterInsightCase(baseCase *biz.BaseCase, clusterInfoRepo *data.ClusterInfoRepository, trafficEdgeRepo *data.TrafficEdgeSnapshotRepository, vulnerabilityRepo *data.VulnerabilityRepository, deliveryDriftRepo *data.DeliveryDriftRepository, resourceCollectionRepo *data.ResourceCollectionRepository) *ClusterInsightCase {
 	return &ClusterInsightCase{BaseCase: baseCase, clusterInfoRepo: clusterInfoRepo, trafficEdgeRepo: trafficEdgeRepo, vulnerabilityRepo: vulnerabilityRepo, deliveryDriftRepo: deliveryDriftRepo, resourceCollectionRepo: resourceCollectionRepo}
 }
 

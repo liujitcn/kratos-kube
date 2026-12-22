@@ -9,7 +9,7 @@ import (
 	"github.com/liujitcn/kratos-core/errorsx"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
 	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
-	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 	"gorm.io/gen/field"
 	"gorm.io/gorm"
@@ -20,12 +20,12 @@ const defaultAppIssuePageSize = 20
 // IssueCase 提供移动端最小化的 Issue 摘要查询。
 type IssueCase struct {
 	*biz.BaseCase
-	clusterInfoRepo *gendata.ClusterInfoRepository
-	issueInfoRepo   *gendata.IssueInfoRepository
+	clusterInfoRepo *data.ClusterInfoRepository
+	issueInfoRepo   *data.IssueInfoRepository
 }
 
 // NewIssueCase 创建移动端 Issue 查询业务。
-func NewIssueCase(baseCase *biz.BaseCase, clusterInfoRepo *gendata.ClusterInfoRepository, issueInfoRepo *gendata.IssueInfoRepository) *IssueCase {
+func NewIssueCase(baseCase *biz.BaseCase, clusterInfoRepo *data.ClusterInfoRepository, issueInfoRepo *data.IssueInfoRepository) *IssueCase {
 	return &IssueCase{BaseCase: baseCase, clusterInfoRepo: clusterInfoRepo, issueInfoRepo: issueInfoRepo}
 }
 
@@ -93,7 +93,7 @@ func (s *IssueCase) GetIssue(ctx context.Context, req *appv1.GetIssueRequest) (*
 	}
 	issueID, err := strconv.ParseInt(req.GetId(), 10, 64)
 	if err != nil || issueID <= 0 {
-        return nil, errorsx.InvalidArgument("异常项ID格式无效")
+		return nil, errorsx.InvalidArgument("异常项ID格式无效")
 	}
 	clusterIDs, err := authorizedClusters(ctx, s.BaseCase, s.clusterInfoRepo, false)
 	if err != nil {
