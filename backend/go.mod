@@ -14,8 +14,8 @@ require (
 	github.com/google/gnostic v0.7.1
 	github.com/google/wire v0.7.0
 	github.com/liujitcn/gorm-kit v0.0.42
-	github.com/liujitcn/kratos-admin/backend v0.1.35
-	github.com/liujitcn/kratos-admin/backend/api v0.1.35
+	github.com/liujitcn/kratos-admin/backend v0.1.37
+	github.com/liujitcn/kratos-admin/backend/api v0.1.37
 	github.com/liujitcn/kratos-core v0.0.58
 	github.com/liujitcn/kratos-core/api v0.0.8
 	github.com/liujitcn/kratos-kit v0.1.2
@@ -35,6 +35,7 @@ require (
 	github.com/liujitcn/kratos-kit/translator v0.0.14
 	github.com/liujitcn/kratos-kit/transport/cron v0.0.23
 	github.com/liujitcn/kratos-kit/transport/mcp v0.0.23
+	github.com/liujitcn/kratos-kit/transport/queue v0.0.12
 	github.com/liujitcn/kratos-kit/transport/sse v0.0.21
 	github.com/liujitcn/kube-kit v0.0.3
 	github.com/mark3labs/mcp-go v1.8.0
@@ -298,7 +299,6 @@ require (
 	github.com/liujitcn/kratos-kit/transport/hptimer v0.0.13 // indirect
 	github.com/liujitcn/kratos-kit/transport/keepalive v0.0.21 // indirect
 	github.com/liujitcn/kratos-kit/transport/mqtt v0.0.4 // indirect
-	github.com/liujitcn/kratos-kit/transport/queue v0.0.12 // indirect
 	github.com/liujitcn/kratos-kit/utils v0.0.30 // indirect
 	github.com/lufia/plan9stats v0.0.0-20261101121723-be84dd9509a0 // indirect
 	github.com/mailru/easyjson v0.9.2 // indirect
