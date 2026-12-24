@@ -9,7 +9,7 @@
 | [internal/service](internal/service) · [internal/server](internal/server) | 协议适配及服务注册 |
 | [internal/biz](internal/biz) · [internal/data](internal/data) | 业务 Case、租户项目范围、模型和 Repository |
 | [internal/task](internal/task) | 资源采集、操作任务和告警处理 |
-| [configs](configs) · [MySQL 迁移](migration/assets/v0.0.1/mysql/README.md) | 运行配置、初始化数据及译文 |
+| [configs](configs) · [MySQL 迁移](migration/assets/v0.0.1/README.md) | 运行配置、初始化数据及译文 |
 
 ## 业务边界
 

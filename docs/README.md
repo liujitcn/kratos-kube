@@ -12,7 +12,7 @@
 | 开发与验证 | [开发与验证](开发与验证.md) | 修改 Proto、业务、前端、迁移和国际化后的生成与检查 |
 | 构建与部署 | [构建与部署](构建与部署.md) | 构建后端、三端 H5、npm 包和 Docker 镜像 |
 | 智能排障与 集群洞察 | [集群洞察与智能排障能力](智能排障与集群洞察能力.md) | 了解 Collector、异常项、Topology、SSE、MCP、证据包和当前限制 |
-| MySQL 初始化与迁移 | [迁移说明](../backend/migration/assets/v0.0.1/mysql/README.md) | 新环境初始化、菜单权限、模型和增量 SQL |
+| MySQL 初始化与迁移 | [迁移说明](../backend/migration/assets/v0.0.1/README.md) | 新环境初始化、菜单权限、模型和增量 SQL |
 
 各代码工作区的入口如下：
 
