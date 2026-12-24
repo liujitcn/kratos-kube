@@ -1,6 +1,6 @@
 # kratos-kube 云原生集群管理平台
 
-`kratos-kube` 的后端与管理端基于 kratos-admin `v0.1.38`，面向 Kubernetes 多集群接入、资源观测、日常运维和智能排障。管理端负责集群配置、权限、诊断和运维操作；uni-app 与 Taro 提供移动端只读监控查询；后端通过周期采集和资源 watch 维护资源、事件、变更、告警、异常项 与拓扑数据。
+`kratos-kube` 的后端与管理端基于 kratos-admin `v0.1.42`，面向 Kubernetes 多集群接入、资源观测、日常运维和智能排障。管理端负责集群配置、权限、诊断和运维操作；uni-app 与 Taro 提供移动端只读监控查询；后端通过周期采集和资源 watch 维护资源、事件、变更、告警、异常项 与拓扑数据。
 
 ## 能力范围
 
@@ -50,4 +50,4 @@ make -C frontend run-h5
 - [开发与验证](docs/开发与验证.md)
 - [构建与部署](docs/构建与部署.md)
 - [集群洞察与智能排障能力](docs/智能排障与集群洞察能力.md)
-- [MySQL 初始化与迁移](backend/migration/assets/v0.0.1/mysql/README.md)
+- [MySQL 初始化与迁移](backend/migration/assets/v0.0.1/README.md)
