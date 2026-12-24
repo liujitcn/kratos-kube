@@ -1,9 +1,10 @@
 import type { ProFormField } from "@liujitcn/kratos-admin-core/components/ProForm/interface";
+import { enumOptionKeys } from "./enums";
 
 const input = (prop: string, label: string): ProFormField => ({ prop, label, component: "input" });
 const select = (prop: string, label: string, options: {value: number; label: string}[]): ProFormField => ({ prop, label, component: "select", options });
 const credential = (): ProFormField => ({ prop: "credential_id", label: "manager.kube.field.credential_id", component: "select", options: [], props: { filterable: true, clearable: true, valueOnClear: "" } });
-const status = select("status", "manager.kube.field.status", [{value: 1, label: "manager.kube.enum.enabled.1"}, {value: 2, label: "manager.kube.enum.enabled.2"}]);
+const status = select("status", "manager.kube.field.status", enumOptionKeys("cluster_info", "status")!.filter(option => option.value > 0));
 const ownership: ProFormField[] = [select("project_id", "manager.kube.field.project_id", [])];
 const number = (prop: string, label: string, min: number): ProFormField => ({ prop, label, component: "input-number", props: { min } });
 const text = (prop: string, label: string): ProFormField => ({ prop, label, component: "textarea", props: { rows: 4 } });
@@ -13,7 +14,7 @@ export const clusterInfoForm = {
   fields: [
     ...ownership, input("name", "manager.kube.field.name"), input("code", "manager.kube.field.code"),
     { ...input("environment", "manager.kube.field.environment"), colSpan: 12 }, { ...input("region", "manager.kube.field.region"), colSpan: 12 },
-    { ...select("auth_type", "manager.kube.field.auth_type", [{value: 1, label: "Kubeconfig"}, {value: 2, label: "InCluster"}]), colSpan: 12 },
+    { ...select("auth_type", "manager.kube.field.auth_type", enumOptionKeys("cluster_info", "auth_type")!.filter(option => option.value > 0)), colSpan: 12 },
     { ...credential(), colSpan: 12, visible: model => model.auth_type === 1 },
     { ...input("context_name", "manager.kube.field.context_name"), visible: model => model.auth_type === 1 },
     text("labels", "manager.kube.field.labels"),
@@ -30,7 +31,7 @@ export const clusterCredentialForm = {
   fields: [
     ...ownership, { ...input("name", "manager.kube.field.name"), colSpan: 12 },
     {
-      ...select("credential_type", "manager.kube.field.credential_type", [{value: 1, label: "Kubeconfig"}, {value: 2, label: "manager.kube.enum.credential.2"}]), colSpan: 12,
+      ...select("credential_type", "manager.kube.field.credential_type", enumOptionKeys("cluster_credential", "credential_type")!.filter(option => option.value > 0)), colSpan: 12,
       props: model => ({ disabled: Boolean(model.id), onChange: () => Object.assign(model, monitorInputs, { credential_content_secret: "", monitor_auth: "token" }) }),
     },
     { prop: "kubeconfig_command", label: "manager.kube.field.kubeconfig_command", component: "slot", visible: model => model.credential_type === 1 },
@@ -40,7 +41,7 @@ export const clusterCredentialForm = {
     },
     {
       prop: "monitor_auth", label: "manager.kube.field.monitor_auth", component: "segmented", visible: model => model.credential_type === 2,
-      options: [{ value: "token", label: "Bearer Token" }, { value: "basic", label: "Basic Auth" }],
+      options: [{ value: "token", label: "manager.kube.monitor_auth.token" }, { value: "basic", label: "manager.kube.monitor_auth.basic" }],
       props: model => ({ onChange: () => Object.assign(model, monitorInputs) }),
     },
     { prop: "monitor_token", label: "Token", component: "password", visible: model => model.credential_type === 2 && model.monitor_auth === "token" },
@@ -68,9 +69,9 @@ export const clusterDataSourceForm = {
   defaults: { id: "", cluster_id: "", name: "", source_type: 1, endpoint: "", credential_id: "", cluster_scope_type: 1, cluster_label: "", cluster_label_value: "", config: "", status: 1 },
   fields: [
     select("cluster_id", "manager.kube.field.cluster_id", []), input("name", "manager.kube.field.name"),
-    select("source_type", "manager.kube.field.source_type", [{value: 1, label: "Prometheus"}, {value: 2, label: "OpenCost"}]),
+    select("source_type", "manager.kube.field.source_type", enumOptionKeys("cluster_data_source", "source_type")!.filter(option => option.value > 0)),
     input("endpoint", "manager.kube.field.endpoint"), credential(),
-    select("cluster_scope_type", "manager.kube.field.cluster_scope_type", [{value: 1, label: "manager.kube.enum.source_scope.1"}, {value: 2, label: "manager.kube.enum.source_scope.2"}]),
+    select("cluster_scope_type", "manager.kube.field.cluster_scope_type", enumOptionKeys("cluster_data_source", "cluster_scope_type")!.filter(option => option.value > 0)),
     {...input("cluster_label", "manager.kube.field.cluster_label"), visible: model => model.cluster_scope_type === 2},
     {...input("cluster_label_value", "manager.kube.field.cluster_label_value"), visible: model => model.cluster_scope_type === 2},
     text("config", "manager.kube.field.config"), status,
@@ -81,11 +82,11 @@ export const alertRuleForm = {
   defaults: { id: "", tenant_id: "", project_id: "", cluster_id: "", namespace_scope: 1, namespace: "", code: "", name: "", signal_type: 1, severity: 2, condition_config: '{"version":1,"kind":"Pod","health_statuses":[3,4]}', duration_seconds: 0, interval_seconds: 60, message_category_id: "", notification_config: "", remark: "", status: 1 },
   fields: [
     ...ownership, select("cluster_id", "manager.kube.field.cluster_id", []),
-    select("namespace_scope", "manager.kube.field.namespace_scope", [{value: 1, label: "manager.kube.enum.namespace_scope.1"}, {value: 2, label: "manager.kube.enum.namespace_scope.2"}, {value: 3, label: "manager.kube.enum.namespace_scope.3"}]),
+    select("namespace_scope", "manager.kube.field.namespace_scope", enumOptionKeys("resource_collection", "namespace_scope")!.filter(option => option.value > 0)),
     {...input("namespace", "manager.kube.field.namespace"), visible: model => model.namespace_scope === 3},
     input("code", "manager.kube.field.code"), input("name", "manager.kube.field.name"),
-    select("signal_type", "manager.kube.field.signal_type", [{value: 1, label: "manager.kube.enum.signal.1"}, {value: 2, label: "manager.kube.enum.signal.2"}, {value: 3, label: "manager.kube.enum.signal.3"}, {value: 4, label: "manager.kube.enum.signal.4"}]),
-    select("severity", "manager.kube.field.severity", [{value: 1, label: "manager.kube.enum.severity.1"}, {value: 2, label: "manager.kube.enum.severity.2"}, {value: 3, label: "manager.kube.enum.severity.3"}]),
+    select("signal_type", "manager.kube.field.signal_type", enumOptionKeys("alert_rule", "signal_type")!.filter(option => option.value > 0)),
+    select("severity", "manager.kube.field.severity", enumOptionKeys("alert_rule", "severity")!.filter(option => option.value > 0)),
     text("condition_config", "manager.kube.field.condition_config"), number("duration_seconds", "manager.kube.field.duration_seconds", 0), number("interval_seconds", "manager.kube.field.interval_seconds", 1),
     select("message_category_id", "manager.kube.field.message_category_id", []), { prop: "notification_config", label: "manager.kube.field.notification_config", component: "slot" }, text("remark", "manager.kube.field.remark"), status,
   ] as ProFormField[],

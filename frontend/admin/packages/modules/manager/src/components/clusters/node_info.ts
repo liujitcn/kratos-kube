@@ -8,7 +8,7 @@ export const nodeInfoTable: TableConfig = {
   search: ['keyword', 'cluster_id', 'ready', 'schedulable'],
   get searchConfig() {
     return {
-      ready: { el: 'select' as const, key: 'node_ready', enum: [{ label: 'Ready', value: 'true' }, { label: 'NotReady', value: 'false' }] },
+      ready: { el: 'select' as const, key: 'node_ready', enum: [{ label: 'manager.kube.node.ready', value: 'true' }, { label: 'manager.kube.node.not_ready', value: 'false' }] },
       schedulable: { el: 'select' as const, key: 'node_schedulable', enum: [{ label: t('manager.kube.scheduling.true'), value: 'true' }, { label: t('manager.kube.scheduling.false'), value: 'false' }] },
     };
   },

@@ -6,10 +6,21 @@ const groupByField: Record<string, string> = {
 const statusByTable: Record<string,string> = {resource_collection:'collection',alert_record:'alert',operation_record:'operation',assessment_task:'assessment'};
 const values: Record<string,number> = {namespace_scope:3,credential:2,auth:2,connection:5,health:7,source:2,source_scope:2,resource_scope:3,event:3,change:4,change_category:6,signal:4,severity:3,alert_action:3,target:5,assessment_type:2,assessment_result:5,resource_category:8,collection:6,alert:4,operation:6,assessment:5,enabled:2};
 
-export function enumOptions(table:string, field:string) {
+function enumGroup(table: string, field: string) {
   const group = field === 'status' ? (statusByTable[table] ?? 'enabled') : field === 'category' && table !== 'resource_info' ? undefined : groupByField[field];
+  return group && values[group] !== undefined ? group : undefined;
+}
+
+/** 返回固定枚举的国际化键选项，供表单配置复用。 */
+export function enumOptionKeys(table: string, field: string) {
+  const group = enumGroup(table, field);
   if (!group) return undefined;
-  return Array.from({length:(values[group] ?? 0)+1}, (_,value) => ({value,label:t(`manager.kube.enum.${group}.${value}`)}));
+  return Array.from({ length: values[group] + 1 }, (_, value) => ({ value, label: `manager.kube.enum.${group}.${value}` }));
+}
+
+/** 返回固定枚举的当前语言选项，供表格筛选复用。 */
+export function enumOptions(table:string, field:string) {
+  return enumOptionKeys(table, field)?.map(option => ({ ...option, label: t(option.label) }));
 }
 
 const actionKeys = new Map([
