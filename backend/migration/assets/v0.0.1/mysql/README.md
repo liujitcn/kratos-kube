@@ -6,11 +6,11 @@
 
 | 脚本 | 职责 |
 | --- | --- |
-| [default_data.up.sql](default_data.up.sql) | 初始化两端菜单和权限、采集任务和告警消息分类 |
-| [default_data_update.up.sql](default_data_update.up.sql) | 更新底座的品牌配置、首页、登录选项、界面协议和默认授权 |
-| [tenant_cluster.up.sql](tenant_cluster.up.sql) | 将底座项目管理、切换和授权切换为集群语义，初始化接入入口及相关权限 |
-| [tenant_cluster_operations.up.sql](tenant_cluster_operations.up.sql) | 调整集群管理菜单、接入操作及命名空间、节点和运行状态入口 |
+| [default_data.up.sql](default_data.up.sql) | 初始化管理端和移动端菜单、权限、采集任务、告警消息分类及集群默认数据 |
+| [default_data_update.up.sql](default_data_update.up.sql) | 更新底座品牌配置、首页、登录选项、界面协议、默认授权及集群菜单兼容数据 |
 | [简体中文](i18n.zh-CN.up.sql) · [英文](i18n.en-US.up.sql) · [日文](i18n.ja-JP.up.sql) · [繁体中文](i18n.zh-TW.up.sql) | 维护菜单、按钮、任务、品牌与协议的 `base_i18n.target_key` 译文 |
+
+`tenant_cluster.up.sql`、`tenant_cluster_operations.up.sql` 以及 `v0.0.2` 的初始化和更新脚本已合并到上述默认数据脚本，不再单独维护。
 
 ## 更新和核对
 

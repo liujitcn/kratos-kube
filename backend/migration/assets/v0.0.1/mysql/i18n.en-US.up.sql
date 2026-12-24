@@ -1,20 +1,31 @@
--- en-US Kratos Kube 初始化译文。
+-- base_i18n：en-US 语言国际化翻译数据。
 SET NAMES utf8mb4;
 
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1100, 'en-US', 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1120, 'en-US', 'Cloud Native Cluster Management Platform') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1140, 'en-US', 'Kratos Kube') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1200, 'en-US', 'Cloud Native Cluster Management Platform') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1210, 'en-US', 'Cloud Native Cluster Management Platform') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1230, 'en-US', '<h2>Kratos Kube Privacy Policy</h2><p>Thank you for using Kratos Kube. We value and protect your personal information and process it only as necessary for account sign-in, cluster operations, and alert notifications.</p><h3>1. Use of Information</h3><p>We use your information in accordance with applicable laws, regulations, and this policy. We do not use it for unrelated purposes.</p><h3>2. Your Rights</h3><p>You may access, correct, or delete your personal information as permitted by law, or contact us through the channels published in the application.</p>') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1240, 'en-US', '<h2>Kratos Kube Terms of Service</h2><p>Welcome to Kratos Kube. Please read and understand these terms before using the application. By using its services, you agree to comply with these terms and related rules.</p><h3>1. Use of Services</h3><p>Please use the features lawfully and in accordance with the instructions shown in the application. Do not use the application for unlawful activities or activities that infringe the rights of others.</p><h3>2. Changes to the Terms</h3><p>We may update these terms in response to business or regulatory changes and display the updated terms in the application.</p>') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+-- base_config.value：国际化翻译。
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1100, 'en-US', 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1120, 'en-US', 'Cloud Native Cluster Management Platform');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1140, 'en-US', 'Kratos Kube');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1200, 'en-US', 'Cloud Native Cluster Management Platform');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1210, 'en-US', 'Cloud Native Cluster Management Platform');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1230, 'en-US', '<h2>Kratos Kube Privacy Policy</h2><p>Thank you for using Kratos Kube. We value and protect your personal information and process it only as necessary for account sign-in, cluster operations, and alert notifications.</p><h3>1. Use of Information</h3><p>We use your information in accordance with applicable laws, regulations, and this policy. We do not use it for unrelated purposes.</p><h3>2. Your Rights</h3><p>You may access, correct, or delete your personal information as permitted by law, or contact us through the channels published in the application.</p>');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1240, 'en-US', '<h2>Kratos Kube Terms of Service</h2><p>Welcome to Kratos Kube. Please read and understand these terms before using the application. By using its services, you agree to comply with these terms and related rules.</p><h3>1. Use of Services</h3><p>Please use the features lawfully and in accordance with the instructions shown in the application. Do not use the application for unlawful activities or activities that infringe the rights of others.</p><h3>2. Changes to the Terms</h3><p>We may update these terms in response to business or regulatory changes and display the updated terms in the application.</p>');
+
+-- base_dict_item.label：国际化翻译。
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_dict_item.label', 12802, 'en-US', 'Cluster management');
+
+-- base_job.name：国际化翻译。
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1901, 'en-US', 'Cluster resource observation');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1902, 'en-US', 'Cluster real-time collector');
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 10010000, 'en-US', 'Operations overview') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80102000, 'en-US', 'Unhealthy resources');
+
+-- base_menu.meta.title：国际化翻译。
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 10010000, 'en-US', 'Operations overview');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050000, 'en-US', 'Cluster Management');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050100, 'en-US', 'Cluster list');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050500, 'en-US', 'Cluster Access');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80101000, 'en-US', 'Anomalies');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80200000, 'en-US', 'Cluster management');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201000, 'en-US', 'Cluster list');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80102000, 'en-US', 'Unhealthy resources');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80200000, 'en-US', 'Cluster Operations');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201000, 'en-US', 'Cluster connection');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201011, 'en-US', 'Create or edit cluster');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201012, 'en-US', 'Delete cluster');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201013, 'en-US', 'Test cluster connection');
@@ -22,6 +33,9 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201022, 'en-US', 'Delete cluster credential');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201031, 'en-US', 'Create or edit data source');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201032, 'en-US', 'Delete data source');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201040, 'en-US', 'Cluster monitoring');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201041, 'en-US', 'Cluster status');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201042, 'en-US', 'Collection scope');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80202000, 'en-US', 'Namespaces');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80203000, 'en-US', 'Node management');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80300000, 'en-US', 'Resource management');
@@ -42,10 +56,13 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80400000, 'en-US', 'Application management');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401000, 'en-US', 'Application management');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401001, 'en-US', 'Platform-managed applications');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401011, 'en-US', 'Deploy application');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401012, 'en-US', 'Save application');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401013, 'en-US', 'Delete application');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401014, 'en-US', 'Manage application versions');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401050, 'en-US', 'Cluster-discovered applications');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401051, 'en-US', 'All applications');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401052, 'en-US', 'Manifest');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401011, 'en-US', 'Deploy application');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80402000, 'en-US', 'Helm management');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80403000, 'en-US', 'GitOps management');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80500000, 'en-US', 'Observability');
@@ -90,14 +107,3 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 99020180, 'en-US', 'Helm management');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 99020190, 'en-US', 'GitOps management');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 99020200, 'en-US', 'Delivery details');
-
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401012, 'en-US', 'Save application');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401013, 'en-US', 'Delete application');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401014, 'en-US', 'Manage application versions');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_dict_item.label', 12802, 'en-US', 'Cluster management');
-
--- Keep application-management labels aligned with the two visible entry points.
-UPDATE `base_i18n` SET `name` = 'Application management' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'en-US';
-UPDATE `base_i18n` SET `name` = 'Platform-managed applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'en-US';
-UPDATE `base_i18n` SET `name` = 'Cluster-discovered applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'en-US';
-UPDATE `base_i18n` SET `name` = 'All applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'en-US';

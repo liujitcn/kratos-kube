@@ -1,20 +1,31 @@
--- ja-JP Kratos Kube 初始化译文。
+-- base_i18n：ja-JP 语言国际化翻译数据。
 SET NAMES utf8mb4;
 
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1100, 'ja-JP', 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1120, 'ja-JP', 'クラウドネイティブクラスター管理プラットフォーム') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1140, 'ja-JP', 'Kratos Kube') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1200, 'ja-JP', 'クラウドネイティブクラスター管理プラットフォーム') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1210, 'ja-JP', 'クラウドネイティブクラスター管理プラットフォーム') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1230, 'ja-JP', '<h2>Kratos Kube プライバシーポリシー</h2><p>Kratos Kube をご利用いただきありがとうございます。当サービスはお客様の個人情報を尊重し、保護します。アカウントへのログイン、クラスターの運用管理、アラート通知に必要な範囲でのみ個人情報を取り扱います。</p><h3>1. 情報の利用</h3><p>法令および本ポリシーに従ってお客様の情報を利用し、無関係な目的には利用しません。</p><h3>2. お客様の権利</h3><p>お客様は法令に基づき個人情報の開示、訂正、削除を求めることができます。また、アプリ内に掲載された窓口からお問い合わせいただけます。</p>') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1240, 'ja-JP', '<h2>Kratos Kube 利用規約</h2><p>Kratos Kube へようこそ。アプリをご利用になる前に、本規約をお読みいただき、内容をご理解ください。サービスの利用を開始することで、本規約および関連するルールに同意したものとします。</p><h3>1. サービスの利用</h3><p>法令および画面の案内に従って各機能をご利用ください。違法行為や他者の権利を侵害する行為に本アプリを利用することは禁止されています。</p><h3>2. 規約の変更</h3><p>事業や法令の変更に応じて本規約を更新し、更新後の内容をアプリ内に表示します。</p>') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+-- base_config.value：国际化翻译。
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1100, 'ja-JP', 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1120, 'ja-JP', 'クラウドネイティブクラスター管理プラットフォーム');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1140, 'ja-JP', 'Kratos Kube');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1200, 'ja-JP', 'クラウドネイティブクラスター管理プラットフォーム');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1210, 'ja-JP', 'クラウドネイティブクラスター管理プラットフォーム');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1230, 'ja-JP', '<h2>Kratos Kube プライバシーポリシー</h2><p>Kratos Kube をご利用いただきありがとうございます。当サービスはお客様の個人情報を尊重し、保護します。アカウントへのログイン、クラスターの運用管理、アラート通知に必要な範囲でのみ個人情報を取り扱います。</p><h3>1. 情報の利用</h3><p>法令および本ポリシーに従ってお客様の情報を利用し、無関係な目的には利用しません。</p><h3>2. お客様の権利</h3><p>お客様は法令に基づき個人情報の開示、訂正、削除を求めることができます。また、アプリ内に掲載された窓口からお問い合わせいただけます。</p>');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1240, 'ja-JP', '<h2>Kratos Kube 利用規約</h2><p>Kratos Kube へようこそ。アプリをご利用になる前に、本規約をお読みいただき、内容をご理解ください。サービスの利用を開始することで、本規約および関連するルールに同意したものとします。</p><h3>1. サービスの利用</h3><p>法令および画面の案内に従って各機能をご利用ください。違法行為や他者の権利を侵害する行為に本アプリを利用することは禁止されています。</p><h3>2. 規約の変更</h3><p>事業や法令の変更に応じて本規約を更新し、更新後の内容をアプリ内に表示します。</p>');
+
+-- base_dict_item.label：国际化翻译。
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_dict_item.label', 12802, 'ja-JP', 'クラスター管理');
+
+-- base_job.name：国际化翻译。
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1901, 'ja-JP', 'クラスターリソースの監視');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1902, 'ja-JP', 'クラスターリアルタイム収集');
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 10010000, 'ja-JP', '運用概要') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80102000, 'ja-JP', '異常リソース');
+
+-- base_menu.meta.title：国际化翻译。
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 10010000, 'ja-JP', '運用概要');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050000, 'ja-JP', 'クラスター管理');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050100, 'ja-JP', 'クラスター一覧');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050500, 'ja-JP', 'クラスター権限');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80101000, 'ja-JP', '異常項目');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80200000, 'ja-JP', 'クラスター管理');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201000, 'ja-JP', 'クラスター一覧');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80102000, 'ja-JP', '異常リソース');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80200000, 'ja-JP', 'クラスター運用');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201000, 'ja-JP', 'クラスター接続設定');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201011, 'ja-JP', 'クラスターの作成・編集');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201012, 'ja-JP', 'クラスターの削除');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201013, 'ja-JP', 'クラスター接続テスト');
@@ -22,6 +33,9 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201022, 'ja-JP', 'クラスター認証情報の削除');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201031, 'ja-JP', 'データソースの作成・編集');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201032, 'ja-JP', 'データソースの削除');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201040, 'ja-JP', 'クラスター監視');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201041, 'ja-JP', '稼働状態');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201042, 'ja-JP', '収集範囲');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80202000, 'ja-JP', '名前空間');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80203000, 'ja-JP', 'ノード管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80300000, 'ja-JP', 'リソース管理');
@@ -42,10 +56,13 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80400000, 'ja-JP', 'アプリケーション管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401000, 'ja-JP', 'アプリケーション管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401001, 'ja-JP', 'プラットフォーム管理アプリ');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401011, 'ja-JP', 'アプリケーションのデプロイ');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401012, 'ja-JP', 'アプリケーションを保存');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401013, 'ja-JP', 'アプリケーションを削除');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401014, 'ja-JP', 'アプリケーションバージョン管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401050, 'ja-JP', 'クラスター検出アプリ');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401051, 'ja-JP', 'すべてのアプリ');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401052, 'ja-JP', 'Manifest');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401011, 'ja-JP', 'アプリケーションのデプロイ');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80402000, 'ja-JP', 'Helm 管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80403000, 'ja-JP', 'GitOps 管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80500000, 'ja-JP', 'オブザーバビリティ');
@@ -90,14 +107,3 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 99020180, 'ja-JP', 'Helm 管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 99020190, 'ja-JP', 'GitOps 管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 99020200, 'ja-JP', 'デリバリー詳細');
-
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401012, 'ja-JP', 'アプリケーションを保存');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401013, 'ja-JP', 'アプリケーションを削除');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401014, 'ja-JP', 'アプリケーションバージョン管理');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_dict_item.label', 12802, 'ja-JP', 'クラスター管理');
-
--- アプリケーション管理メニューを現在の2つの入口に合わせる。
-UPDATE `base_i18n` SET `name` = 'アプリケーション管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'ja-JP';
-UPDATE `base_i18n` SET `name` = 'プラットフォーム管理アプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'ja-JP';
-UPDATE `base_i18n` SET `name` = 'クラスター検出アプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'ja-JP';
-UPDATE `base_i18n` SET `name` = 'すべてのアプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'ja-JP';

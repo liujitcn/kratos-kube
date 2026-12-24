@@ -1,6 +1,18 @@
--- 更新 kratos-admin 已初始化的系统配置、移动端首页及默认角色。
+-- kratos-admin 初始化数据兼容更新。
+-- base_api：kratos-admin 初始化数据兼容更新。
+UPDATE `base_api` AS api JOIN (SELECT `id`, '只查询当前登录用户有权限的租户和项目中的平台托管应用。tenant_id、project_id 或 keyword 缺失时先询问，不能猜测或跨租户查询。返回应用编码、名称、状态、最新版本和部署数量；应用不存在时明确说明无匹配，不要把未查询到当成可以创建或覆盖。只调用必要的查询工具。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/PageClusterService' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_page_cluster_service' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
+UPDATE `base_api` AS api JOIN (SELECT `id`, '仅查询当前用户有权限的部署实例发布记录。必须使用明确的 deployment_id，不能把应用 ID、集群 ID 或版本 ID 当作部署 ID。按创建时间返回动作、状态、版本、操作 ID、错误信息和逐资源结果；空记录明确说明，不能编造执行成功。只调用必要的查询工具。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_list_cluster_service_releases' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
+UPDATE `base_api` AS api JOIN (SELECT `id`, '查询当前用户有权限的应用详情、版本和部署实例。应用 ID 不明确时先用列表查询或询问，禁止猜测。区分 manual、manifest 与 observed 外部发现来源；外部发现应用只能查询，不能据此执行平台托管的保存、发布或卸载。返回版本状态、摘要和部署目标，敏感资源只使用脱敏结果。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/GetClusterService' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_get_cluster_service' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
+UPDATE `base_api` AS api JOIN (SELECT `id`, '只读解析用户粘贴的 Kubernetes 多资源 YAML。内容上限 4MB、最多 200 个资源，返回 apiVersion、kind、名称、namespace、身份摘要和敏感标记。Secret 等敏感资源不得输出原始数据，只输出脱敏摘要。解析失败、空清单、重复资源、缺少 metadata.name、资源身份包含服务端字段、命名空间不一致或资源超限时立即停止并说明原因；不要创建应用、保存版本或访问集群。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/PreviewClusterServiceManifest' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_preview_cluster_service_manifest' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
+UPDATE `base_api` AS api JOIN (SELECT `id`, '仅在用户完成资源预览并明确确认应用创建或更新计划后调用。必须使用已核对且当前用户有权限的 tenant_id、project_id、唯一 code、name 和 status；创建初始版本时 initial_version 与完整 YAML 必须同时提供。已有 code 先查询并确认目标应用，不得默认覆盖、改名或切换项目；更新已有应用不得携带 initial_version。信息缺失、编码冲突或 YAML 未通过预览时停止。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/SaveClusterService' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_save_cluster_service' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
+UPDATE `base_api` AS api JOIN (SELECT `id`, '仅在用户明确确认版本草稿计划后调用。传入正确的 cluster_service_id 和版本号；编辑已有草稿必须携带 expected_digest。替换资源时 replace_resources 必须为 true，保留基础版本中未修改资源时明确传 retained_resource_hashes；不得因为更新 YAML 意图不明而清空已有资源。外部发现应用不能保存版本。保存失败或摘要冲突时停止并要求重新查询。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/SaveClusterServiceVersion' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_save_cluster_service_version' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
+UPDATE `base_api` AS api JOIN (SELECT `id`, '只读比较同一应用的两个版本。先核对 source_id 和 target_id 均属于同一个当前用户有权限的应用，不明确时先查询详情或询问；按资源身份返回新增、删除和修改项，并说明来源版本与目标版本。不得把比较结果当成发布或部署成功，也不要在比较过程中执行任何写操作。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_compare_cluster_service_version' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
+UPDATE `base_api` AS api JOIN (SELECT `id`, '只读查询当前用户有权限的版本详情和资源快照。必须使用明确的版本 ID，返回版本状态、digest、资源身份和脱敏后的 manifest；Secret 等敏感资源不得恢复或输出原始内容。版本不存在、无权限或摘要不一致时明确返回失败，不要据此推断可以发布或部署。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/GetClusterServiceVersion' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_get_cluster_service_version' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
+UPDATE `base_api` AS api JOIN (SELECT `id`, '仅在用户明确确认发布某个已保存且资源非空的草稿版本后调用。必须使用明确的版本 ID 和最新 expected_digest；不得发布已发布版本、外部发现应用版本或空版本。发布只冻结版本，不等于已经部署；发布成功后必须根据目标集群和命名空间重新执行部署预检。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/PublishClusterServiceVersion' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_publish_cluster_service_version' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
+UPDATE `base_api` AS api JOIN (SELECT `id`, '只做应用发布预检，不执行实际变更。必须核对当前用户有权限的 cluster_service_id、cluster_id、namespace、version_id 和 action；deploy、upgrade、rollback、uninstall 的动作含义不明确时先询问。返回目标、逐资源动作、风险、预检结果和 plan_digest；应用、版本、集群或命名空间不存在或不匹配时停止。预检结果变化后必须重新预检，不能直接复用旧计划。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/PreviewClusterServiceRelease' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_preview_cluster_service_release' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
+UPDATE `base_api` AS api JOIN (SELECT `id`, '只有在用户明确确认当前完整部署预检计划后才能调用。必须原样使用预检返回的 expected_plan_digest，并为同一应用、集群、命名空间、版本和动作生成唯一 operation_key；计划摘要缺失、参数不一致或计划已变化时立即停止并重新预检，禁止猜测摘要或跳过预检。返回 operation_id、deployment_id、状态、逐资源结果和当前版本；部分失败、待确认或未知结果不得报告为成功，完成后查询发布记录核对最终状态。' AS prompt FROM `base_api` WHERE CAST(`operation` AS BINARY) = CAST('/manager.admin.v1.ClusterServiceService/RunClusterServiceRelease' AS BINARY) AND CAST(`tool_name` AS BINARY) = CAST('manager_admin_v1_cluster_service_service_run_cluster_service_release' AS BINARY) AND `deleted_at` = 0 ORDER BY `id` LIMIT 1) AS seed ON api.`id` = seed.`id` SET api.`tool_prompts` = JSON_ARRAY_APPEND(api.`tool_prompts`, '$', seed.`prompt`) WHERE api.`deleted_at` = 0 AND JSON_TYPE(api.`tool_prompts`) = 'ARRAY' AND JSON_CONTAINS(api.`tool_prompts`, JSON_QUOTE(seed.`prompt`)) = 0;
 
--- base_config（Core 已插入的基础配置）
+-- base_config：kratos-admin 初始化数据兼容更新。
 UPDATE `base_config` SET `value` = 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.', `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 1100 AND `site` = 2 AND `key` = 'copyright' AND `deleted_at` = 0;
 UPDATE `base_config` SET `value` = '', `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 1110 AND `site` = 2 AND `key` = 'icp' AND `deleted_at` = 0;
 UPDATE `base_config` SET `value` = '云原生集群管理平台', `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 1120 AND `site` = 2 AND `key` = 'sysName' AND `deleted_at` = 0;
@@ -12,46 +24,92 @@ UPDATE `base_config` SET `value` = '<h2>Kratos Kube 隐私政策</h2><p>感谢�
 UPDATE `base_config` SET `value` = '<h2>Kratos Kube 服务条款</h2><p>欢迎使用 Kratos Kube。使用本应用前，请您阅读并理解本协议。您开始使用应用服务，即表示同意遵守本协议及相关规则。</p><h3>一、服务使用</h3><p>请您依法、合规并按照页面提示使用各项功能，不得利用本应用从事违法或损害他人权益的活动。</p><h3>二、协议变更</h3><p>我们会根据业务和法律法规变化更新本协议，并在应用内向您展示更新后的内容。</p>', `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 1240 AND `site` = 3 AND `key` = 'serviceProtocol' AND `deleted_at` = 0;
 UPDATE `base_config` SET `value` = 'digit', `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 1250 AND `site` = 3 AND `key` = 'captchaType' AND `deleted_at` = 0;
 
--- 复用底座首页目录和 /dashboard 路由。
+-- base_i18n：kratos-admin 初始化数据兼容更新。
+UPDATE `base_i18n` SET `name` = '平台托管应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = '应用管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = '集群发现应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = '全部应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = 'Platform-managed applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'Application management' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'Cluster-discovered applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'All applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = '平台託管應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '應用管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '叢集發現應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '全部應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = 'プラットフォーム管理アプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'アプリケーション管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'クラスター検出アプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'すべてのアプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = '应用管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = '平台托管应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = '集群发现应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = '全部应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'zh-CN';
+UPDATE `base_i18n` SET `name` = 'Application management' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'Platform-managed applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'Cluster-discovered applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'All applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'アプリケーション管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'プラットフォーム管理アプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'クラスター検出アプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'すべてのアプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = '應用管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '平台託管應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '叢集發現應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '全部應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'zh-TW';
+
+-- base_job：kratos-admin 初始化数据兼容更新。
+UPDATE `base_job` SET `invoke_target` = 'manager.kube.Collector', `args` = '[{"key":"enabled","value":"true"}]', `cron_expression` = '0 * * * * *', `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 1902 AND `deleted_at` = 0;
+
+-- base_menu：kratos-admin 初始化数据兼容更新。
 UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.always_show', true), `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 10000000 AND `deleted_at` = 0;
 UPDATE `base_menu` SET `name` = 'KubeOverview', `component` = 'manager/overview/index', `meta` = JSON_SET(`meta`, '$.title', '运维总览', '$.icon', 'Odometer'), `api` = '["/manager.admin.v1.ClusterStatusService/PageClusterStatus","/manager.admin.v1.ClusterStatusService/GetClusterStatus","/manager.admin.v1.MetricsService/GetMetricTrend","/manager.admin.v1.ClusterInfoService/ListClusterOverview","/manager.admin.v1.AlertRecordService/PageAlertRecord","/manager.admin.v1.ResourceInfoService/PageResourceInfo","/manager.admin.v1.ResourceInfoService/GetResourceInfo","/manager.admin.v1.AlertRecordService/GetAlertRecord","/manager.admin.v1.ResourceInfoService/GetNamespaceStatistics","/manager.admin.v1.ResourceInfoService/ReadResourceManifest"]', `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 10010000 AND `deleted_at` = 0;
-
--- 更新底座移动端首页的接口权限。
 UPDATE `base_menu` SET `api` = '["/manager.app.v1.ClusterInfoService/ListCluster", "/manager.app.v1.ResourceInfoService/ListResource", "/manager.app.v1.ResourceInfoService/GetResource", "/manager.app.v1.ResourceInfoService/ReadPodLog", "/manager.app.v1.ResourceEventService/ListEvent", "/manager.app.v1.ResourceEventService/GetEvent", "/manager.app.v1.ResourceChangeService/ListChange", "/manager.app.v1.ResourceChangeService/GetChange", "/manager.app.v1.AlertRecordService/ListAlert", "/manager.app.v1.AlertRecordService/GetAlert", "/manager.app.v1.MetricsService/GetMetricTrend"]', `meta` = JSON_SET(`meta`, '$.app.access', 'AUTHENTICATED') WHERE `id`=99010000 AND `name`='AppHome' AND `deleted_at`=0;
-
--- 移动端独立 Issue 摘要查询权限。
 UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.app.v1.IssueService/ListIssue') WHERE `id`=99020070 AND NOT JSON_CONTAINS(`api`, '"/manager.app.v1.IssueService/ListIssue"');
 UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.app.v1.IssueService/GetIssue') WHERE `id`=99020070 AND NOT JSON_CONTAINS(`api`, '"/manager.app.v1.IssueService/GetIssue"');
 UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.app.v1.IssueService/ListIssue') WHERE `id`=99020080 AND NOT JSON_CONTAINS(`api`, '"/manager.app.v1.IssueService/ListIssue"');
 UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.app.v1.IssueService/GetIssue') WHERE `id`=99020080 AND NOT JSON_CONTAINS(`api`, '"/manager.app.v1.IssueService/GetIssue"');
-
--- 集群洞察异常项 只读入口及查询权限。
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80101000, 10000000, 2, 'manager/issues', '异常项', 'manager/issues/index', '', '{"icon": "Warning", "title": "异常项", "keep_alive": true}', '["/manager.admin.v1.IssueService/PageIssue","/manager.admin.v1.IssueService/GetIssue","/manager.admin.v1.IssueService/GetIssueContext","/manager.admin.v1.IssueService/ExportIssueContext","/manager.admin.v1.IssueService/UpdateIssueHandling"]', 1, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
 UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.IssueService/ExportIssueContext') WHERE `id`=80101000 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.IssueService/ExportIssueContext"');
 UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.IssueService/UpdateIssueHandling') WHERE `id`=80101000 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.IssueService/UpdateIssueHandling"');
-
--- 集群洞察 可选数据源洞察只读入口及查询权限。
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80308000, 80300000, 1, '', '', 'Layout', '', '{"icon": "DataAnalysis", "title": "集群洞察", "always_show": true}', '[]', 8, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80308001, 80308000, 2, 'manager/insights', 'InsightTraffic', 'manager/insights/index', '', '{"icon": "DataAnalysis", "title": "服务流量", "keep_alive": true}', '["/manager.admin.v1.ClusterInfoService/OptionClusterInfo","/manager.admin.v1.ClusterInsightService/PageTrafficEdge"]', 1, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80308002, 80308000, 2, 'manager/insights/vulnerabilities', 'InsightVulnerabilities', 'manager/insights/index', '', '{"icon": "DataAnalysis", "title": "漏洞扫描", "keep_alive": true}', '["/manager.admin.v1.ClusterInfoService/OptionClusterInfo","/manager.admin.v1.ClusterInsightService/PageVulnerability"]', 2, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80308003, 80308000, 2, 'manager/insights/drift', 'InsightDeliveryDrift', 'manager/insights/index', '', '{"icon": "DataAnalysis", "title": "交付漂移", "keep_alive": true}', '["/manager.admin.v1.ClusterInfoService/OptionClusterInfo","/manager.admin.v1.ClusterInsightService/PageDeliveryDrift"]', 3, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
-
--- 资源监控拆分为指标趋势和集群状态两个三级页面，避免趋势卡片挤压状态表搜索区。
 UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '指标趋势'), `sort` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 80501000 AND `deleted_at` = 0;
 UPDATE `base_menu` SET `sort` = CASE `id` WHEN 80502000 THEN 3 WHEN 80503000 THEN 4 WHEN 80504000 THEN 5 WHEN 80505000 THEN 6 WHEN 80506000 THEN 7 ELSE `sort` END, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` IN (80502000, 80503000, 80504000, 80505000, 80506000) AND `parent_id` = 80500000 AND `deleted_at` = 0;
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80501010, 80500000, 2, 'manager/monitor/status', 'KubeMonitorStatus', 'manager/monitor/status/index', '', '{"icon": "Connection", "title": "集群状态", "keep_alive": true}', '["/manager.admin.v1.ClusterStatusService/PageClusterStatus","/manager.admin.v1.ClusterStatusService/GetClusterStatus","/manager.admin.v1.ClusterInfoService/OptionClusterInfo","/system.admin.v1.BaseTenantProjectService/TreeBaseTenantProject","/system.admin.v1.BaseTenantProjectService/OptionBaseTenantProject"]', 2, 1, 1, 1, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3), 0);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES
-  ('base_menu.meta.title', 80501000, 'zh-CN', '指标趋势'),
-  ('base_menu.meta.title', 80501000, 'en-US', 'Metric trends'),
-  ('base_menu.meta.title', 80501000, 'ja-JP', 'メトリクス推移'),
-  ('base_menu.meta.title', 80501000, 'zh-TW', '指標趨勢'),
-  ('base_menu.meta.title', 80501010, 'zh-CN', '集群状态'),
-  ('base_menu.meta.title', 80501010, 'en-US', 'Cluster status'),
-  ('base_menu.meta.title', 80501010, 'ja-JP', 'クラスター状態'),
-  ('base_menu.meta.title', 80501010, 'zh-TW', '叢集狀態')
-ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/PageClusterService') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/PageClusterService"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/GetClusterService') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/GetClusterService"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/GetClusterServiceVersion') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/GetClusterServiceVersion"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/PreviewClusterServiceRelease') WHERE `id`=80401011 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/PreviewClusterServiceRelease"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/RunClusterServiceRelease') WHERE `id`=80401011 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/RunClusterServiceRelease"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/RegisterDiscoveredClusterService') WHERE `id`=80401012 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/RegisterDiscoveredClusterService"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/SyncDiscoveredClusterService') WHERE `id`=80401014 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/SyncDiscoveredClusterService"');
+UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '应用管理'), `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 80400000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `status` = 2, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 80401000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `parent_id` = 80400000, `type` = 2, `meta` = JSON_SET(`meta`, '$.title', '平台托管应用'), `sort` = 1, `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 80401001 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `parent_id` = 80400000, `type` = 1, `path` = '', `name` = '', `component` = 'Layout', `redirect` = '', `meta` = '{"icon":"Box","title":"集群发现应用","always_show":true}', `api` = '[]', `sort` = 2, `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 80401050 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `status` = 2, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 80401051 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `parent_id` = 80401050, `type` = 2, `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` IN (80401052, 80402000, 80403000) AND `deleted_at` = 0;
+UPDATE `base_menu` SET `parent_id` = 80401001, `type` = 3, `path` = 'kube:operation:deploy', `name` = '', `component` = '', `redirect` = '', `meta` = '{"title":"部署应用"}', `sort` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 80401011 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `parent_id` = 80401001, `type` = 3, `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` IN (80401012, 80401013, 80401014) AND `deleted_at` = 0;
+UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '集群管理'), `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 20050000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '集群管理'), `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 20050100 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '集群授权'), `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 20050500 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '集群运维'), `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 80200000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '集群接入配置'), `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 80201000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `component` = 'manager/clusters/projects', `api` = '["/system.admin.v1.BaseTenantProjectService/PageBaseTenantProject","/system.admin.v1.BaseTenantProjectService/GetBaseTenantProject","/system.admin.v1.BaseTenantService/OptionBaseTenant","/manager.admin.v1.ClusterInfoService/PageClusterInfo","/manager.admin.v1.ClusterInfoService/GetClusterInfo","/manager.admin.v1.ClusterCredentialService/PageClusterCredential","/manager.admin.v1.ClusterCredentialService/GetClusterCredential"]', `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 20050100 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/system.admin.v1.BaseTenantProjectService/TreeBaseTenantProject') WHERE `type` = 2 AND `component` LIKE 'manager/%' AND `deleted_at` = 0 AND NOT JSON_CONTAINS(`api`, '"/system.admin.v1.BaseTenantProjectService/TreeBaseTenantProject"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/system.admin.v1.BaseTenantProjectService/OptionBaseTenantProject') WHERE `type` = 2 AND `component` LIKE 'manager/%' AND `deleted_at` = 0 AND NOT JSON_CONTAINS(`api`, '"/system.admin.v1.BaseTenantProjectService/OptionBaseTenantProject"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterInfoService/OptionClusterInfo') WHERE `type` = 2 AND `component` LIKE 'manager/%' AND `deleted_at` = 0 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterInfoService/OptionClusterInfo"');
+UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ResourceInfoService/OptionResourceNamespace') WHERE `type` = 2 AND `component` LIKE 'manager/%' AND `deleted_at` = 0 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ResourceInfoService/OptionResourceNamespace"');
+UPDATE `base_menu` SET `parent_id` = 0, `sort` = 31, `meta` = JSON_SET(`meta`, '$.title', '集群管理'), `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 20050000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `sort` = 32, `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 80300000 AND `sort` <= 31 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.title', '集群列表'), `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 20050100 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `status` = 2, `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 80200000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `parent_id` = 20050100, `type` = 3, `path` = 'kube:cluster:connection', `name` = '', `component` = '', `redirect` = '', `meta` = JSON_OBJECT('title', '集群接入配置'), `sort` = 10, `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 80201000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `parent_id` = 20050100, `sort` = `sort` + 20, `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` IN (80201011, 80201012, 80201013, 80201021, 80201022, 80201031, 80201032) AND `parent_id` = 80201000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `parent_id` = 20050000, `type` = 2, `path` = 'manager/namespaces', `name` = 'KubeNamespaces', `component` = 'manager/namespaces/index', `meta` = JSON_OBJECT('icon', 'Connection', 'title', '命名空间', 'keep_alive', true), `sort` = 2, `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 80202000 AND `deleted_at` = 0;
+UPDATE `base_menu` SET `parent_id` = 20050000, `type` = 2, `path` = 'manager/nodes', `name` = 'KubeNodes', `component` = 'manager/nodes/index', `meta` = JSON_OBJECT('icon', 'Connection', 'title', '节点管理', 'keep_alive', true), `sort` = 3, `updated_by` = 1, `updated_at` = NOW(3) WHERE `id` = 80203000 AND `deleted_at` = 0;
 
--- 初始化租户管理员和管理岗位菜单授权。
+-- base_role：kratos-admin 初始化数据兼容更新。
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 99020000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(99020000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 99020010) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(99020010 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 99020020) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(99020020 AS JSON));
@@ -127,103 +185,15 @@ UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80602011) WHERE `
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80301012) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80301012 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80301013) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80301013 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401011) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401011 AS JSON));
-
--- 平台应用、版本及多资源发布管理权限。
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/PageClusterService') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/PageClusterService"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/GetClusterService') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/GetClusterService"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/GetClusterServiceVersion') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/GetClusterServiceVersion"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/CompareClusterServiceVersion"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases') WHERE `id`=80401001 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/ListClusterServiceReleases"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/PreviewClusterServiceRelease') WHERE `id`=80401011 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/PreviewClusterServiceRelease"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/RunClusterServiceRelease') WHERE `id`=80401011 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/RunClusterServiceRelease"');
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80401012,80401001,3,'kube:application:save','','','','{"title": "保存应用"}','["/manager.admin.v1.ClusterServiceService/SaveClusterService", "/manager.admin.v1.ClusterServiceService/PreviewClusterServiceManifest"]',2,1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401012) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401012 AS JSON));
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80401013,80401001,3,'kube:application:delete','','','','{"title": "删除应用"}','["/manager.admin.v1.ClusterServiceService/DeleteClusterService"]',3,1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401013) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401013 AS JSON));
-INSERT IGNORE INTO `base_menu` (`id`,`parent_id`,`type`,`path`,`name`,`component`,`redirect`,`meta`,`api`,`sort`,`status`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (80401014,80401001,3,'kube:application:version','','','','{"title": "维护应用版本"}','["/manager.admin.v1.ClusterServiceService/SaveClusterServiceVersion", "/manager.admin.v1.ClusterServiceService/PublishClusterServiceVersion", "/manager.admin.v1.ClusterServiceService/PreviewClusterServiceManifest"]',4,1,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401014) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401014 AS JSON));
-
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/RegisterDiscoveredClusterService') WHERE `id`=80401012 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/RegisterDiscoveredClusterService"');
-UPDATE `base_menu` SET `api` = JSON_ARRAY_APPEND(`api`, '$', '/manager.admin.v1.ClusterServiceService/SyncDiscoveredClusterService') WHERE `id`=80401014 AND NOT JSON_CONTAINS(`api`, '"/manager.admin.v1.ClusterServiceService/SyncDiscoveredClusterService"');
--- 集群洞察 长期 collector 与轮询任务分离；通过任务参数提供独立实时采集开关。
-INSERT IGNORE INTO `base_job` (`id`,`name`,`invoke_target`,`args`,`cron_expression`,`status`,`entry_id`,`created_by`,`updated_by`,`created_at`,`updated_at`,`deleted_at`) VALUES (1902,'集群实时采集','manager.kube.Collector','[{"key":"enabled","value":"true"}]','0 * * * * *',1,0,1,1,CURRENT_TIMESTAMP(3),CURRENT_TIMESTAMP(3),0);
-UPDATE `base_job` SET `invoke_target` = 'manager.kube.Collector', `args` = '[{"key":"enabled","value":"true"}]', `cron_expression` = '0 * * * * *', `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 1902 AND `deleted_at` = 0;
-
--- Collector checkpoint 的资源范围必须唯一，否则 GORM OnConflict 无法安全推进 resourceVersion。
-ALTER TABLE `collector_checkpoint`
-  DROP INDEX `uk_collector_checkpoint`,
-  ADD UNIQUE KEY `uk_collector_checkpoint` (`tenant_id`,`project_id`,`cluster_id`,`api_group`,`api_version`,`kind`,`namespace`);
-
--- resource_edge 的自然键必须唯一；先保留每组自然键中 id 最大的最新记录，避免历史重复数据阻断索引升级。
-DELETE older
-FROM `resource_edge` AS older
-INNER JOIN `resource_edge` AS newer
-  ON newer.`tenant_id` = older.`tenant_id`
- AND newer.`project_id` = older.`project_id`
- AND newer.`cluster_id` = older.`cluster_id`
- AND newer.`from_uid` = older.`from_uid`
- AND newer.`to_uid` = older.`to_uid`
- AND newer.`relation_type` = older.`relation_type`
- AND newer.`source` = older.`source`
- AND newer.`id` > older.`id`;
-ALTER TABLE `resource_edge`
-  DROP INDEX `uk_resource_edge`,
-  ADD UNIQUE KEY `uk_resource_edge` (`tenant_id`,`project_id`,`cluster_id`,`from_uid`,`to_uid`,`relation_type`,`source`);
-
--- Issue 指纹必须区分诊断类别，避免同一资源同一原因的不同事实源互相覆盖。
-UPDATE `issue_info`
-SET `fingerprint` = SHA2(CONCAT(`tenant_id`, CHAR(0), `project_id`, CHAR(0), `cluster_id`, CHAR(0), `resource_uid`, CHAR(0), LOWER(TRIM(`kind`)), CHAR(0), `category`, CHAR(0), LOWER(TRIM(`code`))), 256)
-WHERE `detector_version` = 'reconciler-v1';
-
--- 统一应用管理菜单层级：可见菜单最多三级，第四级仅保留按钮权限。
-UPDATE `base_menu`
-SET `meta` = JSON_SET(`meta`, '$.title', '应用管理'), `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
-WHERE `id` = 80400000 AND `deleted_at` = 0;
-UPDATE `base_menu`
-SET `status` = 2, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
-WHERE `id` = 80401000 AND `deleted_at` = 0;
-UPDATE `base_menu`
-SET `parent_id` = 80400000, `type` = 2,
-    `meta` = JSON_SET(`meta`, '$.title', '平台托管应用'), `sort` = 1, `status` = 1,
-    `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
-WHERE `id` = 80401001 AND `deleted_at` = 0;
-UPDATE `base_menu`
-SET `parent_id` = 80400000, `type` = 1, `path` = '', `name` = '', `component` = 'Layout', `redirect` = '',
-    `meta` = '{"icon":"Box","title":"集群发现应用","always_show":true}', `api` = '[]',
-    `sort` = 2, `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
-WHERE `id` = 80401050 AND `deleted_at` = 0;
-UPDATE `base_menu`
-SET `status` = 2, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
-WHERE `id` = 80401051 AND `deleted_at` = 0;
-UPDATE `base_menu`
-SET `parent_id` = 80401050, `type` = 2, `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
-WHERE `id` IN (80401052, 80402000, 80403000) AND `deleted_at` = 0;
-UPDATE `base_menu`
-SET `parent_id` = 80401001, `type` = 3, `path` = 'kube:operation:deploy', `name` = '', `component` = '', `redirect` = '',
-    `meta` = '{"title":"部署应用"}', `sort` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
-WHERE `id` = 80401011 AND `deleted_at` = 0;
-UPDATE `base_menu`
-SET `parent_id` = 80401001, `type` = 3, `status` = 1, `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3)
-WHERE `id` IN (80401012, 80401013, 80401014) AND `deleted_at` = 0;
-
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401050) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401050 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80401052) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80401052 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80402000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80402000 AS JSON));
 UPDATE `base_role` SET `menus`=JSON_ARRAY_APPEND(`menus`, '$', 80403000) WHERE `code` IN ('tenant','mgr') AND `deleted_at`=0 AND NOT JSON_CONTAINS(`menus`, CAST(80403000 AS JSON));
-
-UPDATE `base_i18n` SET `name` = '平台托管应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'zh-CN';
-UPDATE `base_i18n` SET `name` = '应用管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'zh-CN';
-UPDATE `base_i18n` SET `name` = '集群发现应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'zh-CN';
-UPDATE `base_i18n` SET `name` = '全部应用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'zh-CN';
-UPDATE `base_i18n` SET `name` = 'Platform-managed applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'en-US';
-UPDATE `base_i18n` SET `name` = 'Application management' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'en-US';
-UPDATE `base_i18n` SET `name` = 'Cluster-discovered applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'en-US';
-UPDATE `base_i18n` SET `name` = 'All applications' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'en-US';
-UPDATE `base_i18n` SET `name` = '平台託管應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'zh-TW';
-UPDATE `base_i18n` SET `name` = '應用管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'zh-TW';
-UPDATE `base_i18n` SET `name` = '叢集發現應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'zh-TW';
-UPDATE `base_i18n` SET `name` = '全部應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'zh-TW';
-UPDATE `base_i18n` SET `name` = 'プラットフォーム管理アプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'ja-JP';
-UPDATE `base_i18n` SET `name` = 'アプリケーション管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'ja-JP';
-UPDATE `base_i18n` SET `name` = 'クラスター検出アプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'ja-JP';
-UPDATE `base_i18n` SET `name` = 'すべてのアプリ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'ja-JP';
+UPDATE `base_role` SET `menus` = JSON_ARRAY_APPEND(`menus`, '$', 80201040) WHERE `deleted_at` = 0 AND JSON_CONTAINS(`menus`, CAST(80201000 AS JSON)) AND NOT JSON_CONTAINS(`menus`, CAST(80201040 AS JSON));
+UPDATE `base_role` SET `menus` = JSON_ARRAY_APPEND(`menus`, '$', 80201041) WHERE `deleted_at` = 0 AND JSON_OVERLAPS(`menus`, JSON_ARRAY(80201000, 80201040)) AND NOT JSON_CONTAINS(`menus`, CAST(80201041 AS JSON));
+UPDATE `base_role` SET `menus` = JSON_ARRAY_APPEND(`menus`, '$', 80201042) WHERE `deleted_at` = 0 AND JSON_OVERLAPS(`menus`, JSON_ARRAY(80201000, 80201040)) AND NOT JSON_CONTAINS(`menus`, CAST(80201042 AS JSON));
+UPDATE `base_role` SET `menus` = JSON_ARRAY_APPEND(`menus`, '$', 20050000) WHERE `deleted_at` = 0 AND JSON_OVERLAPS(`menus`, JSON_ARRAY(20050100, 80200000, 80201000, 80202000, 80203000, 80201040, 80201041, 80201042)) AND NOT JSON_CONTAINS(`menus`, CAST(20050000 AS JSON));
+UPDATE `base_role` SET `menus` = JSON_ARRAY_APPEND(`menus`, '$', 20050100) WHERE `deleted_at` = 0 AND JSON_CONTAINS(`menus`, CAST(80201000 AS JSON)) AND NOT JSON_CONTAINS(`menus`, CAST(20050100 AS JSON));

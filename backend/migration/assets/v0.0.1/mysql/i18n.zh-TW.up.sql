@@ -1,20 +1,31 @@
--- zh-TW Kratos Kube 初始化译文。
+-- base_i18n：zh-TW 语言国际化翻译数据。
 SET NAMES utf8mb4;
 
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1100, 'zh-TW', 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1120, 'zh-TW', '雲端原生叢集管理平臺') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1140, 'zh-TW', 'Kratos Kube') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1200, 'zh-TW', '雲端原生叢集管理平臺') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1210, 'zh-TW', '雲端原生叢集管理平臺') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1230, 'zh-TW', '<h2>Kratos Kube 隱私政策</h2><p>感謝您使用 Kratos Kube。我們重視並保護您的個人資訊，僅在提供帳號登入、叢集維運和告警通知所必需的範圍內處理相關資訊。</p><h3>一、資訊使用</h3><p>我們會按照法律法規和本協議約定使用您的資訊，不會將其用於無關目的。</p><h3>二、您的權利</h3><p>您可以依法查詢、更正、刪除個人資訊，或透過應用程式內公布的管道聯絡我們。</p>') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1240, 'zh-TW', '<h2>Kratos Kube 服務條款</h2><p>歡迎使用 Kratos Kube。使用本應用程式前，請您閱讀並理解本協議。您開始使用應用程式服務，即表示同意遵守本協議及相關規則。</p><h3>一、服務使用</h3><p>請您依法、合規並按照頁面提示使用各項功能，不得利用本應用程式從事違法或損害他人權益的活動。</p><h3>二、協議變更</h3><p>我們會根據業務和法律法規變化更新本協議，並在應用程式內向您展示更新後的內容。</p>') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+-- base_config.value：国际化翻译。
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1100, 'zh-TW', 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1120, 'zh-TW', '雲端原生叢集管理平臺');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1140, 'zh-TW', 'Kratos Kube');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1200, 'zh-TW', '雲端原生叢集管理平臺');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1210, 'zh-TW', '雲端原生叢集管理平臺');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1230, 'zh-TW', '<h2>Kratos Kube 隱私政策</h2><p>感謝您使用 Kratos Kube。我們重視並保護您的個人資訊，僅在提供帳號登入、叢集維運和告警通知所必需的範圍內處理相關資訊。</p><h3>一、資訊使用</h3><p>我們會按照法律法規和本協議約定使用您的資訊，不會將其用於無關目的。</p><h3>二、您的權利</h3><p>您可以依法查詢、更正、刪除個人資訊，或透過應用程式內公布的管道聯絡我們。</p>');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1240, 'zh-TW', '<h2>Kratos Kube 服務條款</h2><p>歡迎使用 Kratos Kube。使用本應用程式前，請您閱讀並理解本協議。您開始使用應用程式服務，即表示同意遵守本協議及相關規則。</p><h3>一、服務使用</h3><p>請您依法、合規並按照頁面提示使用各項功能，不得利用本應用程式從事違法或損害他人權益的活動。</p><h3>二、協議變更</h3><p>我們會根據業務和法律法規變化更新本協議，並在應用程式內向您展示更新後的內容。</p>');
+
+-- base_dict_item.label：国际化翻译。
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_dict_item.label', 12802, 'zh-TW', '叢集管理');
+
+-- base_job.name：国际化翻译。
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1901, 'zh-TW', '叢集資源觀測');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1902, 'zh-TW', '叢集即時採集');
-INSERT INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 10010000, 'zh-TW', '運維總覽') ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80102000, 'zh-TW', '異常資源');
+
+-- base_menu.meta.title：国际化翻译。
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 10010000, 'zh-TW', '運維總覽');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050000, 'zh-TW', '叢集管理');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050100, 'zh-TW', '叢集列表');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050500, 'zh-TW', '叢集授權');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80101000, 'zh-TW', '異常項目');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80200000, 'zh-TW', '叢集管理');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201000, 'zh-TW', '叢集列表');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80102000, 'zh-TW', '異常資源');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80200000, 'zh-TW', '叢集維運');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201000, 'zh-TW', '叢集接入配置');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201011, 'zh-TW', '新增編輯叢集');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201012, 'zh-TW', '刪除叢集');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201013, 'zh-TW', '叢集連線測試');
@@ -22,6 +33,9 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201022, 'zh-TW', '刪除叢集憑據');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201031, 'zh-TW', '新增編輯資料來源');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201032, 'zh-TW', '刪除資料來源');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201040, 'zh-TW', '叢集監控');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201041, 'zh-TW', '執行狀態');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80201042, 'zh-TW', '採集範圍');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80202000, 'zh-TW', '名稱空間');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80203000, 'zh-TW', '節點管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80300000, 'zh-TW', '資源管理');
@@ -42,10 +56,13 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80400000, 'zh-TW', '應用管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401000, 'zh-TW', '應用管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401001, 'zh-TW', '平台託管應用');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401011, 'zh-TW', '部署應用');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401012, 'zh-TW', '儲存應用');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401013, 'zh-TW', '刪除應用');
+INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401014, 'zh-TW', '維護應用版本');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401050, 'zh-TW', '叢集發現應用');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401051, 'zh-TW', '全部應用');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401052, 'zh-TW', 'Manifest');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401011, 'zh-TW', '部署應用');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80402000, 'zh-TW', 'Helm 管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80403000, 'zh-TW', 'GitOps 管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80500000, 'zh-TW', '可觀測性');
@@ -90,14 +107,3 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 99020180, 'zh-TW', 'Helm 管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 99020190, 'zh-TW', 'GitOps 管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 99020200, 'zh-TW', '交付詳情');
-
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401012, 'zh-TW', '儲存應用');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401013, 'zh-TW', '刪除應用');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 80401014, 'zh-TW', '維護應用版本');
-INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_dict_item.label', 12802, 'zh-TW', '叢集管理');
-
--- 應用管理選單文案與目前兩個入口保持一致。
-UPDATE `base_i18n` SET `name` = '應用管理' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80400000 AND `locale` = 'zh-TW';
-UPDATE `base_i18n` SET `name` = '平台託管應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401001 AND `locale` = 'zh-TW';
-UPDATE `base_i18n` SET `name` = '叢集發現應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401050 AND `locale` = 'zh-TW';
-UPDATE `base_i18n` SET `name` = '全部應用' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 80401051 AND `locale` = 'zh-TW';
