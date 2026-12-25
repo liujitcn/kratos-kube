@@ -1,7 +1,6 @@
--- base_i18n：en-US 语言国际化翻译数据。
 SET NAMES utf8mb4;
 
--- base_config.value：国际化翻译。
+-- base_config.value 系统配置值
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1100, 'en-US', 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1120, 'en-US', 'Cloud Native Cluster Management Platform');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1140, 'en-US', 'Kratos Kube');
@@ -10,14 +9,14 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1230, 'en-US', '<h2>Kratos Kube Privacy Policy</h2><p>Thank you for using Kratos Kube. We value and protect your personal information and process it only as necessary for account sign-in, cluster operations, and alert notifications.</p><h3>1. Use of Information</h3><p>We use your information in accordance with applicable laws, regulations, and this policy. We do not use it for unrelated purposes.</p><h3>2. Your Rights</h3><p>You may access, correct, or delete your personal information as permitted by law, or contact us through the channels published in the application.</p>');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1240, 'en-US', '<h2>Kratos Kube Terms of Service</h2><p>Welcome to Kratos Kube. Please read and understand these terms before using the application. By using its services, you agree to comply with these terms and related rules.</p><h3>1. Use of Services</h3><p>Please use the features lawfully and in accordance with the instructions shown in the application. Do not use the application for unlawful activities or activities that infringe the rights of others.</p><h3>2. Changes to the Terms</h3><p>We may update these terms in response to business or regulatory changes and display the updated terms in the application.</p>');
 
--- base_dict_item.label：国际化翻译。
+-- base_dict_item.label 数据字典项名称
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_dict_item.label', 12802, 'en-US', 'Cluster management');
 
--- base_job.name：国际化翻译。
+-- base_job.name 定时任务名称
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1901, 'en-US', 'Cluster resource observation');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1902, 'en-US', 'Cluster real-time collector');
 
--- base_menu.meta.title：国际化翻译。
+-- base_menu.meta.title 菜单及页面标题
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 10010000, 'en-US', 'Operations overview');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050000, 'en-US', 'Cluster Management');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050100, 'en-US', 'Cluster list');

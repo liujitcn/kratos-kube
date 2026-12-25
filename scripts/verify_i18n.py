@@ -192,9 +192,10 @@ def verify_code_references() -> None:
         raise VerificationError("业务代码缺少国际化词条: " + "; ".join(missing))
 
 
-def verify_sql(locales: list[str], source_locale: str) -> None:
+def verify_sql(locales: list[str], source_locale: str, sql_locales: list[str]) -> None:
     """校验每个迁移目录中的语言 SQL 文件集合和翻译主键集合。"""
-    expected_locales = set(locales) | {source_locale}
+    # 源语言中文由 default_data.up.sql 承载，不要求独立的 zh-CN 翻译 SQL。
+    expected_locales = set(sql_locales)
     migration_root = ROOT / "backend/migration/assets"
     groups: dict[Path, dict[str, Path]] = {}
     for path in migration_root.glob("*/mysql/i18n.*.up.sql"):
@@ -359,7 +360,7 @@ def main() -> int:
         if args.source_locale not in locales:
             errors.append(f"语言包: 缺少主语言 {args.source_locale}")
         try:
-            verify_sql(locales, SOURCE_LOCALE)
+            verify_sql(locales, SOURCE_LOCALE, target_locales)
         except (OSError, json.JSONDecodeError, VerificationError, ValueError) as error:
             errors.append(f"SQL: {error}")
 

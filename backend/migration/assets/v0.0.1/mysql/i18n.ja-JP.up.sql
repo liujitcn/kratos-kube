@@ -1,7 +1,6 @@
--- base_i18n：ja-JP 语言国际化翻译数据。
 SET NAMES utf8mb4;
 
--- base_config.value：国际化翻译。
+-- base_config.value 系统配置值
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1100, 'ja-JP', 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1120, 'ja-JP', 'クラウドネイティブクラスター管理プラットフォーム');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1140, 'ja-JP', 'Kratos Kube');
@@ -10,14 +9,14 @@ INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VAL
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1230, 'ja-JP', '<h2>Kratos Kube プライバシーポリシー</h2><p>Kratos Kube をご利用いただきありがとうございます。当サービスはお客様の個人情報を尊重し、保護します。アカウントへのログイン、クラスターの運用管理、アラート通知に必要な範囲でのみ個人情報を取り扱います。</p><h3>1. 情報の利用</h3><p>法令および本ポリシーに従ってお客様の情報を利用し、無関係な目的には利用しません。</p><h3>2. お客様の権利</h3><p>お客様は法令に基づき個人情報の開示、訂正、削除を求めることができます。また、アプリ内に掲載された窓口からお問い合わせいただけます。</p>');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_config.value', 1240, 'ja-JP', '<h2>Kratos Kube 利用規約</h2><p>Kratos Kube へようこそ。アプリをご利用になる前に、本規約をお読みいただき、内容をご理解ください。サービスの利用を開始することで、本規約および関連するルールに同意したものとします。</p><h3>1. サービスの利用</h3><p>法令および画面の案内に従って各機能をご利用ください。違法行為や他者の権利を侵害する行為に本アプリを利用することは禁止されています。</p><h3>2. 規約の変更</h3><p>事業や法令の変更に応じて本規約を更新し、更新後の内容をアプリ内に表示します。</p>');
 
--- base_dict_item.label：国际化翻译。
+-- base_dict_item.label 数据字典项名称
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_dict_item.label', 12802, 'ja-JP', 'クラスター管理');
 
--- base_job.name：国际化翻译。
+-- base_job.name 定时任务名称
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1901, 'ja-JP', 'クラスターリソースの監視');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_job.name', 1902, 'ja-JP', 'クラスターリアルタイム収集');
 
--- base_menu.meta.title：国际化翻译。
+-- base_menu.meta.title 菜单及页面标题
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 10010000, 'ja-JP', '運用概要');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050000, 'ja-JP', 'クラスター管理');
 INSERT IGNORE INTO `base_i18n` (`target_key`, `target_id`, `locale`, `name`) VALUES ('base_menu.meta.title', 20050100, 'ja-JP', 'クラスター一覧');

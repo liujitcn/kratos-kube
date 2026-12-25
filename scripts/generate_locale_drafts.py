@@ -977,54 +977,6 @@ def load_existing_i18n(path: Path) -> dict[tuple[str, int], str]:
     return records
 
 
-def generate_sql(
-    locale: str,
-    converter,
-    machine: bool,
-    offline: bool,
-    write: bool,
-    sql_directory: Path,
-    merge: bool,
-) -> None:
-    source = SQL_DIR / "i18n.zh-CN.up.sql"
-    if not source.is_file():
-        print("未配置业务翻译 SQL，跳过 SQL 语言生成")
-        return
-    target = sql_directory / f"i18n.{locale}.up.sql"
-    existing_i18n = load_existing_i18n(target) if merge else {}
-    lines = source.read_text(encoding="utf-8").splitlines()
-    translated_by_index: dict[int, str] = {}
-    pending_indices: list[int] = []
-    pending_values: list[str] = []
-    for index, line in enumerate(lines):
-        record = i18n_record(line)
-        if not record:
-            continue
-        key = (record[0], record[1])
-        if merge and key in existing_i18n:
-            translated_by_index[index] = existing_i18n[key]
-            continue
-        pending_indices.append(index)
-        pending_values.append(record[3])
-    if locale == "zh-TW":
-        translated = [converter.convert(value) for value in pending_values]
-    elif offline:
-        translated = [fallback_sql_translate(value, locale.split("-")[0]) for value in pending_values]
-    elif machine:
-        translated = i18n_batch(pending_values, "zh-CN", locale.split("-")[0], False)
-    else:
-        translated = pending_values
-    translated_by_index.update(dict(zip(pending_indices, translated)))
-    generated = []
-    for index, line in enumerate(lines):
-        if i18n_record(line):
-            generated.append(replace_i18n(line, locale, translated_by_index[index]))
-        else:
-            generated.append(line.replace("zh-CN", locale))
-    if write:
-        target.write_text("\n".join(generated) + "\n", encoding="utf-8")
-
-
 def render_i18n_migration_description(locales: tuple[str, ...]) -> str:
     return (
         "由 `scripts/generate_locale_drafts.py` 生成动态资源翻译草稿。\n\n"
@@ -1057,34 +1009,23 @@ def main() -> int:
     parser.add_argument("--write", action="store_true", help="写入所有新增语言文件")
     parser.add_argument("--machine", action="store_true", help="使用 Google V1 生成指定语言草稿")
     parser.add_argument("--offline", action="store_true", help="使用内置术语表离线生成机器翻译草稿")
-    parser.add_argument("--merge", action="store_true", help="增量补齐已有语言包和翻译 SQL，不覆盖已有译文")
-    parser.add_argument("--sql-only", action="store_true", help="只生成动态翻译迁移，不改写固定语言包")
+    parser.add_argument("--merge", action="store_true", help="增量补齐已有语言包，不覆盖已有译文")
+    parser.add_argument("--sql-only", action="store_true", help="兼容旧用法：业务翻译 SQL 已不再由本脚本生成")
     parser.add_argument("--locale", dest="locales", action="append", help="只生成指定语言，使用逗号分隔，可重复传入")
-    parser.add_argument("--migration-version", help="将按语言拆分的翻译 SQL 写入指定版本目录，例如 vX.Y.Z")
+    parser.add_argument("--migration-version", help="兼容旧用法：不再生成按语言拆分的翻译 SQL")
     args = parser.parse_args()
     locales = parse_locales(args.locales)
-    sql_directory = SQL_DIR
-    if args.migration_version:
-        if not MIGRATION_VERSION_PATTERN.fullmatch(args.migration_version):
-            raise SystemExit("迁移版本必须是 vX.Y.Z 格式")
-        sql_directory = ROOT / "backend/migration/assets" / args.migration_version / "mysql"
-        if args.write:
-            sql_directory.mkdir(parents=True, exist_ok=True)
+    if args.sql_only:
+        print("业务翻译 SQL 已不再由本脚本生成，跳过")
+        return 0
     converter = load_opencc() if "zh-TW" in locales else None
     for locale in locales:
         if locale != "zh-TW" and not args.machine and not args.offline:
             raise SystemExit("生成指定的非繁体语言需要显式传入 --machine 或 --offline")
-        if not args.sql_only:
-            for source in JSON_SOURCES:
-                generate_json(source, locale, converter, args.machine, args.offline, args.write, args.merge)
-        generate_sql(locale, converter, args.machine, args.offline, args.write, sql_directory, args.merge)
-    if args.migration_version and args.write:
-        readme = sql_directory / "README.md"
-        if not readme.exists():
-            readme.write_text(render_i18n_migration_description(locales), encoding="utf-8")
+        for source in JSON_SOURCES:
+            generate_json(source, locale, converter, args.machine, args.offline, args.write, args.merge)
     action = "已生成" if args.write else "可生成"
-    artifact = "迁移数据" if args.sql_only else "语言包和迁移数据"
-    print(f"{action} {', '.join(locales)} {artifact}")
+    print(f"{action} {', '.join(locales)} 语言包")
     return 0
 
 
