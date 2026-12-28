@@ -253,6 +253,10 @@ docker-build: docker-buildx-check
 docker-push:
 	@test -n "$(strip $(DOCKER_PUSH_IMAGE))" && test -n "$(strip $(HARBOR_PUSH_IMAGE))" || (echo "请同时指定 DOCKER_PUSH_IMAGE 和 HARBOR_PUSH_IMAGE" && exit 1)
 	@$(MAKE) docker-push-hw docker-push-harbor
+	@if "$(DOCKER)" image inspect "$(IMAGE):$(TAG)" >/dev/null 2>&1; then \
+		"$(DOCKER)" image rm "$(IMAGE):$(TAG)" >/dev/null; \
+		echo "==> 已删除本地构建镜像标签: $(IMAGE):$(TAG)"; \
+	fi
 
 # 将本地 Docker 镜像按 TAG 标记并推送到华为云 SWR。
 docker-push-hw: _docker-push-check
@@ -260,6 +264,12 @@ docker-push-hw: _docker-push-check
 	@"$(DOCKER)" tag "$(IMAGE):$(TAG)" "$(DOCKER_PUSH_IMAGE):$(TAG)"
 	@"$(DOCKER)" push "$(DOCKER_PUSH_IMAGE):$(TAG)"
 	@echo "==> Docker 镜像已推送: $(DOCKER_PUSH_IMAGE):$(TAG)"
+	@"$(DOCKER)" image rm "$(DOCKER_PUSH_IMAGE):$(TAG)" >/dev/null
+	@echo "==> 已删除本地推送标签: $(DOCKER_PUSH_IMAGE):$(TAG)"
+	@if [ "$(lastword $(filter docker-push-hw docker-push-harbor,$(MAKECMDGOALS)))" = "$@" ] && "$(DOCKER)" image inspect "$(IMAGE):$(TAG)" >/dev/null 2>&1; then \
+		"$(DOCKER)" image rm "$(IMAGE):$(TAG)" >/dev/null; \
+		echo "==> 已删除本地构建镜像标签: $(IMAGE):$(TAG)"; \
+	fi
 
 # 将本地 Docker 镜像按 TAG 标记并推送到 Harbor。
 docker-push-harbor: _docker-push-check
@@ -267,6 +277,12 @@ docker-push-harbor: _docker-push-check
 	@"$(DOCKER)" tag "$(IMAGE):$(TAG)" "$(HARBOR_PUSH_IMAGE):$(TAG)"
 	@"$(DOCKER)" push "$(HARBOR_PUSH_IMAGE):$(TAG)"
 	@echo "==> Docker 镜像已推送: $(HARBOR_PUSH_IMAGE):$(TAG)"
+	@"$(DOCKER)" image rm "$(HARBOR_PUSH_IMAGE):$(TAG)" >/dev/null
+	@echo "==> 已删除本地推送标签: $(HARBOR_PUSH_IMAGE):$(TAG)"
+	@if [ "$(lastword $(filter docker-push-hw docker-push-harbor,$(MAKECMDGOALS)))" = "$@" ] && "$(DOCKER)" image inspect "$(IMAGE):$(TAG)" >/dev/null 2>&1; then \
+		"$(DOCKER)" image rm "$(IMAGE):$(TAG)" >/dev/null; \
+		echo "==> 已删除本地构建镜像标签: $(IMAGE):$(TAG)"; \
+	fi
 
 _docker-push-check: docker-check
 	@test -n "$(TAG)" || (echo "无法从 $(PROJECT_VERSION_FILE) 读取 Docker 镜像版本，请检查 Version 定义或显式指定 TAG" && exit 1)
