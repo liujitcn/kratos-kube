@@ -16,7 +16,7 @@ import type { PageResourceEventRequest } from "../../rpc/manager/admin/v1/resour
 import type { PageResourceInfoRequest } from "../../rpc/manager/admin/v1/resource_info";
 import type { PageIssueRequest } from "../../rpc/manager/admin/v1/issue";
 
-export type KubePageFilters = PageAlertActionRequest & PageAlertRecordRequest & PageAlertRuleRequest & PageAssessmentItemRequest & PageAssessmentTaskRequest & PageClusterCredentialRequest & PageClusterDataSourceRequest & PageClusterInfoRequest & PageClusterStatusRequest & PageOperationRecordRequest & PageResourceChangeRequest & PageResourceCollectionRequest & PageResourceEventRequest & PageResourceInfoRequest & PageIssueRequest;
+export type KubePageFilters = PageAlertActionRequest & PageAlertRecordRequest & PageAlertRuleRequest & PageAssessmentItemRequest & PageAssessmentTaskRequest & PageClusterCredentialRequest & PageClusterDataSourceRequest & PageClusterInfoRequest & PageClusterStatusRequest & PageOperationRecordRequest & PageResourceChangeRequest & PageResourceCollectionRequest & PageResourceEventRequest & PageResourceInfoRequest & Partial<Pick<PageIssueRequest, "lifecycle_status">>;
 import type { ProFormField } from "@liujitcn/kratos-admin-core/components/ProForm/interface";
 
 export interface Row {
@@ -57,10 +57,11 @@ export interface TableConfig {
   };
 }
 
+/** 构造公共分页参数，未指定的可选筛选条件保持缺省。 */
 export function pageRequest(params: Partial<KubePageFilters> = {}): KubePageFilters {
   return {
     tenant_id: "", project_id: "", cluster_id: "", kind: "", keyword: "", assessment_id: "", alert_id: "",
-    page_num: 1, page_size: 20, health_statuses: [], resource_uid: "", related_uid: "", api_group: "", delivery_view: "", certificate_only: false, certificate_status: "", node_ready: "", node_schedulable: "", category: 0, severity: 0, lifecycle_status: 0,
+    page_num: 1, page_size: 20, health_statuses: [], resource_uid: "", related_uid: "", api_group: "", delivery_view: "", certificate_only: false, certificate_status: "", node_ready: "", node_schedulable: "",
     ...params,
   };
 }

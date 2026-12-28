@@ -1,6 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { applicationDetail, deliveryFields } from '../packages/modules/manager/src/components/applications/delivery.ts';
+import { pageRequest } from '../packages/modules/manager/src/components/shared/types.ts';
+
+test('集群发现应用只按交付视图筛选，不附加默认资源分类', () => {
+  for (const delivery_view of ['manifest', 'helm', 'gitops', 'all']) {
+    const request = pageRequest({ delivery_view });
+    assert.equal(request.delivery_view, delivery_view);
+    assert.equal(request.category, undefined);
+  }
+});
+
+test('公共分页保留显式筛选，不沿用异常项的分类和级别默认值', () => {
+  assert.equal(pageRequest().category, undefined);
+  assert.equal(pageRequest().severity, undefined);
+  assert.equal(pageRequest({ category: 3 }).category, 3);
+  assert.equal(pageRequest({ severity: 2 }).severity, 2);
+});
 
 test('应用详情兼容服务端省略空的版本与部署列表', () => {
   const application = { id: '1' };
