@@ -19,6 +19,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import { Connection } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import { useAuthButtons } from "@liujitcn/kratos-admin-core/auth";
 import { TenantProjectManager, type TenantProjectAction } from "@liujitcn/kratos-admin-system";
@@ -41,7 +42,7 @@ const loadingCluster = ref(false);
 const clusterLoadFailed = ref(false);
 const drawerTitle = computed(() => `${selected.value?.name ?? ""} · ${t("manager.kube.tab.cluster_info")}`);
 const actions = computed<TenantProjectAction[]>(() => [{
-  label: t("manager.kube.tab.cluster_info"), type: "primary", link: true,
+  label: t("manager.kube.tab.cluster_info"), type: "primary", link: true, icon: Connection,
   hidden: () => !BUTTONS.value["kube:cluster:connection"],
   onClick: ({ tenant_id, project_id, project }) => {
     selected.value = { tenant_id: String(tenant_id), project_id: String(project_id), name: project.name, code: project.code };

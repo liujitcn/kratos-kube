@@ -8,7 +8,7 @@
         <el-form-item :label="t('manager.kube.application.name')"><el-input v-model="registration.name" maxlength="100" /></el-form-item>
         <el-form-item :label="t('manager.kube.application.code')"><el-input v-model="registration.code" maxlength="64" /></el-form-item>
       </el-form>
-      <template #footer><el-button @click="registerVisible = false">{{ t('common.action.cancel') }}</el-button><el-button type="primary" :loading="registering" :disabled="!registration.code || !registration.name" @click="register">{{ t('common.action.save') }}</el-button></template>
+      <template #footer><el-button :icon="Close" @click="registerVisible = false">{{ t('common.action.cancel') }}</el-button><el-button type="primary" :icon="Check" :loading="registering" :disabled="!registration.code || !registration.name" @click="register">{{ t('common.action.save') }}</el-button></template>
     </el-dialog>
   </div>
 </template>
@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { CirclePlus } from "@element-plus/icons-vue";
+import { Check, CirclePlus, Close } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import KubeTable from "../../components/resources/KubeTable.vue";
 import ApplicationManagement from "../../components/applications/ApplicationManagement.vue";

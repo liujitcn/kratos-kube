@@ -56,6 +56,7 @@
       <el-button
         type="primary"
         native-type="submit"
+        :icon="ArrowRight"
         :disabled="!isActive"
       >
         {{ formBlock.submit_label || '继续' }}
@@ -66,6 +67,7 @@
 
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from "vue";
+import { ArrowRight } from "@element-plus/icons-vue";
 import type { FormInstance } from "element-plus";
 import type { AiAction } from "@liujitcn/kratos-admin-system/rpc/base/v1/ai_message";
 

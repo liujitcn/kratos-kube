@@ -58,8 +58,8 @@
     <el-tab-pane v-if="BUTTONS['kube:operation:workload'] && supportsOperation" :label="t('manager.kube.workload_operations')" name="operations" lazy>
       <el-alert v-if="operationRecord" :type="Number(operationRecord.status) === 3 ? 'success' : 'warning'" :title="operationRecord.error_message || t('manager.kube.operation_accepted')" :closable="false" />
       <el-space wrap class="operation-controls">
-        <el-button type="warning" :disabled="operationRunning" @click="operate('restart')">{{ t('manager.kube.operation_restart') }}</el-button>
-        <template v-if="row.kind !== 'DaemonSet'"><el-input-number v-model="replicas" :min="0" :max="2147483647" :precision="0" /><el-button type="primary" :disabled="operationRunning" @click="operate('scale')">{{ t('manager.kube.operation_scale') }}</el-button></template>
+        <el-button type="warning" :icon="Refresh" :disabled="operationRunning" @click="operate('restart')">{{ t('manager.kube.operation_restart') }}</el-button>
+        <template v-if="row.kind !== 'DaemonSet'"><el-input-number v-model="replicas" :min="0" :max="2147483647" :precision="0" /><el-button type="primary" :icon="DataAnalysis" :disabled="operationRunning" @click="operate('scale')">{{ t('manager.kube.operation_scale') }}</el-button></template>
       </el-space>
     </el-tab-pane>
     <el-tab-pane v-if="deliveryResource" :label="t(isGitOps ? 'manager.kube.tab.sync_history' : 'manager.kube.tab.version_history')" name="deliveryHistory" lazy>
@@ -113,6 +113,7 @@ import { keyedRows } from '../shared/table-rows';
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { computed, ref, watch } from 'vue';
 import { ElMessageBox } from 'element-plus';
+import { DataAnalysis, Refresh } from '@element-plus/icons-vue';
 import { operationRecordService } from '../../api/manager/admin/v1/operation_record';
 import type { OperationRecord } from '../../rpc/manager/admin/v1/operation_record';
 import { AssessmentStatus } from '../../rpc/manager/common/v1/enums';

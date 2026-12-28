@@ -28,8 +28,8 @@
     <el-alert v-if="result" :type="result.status === 3 ? 'success' : 'warning'" :closable="false" show-icon
       :title="enumLabel('operation_record', 'status', result.status) ?? String(result.status)" :description="result.error_message || result.name" />
     <template #footer>
-      <el-button :disabled="running" @click="visible = false">{{ result ? t('common.action.close') : t('common.action.cancel') }}</el-button>
-      <el-button v-if="!result" type="primary" :loading="running" :disabled="loading || !cluster || !namespace || !manifest" @click="submit">{{ title }}</el-button>
+      <el-button :icon="Close" :disabled="running" @click="visible = false">{{ result ? t('common.action.close') : t('common.action.cancel') }}</el-button>
+      <el-button v-if="!result" type="primary" :icon="Check" :loading="running" :disabled="loading || !cluster || !namespace || !manifest" @click="submit">{{ title }}</el-button>
     </template>
   </ProDrawer>
 </template>
@@ -37,6 +37,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import { ElMessageBox } from 'element-plus';
+import { Check, Close } from '@element-plus/icons-vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { generateUUID } from '@liujitcn/kratos-admin-core/utils';
 import { clusterInfoService } from '../../api/manager/admin/v1/cluster_info';

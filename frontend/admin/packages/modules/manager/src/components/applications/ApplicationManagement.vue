@@ -15,10 +15,10 @@
         <template v-if="importMode">
           <el-form-item :label="label('version')" required><el-input v-model="form.initial_version" /></el-form-item>
           <el-form-item label="YAML" required><input type="file" accept=".yaml,.yml,.json" @change="readFile" /><el-input v-model="form.manifest_content_secret" type="textarea" :rows="10" spellcheck="false" @input="importPreview=[]" /></el-form-item>
-          <el-button :disabled="!form.manifest_content_secret" @click="previewManifest">{{ label('preview') }}</el-button>
+          <el-button :icon="View" :disabled="!form.manifest_content_secret" @click="previewManifest">{{ label('preview') }}</el-button>
         </template>
       </el-form>
-      <template #footer><el-button @click="formVisible=false">{{ t('common.action.cancel') }}</el-button><el-button type="primary" :loading="saving" :disabled="!owner || !form.name || !form.code || (importMode && (!form.initial_version || !importPreview.length))" @click="saveForm">{{ t('common.action.save') }}</el-button></template>
+      <template #footer><el-button :icon="Close" @click="formVisible=false">{{ t('common.action.cancel') }}</el-button><el-button type="primary" :icon="Check" :loading="saving" :disabled="!owner || !form.name || !form.code || (importMode && (!form.initial_version || !importPreview.length))" @click="saveForm">{{ t('common.action.save') }}</el-button></template>
     </el-dialog>
     <ProDrawer
       v-model="previewVisible"
@@ -52,7 +52,7 @@
             <el-descriptions-item v-if="scope.label(detail.application)" :label="label('project')">{{ scope.label(detail.application) }}</el-descriptions-item><el-descriptions-item :label="label('latest_version')">{{ detail.application.latest_version || '—' }}</el-descriptions-item>
             <el-descriptions-item :label="label('deployments')">{{ detail.application.deployment_count ?? detail.deployments.length }}</el-descriptions-item><el-descriptions-item :label="label('remark')">{{ detail.application.remark }}</el-descriptions-item>
           </el-descriptions>
-          <el-space class="toolbar"><el-button v-if="!external && BUTTONS['kube:application:version']" type="primary" @click="openVersionEditor()">{{ label('new_version') }}</el-button><el-button v-if="!external && BUTTONS['kube:operation:deploy']" :disabled="!published.length" @click="openRelease()">{{ label('deploy') }}</el-button></el-space>
+          <el-space class="toolbar"><el-button v-if="!external && BUTTONS['kube:application:version']" type="primary" :icon="CirclePlus" @click="openVersionEditor()">{{ label('new_version') }}</el-button><el-button v-if="!external && BUTTONS['kube:operation:deploy']" :icon="Promotion" :disabled="!published.length" @click="openRelease()">{{ label('deploy') }}</el-button></el-space>
         </el-tab-pane>
         <el-tab-pane :label="label('resources')" name="resources">
           <SearchForm :columns="[{ prop: 'version', label: label('version') }]" :search-col="2" :search="loadResourceVersion" :reset="() => {}" :show-operation="false">
@@ -217,7 +217,7 @@ import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import type { ColumnProps, HeaderActionProps, ProTableInstance, SearchRenderScope } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
 import { computed, h, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessageBox, ElOption, ElSelect } from 'element-plus';
-import { Box, CopyDocument, Delete, Document, EditPen, Monitor, Promotion, Timer, View } from '@element-plus/icons-vue';
+import { Box, Check, CirclePlus, Close, CopyDocument, DataAnalysis, Delete, Document, EditPen, Monitor, Promotion, Refresh, Timer, View } from '@element-plus/icons-vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { useAuthButtons } from '@liujitcn/kratos-admin-core/auth';
 import ClusterScopeSelect from '../clusters/ClusterScopeSelect.vue';
@@ -264,8 +264,8 @@ const applicationColumns = computed<ColumnProps[]>(() => [
 const applicationHeaderActions = computed<HeaderActionProps[]>(() => {
   if (!BUTTONS.value['kube:application:save']) return [];
   return [
-    { label: label('create'), type: 'primary', onClick: () => openForm(false) },
-    { label: label('import_yaml'), onClick: () => openForm(true) },
+    { label: label('create'), type: 'primary', icon: CirclePlus, onClick: () => openForm(false) },
+    { label: label('import_yaml'), icon: Document, onClick: () => openForm(true) },
   ];
 });
 const formVisible=ref(false); const importMode=ref(false); const saving=ref(false);
@@ -281,17 +281,17 @@ const filteredResources=computed(()=> (snapshot.value?.resources ?? []).filter(r
 const resourceHeaderActions = computed<HeaderActionProps[]>(() => {
   if (external.value || !BUTTONS.value['kube:application:version'] || !snapshot.value?.version) return [];
   const version = snapshot.value.version;
-  return [{ label: label(version.status === 1 ? 'edit_draft' : 'copy_version'), onClick: () => openVersionEditor(version, version.status === 1) }];
+  return [{ label: label(version.status === 1 ? 'edit_draft' : 'copy_version'), icon: version.status === 1 ? EditPen : CopyDocument, onClick: () => openVersionEditor(version, version.status === 1) }];
 });
 const deploymentHeaderActions = computed<HeaderActionProps[]>(() => {
   if (external.value || !BUTTONS.value['kube:operation:deploy']) return [];
-  return [{ label: label('deploy'), type: 'primary', disabled: () => !published.value.length, onClick: () => openRelease() }];
+  return [{ label: label('deploy'), type: 'primary', icon: Promotion, disabled: () => !published.value.length, onClick: () => openRelease() }];
 });
 const versionHeaderActions = computed<HeaderActionProps[]>(() => {
   const actions: HeaderActionProps[] = [];
-  if (external.value && BUTTONS.value['kube:application:version']) actions.push({ label: label('sync_external'), onClick: syncExternal });
-  if (!external.value && BUTTONS.value['kube:application:version']) actions.push({ label: label('new_version'), type: 'primary', onClick: () => openVersionEditor() });
-  actions.push({ label: label('compare'), disabled: () => !compareFrom.value || !compareTo.value || compareFrom.value === compareTo.value, onClick: compareVersions });
+  if (external.value && BUTTONS.value['kube:application:version']) actions.push({ label: label('sync_external'), icon: Refresh, onClick: syncExternal });
+  if (!external.value && BUTTONS.value['kube:application:version']) actions.push({ label: label('new_version'), type: 'primary', icon: CirclePlus, onClick: () => openVersionEditor() });
+  actions.push({ label: label('compare'), icon: DataAnalysis, disabled: () => !compareFrom.value || !compareTo.value || compareFrom.value === compareTo.value, onClick: compareVersions });
   return actions;
 });
 const editorVisible=ref(false); const editorSnapshot=ref<ClusterServiceVersionDetail>(); const editingDraft=ref(false);

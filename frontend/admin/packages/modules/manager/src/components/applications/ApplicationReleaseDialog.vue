@@ -20,7 +20,7 @@
     <div v-if="result || preview" class="kube-inline-table">
       <ApplicationReleaseItems :items="(result || preview)?.items || []" />
     </div>
-    <template #footer><el-button :disabled="running" @click="visible=false">{{ t('common.action.close') }}</el-button><el-button v-if="!result" :loading="running" :disabled="!valid" @click="loadPreview">{{ label('preview') }}</el-button><el-button v-if="!result" type="primary" :loading="running" :disabled="preview?.status !== 3" @click="execute()">{{ label('confirm_release') }}</el-button><el-button v-if="result?.status === 2" :loading="running" @click="execute(true)">{{ label('recheck_release') }}</el-button></template>
+    <template #footer><el-button :icon="Close" :disabled="running" @click="visible=false">{{ t('common.action.close') }}</el-button><el-button v-if="!result" :icon="View" :loading="running" :disabled="!valid" @click="loadPreview">{{ label('preview') }}</el-button><el-button v-if="!result" type="primary" :icon="Promotion" :loading="running" :disabled="preview?.status !== 3" @click="execute()">{{ label('confirm_release') }}</el-button><el-button v-if="result?.status === 2" :icon="Refresh" :loading="running" @click="execute(true)">{{ label('recheck_release') }}</el-button></template>
   </ProDrawer>
 </template>
 <script setup lang="ts">
@@ -28,6 +28,7 @@ import ApplicationReleaseItems from './ApplicationReleaseItems.vue';
 import ProDrawer from '@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessageBox } from 'element-plus';
+import { Close, Promotion, Refresh, View } from '@element-plus/icons-vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { generateUUID } from '@liujitcn/kratos-admin-core/utils';
 import { clusterServiceService as api } from '../../api/manager/admin/v1/cluster_service';

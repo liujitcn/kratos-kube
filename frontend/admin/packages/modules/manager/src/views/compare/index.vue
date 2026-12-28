@@ -16,7 +16,7 @@
             </el-radio-group>
           </template>
         </SearchForm>
-        <el-button type="primary" :loading="loading" :disabled="selectors.some(item => !item.id)" @click="compare">
+        <el-button type="primary" :icon="DataAnalysis" :loading="loading" :disabled="selectors.some(item => !item.id)" @click="compare">
           {{ t("manager.kube.compare_run") }}
         </el-button>
       </div>
@@ -142,6 +142,7 @@
 import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { onMounted, reactive, ref, watch } from "vue";
+import { DataAnalysis } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import ClusterScopeSelect from "../../components/clusters/ClusterScopeSelect.vue";
 import ProDrawer from "@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue";

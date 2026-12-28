@@ -10,7 +10,7 @@
       <el-option :value="false" :label="t('manager.kube.current_logs')" />
       <el-option :value="true" :label="t('manager.kube.previous_logs')" />
     </el-select>
-    <el-button :disabled="!podId" :loading="loading" @click="loadLogs">{{ t('manager.kube.refresh') }}</el-button>
+    <el-button :icon="Refresh" :disabled="!podId" :loading="loading" @click="loadLogs">{{ t('manager.kube.refresh') }}</el-button>
   </div>
   <el-alert v-if="truncated" :title="t('manager.kube.logs_truncated')" type="warning" :closable="false" />
   <div v-loading="loading">
@@ -20,6 +20,7 @@
 </template>
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import { Refresh } from '@element-plus/icons-vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { resourceInfoService } from '../../api/manager/admin/v1/resource_info';
 import type { ResourceInfo } from '../../rpc/manager/admin/v1/resource_info';

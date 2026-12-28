@@ -11,7 +11,7 @@
             <div v-if="clusters.length > 1 && scope.clusters.value.length" class="selector">
               <ClusterScopeSelect v-model="clusterId" :scope="scope" :allowed-ids="clusters.map(item => item.id)" />
             </div>
-            <el-button v-else-if="clusters.length > 1 && clusterId" link type="primary" @click="clusterId = ''">
+            <el-button v-else-if="clusters.length > 1 && clusterId" link type="primary" :icon="View" @click="clusterId = ''">
               {{ t("manager.kube.overview_all") }}
             </el-button>
             <div class="attributes">
@@ -111,7 +111,7 @@
 <script setup lang="ts">
 import { displayTime } from '../../components/shared/display-fields';
 import { computed, onMounted, ref } from "vue";
-import { Bell, Box, Clock, Coin, Connection, Cpu, Folder, Monitor } from "@element-plus/icons-vue";
+import { Bell, Box, Clock, Coin, Connection, Cpu, Folder, Monitor, View } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import { clusterInfoService } from "../../api/manager/admin/v1/cluster_info";
 import type { ClusterOverview } from "../../rpc/manager/app/v1/cluster_info";

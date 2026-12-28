@@ -6,8 +6,8 @@
         <el-form-item :label="label('remark')"><el-input v-model="remark" maxlength="500" /></el-form-item>
       </el-space>
       <el-space wrap class="toolbar">
-        <el-button @click="importVisible = true">{{ label('import_yaml') }}</el-button>
-        <el-button @click="resourceFormVisible = true">{{ label('add_resource') }}</el-button>
+        <el-button :icon="Document" @click="importVisible = true">{{ label('import_yaml') }}</el-button>
+        <el-button :icon="CirclePlus" @click="resourceFormVisible = true">{{ label('add_resource') }}</el-button>
         <el-text type="info">{{ label('secret_retained') }}</el-text>
       </el-space>
       <div class="kube-inline-table">
@@ -26,13 +26,13 @@
       </div>
     </el-form>
     <template #footer>
-      <el-button @click="visible = false">{{ t('common.action.cancel') }}</el-button>
-      <el-button type="primary" :disabled="!version || saving" :loading="saving" @click="save">{{ label('save_draft') }}</el-button>
+      <el-button :icon="Close" @click="visible = false">{{ t('common.action.cancel') }}</el-button>
+      <el-button type="primary" :icon="Check" :disabled="!version || saving" :loading="saving" @click="save">{{ label('save_draft') }}</el-button>
     </template>
     <el-dialog v-model="importVisible" append-to-body :title="label('import_yaml')" width="min(800px, 94vw)">
       <input type="file" accept=".yaml,.yml,.json" @change="readFile" />
       <el-input v-model="manifest" type="textarea" :rows="14" spellcheck="false" />
-      <template #footer><el-button type="primary" :disabled="!manifest" @click="addManifest">{{ label('parse_add') }}</el-button></template>
+      <template #footer><el-button type="primary" :icon="CirclePlus" :disabled="!manifest" @click="addManifest">{{ label('parse_add') }}</el-button></template>
     </el-dialog>
     <el-dialog v-model="resourceFormVisible" append-to-body :title="label('add_resource')" width="540px">
       <el-form class="kube-field-form" label-position="right" label-width="var(--kube-label-width)">
@@ -44,12 +44,12 @@
         <el-form-item v-if="kind === 'Ingress'" :label="label('service_name')"><el-input v-model="service" /></el-form-item>
         <el-form-item v-if="kind === 'Ingress'" :label="label('host')"><el-input v-model="host" /></el-form-item>
       </el-form>
-      <template #footer><el-button type="primary" :disabled="!name" @click="addTemplate">{{ label('parse_add') }}</el-button></template>
+      <template #footer><el-button type="primary" :icon="CirclePlus" :disabled="!name" @click="addTemplate">{{ label('parse_add') }}</el-button></template>
     </el-dialog>
     <el-dialog v-model="yamlVisible" append-to-body :title="'YAML · ' + resources[editing]?.name" width="min(800px, 94vw)">
       <el-alert v-if="resources[editing]?.sensitive && !resources[editing]?.changed" :title="label('secret_replace')" type="warning" :closable="false" />
       <el-input v-model="yamlContent" type="textarea" :rows="16" spellcheck="false" />
-      <template #footer><el-button type="primary" :disabled="!yamlContent" @click="saveResource">{{ t('common.action.save') }}</el-button></template>
+      <template #footer><el-button type="primary" :icon="Check" :disabled="!yamlContent" @click="saveResource">{{ t('common.action.save') }}</el-button></template>
     </el-dialog>
   </el-dialog>
 </template>
@@ -58,7 +58,7 @@
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { ref } from 'vue';
 import { ElMessage } from 'element-plus';
-import { Delete, Document } from '@element-plus/icons-vue';
+import { Check, CirclePlus, Close, Delete, Document } from '@element-plus/icons-vue';
 import { parseAllDocuments } from 'yaml';
 import { t } from '@liujitcn/kratos-admin-core';
 import { clusterServiceService as api } from '../../api/manager/admin/v1/cluster_service';

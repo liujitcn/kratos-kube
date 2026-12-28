@@ -4,7 +4,7 @@
       <el-space wrap>
         <ClusterScopeSelect v-model="cluster" :scope="scope" :allowed-ids="clusters.map(item => item.id)" style="width: 250px" />
         <el-input v-model="version" placeholder="v1.38.0" style="width: 180px" />
-        <el-button type="primary" :loading="running" :disabled="!cluster || !version" @click="run">{{ t('manager.kube.run_assessment') }}</el-button>
+        <el-button type="primary" :icon="DataAnalysis" :loading="running" :disabled="!cluster || !version" @click="run">{{ t('manager.kube.run_assessment') }}</el-button>
       </el-space>
     </el-card>
     <KubeTable :config="assessmentTaskTable" />
@@ -16,6 +16,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { ElMessage } from 'element-plus';
+import { DataAnalysis } from '@element-plus/icons-vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { useAuthButtons } from '@liujitcn/kratos-admin-core/auth';
 import KubeTable from '../../components/resources/KubeTable.vue';

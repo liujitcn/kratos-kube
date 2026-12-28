@@ -11,7 +11,7 @@
     <div v-if="loading" v-loading="true" class="state" />
     <div v-else-if="failed" class="state">
       <span>{{ t("common.message.request_error") }}</span>
-      <el-button link type="primary" @click="load">{{ t("manager.kube.refresh") }}</el-button>
+      <el-button link type="primary" :icon="Refresh" @click="load">{{ t("manager.kube.refresh") }}</el-button>
     </div>
     <div v-else-if="!rows.length" class="state">
       <el-icon :size="22" color="var(--ready)"><CircleCheckFilled /></el-icon>
@@ -61,7 +61,7 @@
 <script setup lang="ts">
 import { displayValue } from '../shared/display-fields';
 import { computed, defineAsyncComponent, onMounted, ref } from "vue";
-import { ArrowRight, Bell, CircleCheckFilled, Warning } from "@element-plus/icons-vue";
+import { ArrowRight, Bell, CircleCheckFilled, Refresh, Warning } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import { withUserNames } from "../../api/manager/admin/v1/display_names";
 import { alertRecordTable } from "../alerts/alert_record";
