@@ -42,6 +42,7 @@ export interface TableConfig {
   rowActions?: {
     key: string;
     label: string;
+    icon?: Component;
     visible?: (row: Row) => boolean;
     /** 返回需要在详情抽屉展示的字段，普通操作无需返回。 */
     run: (row: Row) => Promise<Record<string, unknown> | void>;

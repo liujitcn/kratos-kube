@@ -30,7 +30,7 @@
           { prop: 'memory_usage', label: t('manager.kube.memory_usage') },
           { prop: 'synced', label: t('manager.kube.field.last_synced_at') },
           { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
-            { label: t('manager.kube.capacity_recommendations'), type: 'primary', link: true, onClick: ({ row }) => openRecommendations(row.id) }
+            { label: t('manager.kube.capacity_recommendations'), type: 'primary', link: true, icon: DataAnalysis, onClick: ({ row }) => openRecommendations(row.id) }
           ] }
         ]">
           <template #project_id="{row}">{{ scope.label({ cluster_id: row.id, cluster_name: row.name }) }}</template>
@@ -71,6 +71,7 @@
 </template>
 <script setup lang="ts">
 import { displayTime } from '../../components/shared/display-fields';
+import { DataAnalysis } from '@element-plus/icons-vue';
 import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import ClusterScopeSelect from '../../components/clusters/ClusterScopeSelect.vue';

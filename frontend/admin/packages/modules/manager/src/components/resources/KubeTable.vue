@@ -45,7 +45,7 @@
 <script setup lang="ts">
 import { computed, h, onMounted, reactive, ref, watch } from "vue";
 import { ElMessage, ElMessageBox } from "element-plus";
-import { CirclePlus } from "@element-plus/icons-vue";
+import { CirclePlus, Delete, EditPen, View } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import { useAuthButtons } from "@liujitcn/kratos-admin-core/auth";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
@@ -270,11 +270,11 @@ const columns = computed<ColumnProps[]>(() => {
     search: scopeSearch.value ? { key: "tenant_project_tree_value", order: 1, render: renderSearch } : undefined,
   });
   list.push({ prop: "operation", label: t("common.field.action"), fixed: "right", cellType: "actions", actions: [
-    { label: t("common.action.detail"), type: "primary", link: true, onClick: scope => openDetail(String(scope.row.id)) },
-    { label: t("common.action.edit"), type: "primary", link: true, hidden: () => !canEdit.value, onClick: async scope => openForm(String(scope.row.id)) },
-    { label: t("common.action.delete"), type: "danger", link: true, hidden: () => !canDelete.value, onClick: async scope => remove(String(scope.row.id)) },
+    { label: t("common.action.detail"), type: "primary", link: true, icon: View, onClick: scope => openDetail(String(scope.row.id)) },
+    { label: t("common.action.edit"), type: "primary", link: true, icon: EditPen, hidden: () => !canEdit.value, onClick: async scope => openForm(String(scope.row.id)) },
+    { label: t("common.action.delete"), type: "danger", link: true, icon: Delete, hidden: () => !canDelete.value, onClick: async scope => remove(String(scope.row.id)) },
     ...(props.config.rowActions ?? []).map<NonNullable<ColumnProps["actions"]>[number]>(action => ({
-      label: t(action.label), type: "primary" as const, link: true,
+      label: t(action.label), type: "primary" as const, link: true, icon: action.icon,
       hidden: scope => !BUTTONS.value[action.key] || (action.visible ? !action.visible(scope.row as Row) : false),
       onClick: async scope => {
         const fields = await action.run(scope.row as Row);

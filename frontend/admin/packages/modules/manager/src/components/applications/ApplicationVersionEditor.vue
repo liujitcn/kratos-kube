@@ -17,8 +17,8 @@
           { prop: 'api_version', label: label('api_version'), minWidth: 130 },
           { prop: 'status', label: label('status'), width: 120 },
           { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
-            { label: 'YAML', type: 'primary', link: true, onClick: ({ $index }) => editResource($index) },
-            { label: t('common.action.delete'), type: 'danger', link: true, onClick: ({ $index }) => { resources.splice($index, 1) } }
+            { label: 'YAML', type: 'primary', link: true, icon: Document, onClick: ({ $index }) => editResource($index) },
+            { label: t('common.action.delete'), type: 'danger', link: true, icon: Delete, onClick: ({ $index }) => { resources.splice($index, 1) } }
           ] }
         ]">
           <template #status="{ row }"><el-tag v-if="row.sensitive" type="warning">Secret</el-tag><el-tag v-else :type="row.changed ? 'warning' : 'info'">{{ label(row.changed ? 'modified' : 'retained') }}</el-tag></template>
@@ -58,6 +58,7 @@
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import { ref } from 'vue';
 import { ElMessage } from 'element-plus';
+import { Delete, Document } from '@element-plus/icons-vue';
 import { parseAllDocuments } from 'yaml';
 import { t } from '@liujitcn/kratos-admin-core';
 import { clusterServiceService as api } from '../../api/manager/admin/v1/cluster_service';

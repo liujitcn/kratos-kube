@@ -1,5 +1,6 @@
 import { alertRecordService } from "../../api/manager/admin/v1/alert_record";
 import { ElMessageBox } from "element-plus";
+import { ChatDotRound, CircleCheck, CircleClose } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import { alertActionService } from "../../api/manager/admin/v1/alert_action";
 import type { TableConfig, Row } from "../shared/types";
@@ -14,9 +15,9 @@ export const alertRecordTable: TableConfig = {
   },
   get: async id => await alertRecordService.GetAlertRecord({ id }) as unknown as Row,
   rowActions: [
-    { key: "kube:alert-action:create", label: "manager.kube.acknowledge", visible: row => Number(row.status) === 2 && !row.acknowledged_by, run: row => handleAlert(row, 1) },
-    { key: "kube:alert-action:create", label: "manager.kube.unacknowledge", visible: row => Number(row.status) === 2 && Boolean(row.acknowledged_by), run: row => handleAlert(row, 2) },
-    { key: "kube:alert-action:create", label: "manager.kube.comment", run: row => handleAlert(row, 3) },
+    { key: "kube:alert-action:create", label: "manager.kube.acknowledge", icon: CircleCheck, visible: row => Number(row.status) === 2 && !row.acknowledged_by, run: row => handleAlert(row, 1) },
+    { key: "kube:alert-action:create", label: "manager.kube.unacknowledge", icon: CircleClose, visible: row => Number(row.status) === 2 && Boolean(row.acknowledged_by), run: row => handleAlert(row, 2) },
+    { key: "kube:alert-action:create", label: "manager.kube.comment", icon: ChatDotRound, run: row => handleAlert(row, 3) },
   ],
 };
 

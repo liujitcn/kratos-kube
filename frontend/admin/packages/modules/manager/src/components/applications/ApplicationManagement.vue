@@ -69,7 +69,7 @@
               { prop: 'name', label: label('name') },
               { prop: 'api_version', label: label('api_version') },
               { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
-                { label: 'YAML', type: 'primary', link: true, onClick: ({ row }) => showYaml(row.manifest) }
+                { label: 'YAML', type: 'primary', link: true, icon: Document, onClick: ({ row }) => showYaml(row.manifest) }
               ] }
             ]" />
           </div>
@@ -93,10 +93,10 @@
               { prop: 'status', label: label('status'), width: 120 },
               { prop: 'created_at', label: label('created_at'), render: ({ row }) => displayTime(row.created_at), minWidth: 190 },
               { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
-                { label: label('resources'), type: 'primary', link: true, onClick: ({ row }) => selectVersion(row.id) },
-                { label: label('edit_draft'), type: 'primary', link: true, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version']) && (row.status===1)), onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
-                { label: label('copy_version'), type: 'primary', link: true, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version']) && (row.status!==1)), onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
-                { label: label('publish'), type: 'success', link: true, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version'] && row.status===1)), onClick: ({ row, $index }) => publish(row as ClusterServiceVersion) }
+                { label: label('resources'), type: 'primary', link: true, icon: Box, onClick: ({ row }) => selectVersion(row.id) },
+                { label: label('edit_draft'), type: 'primary', link: true, icon: EditPen, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version']) && (row.status===1)), onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
+                { label: label('copy_version'), type: 'primary', link: true, icon: CopyDocument, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version']) && (row.status!==1)), onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
+                { label: label('publish'), type: 'success', link: true, icon: Promotion, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version'] && row.status===1)), onClick: ({ row, $index }) => publish(row as ClusterServiceVersion) }
               ] }
             ]">
               <template #status="{ row }"><el-tag :type="row.status===2?'success':'info'">{{ label(row.status===2?'published':'draft') }}</el-tag></template>
@@ -112,9 +112,9 @@
               { prop: 'desired_version', label: label('desired_version') },
               { prop: 'status', label: label('status') },
               { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
-                { label: label('runtime_resources'), type: 'primary', link: true, onClick: ({ row }) => { runtimeDeploymentId=row.id;active='runtime' } },
-                { label: label('release'), type: 'primary', link: true, hidden: ({ row }) => !((!external && BUTTONS['kube:operation:deploy'] && row.status!==6)), onClick: ({ row, $index }) => openRelease(row as ClusterServiceDeployment) },
-                { label: label('release_history'), type: 'primary', link: true, onClick: ({ row }) => selectHistory(row.id) }
+                { label: label('runtime_resources'), type: 'primary', link: true, icon: Monitor, onClick: ({ row }) => { runtimeDeploymentId=row.id;active='runtime' } },
+                { label: label('release'), type: 'primary', link: true, icon: Promotion, hidden: ({ row }) => !((!external && BUTTONS['kube:operation:deploy'] && row.status!==6)), onClick: ({ row, $index }) => openRelease(row as ClusterServiceDeployment) },
+                { label: label('release_history'), type: 'primary', link: true, icon: Timer, onClick: ({ row }) => selectHistory(row.id) }
               ] }
             ]">
               <template #cluster="{ row }">{{ scope.label({cluster_id:row.cluster_id}) }}</template>
@@ -154,7 +154,7 @@
               { prop: 'created_at', label: label('created_at'), render: ({ row }) => displayTime(row.created_at), minWidth: 180 },
               { prop: 'error_message', label: label('message') },
               { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
-                { label: t('common.action.detail'), type: 'primary', link: true, onClick: ({ row }) => { releaseItems=row.items ?? []; historyVisible=true } }
+                { label: t('common.action.detail'), type: 'primary', link: true, icon: View, onClick: ({ row }) => { releaseItems=row.items ?? []; historyVisible=true } }
               ] }
             ]">
               <template #version="{ row }">{{ versionName(row.application_version_id) }}</template>
@@ -190,8 +190,8 @@
           <template #kind="{row}">{{ (row.target || row.source)?.kind }}</template>
           <template #name="{row}">{{ (row.target || row.source)?.name }}</template>
           <template #action="{row}">{{ label(row.change) }}</template>
-          <template #source_version="{row}"><el-button v-if="row.source" link @click="showYaml(row.source.manifest)">YAML</el-button></template>
-          <template #target_version="{row}"><el-button v-if="row.target" link @click="showYaml(row.target.manifest)">YAML</el-button></template>
+          <template #source_version="{row}"><el-button v-if="row.source" link :icon="Document" @click="showYaml(row.source.manifest)">YAML</el-button></template>
+          <template #target_version="{row}"><el-button v-if="row.target" link :icon="Document" @click="showYaml(row.target.manifest)">YAML</el-button></template>
         </ProTable>
       </div>
     </ProDrawer>
@@ -217,6 +217,7 @@ import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import type { ColumnProps, HeaderActionProps, ProTableInstance, SearchRenderScope } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
 import { computed, h, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessageBox, ElOption, ElSelect } from 'element-plus';
+import { Box, CopyDocument, Delete, Document, EditPen, Monitor, Promotion, Timer, View } from '@element-plus/icons-vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { useAuthButtons } from '@liujitcn/kratos-admin-core/auth';
 import ClusterScopeSelect from '../clusters/ClusterScopeSelect.vue';
@@ -255,9 +256,9 @@ const applicationColumns = computed<ColumnProps[]>(() => [
   { prop: 'deployment_count', label: label('deployments'), width: 110 },
   { prop: 'status', label: label('status'), width: 100 },
   { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
-    { label: t('common.action.detail'), type: 'primary', link: true, onClick: ({ row }) => openDetail(row.id) },
-    { label: t('common.action.edit'), type: 'primary', link: true, hidden: () => !BUTTONS.value['kube:application:save'], onClick: ({ row }) => openForm(false, row as ClusterService) },
-    { label: t('common.action.delete'), type: 'danger', link: true, hidden: () => !BUTTONS.value['kube:application:delete'], onClick: ({ row }) => remove(row as ClusterService) },
+    { label: t('common.action.detail'), type: 'primary', link: true, icon: View, onClick: ({ row }) => openDetail(row.id) },
+    { label: t('common.action.edit'), type: 'primary', link: true, icon: EditPen, hidden: () => !BUTTONS.value['kube:application:save'], onClick: ({ row }) => openForm(false, row as ClusterService) },
+    { label: t('common.action.delete'), type: 'danger', link: true, icon: Delete, hidden: () => !BUTTONS.value['kube:application:delete'], onClick: ({ row }) => remove(row as ClusterService) },
   ] },
 ]);
 const applicationHeaderActions = computed<HeaderActionProps[]>(() => {

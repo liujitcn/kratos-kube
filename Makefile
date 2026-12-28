@@ -57,9 +57,11 @@ BACKEND_ARCHIVE ?= dist/$(BACKEND_PACKAGE_NAME).tar.gz
 DOCKER ?= docker
 DOCKER_CONTEXT ?= backend
 DOCKERFILE ?= backend/Dockerfile
-DOCKER_PLATFORM ?= linux/$(GOARCH)
+DOCKER_PLATFORM ?=
+DOCKER_PLATFORMS ?= $(if $(strip $(DOCKER_PLATFORM)),$(DOCKER_PLATFORM),linux/amd64,linux/arm64)
+# 将多架构镜像写入本地镜像存储，并使用 Docker media types。
+DOCKER_LOCAL_OUTPUT ?= --output type=image,oci-mediatypes=false,store=true
 DOCKER_GOPROXY ?= https://proxy.golang.org,direct
-DOCKER_LOCAL_OUTPUT ?= --load
 IMAGE ?= kratos-kube
 PROJECT_VERSION_FILE ?= $(BACKEND_DIR)/internal/const/app.go
 PROJECT_VERSION := $(shell sed -n 's/^[[:space:]]*Version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$(PROJECT_VERSION_FILE)")
@@ -233,7 +235,7 @@ docker-config:
 		echo "==> Docker 运行配置已初始化: $(DOCKER_CONFIG_DIR)"; \
 	fi
 
-# 构建三端静态资源并将 Docker 镜像写入本机。
+# 构建三端静态资源和 Docker 镜像，默认将双架构镜像写入本机。
 docker-build: docker-buildx-check
 	@test -f "$(DOCKERFILE)" || (echo "未找到 Dockerfile: $(DOCKERFILE)，请通过 DOCKERFILE 指定有效文件" && exit 1)
 	@test -n "$(TAG)" || (echo "无法从 $(PROJECT_VERSION_FILE) 读取 Docker 镜像版本，请检查 Version 定义或显式指定 TAG" && exit 1)
@@ -241,11 +243,11 @@ docker-build: docker-buildx-check
 	@BUILDKIT_PROGRESS=plain "$(DOCKER)" buildx build $(DOCKER_BUILD_ARGS) \
 		--build-arg BUILD_FLAGS="$(BUILD_FLAGS)" \
 		--build-arg GOPROXY="$(DOCKER_GOPROXY)" \
-		--platform "$(DOCKER_PLATFORM)" \
+		--platform "$(DOCKER_PLATFORMS)" \
 		--provenance=false \
 		$(DOCKER_LOCAL_OUTPUT) \
 		-f "$(DOCKERFILE)" -t "$(IMAGE):$(TAG)" "$(DOCKER_CONTEXT)"
-	@echo "==> Docker 镜像已写入本机: $(IMAGE):$(TAG) ($(DOCKER_PLATFORM))"
+	@echo "==> Docker 镜像构建完成: $(IMAGE):$(TAG) ($(DOCKER_PLATFORMS))"
 
 # 按 TAG 推送本地 Docker 镜像到华为云 SWR 与 Harbor。
 docker-push:
@@ -335,7 +337,7 @@ help:
 	@echo "  make check                        执行 Backend、Frontend 和国际化检查"
 	@echo "  make build                        构建后端和三个前端宿主"
 	@echo "  make package                      生成后端压缩包和全部 npm 包"
-	@echo "  make docker-build                 构建 Docker 镜像"
+	@echo "  make docker-build                 构建并写入默认 AMD64、ARM64 双架构镜像"
 	@echo "  make docker-push                  按 TAG 推送本地镜像到 SWR 与 Harbor"
 	@echo "  make docker-push-hw               按 TAG 推送本地镜像到 SWR"
 	@echo "  make docker-push-harbor           按 TAG 推送本地镜像到 Harbor"
@@ -368,9 +370,10 @@ help:
 	@printf "  %-24s %s\n" "HARBOR_PUSH_IMAGE" "Harbor 推送镜像，当前: $(HARBOR_PUSH_IMAGE):$(TAG)"
 	@printf "  %-24s %s\n" "DOCKER_CONTEXT" "Docker 构建上下文，当前: $(DOCKER_CONTEXT)"
 	@printf "  %-24s %s\n" "DOCKERFILE" "Dockerfile 路径，当前: $(DOCKERFILE)"
+	@printf "  %-24s %s\n" "DOCKER_PLATFORMS" "Docker 构建平台列表，当前: $(DOCKER_PLATFORMS)"
+	@printf "  %-24s %s\n" "DOCKER_PLATFORM" "单平台参数，将用作 DOCKER_PLATFORMS 的默认值"
 	@printf "  %-24s %s\n" "DOCKER_GOPROXY" "镜像内 Go 模块代理"
 	@printf "  %-24s %s\n" "DOCKER_LOCAL_OUTPUT" "镜像本地输出方式，当前: $(DOCKER_LOCAL_OUTPUT)"
-	@printf "  %-24s %s\n" "DOCKER_PLATFORM" "Docker 平台，当前: $(DOCKER_PLATFORM)"
 	@printf "  %-24s %s\n" "CONTAINER_NAME" "Docker 容器名，当前: $(CONTAINER_NAME)"
 	@printf "  %-24s %s\n" "DOCKER_NETWORK" "Docker 网络，当前: $(DOCKER_NETWORK)"
 	@printf "  %-24s %s\n" "DOCKER_HTTP_PORT" "宿主机 HTTP 端口，当前: $(DOCKER_HTTP_PORT)"

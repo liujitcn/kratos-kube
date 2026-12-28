@@ -16,6 +16,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { CirclePlus } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import KubeTable from "../../components/resources/KubeTable.vue";
 import ApplicationManagement from "../../components/applications/ApplicationManagement.vue";
@@ -45,6 +46,7 @@ const config = computed(() => ({
   rowActions: [{
     key: "kube:application:save",
     label: "manager.kube.application.register_discovered",
+    icon: CirclePlus,
     visible: (row: Row) => Boolean(row.namespace && !row.removed_at),
     run: async (row: Row) => {
       Object.assign(registration, { resource_id: row.id, code: `external-${row.id}`, name: String(row.name).slice(0, 100) });
