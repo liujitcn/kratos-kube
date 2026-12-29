@@ -53,6 +53,9 @@ jobs:
           node-version-file: frontend/admin/.nvmrc
           cache: pnpm
           cache-dependency-path: frontend/*/pnpm-lock.yaml
+      # UTS 的 Linux 可选依赖标为 gnu，Rollup 和 Ubuntu 使用 glibc。
+      - name: 兼容 uni-app 的 Linux 原生依赖
+        run: pnpm --dir frontend/uni-app config set --location=project --json supportedArchitectures '{"libc":["current","gnu"]}'
       - run: make -C frontend init PNPM_INSTALL="pnpm install --frozen-lockfile"
       - run: make -C frontend check
       - run: make i18n-check
