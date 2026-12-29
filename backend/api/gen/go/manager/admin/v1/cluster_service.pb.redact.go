@@ -275,6 +275,8 @@ func (x *ClusterServiceVersion) Redact() {
 	// Safe field: CreatedAt
 
 	// Safe field: UpdatedAt
+
+	// Safe field: Preview
 }
 
 // Ensure ClusterServiceResource implements the Redactor interface at compile time.
@@ -337,6 +339,66 @@ func (x *ClusterServiceDeployment) Redact() {
 	// Safe field: UpdatedAt
 
 	// Safe field: SourceResourceId
+
+	// Safe field: AutoUpgrade
+}
+
+// Ensure ClusterServiceUpgradePolicy implements the Redactor interface at compile time.
+var _ redact.Redactor = (*ClusterServiceUpgradePolicy)(nil)
+
+// Redact method implementation for ClusterServiceUpgradePolicy
+func (x *ClusterServiceUpgradePolicy) Redact() {
+	if x == nil {
+		return
+	}
+
+	// Safe field: Enabled
+
+	// Safe field: Workload
+
+	// Safe field: Container
+
+	// Safe field: IntervalMinutes
+
+	// Safe field: Scope
+
+	// Safe field: Manual
+
+	// Safe field: WindowStart
+
+	// Safe field: WindowEnd
+
+	// Safe field: TimeoutSeconds
+
+	// Safe field: Rollback
+
+	// Safe field: Notify
+}
+
+// Ensure ClusterServiceUpgradeState implements the Redactor interface at compile time.
+var _ redact.Redactor = (*ClusterServiceUpgradeState)(nil)
+
+// Redact method implementation for ClusterServiceUpgradeState
+func (x *ClusterServiceUpgradeState) Redact() {
+	if x == nil {
+		return
+	}
+
+	// Safe field: Policy
+
+	// Safe field: CurrentImage
+
+	// Safe field: LatestTag
+
+	// Safe field: CandidateVersionId
+
+	// Safe field: CheckedAt
+
+	// Safe field: Phase
+
+	// Safe field: Revision
+
+	// Safe field: Message
 }
 
 // Ensure ClusterServiceDetail implements the Redactor interface at compile time.
@@ -509,6 +571,14 @@ func (x *SaveClusterServiceVersionRequest) Redact() {
 	// Safe field: RetainedResourceHashes
 
 	// Safe field: ReplaceResources
+
+	// Safe field: ClusterId
+
+	// Safe field: Namespace
+
+	// Safe field: PreviewOnly
+
+	// Safe field: ExpectedPlanDigest
 }
 
 // Ensure GetClusterServiceVersionRequest implements the Redactor interface at compile time.
@@ -591,6 +661,10 @@ func (x *ClusterServiceReleaseRequest) Redact() {
 	// Safe field: OperationKey
 
 	// Safe field: ExpectedPlanDigest
+
+	// Safe field: AutoUpgrade
+
+	// Safe field: PolicyRevision
 }
 
 // Ensure ClusterServiceReleaseItem implements the Redactor interface at compile time.

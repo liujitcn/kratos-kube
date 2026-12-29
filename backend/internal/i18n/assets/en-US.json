@@ -1741,5 +1741,80 @@
   },
   "legacy.error.e7cfdafc684f18f2": {
     "other": "The optional insight repository is not initialized"
+  },
+  "legacy.error.2768f7edd68669d0": {
+    "other": "The upgrade owner is unavailable"
+  },
+  "legacy.error.7f79cd4fc7c80c5c": {
+    "other": "Automatic upgrade, version management and application deployment permissions are required."
+  },
+  "legacy.error.7334de96bcf80988": {
+    "other": "The selected Deployment container is missing from this version"
+  },
+  "legacy.error.c175847790022954": {
+    "other": "Invalid automatic upgrade policy"
+  },
+  "legacy.error.9549ef5f6c73e7a3": {
+    "other": "Invalid upgrade window"
+  },
+  "legacy.error.78f1cdca863ef195": {
+    "other": "The image requires a stable semantic version tag"
+  },
+  "legacy.error.3ed71eb4e789b870": {
+    "other": "Registry access configuration is missing or invalid."
+  },
+  "legacy.error.bc793aedbd411eec": {
+    "other": "This repository is not authorized for the project"
+  },
+  "legacy.error.77af175e6c3b884f": {
+    "other": "Select a deployed, platform-managed application"
+  },
+  "legacy.error.c359d322c9604e00": {
+    "other": "Deployment or application unavailable"
+  },
+  "legacy.error.914043add991a26d": {
+    "other": "The candidate version has changed"
+  },
+  "legacy.error.6ea508aef932d910": {
+    "other": "Upgrade check failed. Check settings, access and cluster connectivity."
+  },
+  "legacy.error.abe8889c83112bb7": {
+    "other": "Upgrade preflight failed. Check the deployed version, rollout strategy, probes and Deployment permissions."
+  },
+  "legacy.error.e0e2e6747c7b282b": {
+    "other": "Upgrade failed. The previous version is unchanged."
+  },
+  "legacy.error.e06d7a8334d6dda7": {
+    "other": "Upgrade failed. The previous version was restored and verified."
+  },
+  "legacy.error.3b3dd43a075d55c6": {
+    "other": "Check the release history and workload to verify the outcome."
+  },
+  "legacy.error.f7e7450beb9129af": {
+    "other": "Upgrade complete. The target version is ready."
+  },
+  "legacy.error.97ba096319130305": {
+    "other": "Deployment health check failed. Inspect the workload."
+  },
+  "legacy.error.f3bc5e28ace23380": {
+    "other": "Deployment identity changed or rollout timed out"
+  },
+  "legacy.error.58e84d49e2d1cadf": {
+    "other": "Failed to read the upgrade target: %w"
+  },
+  "legacy.error.8a81e2208cf05360": {
+    "other": "The cluster rejected the image upgrade preflight: %w"
+  },
+  "legacy.error.ec5e6df96a94e2a2": {
+    "other": "Failed to submit the rollback: %w"
+  },
+  "legacy.error.9badf25c6c3d1600": {
+    "other": "The account authorized to manage this application is unavailable"
+  },
+  "legacy.error.ac22183aaf6adb5c": {
+    "other": "Version preflight requires permissions to manage versions and deploy applications"
+  },
+  "legacy.error.0a9df642cb8d8e17": {
+    "other": "The upgrade window has closed. Waiting for the next window."
   }
 }

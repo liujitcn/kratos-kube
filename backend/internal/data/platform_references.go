@@ -2,7 +2,10 @@ package data
 
 import (
 	"context"
+	"encoding/json"
+	"slices"
 
+	coreconst "github.com/liujitcn/kratos-core/const"
 	"github.com/liujitcn/kratos-core/errorsx"
 	kitgorm "github.com/liujitcn/kratos-kit/database/gorm"
 	"gorm.io/gorm"
@@ -61,4 +64,75 @@ func (r *PlatformReferences) OperationLogIDs(ctx context.Context, tenantID, user
 // ActiveProjectCondition 生成集群相关记录所属底座项目仍启用的查询条件，表别名由内部查询固定提供。
 func ActiveProjectCondition(alias string) string {
 	return "EXISTS (SELECT 1 FROM base_tenant_project p WHERE p.id=" + alias + ".project_id AND p.tenant_id=" + alias + ".tenant_id AND p.status=1 AND p.deleted_at=0)"
+}
+
+// ApplicationAccess 核对版本预检或自动升级所需的按钮、有效组织关系及两侧项目权限。
+func (r *PlatformReferences) ApplicationAccess(ctx context.Context, user, tenant, project, clusterProject int64, automatic bool) (int64, error) {
+	var account struct {
+		TenantID, RoleID, PostID, DeptID int64
+		TenantCode, RoleCode, Menus      string
+	}
+	db := r.db.WithContext(ctx)
+	err := db.Table("base_user u").Select("u.tenant_id,u.role_id,p.id post_id,u.dept_id,t.code tenant_code,r.code role_code,r.menus").
+		Joins("JOIN base_role r ON r.id=u.role_id AND r.tenant_id=u.tenant_id AND r.status=1 AND r.deleted_at=0").
+		Joins("JOIN base_dept d ON d.id=u.dept_id AND d.tenant_id=u.tenant_id AND d.status=1 AND d.deleted_at=0").
+		Joins("LEFT JOIN base_post p ON p.id=u.post_id AND p.tenant_id=u.tenant_id AND p.status=1 AND p.deleted_at=0").
+		Joins("JOIN base_tenant t ON t.id=u.tenant_id AND t.status=1 AND t.deleted_at=0").
+		Joins("JOIN base_tenant target ON target.id=? AND target.status=1 AND target.deleted_at=0", tenant).
+		Where("u.id=? AND u.status=1 AND u.deleted_at=0", user).Take(&account).Error
+	if err != nil {
+		return 0, errorsx.PermissionDenied("应用操作授权账号不可用")
+	}
+	required := []string{"kube:application:version", "kube:operation:deploy"}
+	denied := "版本预检需要维护应用版本和部署应用权限"
+	if automatic {
+		required = append(required, "kube:application:auto-upgrade")
+		denied = "自动升级需要同时具备自动升级、维护应用版本和部署应用权限"
+	}
+	buttons := db.Table("base_menu").Where("type=3 AND path IN ? AND status=1 AND deleted_at=0", required)
+	// 平台管理员拥有全部项目，但只有超级管理员无需单独分配按钮。
+	platform := account.TenantCode == kitgorm.DefaultTenantCode
+	if !platform || account.RoleCode != coreconst.BASE_ROLE_CODE_SUPER {
+		var menuIDs []int64
+		if err = json.Unmarshal([]byte(account.Menus), &menuIDs); err != nil {
+			return 0, errorsx.PermissionDenied(denied)
+		}
+		buttons = buttons.Where("id IN ?", menuIDs)
+	}
+	var count int64
+	err = buttons.Distinct("path").Count(&count).Error
+	if err != nil {
+		return 0, err
+	}
+	if count != int64(len(required)) {
+		return 0, errorsx.PermissionDenied(denied)
+	}
+	if platform && (account.RoleCode == coreconst.BASE_ROLE_CODE_SUPER || account.RoleCode == coreconst.BASE_ROLE_CODE_ADMIN) {
+		return account.TenantID, nil
+	}
+	if account.TenantID != tenant && (!platform || account.RoleCode == coreconst.BASE_ROLE_CODE_TENANT) {
+		return 0, errorsx.PermissionDenied("无项目操作权限")
+	}
+	if account.RoleCode == coreconst.BASE_ROLE_CODE_TENANT {
+		return account.TenantID, nil
+	}
+	var grants []string
+	err = db.Table("base_tenant_project_grant").Where("tenant_id=? AND subject_id>0 AND ((subject_type=1 AND subject_id=?) OR (subject_type=2 AND subject_id=?) OR (subject_type=3 AND subject_id=?) OR (subject_type=4 AND subject_id=?))", tenant, account.PostID, account.RoleID, account.DeptID, user).Pluck("project_id", &grants).Error
+	if err != nil {
+		return 0, err
+	}
+	var allowed []int64
+	for _, grant := range grants {
+		var ids []int64
+		if err = json.Unmarshal([]byte(grant), &ids); err != nil || ids == nil || slices.ContainsFunc(ids, func(id int64) bool {
+			return id < 0 || id > 9007199254740991 || id == 0 && len(ids) != 1
+		}) {
+			return 0, errorsx.PermissionDenied("无项目操作权限")
+		}
+		allowed = append(allowed, ids...)
+	}
+	if !slices.Contains(allowed, int64(0)) && (!slices.Contains(allowed, project) || !slices.Contains(allowed, clusterProject)) {
+		return 0, errorsx.PermissionDenied("无项目操作权限")
+	}
+	return account.TenantID, nil
 }

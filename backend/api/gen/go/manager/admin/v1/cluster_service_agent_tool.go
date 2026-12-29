@@ -217,11 +217,11 @@ func NewClusterServiceServicePreviewClusterServiceManifestAgentTool(clusterServi
 	)
 }
 
-// NewClusterServiceServiceSaveClusterServiceVersionAgentTool 创建保存应用草稿版本，可由现有版本复制或由完整清单创建的 Agent Tool。
+// NewClusterServiceServiceSaveClusterServiceVersionAgentTool 创建预检或保存应用草稿版本，保存时需提交成功预检的计划摘要的 Agent Tool。
 func NewClusterServiceServiceSaveClusterServiceVersionAgentTool(clusterServiceServiceServer ClusterServiceServiceServer) (tool.InvokableTool, error) {
 	return utils.InferTool[*SaveClusterServiceVersionRequest, *ClusterServiceVersion](
 		"manager_admin_v1_cluster_service_service_save_cluster_service_version",
-		"保存应用草稿版本，可由现有版本复制或由完整清单创建。",
+		"预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。",
 		func(ctx context.Context, req *SaveClusterServiceVersionRequest) (*ClusterServiceVersion, error) {
 			if req == nil {
 				req = &SaveClusterServiceVersionRequest{}

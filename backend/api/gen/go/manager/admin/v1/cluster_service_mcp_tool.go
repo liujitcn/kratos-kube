@@ -224,11 +224,11 @@ func RegisterClusterServiceServicePreviewClusterServiceManifestMCPTool(mcpServer
 	)
 }
 
-// RegisterClusterServiceServiceSaveClusterServiceVersionMCPTool 注册保存应用草稿版本，可由现有版本复制或由完整清单创建的 MCP Tool。
+// RegisterClusterServiceServiceSaveClusterServiceVersionMCPTool 注册预检或保存应用草稿版本，保存时需提交成功预检的计划摘要的 MCP Tool。
 func RegisterClusterServiceServiceSaveClusterServiceVersionMCPTool(mcpServer *server.MCPServer, clusterServiceServiceServer ClusterServiceServiceServer) {
 	mcpServer.AddTool(
 		mcp.NewTool("manager_admin_v1_cluster_service_service_save_cluster_service_version",
-			mcp.WithDescription("保存应用草稿版本，可由现有版本复制或由完整清单创建。"),
+			mcp.WithDescription("预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。"),
 			mcp.WithInputSchema[*SaveClusterServiceVersionRequest](),
 			mcp.WithOutputSchema[*ClusterServiceVersion](),
 		),

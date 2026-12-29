@@ -1,9 +1,12 @@
 package task
 
 import (
+	"bytes"
 	"context"
 	"fmt"
+	"log/slog"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -16,9 +19,16 @@ import (
 	"k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/apimachinery/pkg/util/managedfields/managedfieldstest"
+	"k8s.io/client-go/applyconfigurations"
 	"k8s.io/client-go/discovery/cached/memory"
+	"k8s.io/client-go/dynamic/fake"
+	"k8s.io/client-go/kubernetes/scheme"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/restmapper"
+	k8stesting "k8s.io/client-go/testing"
 )
 
 // TestApplicationReleasePlan 验证发布资源优先级、版本删除项和部署归属标识。
@@ -56,6 +66,192 @@ func TestApplicationReleasePlan(t *testing.T) {
 	foreign.SetLabels(map[string]string{applicationDeploymentLabel: "30"})
 	if applicationOwns(foreign, "20") {
 		t.Fatal("其他部署实例的资源不能被修改")
+	}
+}
+
+// TestApplicationReleaseImageConflict 验证人工改过镜像的托管应用仍可预检和升级。
+func TestApplicationReleaseImageConflict(t *testing.T) {
+	objects, err := ParseApplicationManifest("apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: shop\nspec:\n  template:\n    spec:\n      containers:\n      - name: shop\n        image: shop:0.0.5\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	release := ApplicationRelease{Namespace: "demo", ApplicationID: "10", DeploymentID: "20", Version: "0.0.5", Objects: objects}
+	live := objects[0].DeepCopy()
+	live.SetNamespace(release.Namespace)
+	live.SetUID("shop-uid")
+	live.SetResourceVersion("42")
+	live.SetLabels(map[string]string{applicationDeploymentLabel: release.DeploymentID})
+	err = unstructured.SetNestedSlice(live.Object, []any{map[string]any{"name": "shop", "image": "shop:0.0.3"}}, "spec", "template", "spec", "containers")
+	if err != nil {
+		t.Fatal(err)
+	}
+	live.SetManagedFields([]metav1.ManagedFieldsEntry{{
+		Manager: "kubectl-set", Operation: metav1.ManagedFieldsOperationUpdate, APIVersion: "apps/v1", FieldsType: "FieldsV1",
+		FieldsV1: metav1.NewFieldsV1(`{"f:spec":{"f:template":{"f:spec":{"f:containers":{"k:{\"name\":\"shop\"}":{"f:image":{}}}}}}}`),
+	}})
+
+	// 动态客户端默认不处理字段所有权，交给 Kubernetes 的字段管理器执行真实合并。
+	gvk := live.GroupVersionKind()
+	manager := managedfieldstest.NewFakeFieldManager(applyconfigurations.NewTypeConverter(scheme.Scheme), gvk)
+	dynamicClient := fake.NewSimpleDynamicClient(runtime.NewScheme(), live)
+	c := resource.Client{Dynamic: dynamicClient, Mapper: resource.NewNamespacedMapper(nil, gvk)}
+	var previews, commits int
+	dynamicClient.PrependReactor("patch", "deployments", func(action k8stesting.Action) (bool, runtime.Object, error) {
+		patch := action.(k8stesting.PatchActionImpl)
+		opts := patch.GetPatchOptions()
+		obj := &unstructured.Unstructured{}
+		err = obj.UnmarshalJSON(patch.GetPatch())
+		if err != nil {
+			return true, nil, err
+		}
+		if patch.GetPatchType() != types.ApplyPatchType || opts.FieldManager != applicationFieldManager || obj.GetResourceVersion() != live.GetResourceVersion() {
+			t.Fatal("提交方式、字段管理者或资源版本不正确")
+		}
+		var result runtime.Object
+		result, err = manager.Apply(live.DeepCopy(), obj, opts.FieldManager, opts.Force != nil && *opts.Force)
+		if err != nil {
+			return true, nil, err
+		}
+		if slices.Equal(opts.DryRun, []string{metav1.DryRunAll}) {
+			previews++
+		} else if len(opts.DryRun) == 0 {
+			commits++
+			var deployed appsv1.Deployment
+			err = resource.FromUnstructured(result.(*unstructured.Unstructured).Object, &deployed)
+			if err != nil || len(deployed.Spec.Template.Spec.Containers) != 1 || deployed.Spec.Template.Spec.Containers[0].Image != "shop:0.0.5" {
+				t.Fatalf("镜像未升级到目标版本: %v", err)
+			}
+		}
+		return true, result, nil
+	})
+	out := executeApplicationRelease(t.Context(), c, release, true)
+	if out.Status != 3 || previews != 1 || commits != 0 {
+		t.Fatalf("镜像升级预检异常: %+v", out)
+	}
+	out = executeApplicationRelease(t.Context(), c, release, false)
+	if out.Status != 3 || previews != 2 || commits != 1 {
+		t.Fatalf("镜像升级提交异常: %+v", out)
+	}
+}
+
+// TestApplicationReleaseProtectsManagedFields 验证混合冲突、非镜像字段和其他资源不会被强制覆盖。
+func TestApplicationReleaseProtectsManagedFields(t *testing.T) {
+	image := metav1.StatusCause{Type: metav1.CauseTypeFieldManagerConflict, Field: `.spec.template.spec.containers[name="shop"].image`}
+	replicas := metav1.StatusCause{Type: metav1.CauseTypeFieldManagerConflict, Field: ".spec.replicas"}
+	for _, tc := range []struct {
+		kind   string
+		causes []metav1.StatusCause
+	}{
+		{"Deployment", []metav1.StatusCause{replicas}},
+		{"Deployment", []metav1.StatusCause{image, replicas}},
+		{"Deployment", nil},
+		{"StatefulSet", []metav1.StatusCause{image}},
+	} {
+		ref := ApplicationResourceRef{APIVersion: "apps/v1", Kind: tc.kind, Name: "shop"}
+		live := &unstructured.Unstructured{}
+		live.SetGroupVersionKind(applicationGVK(ref))
+		live.SetNamespace("demo")
+		live.SetName(ref.Name)
+		live.SetLabels(map[string]string{applicationDeploymentLabel: "20"})
+		live.SetUID("uid")
+		live.SetResourceVersion("42")
+		client := fake.NewSimpleDynamicClient(runtime.NewScheme(), live)
+		client.PrependReactor("patch", "*", func(action k8stesting.Action) (bool, runtime.Object, error) {
+			opts := action.(k8stesting.PatchActionImpl).GetPatchOptions()
+			if opts.Force != nil && *opts.Force {
+				t.Fatalf("强制覆盖了 %s 冲突 %v", tc.kind, tc.causes)
+			}
+			return true, nil, errors.NewApplyConflict(tc.causes, "conflict")
+		})
+		c := resource.Client{Dynamic: client, Mapper: resource.NewNamespacedMapper(nil, live.GroupVersionKind())}
+		step := applicationReleaseStep{ref: ref, object: live.DeepCopy(), live: live, action: "apply"}
+		for _, preview := range []bool{true, false} {
+			if err := applyApplicationStep(t.Context(), c, "demo", step, preview); !errors.IsConflict(err) {
+				t.Fatalf("未保留字段冲突: %v", err)
+			}
+		}
+	}
+}
+
+// TestApplicationReleaseConflictRetry 验证版本冲突后只对身份和归属未变的资源重新提交。
+func TestApplicationReleaseConflictRetry(t *testing.T) {
+	ref := ApplicationResourceRef{APIVersion: "apps/v1", Kind: "Deployment", Name: "shop"}
+	gvk := applicationGVK(ref)
+	obj := &unstructured.Unstructured{}
+	obj.SetGroupVersionKind(gvk)
+	obj.SetName(ref.Name)
+	obj.SetNamespace("demo")
+	obj.SetLabels(map[string]string{applicationDeploymentLabel: "20"})
+	step := applicationReleaseStep{ref: ref, object: obj, live: obj.DeepCopy(), action: "apply"}
+	step.live.SetUID("original")
+	step.live.SetResourceVersion("42")
+	for _, tc := range []struct {
+		name  string
+		uid   types.UID
+		owner string
+		retry bool
+	}{
+		{"仅版本变化", "original", "20", true},
+		{"资源被重建", "replacement", "20", false},
+		{"归属已变更", "original", "30", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			current := step.live.DeepCopy()
+			dynamicClient := fake.NewSimpleDynamicClient(runtime.NewScheme())
+			c := resource.Client{Dynamic: dynamicClient, Mapper: resource.NewNamespacedMapper(nil, gvk)}
+			dynamicClient.PrependReactor("get", "deployments", func(k8stesting.Action) (bool, runtime.Object, error) {
+				return true, current.DeepCopy(), nil
+			})
+			var versions []string
+			dynamicClient.PrependReactor("patch", "deployments", func(action k8stesting.Action) (bool, runtime.Object, error) {
+				patch := &unstructured.Unstructured{}
+				err := patch.UnmarshalJSON(action.(k8stesting.PatchAction).GetPatch())
+				if err != nil {
+					t.Fatal(err)
+				}
+				versions = append(versions, patch.GetResourceVersion())
+				if len(versions) == 1 {
+					current.SetResourceVersion("43")
+					current.SetUID(tc.uid)
+					current.SetLabels(map[string]string{applicationDeploymentLabel: tc.owner})
+					return true, nil, errors.NewConflict(action.GetResource().GroupResource(), ref.Name, fmt.Errorf("版本过期"))
+				}
+				return true, current.DeepCopy(), nil
+			})
+			err := applyApplicationStep(t.Context(), c, obj.GetNamespace(), step, false)
+			want := []string{"42"}
+			if tc.retry {
+				want = append(want, "43")
+			}
+			if (err == nil) != tc.retry || !slices.Equal(versions, want) {
+				t.Fatalf("提交版本 %v，期望 %v，错误 %v", versions, want, err)
+			}
+		})
+	}
+}
+
+// TestApplicationReleaseFailureLog 验证服务端能定位冲突字段，同时不记录校验错误中的敏感值。
+func TestApplicationReleaseFailureLog(t *testing.T) {
+	var buffer bytes.Buffer
+	previous := slog.Default()
+	slog.SetDefault(slog.New(slog.NewTextHandler(&buffer, nil)))
+	t.Cleanup(func() { slog.SetDefault(previous) })
+	release := ApplicationRelease{ClusterID: 1, DeploymentID: "20", Namespace: "demo"}
+	step := applicationReleaseStep{ref: ApplicationResourceRef{Kind: "Deployment", Name: "shop"}, action: "apply"}
+	err := errors.NewApplyConflict([]metav1.StatusCause{{Type: metav1.CauseTypeFieldManagerConflict, Field: ".spec.replicas", Message: "conflict with kubectl-scale"}}, "private-detail")
+	logApplicationStepFailure(t.Context(), release, step, true, err)
+	for _, want := range []string{"dry_run=true", "code=409", "field=.spec.replicas", "kubectl-scale", "deployment_id=20"} {
+		if !strings.Contains(buffer.String(), want) {
+			t.Fatalf("冲突日志缺少 %s", want)
+		}
+	}
+	step.ref.Kind = "Secret"
+	err = &errors.StatusError{ErrStatus: metav1.Status{Code: 422, Reason: metav1.StatusReasonInvalid, Message: "private-detail", Details: &metav1.StatusDetails{
+		Causes: []metav1.StatusCause{{Type: metav1.CauseTypeFieldValueInvalid, Field: "data", Message: "private-detail"}},
+	}}}
+	logApplicationStepFailure(t.Context(), release, step, false, err)
+	if !strings.Contains(buffer.String(), "dry_run=false") || !strings.Contains(buffer.String(), "code=422") || strings.Contains(buffer.String(), "private-detail") {
+		t.Fatal("提交日志缺少诊断信息或泄露了错误正文")
 	}
 }
 

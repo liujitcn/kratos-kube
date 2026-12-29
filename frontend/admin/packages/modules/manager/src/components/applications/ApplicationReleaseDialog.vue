@@ -10,6 +10,7 @@
     :close-on-press-escape="!running"
     :show-close="!running"
   >
+    <el-alert v-if="deployment?.auto_upgrade?.policy?.enabled" :title="label('auto_pause_hint')" type="warning" :closable="false" />
     <el-form class="kube-field-form" label-position="right" label-width="var(--kube-label-width)" :disabled="running || Boolean(result)">
       <el-form-item v-if="!deployment || clusters.some(item => item.id === request.cluster_id && item.name)" :label="label('cluster')"><el-select v-model="request.cluster_id" :disabled="Boolean(deployment)" filterable style="width:100%"><el-option v-for="item in clusters.filter(row => row.name)" :key="item.id" :label="item.name" :value="item.id" /></el-select></el-form-item>
       <el-form-item :label="label('namespace')"><el-select v-model="request.namespace" :disabled="Boolean(deployment)" filterable style="width:100%"><el-option v-for="item in namespaces" :key="item" :label="item" :value="item" /></el-select></el-form-item>
@@ -40,7 +41,7 @@ const visible = defineModel<boolean>({ required: true });
 const emit = defineEmits<{ released: [] }>();
 const label = (key: string) => t(`manager.kube.application.${key}`);
 const actions = computed(() => props.deployment ? (props.deployment.current_version_id ? ['upgrade','rollback','uninstall'] : ['deploy','uninstall']) : ['deploy']);
-const request = reactive<ClusterServiceReleaseRequest>({ cluster_service_id: props.applicationId, cluster_id: props.deployment?.cluster_id ?? '', namespace: props.deployment?.namespace ?? '', version_id: '', action: actions.value[0] ?? 'deploy', operation_key: '', expected_plan_digest: '' });
+const request = reactive<ClusterServiceReleaseRequest>({ cluster_service_id: props.applicationId, cluster_id: props.deployment?.cluster_id ?? '', namespace: props.deployment?.namespace ?? '', version_id: '', action: actions.value[0] ?? 'deploy', operation_key: '', expected_plan_digest: '', auto_upgrade: undefined });
 const namespaces = ref<string[]>([]);
 const preview = ref<ClusterServiceReleaseResult>();
 const result = ref<ClusterServiceReleaseResult>();
@@ -56,12 +57,31 @@ watch(() => [request.cluster_id,request.namespace,request.action,request.version
 onMounted(() => loadNamespaces(request.cluster_id));
 async function loadNamespaces(id: string) { namespaces.value = []; if (id) namespaces.value = (await resourceInfoService.OptionResourceNamespace({ cluster_id: id, tenant_id: '', project_id: '' })).items ?? []; }
 async function loadPreview() { running.value = true; try { preview.value = await api.PreviewClusterServiceRelease({ ...request, version_id: request.action === 'uninstall' ? '' : request.version_id }); } finally { running.value = false; } }
+watch([visible, result], ([open, response], _, onCleanup) => {
+  if (!open || response?.status !== 2) return;
+  const timer = setTimeout(() => { void execute(true); }, 3000);
+  onCleanup(() => clearTimeout(timer));
+});
+
+// 查询复用首次确认的请求和操作标识，关闭抽屉只停止查询，后台继续完成发布。
 async function execute(recheck = false) {
-  if (!preview.value || preview.value.status !== 3) return;
-  if (!recheck) await ElMessageBox.confirm(label('release_confirm_warning'), label('confirm_release'), { type: 'warning' });
+  if (running.value || !preview.value || preview.value.status !== 3 || !visible.value) return;
   running.value = true;
-  if (!request.operation_key) request.operation_key = generateUUID();
-  try { result.value = await api.RunClusterServiceRelease({ ...request, version_id: request.action === 'uninstall' ? '' : request.version_id, expected_plan_digest: preview.value.plan_digest }); emit('released'); }
-  finally { running.value = false; }
+  try {
+    if (!recheck) await ElMessageBox.confirm(label('release_confirm_warning'), label('confirm_release'), { type: 'warning' });
+    if (!request.operation_key) request.operation_key = generateUUID();
+    const response = await api.RunClusterServiceRelease({
+      ...request,
+      version_id: request.action === 'uninstall' ? '' : request.version_id,
+      expected_plan_digest: preview.value.plan_digest,
+    });
+    result.value = response;
+    if (!recheck || response.status !== 2) emit('released');
+  } catch (error) {
+    // 请求拦截器已显示错误，自动查询失败后保留原操作，允许手工重新核对。
+    if (!recheck) throw error;
+  } finally {
+    running.value = false;
+  }
 }
 </script>

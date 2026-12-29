@@ -44,7 +44,7 @@ func ProvideResources(adminResources backend.AdminResources) module.Resources {
 	return resources
 }
 
-// ProvideModules 在业务根包内完成项目模块构造，并合并 Admin 的协议模块。
+// ProvideModules 合并业务和 Admin 协议模块，停止调度并等待已受理的发布结束后清理资源。
 func ProvideModules(adminModules backend.AdminModules, baseCase *biz.BaseCase, databases map[string]*gorm.Client) (module.Modules, func(), error) {
 	assembly, cleanup, err := projectModule.BuildModules(baseCase, databases)
 	if err != nil {
@@ -66,7 +66,12 @@ func ProvideModules(adminModules backend.AdminModules, baseCase *biz.BaseCase, d
 	modules := make(module.Modules, 0, len(adminModules)+len(assembly.Modules))
 	modules = append(modules, module.Modules(adminModules)...)
 	modules = append(modules, module.Modules(assembly.Modules)...)
-	return modules, cleanup, nil
+	stop := task.StartUpgradeLoop(assembly.RunUpgrades)
+	return modules, func() {
+		stop()
+		assembly.WaitForReleases()
+		cleanup()
+	}, nil
 }
 
 // ProvideTasks 合并底座和业务定时任务。

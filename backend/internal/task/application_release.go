@@ -4,14 +4,19 @@ import (
 	"cmp"
 	"context"
 	"encoding/base64"
+	"errors"
 	"fmt"
+	"regexp"
 	"slices"
 	"time"
 
+	"github.com/go-kratos/kratos/v3/log"
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/task/rollout"
 	"github.com/liujitcn/kube-kit/client"
 	"github.com/liujitcn/kube-kit/resource"
-	"k8s.io/apimachinery/pkg/api/errors"
+	appsv1 "k8s.io/api/apps/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/meta"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
@@ -32,11 +37,14 @@ const applicationIDLabel = "kratos-kube.io/application-id"
 const applicationVersionAnnotation = "kratos-kube.io/application-version"
 const applicationFieldManager = "kratos-kube-application"
 
-// ApplicationResourceRef 标识部署实例历史上可能写入的资源，不包含敏感配置。
+var deploymentImageField = regexp.MustCompile(`^\.spec\.template\.spec\.containers\[name="[a-z0-9-]+"\]\.image$`)
+
+// ApplicationResourceRef 记录资源身份及各 Deployment 上次确认的版本注解，不包含敏感配置。
 type ApplicationResourceRef struct {
 	APIVersion string `json:"api_version"`
 	Kind       string `json:"kind"`
 	Name       string `json:"name"`
+	Version    string `json:"version,omitempty"`
 }
 
 // ApplicationRelease 描述一次应用发布的目标快照和已有资源清单。
@@ -94,10 +102,39 @@ func (s *MonitorTask) RunApplicationRelease(ctx context.Context, release Applica
 		return ApplicationReleaseOutcome{Status: 4, Message: "目标命名空间不可用"}
 	}
 	mapper := restmapper.NewDeferredDiscoveryRESTMapper(memory.NewMemCacheClient(kube.Discovery))
-	return executeApplicationRelease(ctx, resource.Client{Dynamic: kube.Dynamic, Mapper: mapper}, release, preview)
+	out := executeApplicationRelease(ctx, resource.Client{Dynamic: kube.Dynamic, Mapper: mapper}, release, preview)
+	if preview || out.Status != 3 {
+		return out
+	}
+	for i := range out.Items {
+		item := &out.Items[i]
+		if item.Kind != "Deployment" || item.APIVersion != "apps/v1" || item.Action == "delete" || item.Action == "skip" {
+			continue
+		}
+		err = wait.PollUntilContextTimeout(ctx, 2*time.Second, 2*time.Minute, true, func(ctx context.Context) (bool, error) {
+			var d *appsv1.Deployment
+			d, err = kube.Kubernetes.AppsV1().Deployments(release.Namespace).Get(ctx, item.Name, v1.GetOptions{})
+			if err != nil {
+				return false, err
+			}
+			if d.Labels[applicationDeploymentLabel] != release.DeploymentID || d.Annotations[applicationVersionAnnotation] != release.Version || rollout.Stalled(d) {
+				return false, fmt.Errorf("部署身份发生变化或滚动更新超时")
+			}
+			if d.Spec.Replicas != nil && *d.Spec.Replicas == 0 {
+				return d.Status.ObservedGeneration >= d.Generation && d.Status.Replicas == 0, nil
+			}
+			return rollout.Healthy(d), nil
+		})
+		if err != nil {
+			item.Status, item.Message = "failed", "部署健康检查未通过，请核对工作负载"
+			out.Status, out.Message = 6, item.Message
+			return out
+		}
+	}
+	return out
 }
 
-// executeApplicationRelease 先对全部变更执行服务端预检，再按计划提交并记录每个结果。
+// executeApplicationRelease 先对全部变更执行服务端预检，再按计划提交，集群错误详情仅用于服务端诊断。
 func executeApplicationRelease(ctx context.Context, c resource.Client, release ApplicationRelease, preview bool) ApplicationReleaseOutcome {
 	plan, err := applicationReleasePlan(release)
 	if err != nil {
@@ -121,7 +158,7 @@ func executeApplicationRelease(ctx context.Context, c resource.Client, release A
 			return out
 		}
 		step.live, err = c.Get(ctx, gvk, release.Namespace, step.ref.Name)
-		if errors.IsNotFound(err) {
+		if apierrors.IsNotFound(err) {
 			step.live = nil
 			if step.action == "delete" {
 				step.action = "skip"
@@ -139,6 +176,7 @@ func executeApplicationRelease(ctx context.Context, c resource.Client, release A
 		}
 		out.Items[i].Action = step.action
 		if err = applyApplicationStep(ctx, c, release.Namespace, *step, true); err != nil {
+			logApplicationStepFailure(ctx, release, *step, true, err)
 			out.Items[i].Status = "failed"
 			out.Items[i].Message = "集群拒绝预检，请检查资源配置、权限及冲突"
 			out.Status = 4
@@ -153,6 +191,7 @@ func executeApplicationRelease(ctx context.Context, c resource.Client, release A
 	for i, step := range plan {
 		err = applyApplicationStep(ctx, c, release.Namespace, step, false)
 		if err != nil {
+			logApplicationStepFailure(ctx, release, step, false, err)
 			out.Items[i].Status = "failed"
 			out.Items[i].Message = "资源提交失败或结果无法确认"
 			out.Status = 6
@@ -168,7 +207,7 @@ func executeApplicationRelease(ctx context.Context, c resource.Client, release A
 	return out
 }
 
-// applyApplicationStep 执行已验证归属和资源版本的单项变更。
+// applyApplicationStep 复核资源身份和版本，对已托管资源以发布清单为准执行预检或提交。
 func applyApplicationStep(ctx context.Context, c resource.Client, namespace string, step applicationReleaseStep, preview bool) error {
 	var dryRun []string
 	if preview {
@@ -201,7 +240,13 @@ func applyApplicationStep(ctx context.Context, c resource.Client, namespace stri
 			}
 			obj := step.object.DeepCopy()
 			obj.SetResourceVersion(version)
-			result, err = c.Apply(ctx, obj, v1.ApplyOptions{DryRun: dryRun, FieldManager: applicationFieldManager, Force: false})
+			opts := v1.ApplyOptions{DryRun: dryRun, FieldManager: applicationFieldManager}
+			result, err = c.Apply(ctx, obj, opts)
+			// 仅接管本次资源版本中已确认的普通容器镜像冲突。资源版本变更后重新做非强制校验。
+			if err != nil && version != "" && deploymentImageConflict(step.ref, err) {
+				opts.Force = true
+				result, err = c.Apply(ctx, obj, opts)
+			}
 			return err
 		})
 		if step.action == "apply" {
@@ -212,8 +257,9 @@ func applyApplicationStep(ctx context.Context, c resource.Client, namespace stri
 		}
 		// 删除 API 受理后可能仍有 finalizer。等待原资源 UID 确认消失再推进版本。
 		return wait.PollUntilContextTimeout(ctx, 200*time.Millisecond, 15*time.Second, true, func(ctx context.Context) (bool, error) {
-			current, err := c.Get(ctx, applicationGVK(step.ref), namespace, step.ref.Name)
-			if errors.IsNotFound(err) {
+			var current *unstructured.Unstructured
+			current, err = c.Get(ctx, applicationGVK(step.ref), namespace, step.ref.Name)
+			if apierrors.IsNotFound(err) {
 				return true, nil
 			}
 			if err != nil {
@@ -258,6 +304,40 @@ func applyApplicationStep(ctx context.Context, c resource.Client, namespace stri
 		})
 	}
 	return nil
+}
+
+// deploymentImageConflict 仅允许接管 Deployment 镜像，混合冲突或缺少字段明细时拒绝强制覆盖。
+func deploymentImageConflict(ref ApplicationResourceRef, err error) bool {
+	if ref.APIVersion != "apps/v1" || ref.Kind != "Deployment" || !apierrors.IsConflict(err) {
+		return false
+	}
+	status, ok := errors.AsType[*apierrors.StatusError](err)
+	if !ok || status.ErrStatus.Details == nil || len(status.ErrStatus.Details.Causes) == 0 {
+		return false
+	}
+	return !slices.ContainsFunc(status.ErrStatus.Details.Causes, func(cause v1.StatusCause) bool {
+		return cause.Type != v1.CauseTypeFieldManagerConflict || !deploymentImageField.MatchString(cause.Field)
+	})
+}
+
+// logApplicationStepFailure 记录发布阶段与集群错误，避免校验错误正文中的配置或凭据进入日志。
+func logApplicationStepFailure(ctx context.Context, release ApplicationRelease, step applicationReleaseStep, dryRun bool, err error) {
+	logger := log.With("cluster_id", release.ClusterID, "deployment_id", release.DeploymentID,
+		"namespace", release.Namespace, "kind", step.ref.Kind, "name", step.ref.Name,
+		"action", step.action, "dry_run", dryRun)
+	if status, ok := errors.AsType[*apierrors.StatusError](err); ok {
+		logger = logger.With("code", status.ErrStatus.Code, "reason", status.ErrStatus.Reason)
+		if details := status.ErrStatus.Details; details != nil && len(details.Causes) > 0 {
+			cause := details.Causes[0]
+			logger = logger.With("cause", cause.Type, "field", cause.Field)
+			if cause.Type == v1.CauseTypeFieldManagerConflict {
+				logger = logger.With("conflict", cause.Message)
+			}
+		}
+	} else {
+		logger = logger.With("error_type", fmt.Sprintf("%T", err))
+	}
+	logger.WarnContext(ctx, "应用资源操作失败")
 }
 
 // applicationReleasePlan 构建按依赖顺序排列的应用资源变更计划并保留历史资源删除项。

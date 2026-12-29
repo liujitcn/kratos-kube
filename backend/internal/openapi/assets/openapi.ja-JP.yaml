@@ -449,7 +449,7 @@ paths:
         post:
             tags:
                 - ClusterServiceService
-            description: 既存バージョンのコピーまたは完全なマニフェストからアプリの下書きバージョンを保存します。
+            description: アプリの下書きバージョンを事前チェックまたは保存します。保存には事前チェック成功時の計画ダイジェストが必要です。
             operationId: ClusterServiceService_SaveClusterServiceVersion
             requestBody:
                 content:
@@ -3303,6 +3303,8 @@ components:
                     type: string
                 source_resource_id:
                     type: string
+                auto_upgrade:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceUpgradeState'
             description: デプロイインスタンス。
         manager.admin.v1.ClusterServiceDetail:
             type: object
@@ -3376,6 +3378,10 @@ components:
                     type: string
                 expected_plan_digest:
                     type: string
+                auto_upgrade:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceUpgradePolicy'
+                policy_revision:
+                    type: string
             description: アプリケーションリリースリクエスト。
         manager.admin.v1.ClusterServiceReleaseResult:
             type: object
@@ -3447,6 +3453,54 @@ components:
                     items:
                         $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
             description: アプリケーションリソースプレビュー結果。
+        manager.admin.v1.ClusterServiceUpgradePolicy:
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+                workload:
+                    type: string
+                container:
+                    type: string
+                interval_minutes:
+                    type: integer
+                    format: int32
+                scope:
+                    type: string
+                manual:
+                    type: boolean
+                window_start:
+                    type: string
+                window_end:
+                    type: string
+                timeout_seconds:
+                    type: integer
+                    format: int32
+                rollback:
+                    type: boolean
+                notify:
+                    type: boolean
+            description: 公開済みバージョンのリポジトリを使用する自動更新設定です。
+        manager.admin.v1.ClusterServiceUpgradeState:
+            type: object
+            properties:
+                policy:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceUpgradePolicy'
+                current_image:
+                    type: string
+                latest_tag:
+                    type: string
+                candidate_version_id:
+                    type: string
+                checked_at:
+                    type: string
+                phase:
+                    type: string
+                revision:
+                    type: string
+                message:
+                    type: string
+            description: 自動更新の確認、候補バージョン、実行状態です。
         manager.admin.v1.ClusterServiceVersion:
             type: object
             properties:
@@ -3473,6 +3527,10 @@ components:
                     type: string
                 updated_at:
                     type: string
+                preview:
+                    allOf:
+                        - $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseResult'
+                    description: 事前チェック時にのみ返されます。バージョンは作成されません。
             description: アプリケーションバージョン。
         manager.admin.v1.ClusterServiceVersionDetail:
             type: object
@@ -5112,7 +5170,17 @@ components:
                     description: 保持する未編集の既存リソース。リソース識別情報のダイジェストで関連付けます。
                 replace_resources:
                     type: boolean
-                    description: 下書きのリソース一覧の置換には、全リソースの消去を含めて明示的な確認が必要です。
+                    description: 下書きのリソース一覧を置き換えるには明示的な確認が必要です。
+                cluster_id:
+                    type: string
+                namespace:
+                    type: string
+                preview_only:
+                    type: boolean
+                    description: 下書きを保存せずにクラスターで事前チェックを実行します。
+                expected_plan_digest:
+                    type: string
+                    description: 保存時に事前チェック成功時の preview.plan_digest を指定します。
             description: 同時編集の検証にダイジェストを使用する下書きバージョン保存リクエスト。
         manager.admin.v1.TestClusterConnectionRequest:
             type: object

@@ -1,13 +1,16 @@
 <template>
   <ProTable row-key="rowKey" :data="keyedRows(items, 'api_version', 'kind', 'name')" :pagination="false" :tool-button="false" :columns="[
     { prop: 'kind', label: t('manager.kube.application.kind') },
-    { prop: 'name', label: t('manager.kube.application.name') },
+    { prop: 'name', label: t('manager.kube.field.name') },
     { prop: 'action', label: t('manager.kube.application.action') },
     { prop: 'status', label: t('manager.kube.application.status') },
     { prop: 'message', label: t('manager.kube.application.message'), minWidth: 160 }
   ]">
     <template #action="{ row }">{{ enumLabel('release_item', 'action', row.action) }}</template>
-    <template #status="{ row }">{{ enumLabel('release_item', 'status', row.status) }}</template>
+    <template #status="{ row }">
+      <el-tag v-if="row.status === 'failed'" type="danger">{{ enumLabel('release_item', 'status', row.status) }}</el-tag>
+      <template v-else>{{ enumLabel('release_item', 'status', row.status) }}</template>
+    </template>
   </ProTable>
 </template>
 

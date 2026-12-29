@@ -188,8 +188,10 @@ type ClusterServiceVersion struct {
 	UpdatedBy        string                 `protobuf:"bytes,9,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`
 	CreatedAt        string                 `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt        string                 `protobuf:"bytes,11,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// 仅预检时返回，不创建版本。
+	Preview       *ClusterServiceReleaseResult `protobuf:"bytes,12,opt,name=preview,proto3" json:"preview,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ClusterServiceVersion) Reset() {
@@ -297,6 +299,13 @@ func (x *ClusterServiceVersion) GetUpdatedAt() string {
 		return x.UpdatedAt
 	}
 	return ""
+}
+
+func (x *ClusterServiceVersion) GetPreview() *ClusterServiceReleaseResult {
+	if x != nil {
+		return x.Preview
+	}
+	return nil
 }
 
 // 版本资源配置，敏感资源的清单仅返回脱敏后的内容。
@@ -418,18 +427,19 @@ func (x *ClusterServiceResource) GetSensitive() bool {
 
 // 部署实例。
 type ClusterServiceDeployment struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ClusterServiceId string                 `protobuf:"bytes,2,opt,name=cluster_service_id,json=clusterServiceId,proto3" json:"cluster_service_id,omitempty"`
-	ClusterId        string                 `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	Namespace        string                 `protobuf:"bytes,4,opt,name=namespace,proto3" json:"namespace,omitempty"`
-	DesiredVersionId string                 `protobuf:"bytes,5,opt,name=desired_version_id,json=desiredVersionId,proto3" json:"desired_version_id,omitempty"`
-	CurrentVersionId string                 `protobuf:"bytes,6,opt,name=current_version_id,json=currentVersionId,proto3" json:"current_version_id,omitempty"`
-	OperationId      string                 `protobuf:"bytes,7,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
-	Status           int32                  `protobuf:"varint,8,opt,name=status,proto3" json:"status,omitempty"`
-	CreatedAt        string                 `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt        string                 `protobuf:"bytes,10,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	SourceResourceId string                 `protobuf:"bytes,11,opt,name=source_resource_id,json=sourceResourceId,proto3" json:"source_resource_id,omitempty"` // 外部交付来源的资源索引ID
+	state            protoimpl.MessageState      `protogen:"open.v1"`
+	Id               string                      `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ClusterServiceId string                      `protobuf:"bytes,2,opt,name=cluster_service_id,json=clusterServiceId,proto3" json:"cluster_service_id,omitempty"`
+	ClusterId        string                      `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	Namespace        string                      `protobuf:"bytes,4,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	DesiredVersionId string                      `protobuf:"bytes,5,opt,name=desired_version_id,json=desiredVersionId,proto3" json:"desired_version_id,omitempty"`
+	CurrentVersionId string                      `protobuf:"bytes,6,opt,name=current_version_id,json=currentVersionId,proto3" json:"current_version_id,omitempty"`
+	OperationId      string                      `protobuf:"bytes,7,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	Status           int32                       `protobuf:"varint,8,opt,name=status,proto3" json:"status,omitempty"`
+	CreatedAt        string                      `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt        string                      `protobuf:"bytes,10,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	SourceResourceId string                      `protobuf:"bytes,11,opt,name=source_resource_id,json=sourceResourceId,proto3" json:"source_resource_id,omitempty"` // 外部交付来源的资源索引ID
+	AutoUpgrade      *ClusterServiceUpgradeState `protobuf:"bytes,12,opt,name=auto_upgrade,json=autoUpgrade,proto3" json:"auto_upgrade,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -541,6 +551,239 @@ func (x *ClusterServiceDeployment) GetSourceResourceId() string {
 	return ""
 }
 
+func (x *ClusterServiceDeployment) GetAutoUpgrade() *ClusterServiceUpgradeState {
+	if x != nil {
+		return x.AutoUpgrade
+	}
+	return nil
+}
+
+// 部署实例自动升级策略，仓库地址取自已发布版本。
+type ClusterServiceUpgradePolicy struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Enabled         bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Workload        string                 `protobuf:"bytes,2,opt,name=workload,proto3" json:"workload,omitempty"`
+	Container       string                 `protobuf:"bytes,3,opt,name=container,proto3" json:"container,omitempty"`
+	IntervalMinutes int32                  `protobuf:"varint,4,opt,name=interval_minutes,json=intervalMinutes,proto3" json:"interval_minutes,omitempty"`
+	Scope           string                 `protobuf:"bytes,5,opt,name=scope,proto3" json:"scope,omitempty"`
+	Manual          bool                   `protobuf:"varint,6,opt,name=manual,proto3" json:"manual,omitempty"`
+	WindowStart     string                 `protobuf:"bytes,7,opt,name=window_start,json=windowStart,proto3" json:"window_start,omitempty"`
+	WindowEnd       string                 `protobuf:"bytes,8,opt,name=window_end,json=windowEnd,proto3" json:"window_end,omitempty"`
+	TimeoutSeconds  int32                  `protobuf:"varint,9,opt,name=timeout_seconds,json=timeoutSeconds,proto3" json:"timeout_seconds,omitempty"`
+	Rollback        bool                   `protobuf:"varint,10,opt,name=rollback,proto3" json:"rollback,omitempty"`
+	Notify          bool                   `protobuf:"varint,11,opt,name=notify,proto3" json:"notify,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ClusterServiceUpgradePolicy) Reset() {
+	*x = ClusterServiceUpgradePolicy{}
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClusterServiceUpgradePolicy) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClusterServiceUpgradePolicy) ProtoMessage() {}
+
+func (x *ClusterServiceUpgradePolicy) ProtoReflect() protoreflect.Message {
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClusterServiceUpgradePolicy.ProtoReflect.Descriptor instead.
+func (*ClusterServiceUpgradePolicy) Descriptor() ([]byte, []int) {
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ClusterServiceUpgradePolicy) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *ClusterServiceUpgradePolicy) GetWorkload() string {
+	if x != nil {
+		return x.Workload
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradePolicy) GetContainer() string {
+	if x != nil {
+		return x.Container
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradePolicy) GetIntervalMinutes() int32 {
+	if x != nil {
+		return x.IntervalMinutes
+	}
+	return 0
+}
+
+func (x *ClusterServiceUpgradePolicy) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradePolicy) GetManual() bool {
+	if x != nil {
+		return x.Manual
+	}
+	return false
+}
+
+func (x *ClusterServiceUpgradePolicy) GetWindowStart() string {
+	if x != nil {
+		return x.WindowStart
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradePolicy) GetWindowEnd() string {
+	if x != nil {
+		return x.WindowEnd
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradePolicy) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
+func (x *ClusterServiceUpgradePolicy) GetRollback() bool {
+	if x != nil {
+		return x.Rollback
+	}
+	return false
+}
+
+func (x *ClusterServiceUpgradePolicy) GetNotify() bool {
+	if x != nil {
+		return x.Notify
+	}
+	return false
+}
+
+// 自动升级检测、候选版本和执行状态。
+type ClusterServiceUpgradeState struct {
+	state              protoimpl.MessageState       `protogen:"open.v1"`
+	Policy             *ClusterServiceUpgradePolicy `protobuf:"bytes,1,opt,name=policy,proto3" json:"policy,omitempty"`
+	CurrentImage       string                       `protobuf:"bytes,2,opt,name=current_image,json=currentImage,proto3" json:"current_image,omitempty"`
+	LatestTag          string                       `protobuf:"bytes,3,opt,name=latest_tag,json=latestTag,proto3" json:"latest_tag,omitempty"`
+	CandidateVersionId string                       `protobuf:"bytes,4,opt,name=candidate_version_id,json=candidateVersionId,proto3" json:"candidate_version_id,omitempty"`
+	CheckedAt          string                       `protobuf:"bytes,5,opt,name=checked_at,json=checkedAt,proto3" json:"checked_at,omitempty"`
+	Phase              string                       `protobuf:"bytes,6,opt,name=phase,proto3" json:"phase,omitempty"`
+	Revision           string                       `protobuf:"bytes,8,opt,name=revision,proto3" json:"revision,omitempty"`
+	Message            string                       `protobuf:"bytes,9,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ClusterServiceUpgradeState) Reset() {
+	*x = ClusterServiceUpgradeState{}
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClusterServiceUpgradeState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClusterServiceUpgradeState) ProtoMessage() {}
+
+func (x *ClusterServiceUpgradeState) ProtoReflect() protoreflect.Message {
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClusterServiceUpgradeState.ProtoReflect.Descriptor instead.
+func (*ClusterServiceUpgradeState) Descriptor() ([]byte, []int) {
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ClusterServiceUpgradeState) GetPolicy() *ClusterServiceUpgradePolicy {
+	if x != nil {
+		return x.Policy
+	}
+	return nil
+}
+
+func (x *ClusterServiceUpgradeState) GetCurrentImage() string {
+	if x != nil {
+		return x.CurrentImage
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradeState) GetLatestTag() string {
+	if x != nil {
+		return x.LatestTag
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradeState) GetCandidateVersionId() string {
+	if x != nil {
+		return x.CandidateVersionId
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradeState) GetCheckedAt() string {
+	if x != nil {
+		return x.CheckedAt
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradeState) GetPhase() string {
+	if x != nil {
+		return x.Phase
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradeState) GetRevision() string {
+	if x != nil {
+		return x.Revision
+	}
+	return ""
+}
+
+func (x *ClusterServiceUpgradeState) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
 // 应用详情。
 type ClusterServiceDetail struct {
 	state         protoimpl.MessageState      `protogen:"open.v1"`
@@ -553,7 +796,7 @@ type ClusterServiceDetail struct {
 
 func (x *ClusterServiceDetail) Reset() {
 	*x = ClusterServiceDetail{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[4]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -565,7 +808,7 @@ func (x *ClusterServiceDetail) String() string {
 func (*ClusterServiceDetail) ProtoMessage() {}
 
 func (x *ClusterServiceDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[4]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -578,7 +821,7 @@ func (x *ClusterServiceDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterServiceDetail.ProtoReflect.Descriptor instead.
 func (*ClusterServiceDetail) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{4}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ClusterServiceDetail) GetApplication() *ClusterService {
@@ -613,7 +856,7 @@ type ClusterServiceVersionDetail struct {
 
 func (x *ClusterServiceVersionDetail) Reset() {
 	*x = ClusterServiceVersionDetail{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[5]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -625,7 +868,7 @@ func (x *ClusterServiceVersionDetail) String() string {
 func (*ClusterServiceVersionDetail) ProtoMessage() {}
 
 func (x *ClusterServiceVersionDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[5]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -638,7 +881,7 @@ func (x *ClusterServiceVersionDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterServiceVersionDetail.ProtoReflect.Descriptor instead.
 func (*ClusterServiceVersionDetail) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{5}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ClusterServiceVersionDetail) GetVersion() *ClusterServiceVersion {
@@ -669,7 +912,7 @@ type PageClusterServiceRequest struct {
 
 func (x *PageClusterServiceRequest) Reset() {
 	*x = PageClusterServiceRequest{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[6]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -681,7 +924,7 @@ func (x *PageClusterServiceRequest) String() string {
 func (*PageClusterServiceRequest) ProtoMessage() {}
 
 func (x *PageClusterServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[6]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -694,7 +937,7 @@ func (x *PageClusterServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PageClusterServiceRequest.ProtoReflect.Descriptor instead.
 func (*PageClusterServiceRequest) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{6}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *PageClusterServiceRequest) GetTenantId() string {
@@ -743,7 +986,7 @@ type PageClusterServiceResponse struct {
 
 func (x *PageClusterServiceResponse) Reset() {
 	*x = PageClusterServiceResponse{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[7]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -755,7 +998,7 @@ func (x *PageClusterServiceResponse) String() string {
 func (*PageClusterServiceResponse) ProtoMessage() {}
 
 func (x *PageClusterServiceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[7]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -768,7 +1011,7 @@ func (x *PageClusterServiceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PageClusterServiceResponse.ProtoReflect.Descriptor instead.
 func (*PageClusterServiceResponse) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{7}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *PageClusterServiceResponse) GetApplications() []*ClusterService {
@@ -795,7 +1038,7 @@ type GetClusterServiceRequest struct {
 
 func (x *GetClusterServiceRequest) Reset() {
 	*x = GetClusterServiceRequest{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[8]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -807,7 +1050,7 @@ func (x *GetClusterServiceRequest) String() string {
 func (*GetClusterServiceRequest) ProtoMessage() {}
 
 func (x *GetClusterServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[8]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -820,7 +1063,7 @@ func (x *GetClusterServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClusterServiceRequest.ProtoReflect.Descriptor instead.
 func (*GetClusterServiceRequest) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{8}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetClusterServiceRequest) GetId() string {
@@ -842,7 +1085,7 @@ type RegisterDiscoveredClusterServiceRequest struct {
 
 func (x *RegisterDiscoveredClusterServiceRequest) Reset() {
 	*x = RegisterDiscoveredClusterServiceRequest{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[9]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -854,7 +1097,7 @@ func (x *RegisterDiscoveredClusterServiceRequest) String() string {
 func (*RegisterDiscoveredClusterServiceRequest) ProtoMessage() {}
 
 func (x *RegisterDiscoveredClusterServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[9]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -867,7 +1110,7 @@ func (x *RegisterDiscoveredClusterServiceRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use RegisterDiscoveredClusterServiceRequest.ProtoReflect.Descriptor instead.
 func (*RegisterDiscoveredClusterServiceRequest) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{9}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *RegisterDiscoveredClusterServiceRequest) GetResourceId() string {
@@ -909,7 +1152,7 @@ type SaveClusterServiceRequest struct {
 
 func (x *SaveClusterServiceRequest) Reset() {
 	*x = SaveClusterServiceRequest{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[10]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -921,7 +1164,7 @@ func (x *SaveClusterServiceRequest) String() string {
 func (*SaveClusterServiceRequest) ProtoMessage() {}
 
 func (x *SaveClusterServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[10]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -934,7 +1177,7 @@ func (x *SaveClusterServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveClusterServiceRequest.ProtoReflect.Descriptor instead.
 func (*SaveClusterServiceRequest) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{10}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *SaveClusterServiceRequest) GetId() string {
@@ -1010,7 +1253,7 @@ type PreviewClusterServiceManifestRequest struct {
 
 func (x *PreviewClusterServiceManifestRequest) Reset() {
 	*x = PreviewClusterServiceManifestRequest{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[11]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1022,7 +1265,7 @@ func (x *PreviewClusterServiceManifestRequest) String() string {
 func (*PreviewClusterServiceManifestRequest) ProtoMessage() {}
 
 func (x *PreviewClusterServiceManifestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[11]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1035,7 +1278,7 @@ func (x *PreviewClusterServiceManifestRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use PreviewClusterServiceManifestRequest.ProtoReflect.Descriptor instead.
 func (*PreviewClusterServiceManifestRequest) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{11}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *PreviewClusterServiceManifestRequest) GetManifestContentSecret() string {
@@ -1055,7 +1298,7 @@ type ClusterServiceResources struct {
 
 func (x *ClusterServiceResources) Reset() {
 	*x = ClusterServiceResources{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[12]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1067,7 +1310,7 @@ func (x *ClusterServiceResources) String() string {
 func (*ClusterServiceResources) ProtoMessage() {}
 
 func (x *ClusterServiceResources) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[12]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1080,7 +1323,7 @@ func (x *ClusterServiceResources) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterServiceResources.ProtoReflect.Descriptor instead.
 func (*ClusterServiceResources) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{12}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ClusterServiceResources) GetResources() []*ClusterServiceResource {
@@ -1102,15 +1345,21 @@ type SaveClusterServiceVersionRequest struct {
 	ExpectedDigest        string                 `protobuf:"bytes,7,opt,name=expected_digest,json=expectedDigest,proto3" json:"expected_digest,omitempty"`
 	// 需要保留且未编辑的已有资源，通过资源身份摘要关联。
 	RetainedResourceHashes []string `protobuf:"bytes,8,rep,name=retained_resource_hashes,json=retainedResourceHashes,proto3" json:"retained_resource_hashes,omitempty"`
-	// 替换草稿资源列表时必须明确确认，包括清空全部资源。
-	ReplaceResources bool `protobuf:"varint,9,opt,name=replace_resources,json=replaceResources,proto3" json:"replace_resources,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// 替换草稿资源列表时必须明确确认。
+	ReplaceResources bool   `protobuf:"varint,9,opt,name=replace_resources,json=replaceResources,proto3" json:"replace_resources,omitempty"`
+	ClusterId        string `protobuf:"bytes,10,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	Namespace        string `protobuf:"bytes,11,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	// 仅做集群预检，不保存草稿。
+	PreviewOnly bool `protobuf:"varint,12,opt,name=preview_only,json=previewOnly,proto3" json:"preview_only,omitempty"`
+	// 保存时传入预检成功返回的 preview.plan_digest。
+	ExpectedPlanDigest string `protobuf:"bytes,13,opt,name=expected_plan_digest,json=expectedPlanDigest,proto3" json:"expected_plan_digest,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *SaveClusterServiceVersionRequest) Reset() {
 	*x = SaveClusterServiceVersionRequest{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[13]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1122,7 +1371,7 @@ func (x *SaveClusterServiceVersionRequest) String() string {
 func (*SaveClusterServiceVersionRequest) ProtoMessage() {}
 
 func (x *SaveClusterServiceVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[13]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1135,7 +1384,7 @@ func (x *SaveClusterServiceVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveClusterServiceVersionRequest.ProtoReflect.Descriptor instead.
 func (*SaveClusterServiceVersionRequest) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{13}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *SaveClusterServiceVersionRequest) GetId() string {
@@ -1201,6 +1450,34 @@ func (x *SaveClusterServiceVersionRequest) GetReplaceResources() bool {
 	return false
 }
 
+func (x *SaveClusterServiceVersionRequest) GetClusterId() string {
+	if x != nil {
+		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *SaveClusterServiceVersionRequest) GetNamespace() string {
+	if x != nil {
+		return x.Namespace
+	}
+	return ""
+}
+
+func (x *SaveClusterServiceVersionRequest) GetPreviewOnly() bool {
+	if x != nil {
+		return x.PreviewOnly
+	}
+	return false
+}
+
+func (x *SaveClusterServiceVersionRequest) GetExpectedPlanDigest() string {
+	if x != nil {
+		return x.ExpectedPlanDigest
+	}
+	return ""
+}
+
 // 查询或发布版本请求。
 type GetClusterServiceVersionRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
@@ -1212,7 +1489,7 @@ type GetClusterServiceVersionRequest struct {
 
 func (x *GetClusterServiceVersionRequest) Reset() {
 	*x = GetClusterServiceVersionRequest{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[14]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1224,7 +1501,7 @@ func (x *GetClusterServiceVersionRequest) String() string {
 func (*GetClusterServiceVersionRequest) ProtoMessage() {}
 
 func (x *GetClusterServiceVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[14]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1237,7 +1514,7 @@ func (x *GetClusterServiceVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClusterServiceVersionRequest.ProtoReflect.Descriptor instead.
 func (*GetClusterServiceVersionRequest) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{14}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetClusterServiceVersionRequest) GetId() string {
@@ -1265,7 +1542,7 @@ type CompareClusterServiceVersionRequest struct {
 
 func (x *CompareClusterServiceVersionRequest) Reset() {
 	*x = CompareClusterServiceVersionRequest{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[15]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1277,7 +1554,7 @@ func (x *CompareClusterServiceVersionRequest) String() string {
 func (*CompareClusterServiceVersionRequest) ProtoMessage() {}
 
 func (x *CompareClusterServiceVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[15]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1290,7 +1567,7 @@ func (x *CompareClusterServiceVersionRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CompareClusterServiceVersionRequest.ProtoReflect.Descriptor instead.
 func (*CompareClusterServiceVersionRequest) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{15}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *CompareClusterServiceVersionRequest) GetSourceId() string {
@@ -1320,7 +1597,7 @@ type ClusterServiceResourceDifference struct {
 
 func (x *ClusterServiceResourceDifference) Reset() {
 	*x = ClusterServiceResourceDifference{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[16]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1332,7 +1609,7 @@ func (x *ClusterServiceResourceDifference) String() string {
 func (*ClusterServiceResourceDifference) ProtoMessage() {}
 
 func (x *ClusterServiceResourceDifference) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[16]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1345,7 +1622,7 @@ func (x *ClusterServiceResourceDifference) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterServiceResourceDifference.ProtoReflect.Descriptor instead.
 func (*ClusterServiceResourceDifference) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{16}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ClusterServiceResourceDifference) GetIdentityHash() string {
@@ -1386,7 +1663,7 @@ type CompareClusterServiceVersionResponse struct {
 
 func (x *CompareClusterServiceVersionResponse) Reset() {
 	*x = CompareClusterServiceVersionResponse{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[17]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1398,7 +1675,7 @@ func (x *CompareClusterServiceVersionResponse) String() string {
 func (*CompareClusterServiceVersionResponse) ProtoMessage() {}
 
 func (x *CompareClusterServiceVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[17]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1411,7 +1688,7 @@ func (x *CompareClusterServiceVersionResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use CompareClusterServiceVersionResponse.ProtoReflect.Descriptor instead.
 func (*CompareClusterServiceVersionResponse) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{17}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CompareClusterServiceVersionResponse) GetDifferences() []*ClusterServiceResourceDifference {
@@ -1423,21 +1700,23 @@ func (x *CompareClusterServiceVersionResponse) GetDifferences() []*ClusterServic
 
 // 应用发布请求。
 type ClusterServiceReleaseRequest struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	ClusterServiceId   string                 `protobuf:"bytes,1,opt,name=cluster_service_id,json=clusterServiceId,proto3" json:"cluster_service_id,omitempty"`
-	ClusterId          string                 `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	Namespace          string                 `protobuf:"bytes,3,opt,name=namespace,proto3" json:"namespace,omitempty"`
-	VersionId          string                 `protobuf:"bytes,4,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
-	Action             string                 `protobuf:"bytes,5,opt,name=action,proto3" json:"action,omitempty"`
-	OperationKey       string                 `protobuf:"bytes,6,opt,name=operation_key,json=operationKey,proto3" json:"operation_key,omitempty"`
-	ExpectedPlanDigest string                 `protobuf:"bytes,7,opt,name=expected_plan_digest,json=expectedPlanDigest,proto3" json:"expected_plan_digest,omitempty"`
+	state              protoimpl.MessageState       `protogen:"open.v1"`
+	ClusterServiceId   string                       `protobuf:"bytes,1,opt,name=cluster_service_id,json=clusterServiceId,proto3" json:"cluster_service_id,omitempty"`
+	ClusterId          string                       `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	Namespace          string                       `protobuf:"bytes,3,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	VersionId          string                       `protobuf:"bytes,4,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	Action             string                       `protobuf:"bytes,5,opt,name=action,proto3" json:"action,omitempty"`
+	OperationKey       string                       `protobuf:"bytes,6,opt,name=operation_key,json=operationKey,proto3" json:"operation_key,omitempty"`
+	ExpectedPlanDigest string                       `protobuf:"bytes,7,opt,name=expected_plan_digest,json=expectedPlanDigest,proto3" json:"expected_plan_digest,omitempty"`
+	AutoUpgrade        *ClusterServiceUpgradePolicy `protobuf:"bytes,8,opt,name=auto_upgrade,json=autoUpgrade,proto3" json:"auto_upgrade,omitempty"`
+	PolicyRevision     *string                      `protobuf:"bytes,9,opt,name=policy_revision,json=policyRevision,proto3,oneof" json:"policy_revision,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ClusterServiceReleaseRequest) Reset() {
 	*x = ClusterServiceReleaseRequest{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[18]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1449,7 +1728,7 @@ func (x *ClusterServiceReleaseRequest) String() string {
 func (*ClusterServiceReleaseRequest) ProtoMessage() {}
 
 func (x *ClusterServiceReleaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[18]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1462,7 +1741,7 @@ func (x *ClusterServiceReleaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterServiceReleaseRequest.ProtoReflect.Descriptor instead.
 func (*ClusterServiceReleaseRequest) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{18}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ClusterServiceReleaseRequest) GetClusterServiceId() string {
@@ -1514,6 +1793,20 @@ func (x *ClusterServiceReleaseRequest) GetExpectedPlanDigest() string {
 	return ""
 }
 
+func (x *ClusterServiceReleaseRequest) GetAutoUpgrade() *ClusterServiceUpgradePolicy {
+	if x != nil {
+		return x.AutoUpgrade
+	}
+	return nil
+}
+
+func (x *ClusterServiceReleaseRequest) GetPolicyRevision() string {
+	if x != nil && x.PolicyRevision != nil {
+		return *x.PolicyRevision
+	}
+	return ""
+}
+
 // 独立资源的预检或发布结果。
 type ClusterServiceReleaseItem struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1529,7 +1822,7 @@ type ClusterServiceReleaseItem struct {
 
 func (x *ClusterServiceReleaseItem) Reset() {
 	*x = ClusterServiceReleaseItem{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[19]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1541,7 +1834,7 @@ func (x *ClusterServiceReleaseItem) String() string {
 func (*ClusterServiceReleaseItem) ProtoMessage() {}
 
 func (x *ClusterServiceReleaseItem) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[19]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1554,7 +1847,7 @@ func (x *ClusterServiceReleaseItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterServiceReleaseItem.ProtoReflect.Descriptor instead.
 func (*ClusterServiceReleaseItem) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{19}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ClusterServiceReleaseItem) GetApiVersion() string {
@@ -1617,7 +1910,7 @@ type ClusterServiceReleaseResult struct {
 
 func (x *ClusterServiceReleaseResult) Reset() {
 	*x = ClusterServiceReleaseResult{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[20]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1629,7 +1922,7 @@ func (x *ClusterServiceReleaseResult) String() string {
 func (*ClusterServiceReleaseResult) ProtoMessage() {}
 
 func (x *ClusterServiceReleaseResult) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[20]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1642,7 +1935,7 @@ func (x *ClusterServiceReleaseResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterServiceReleaseResult.ProtoReflect.Descriptor instead.
 func (*ClusterServiceReleaseResult) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{20}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ClusterServiceReleaseResult) GetDeploymentId() string {
@@ -1720,7 +2013,7 @@ type ListClusterServiceReleasesRequest struct {
 
 func (x *ListClusterServiceReleasesRequest) Reset() {
 	*x = ListClusterServiceReleasesRequest{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[21]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1732,7 +2025,7 @@ func (x *ListClusterServiceReleasesRequest) String() string {
 func (*ListClusterServiceReleasesRequest) ProtoMessage() {}
 
 func (x *ListClusterServiceReleasesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[21]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1745,7 +2038,7 @@ func (x *ListClusterServiceReleasesRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListClusterServiceReleasesRequest.ProtoReflect.Descriptor instead.
 func (*ListClusterServiceReleasesRequest) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{21}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListClusterServiceReleasesRequest) GetDeploymentId() string {
@@ -1787,7 +2080,7 @@ type ClusterServiceReleaseRecord struct {
 
 func (x *ClusterServiceReleaseRecord) Reset() {
 	*x = ClusterServiceReleaseRecord{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[22]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1799,7 +2092,7 @@ func (x *ClusterServiceReleaseRecord) String() string {
 func (*ClusterServiceReleaseRecord) ProtoMessage() {}
 
 func (x *ClusterServiceReleaseRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[22]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1812,7 +2105,7 @@ func (x *ClusterServiceReleaseRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterServiceReleaseRecord.ProtoReflect.Descriptor instead.
 func (*ClusterServiceReleaseRecord) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{22}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ClusterServiceReleaseRecord) GetId() string {
@@ -1889,7 +2182,7 @@ type ListClusterServiceReleasesResponse struct {
 
 func (x *ListClusterServiceReleasesResponse) Reset() {
 	*x = ListClusterServiceReleasesResponse{}
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[23]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1901,7 +2194,7 @@ func (x *ListClusterServiceReleasesResponse) String() string {
 func (*ListClusterServiceReleasesResponse) ProtoMessage() {}
 
 func (x *ListClusterServiceReleasesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[23]
+	mi := &file_manager_admin_v1_cluster_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1914,7 +2207,7 @@ func (x *ListClusterServiceReleasesResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListClusterServiceReleasesResponse.ProtoReflect.Descriptor instead.
 func (*ListClusterServiceReleasesResponse) Descriptor() ([]byte, []int) {
-	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{23}
+	return file_manager_admin_v1_cluster_service_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ListClusterServiceReleasesResponse) GetReleases() []*ClusterServiceReleaseRecord {
@@ -1956,7 +2249,7 @@ const file_manager_admin_v1_cluster_service_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\f \x01(\tR\tupdatedAt\x12%\n" +
 	"\x0elatest_version\x18\r \x01(\tR\rlatestVersion\x12)\n" +
-	"\x10deployment_count\x18\x0e \x01(\x05R\x0fdeploymentCount\"\xd6\x02\n" +
+	"\x10deployment_count\x18\x0e \x01(\x05R\x0fdeploymentCount\"\x9f\x03\n" +
 	"\x15ClusterServiceVersion\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12,\n" +
 	"\x12cluster_service_id\x18\x02 \x01(\tR\x10clusterServiceId\x12\x18\n" +
@@ -1973,7 +2266,8 @@ const file_manager_admin_v1_cluster_service_proto_rawDesc = "" +
 	"created_at\x18\n" +
 	" \x01(\tR\tcreatedAt\x12\x1d\n" +
 	"\n" +
-	"updated_at\x18\v \x01(\tR\tupdatedAt\"\xbe\x02\n" +
+	"updated_at\x18\v \x01(\tR\tupdatedAt\x12G\n" +
+	"\apreview\x18\f \x01(\v2-.manager.admin.v1.ClusterServiceReleaseResultR\apreview\"\xbe\x02\n" +
 	"\x16ClusterServiceResource\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12;\n" +
 	"\x1acluster_service_version_id\x18\x02 \x01(\tR\x17clusterServiceVersionId\x12\x1f\n" +
@@ -1986,7 +2280,7 @@ const file_manager_admin_v1_cluster_service_proto_rawDesc = "" +
 	"\bmanifest\x18\b \x01(\tR\bmanifest\x12\x12\n" +
 	"\x04sort\x18\t \x01(\x05R\x04sort\x12\x1c\n" +
 	"\tsensitive\x18\n" +
-	" \x01(\bR\tsensitive\"\x98\x03\n" +
+	" \x01(\bR\tsensitive\"\xe9\x03\n" +
 	"\x18ClusterServiceDeployment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12,\n" +
 	"\x12cluster_service_id\x18\x02 \x01(\tR\x10clusterServiceId\x12\x1d\n" +
@@ -2002,7 +2296,33 @@ const file_manager_admin_v1_cluster_service_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\n" +
 	" \x01(\tR\tupdatedAt\x12,\n" +
-	"\x12source_resource_id\x18\v \x01(\tR\x10sourceResourceId\"\xed\x01\n" +
+	"\x12source_resource_id\x18\v \x01(\tR\x10sourceResourceId\x12O\n" +
+	"\fauto_upgrade\x18\f \x01(\v2,.manager.admin.v1.ClusterServiceUpgradeStateR\vautoUpgrade\"\xe9\x02\n" +
+	"\x1bClusterServiceUpgradePolicy\x12\x18\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\x12\x1a\n" +
+	"\bworkload\x18\x02 \x01(\tR\bworkload\x12\x1c\n" +
+	"\tcontainer\x18\x03 \x01(\tR\tcontainer\x12)\n" +
+	"\x10interval_minutes\x18\x04 \x01(\x05R\x0fintervalMinutes\x12\x14\n" +
+	"\x05scope\x18\x05 \x01(\tR\x05scope\x12\x16\n" +
+	"\x06manual\x18\x06 \x01(\bR\x06manual\x12!\n" +
+	"\fwindow_start\x18\a \x01(\tR\vwindowStart\x12\x1d\n" +
+	"\n" +
+	"window_end\x18\b \x01(\tR\twindowEnd\x12'\n" +
+	"\x0ftimeout_seconds\x18\t \x01(\x05R\x0etimeoutSeconds\x12\x1a\n" +
+	"\brollback\x18\n" +
+	" \x01(\bR\brollback\x12\x16\n" +
+	"\x06notify\x18\v \x01(\bR\x06notify\"\xca\x02\n" +
+	"\x1aClusterServiceUpgradeState\x12E\n" +
+	"\x06policy\x18\x01 \x01(\v2-.manager.admin.v1.ClusterServiceUpgradePolicyR\x06policy\x12#\n" +
+	"\rcurrent_image\x18\x02 \x01(\tR\fcurrentImage\x12\x1d\n" +
+	"\n" +
+	"latest_tag\x18\x03 \x01(\tR\tlatestTag\x120\n" +
+	"\x14candidate_version_id\x18\x04 \x01(\tR\x12candidateVersionId\x12\x1d\n" +
+	"\n" +
+	"checked_at\x18\x05 \x01(\tR\tcheckedAt\x12\x14\n" +
+	"\x05phase\x18\x06 \x01(\tR\x05phase\x12\x1a\n" +
+	"\brevision\x18\b \x01(\tR\brevision\x12\x18\n" +
+	"\amessage\x18\t \x01(\tR\amessageJ\x04\b\a\x10\b\"\xed\x01\n" +
 	"\x14ClusterServiceDetail\x12B\n" +
 	"\vapplication\x18\x01 \x01(\v2 .manager.admin.v1.ClusterServiceR\vapplication\x12C\n" +
 	"\bversions\x18\x02 \x03(\v2'.manager.admin.v1.ClusterServiceVersionR\bversions\x12L\n" +
@@ -2042,7 +2362,7 @@ const file_manager_admin_v1_cluster_service_proto_rawDesc = "" +
 	"$PreviewClusterServiceManifestRequest\x12D\n" +
 	"\x17manifest_content_secret\x18\x01 \x01(\tB\f\xbaH\tr\a \x01(\x80\x80\x80\x02R\x15manifestContentSecret\"a\n" +
 	"\x17ClusterServiceResources\x12F\n" +
-	"\tresources\x18\x01 \x03(\v2(.manager.admin.v1.ClusterServiceResourceR\tresources\"\xb7\x03\n" +
+	"\tresources\x18\x01 \x03(\v2(.manager.admin.v1.ClusterServiceResourceR\tresources\"\xe6\x04\n" +
 	" SaveClusterServiceVersionRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x125\n" +
 	"\x12cluster_service_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x10clusterServiceId\x12#\n" +
@@ -2053,7 +2373,13 @@ const file_manager_admin_v1_cluster_service_proto_rawDesc = "" +
 	"\x0fbase_version_id\x18\x06 \x01(\tR\rbaseVersionId\x12'\n" +
 	"\x0fexpected_digest\x18\a \x01(\tR\x0eexpectedDigest\x12C\n" +
 	"\x18retained_resource_hashes\x18\b \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xc8\x01R\x16retainedResourceHashes\x12+\n" +
-	"\x11replace_resources\x18\t \x01(\bR\x10replaceResources\"c\n" +
+	"\x11replace_resources\x18\t \x01(\bR\x10replaceResources\x12&\n" +
+	"\n" +
+	"cluster_id\x18\n" +
+	" \x01(\tB\a\xbaH\x04r\x02\x10\x01R\tclusterId\x12'\n" +
+	"\tnamespace\x18\v \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\tnamespace\x12!\n" +
+	"\fpreview_only\x18\f \x01(\bR\vpreviewOnly\x129\n" +
+	"\x14expected_plan_digest\x18\r \x01(\tB\a\xbaH\x04r\x02\x18@R\x12expectedPlanDigest\"c\n" +
 	"\x1fGetClusterServiceVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12'\n" +
 	"\x0fexpected_digest\x18\x02 \x01(\tR\x0eexpectedDigest\"q\n" +
@@ -2066,17 +2392,21 @@ const file_manager_admin_v1_cluster_service_proto_rawDesc = "" +
 	"\x06source\x18\x03 \x01(\v2(.manager.admin.v1.ClusterServiceResourceR\x06source\x12@\n" +
 	"\x06target\x18\x04 \x01(\v2(.manager.admin.v1.ClusterServiceResourceR\x06target\"|\n" +
 	"$CompareClusterServiceVersionResponse\x12T\n" +
-	"\vdifferences\x18\x01 \x03(\v22.manager.admin.v1.ClusterServiceResourceDifferenceR\vdifferences\"\xeb\x02\n" +
+	"\vdifferences\x18\x01 \x03(\v22.manager.admin.v1.ClusterServiceResourceDifferenceR\vdifferences\"\xa6\x04\n" +
 	"\x1cClusterServiceReleaseRequest\x125\n" +
 	"\x12cluster_service_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x10clusterServiceId\x12&\n" +
 	"\n" +
 	"cluster_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\tclusterId\x12'\n" +
 	"\tnamespace\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\tnamespace\x12\x1d\n" +
 	"\n" +
-	"version_id\x18\x04 \x01(\tR\tversionId\x12C\n" +
-	"\x06action\x18\x05 \x01(\tB+\xbaH(r&R\x06deployR\aupgradeR\brollbackR\tuninstallR\x06action\x12-\n" +
+	"version_id\x18\x04 \x01(\tR\tversionId\x12j\n" +
+	"\x06action\x18\x05 \x01(\tBR\xbaHOrMR\x06deployR\aupgradeR\brollbackR\tuninstallR\vauto_configR\n" +
+	"auto_checkR\fauto_approveR\x06action\x12-\n" +
 	"\roperation_key\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\foperationKey\x120\n" +
-	"\x14expected_plan_digest\x18\a \x01(\tR\x12expectedPlanDigest\"\xae\x01\n" +
+	"\x14expected_plan_digest\x18\a \x01(\tR\x12expectedPlanDigest\x12P\n" +
+	"\fauto_upgrade\x18\b \x01(\v2-.manager.admin.v1.ClusterServiceUpgradePolicyR\vautoUpgrade\x12,\n" +
+	"\x0fpolicy_revision\x18\t \x01(\tH\x00R\x0epolicyRevision\x88\x01\x01B\x12\n" +
+	"\x10_policy_revision\"\xae\x01\n" +
 	"\x19ClusterServiceReleaseItem\x12\x1f\n" +
 	"\vapi_version\x18\x01 \x01(\tR\n" +
 	"apiVersion\x12\x12\n" +
@@ -2145,81 +2475,87 @@ func file_manager_admin_v1_cluster_service_proto_rawDescGZIP() []byte {
 	return file_manager_admin_v1_cluster_service_proto_rawDescData
 }
 
-var file_manager_admin_v1_cluster_service_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_manager_admin_v1_cluster_service_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
 var file_manager_admin_v1_cluster_service_proto_goTypes = []any{
 	(*ClusterService)(nil),                          // 0: manager.admin.v1.ClusterService
 	(*ClusterServiceVersion)(nil),                   // 1: manager.admin.v1.ClusterServiceVersion
 	(*ClusterServiceResource)(nil),                  // 2: manager.admin.v1.ClusterServiceResource
 	(*ClusterServiceDeployment)(nil),                // 3: manager.admin.v1.ClusterServiceDeployment
-	(*ClusterServiceDetail)(nil),                    // 4: manager.admin.v1.ClusterServiceDetail
-	(*ClusterServiceVersionDetail)(nil),             // 5: manager.admin.v1.ClusterServiceVersionDetail
-	(*PageClusterServiceRequest)(nil),               // 6: manager.admin.v1.PageClusterServiceRequest
-	(*PageClusterServiceResponse)(nil),              // 7: manager.admin.v1.PageClusterServiceResponse
-	(*GetClusterServiceRequest)(nil),                // 8: manager.admin.v1.GetClusterServiceRequest
-	(*RegisterDiscoveredClusterServiceRequest)(nil), // 9: manager.admin.v1.RegisterDiscoveredClusterServiceRequest
-	(*SaveClusterServiceRequest)(nil),               // 10: manager.admin.v1.SaveClusterServiceRequest
-	(*PreviewClusterServiceManifestRequest)(nil),    // 11: manager.admin.v1.PreviewClusterServiceManifestRequest
-	(*ClusterServiceResources)(nil),                 // 12: manager.admin.v1.ClusterServiceResources
-	(*SaveClusterServiceVersionRequest)(nil),        // 13: manager.admin.v1.SaveClusterServiceVersionRequest
-	(*GetClusterServiceVersionRequest)(nil),         // 14: manager.admin.v1.GetClusterServiceVersionRequest
-	(*CompareClusterServiceVersionRequest)(nil),     // 15: manager.admin.v1.CompareClusterServiceVersionRequest
-	(*ClusterServiceResourceDifference)(nil),        // 16: manager.admin.v1.ClusterServiceResourceDifference
-	(*CompareClusterServiceVersionResponse)(nil),    // 17: manager.admin.v1.CompareClusterServiceVersionResponse
-	(*ClusterServiceReleaseRequest)(nil),            // 18: manager.admin.v1.ClusterServiceReleaseRequest
-	(*ClusterServiceReleaseItem)(nil),               // 19: manager.admin.v1.ClusterServiceReleaseItem
-	(*ClusterServiceReleaseResult)(nil),             // 20: manager.admin.v1.ClusterServiceReleaseResult
-	(*ListClusterServiceReleasesRequest)(nil),       // 21: manager.admin.v1.ListClusterServiceReleasesRequest
-	(*ClusterServiceReleaseRecord)(nil),             // 22: manager.admin.v1.ClusterServiceReleaseRecord
-	(*ListClusterServiceReleasesResponse)(nil),      // 23: manager.admin.v1.ListClusterServiceReleasesResponse
-	(*emptypb.Empty)(nil),                           // 24: google.protobuf.Empty
+	(*ClusterServiceUpgradePolicy)(nil),             // 4: manager.admin.v1.ClusterServiceUpgradePolicy
+	(*ClusterServiceUpgradeState)(nil),              // 5: manager.admin.v1.ClusterServiceUpgradeState
+	(*ClusterServiceDetail)(nil),                    // 6: manager.admin.v1.ClusterServiceDetail
+	(*ClusterServiceVersionDetail)(nil),             // 7: manager.admin.v1.ClusterServiceVersionDetail
+	(*PageClusterServiceRequest)(nil),               // 8: manager.admin.v1.PageClusterServiceRequest
+	(*PageClusterServiceResponse)(nil),              // 9: manager.admin.v1.PageClusterServiceResponse
+	(*GetClusterServiceRequest)(nil),                // 10: manager.admin.v1.GetClusterServiceRequest
+	(*RegisterDiscoveredClusterServiceRequest)(nil), // 11: manager.admin.v1.RegisterDiscoveredClusterServiceRequest
+	(*SaveClusterServiceRequest)(nil),               // 12: manager.admin.v1.SaveClusterServiceRequest
+	(*PreviewClusterServiceManifestRequest)(nil),    // 13: manager.admin.v1.PreviewClusterServiceManifestRequest
+	(*ClusterServiceResources)(nil),                 // 14: manager.admin.v1.ClusterServiceResources
+	(*SaveClusterServiceVersionRequest)(nil),        // 15: manager.admin.v1.SaveClusterServiceVersionRequest
+	(*GetClusterServiceVersionRequest)(nil),         // 16: manager.admin.v1.GetClusterServiceVersionRequest
+	(*CompareClusterServiceVersionRequest)(nil),     // 17: manager.admin.v1.CompareClusterServiceVersionRequest
+	(*ClusterServiceResourceDifference)(nil),        // 18: manager.admin.v1.ClusterServiceResourceDifference
+	(*CompareClusterServiceVersionResponse)(nil),    // 19: manager.admin.v1.CompareClusterServiceVersionResponse
+	(*ClusterServiceReleaseRequest)(nil),            // 20: manager.admin.v1.ClusterServiceReleaseRequest
+	(*ClusterServiceReleaseItem)(nil),               // 21: manager.admin.v1.ClusterServiceReleaseItem
+	(*ClusterServiceReleaseResult)(nil),             // 22: manager.admin.v1.ClusterServiceReleaseResult
+	(*ListClusterServiceReleasesRequest)(nil),       // 23: manager.admin.v1.ListClusterServiceReleasesRequest
+	(*ClusterServiceReleaseRecord)(nil),             // 24: manager.admin.v1.ClusterServiceReleaseRecord
+	(*ListClusterServiceReleasesResponse)(nil),      // 25: manager.admin.v1.ListClusterServiceReleasesResponse
+	(*emptypb.Empty)(nil),                           // 26: google.protobuf.Empty
 }
 var file_manager_admin_v1_cluster_service_proto_depIdxs = []int32{
-	0,  // 0: manager.admin.v1.ClusterServiceDetail.application:type_name -> manager.admin.v1.ClusterService
-	1,  // 1: manager.admin.v1.ClusterServiceDetail.versions:type_name -> manager.admin.v1.ClusterServiceVersion
-	3,  // 2: manager.admin.v1.ClusterServiceDetail.deployments:type_name -> manager.admin.v1.ClusterServiceDeployment
-	1,  // 3: manager.admin.v1.ClusterServiceVersionDetail.version:type_name -> manager.admin.v1.ClusterServiceVersion
-	2,  // 4: manager.admin.v1.ClusterServiceVersionDetail.resources:type_name -> manager.admin.v1.ClusterServiceResource
-	0,  // 5: manager.admin.v1.PageClusterServiceResponse.applications:type_name -> manager.admin.v1.ClusterService
-	2,  // 6: manager.admin.v1.ClusterServiceResources.resources:type_name -> manager.admin.v1.ClusterServiceResource
-	2,  // 7: manager.admin.v1.ClusterServiceResourceDifference.source:type_name -> manager.admin.v1.ClusterServiceResource
-	2,  // 8: manager.admin.v1.ClusterServiceResourceDifference.target:type_name -> manager.admin.v1.ClusterServiceResource
-	16, // 9: manager.admin.v1.CompareClusterServiceVersionResponse.differences:type_name -> manager.admin.v1.ClusterServiceResourceDifference
-	19, // 10: manager.admin.v1.ClusterServiceReleaseResult.items:type_name -> manager.admin.v1.ClusterServiceReleaseItem
-	19, // 11: manager.admin.v1.ClusterServiceReleaseRecord.items:type_name -> manager.admin.v1.ClusterServiceReleaseItem
-	22, // 12: manager.admin.v1.ListClusterServiceReleasesResponse.releases:type_name -> manager.admin.v1.ClusterServiceReleaseRecord
-	6,  // 13: manager.admin.v1.ClusterServiceService.PageClusterService:input_type -> manager.admin.v1.PageClusterServiceRequest
-	21, // 14: manager.admin.v1.ClusterServiceService.ListClusterServiceReleases:input_type -> manager.admin.v1.ListClusterServiceReleasesRequest
-	8,  // 15: manager.admin.v1.ClusterServiceService.GetClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
-	9,  // 16: manager.admin.v1.ClusterServiceService.RegisterDiscoveredClusterService:input_type -> manager.admin.v1.RegisterDiscoveredClusterServiceRequest
-	8,  // 17: manager.admin.v1.ClusterServiceService.SyncDiscoveredClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
-	10, // 18: manager.admin.v1.ClusterServiceService.SaveClusterService:input_type -> manager.admin.v1.SaveClusterServiceRequest
-	8,  // 19: manager.admin.v1.ClusterServiceService.DeleteClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
-	11, // 20: manager.admin.v1.ClusterServiceService.PreviewClusterServiceManifest:input_type -> manager.admin.v1.PreviewClusterServiceManifestRequest
-	13, // 21: manager.admin.v1.ClusterServiceService.SaveClusterServiceVersion:input_type -> manager.admin.v1.SaveClusterServiceVersionRequest
-	15, // 22: manager.admin.v1.ClusterServiceService.CompareClusterServiceVersion:input_type -> manager.admin.v1.CompareClusterServiceVersionRequest
-	14, // 23: manager.admin.v1.ClusterServiceService.GetClusterServiceVersion:input_type -> manager.admin.v1.GetClusterServiceVersionRequest
-	14, // 24: manager.admin.v1.ClusterServiceService.PublishClusterServiceVersion:input_type -> manager.admin.v1.GetClusterServiceVersionRequest
-	18, // 25: manager.admin.v1.ClusterServiceService.PreviewClusterServiceRelease:input_type -> manager.admin.v1.ClusterServiceReleaseRequest
-	18, // 26: manager.admin.v1.ClusterServiceService.RunClusterServiceRelease:input_type -> manager.admin.v1.ClusterServiceReleaseRequest
-	7,  // 27: manager.admin.v1.ClusterServiceService.PageClusterService:output_type -> manager.admin.v1.PageClusterServiceResponse
-	23, // 28: manager.admin.v1.ClusterServiceService.ListClusterServiceReleases:output_type -> manager.admin.v1.ListClusterServiceReleasesResponse
-	4,  // 29: manager.admin.v1.ClusterServiceService.GetClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
-	4,  // 30: manager.admin.v1.ClusterServiceService.RegisterDiscoveredClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
-	4,  // 31: manager.admin.v1.ClusterServiceService.SyncDiscoveredClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
-	0,  // 32: manager.admin.v1.ClusterServiceService.SaveClusterService:output_type -> manager.admin.v1.ClusterService
-	24, // 33: manager.admin.v1.ClusterServiceService.DeleteClusterService:output_type -> google.protobuf.Empty
-	12, // 34: manager.admin.v1.ClusterServiceService.PreviewClusterServiceManifest:output_type -> manager.admin.v1.ClusterServiceResources
-	1,  // 35: manager.admin.v1.ClusterServiceService.SaveClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersion
-	17, // 36: manager.admin.v1.ClusterServiceService.CompareClusterServiceVersion:output_type -> manager.admin.v1.CompareClusterServiceVersionResponse
-	5,  // 37: manager.admin.v1.ClusterServiceService.GetClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersionDetail
-	1,  // 38: manager.admin.v1.ClusterServiceService.PublishClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersion
-	20, // 39: manager.admin.v1.ClusterServiceService.PreviewClusterServiceRelease:output_type -> manager.admin.v1.ClusterServiceReleaseResult
-	20, // 40: manager.admin.v1.ClusterServiceService.RunClusterServiceRelease:output_type -> manager.admin.v1.ClusterServiceReleaseResult
-	27, // [27:41] is the sub-list for method output_type
-	13, // [13:27] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	22, // 0: manager.admin.v1.ClusterServiceVersion.preview:type_name -> manager.admin.v1.ClusterServiceReleaseResult
+	5,  // 1: manager.admin.v1.ClusterServiceDeployment.auto_upgrade:type_name -> manager.admin.v1.ClusterServiceUpgradeState
+	4,  // 2: manager.admin.v1.ClusterServiceUpgradeState.policy:type_name -> manager.admin.v1.ClusterServiceUpgradePolicy
+	0,  // 3: manager.admin.v1.ClusterServiceDetail.application:type_name -> manager.admin.v1.ClusterService
+	1,  // 4: manager.admin.v1.ClusterServiceDetail.versions:type_name -> manager.admin.v1.ClusterServiceVersion
+	3,  // 5: manager.admin.v1.ClusterServiceDetail.deployments:type_name -> manager.admin.v1.ClusterServiceDeployment
+	1,  // 6: manager.admin.v1.ClusterServiceVersionDetail.version:type_name -> manager.admin.v1.ClusterServiceVersion
+	2,  // 7: manager.admin.v1.ClusterServiceVersionDetail.resources:type_name -> manager.admin.v1.ClusterServiceResource
+	0,  // 8: manager.admin.v1.PageClusterServiceResponse.applications:type_name -> manager.admin.v1.ClusterService
+	2,  // 9: manager.admin.v1.ClusterServiceResources.resources:type_name -> manager.admin.v1.ClusterServiceResource
+	2,  // 10: manager.admin.v1.ClusterServiceResourceDifference.source:type_name -> manager.admin.v1.ClusterServiceResource
+	2,  // 11: manager.admin.v1.ClusterServiceResourceDifference.target:type_name -> manager.admin.v1.ClusterServiceResource
+	18, // 12: manager.admin.v1.CompareClusterServiceVersionResponse.differences:type_name -> manager.admin.v1.ClusterServiceResourceDifference
+	4,  // 13: manager.admin.v1.ClusterServiceReleaseRequest.auto_upgrade:type_name -> manager.admin.v1.ClusterServiceUpgradePolicy
+	21, // 14: manager.admin.v1.ClusterServiceReleaseResult.items:type_name -> manager.admin.v1.ClusterServiceReleaseItem
+	21, // 15: manager.admin.v1.ClusterServiceReleaseRecord.items:type_name -> manager.admin.v1.ClusterServiceReleaseItem
+	24, // 16: manager.admin.v1.ListClusterServiceReleasesResponse.releases:type_name -> manager.admin.v1.ClusterServiceReleaseRecord
+	8,  // 17: manager.admin.v1.ClusterServiceService.PageClusterService:input_type -> manager.admin.v1.PageClusterServiceRequest
+	23, // 18: manager.admin.v1.ClusterServiceService.ListClusterServiceReleases:input_type -> manager.admin.v1.ListClusterServiceReleasesRequest
+	10, // 19: manager.admin.v1.ClusterServiceService.GetClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
+	11, // 20: manager.admin.v1.ClusterServiceService.RegisterDiscoveredClusterService:input_type -> manager.admin.v1.RegisterDiscoveredClusterServiceRequest
+	10, // 21: manager.admin.v1.ClusterServiceService.SyncDiscoveredClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
+	12, // 22: manager.admin.v1.ClusterServiceService.SaveClusterService:input_type -> manager.admin.v1.SaveClusterServiceRequest
+	10, // 23: manager.admin.v1.ClusterServiceService.DeleteClusterService:input_type -> manager.admin.v1.GetClusterServiceRequest
+	13, // 24: manager.admin.v1.ClusterServiceService.PreviewClusterServiceManifest:input_type -> manager.admin.v1.PreviewClusterServiceManifestRequest
+	15, // 25: manager.admin.v1.ClusterServiceService.SaveClusterServiceVersion:input_type -> manager.admin.v1.SaveClusterServiceVersionRequest
+	17, // 26: manager.admin.v1.ClusterServiceService.CompareClusterServiceVersion:input_type -> manager.admin.v1.CompareClusterServiceVersionRequest
+	16, // 27: manager.admin.v1.ClusterServiceService.GetClusterServiceVersion:input_type -> manager.admin.v1.GetClusterServiceVersionRequest
+	16, // 28: manager.admin.v1.ClusterServiceService.PublishClusterServiceVersion:input_type -> manager.admin.v1.GetClusterServiceVersionRequest
+	20, // 29: manager.admin.v1.ClusterServiceService.PreviewClusterServiceRelease:input_type -> manager.admin.v1.ClusterServiceReleaseRequest
+	20, // 30: manager.admin.v1.ClusterServiceService.RunClusterServiceRelease:input_type -> manager.admin.v1.ClusterServiceReleaseRequest
+	9,  // 31: manager.admin.v1.ClusterServiceService.PageClusterService:output_type -> manager.admin.v1.PageClusterServiceResponse
+	25, // 32: manager.admin.v1.ClusterServiceService.ListClusterServiceReleases:output_type -> manager.admin.v1.ListClusterServiceReleasesResponse
+	6,  // 33: manager.admin.v1.ClusterServiceService.GetClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
+	6,  // 34: manager.admin.v1.ClusterServiceService.RegisterDiscoveredClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
+	6,  // 35: manager.admin.v1.ClusterServiceService.SyncDiscoveredClusterService:output_type -> manager.admin.v1.ClusterServiceDetail
+	0,  // 36: manager.admin.v1.ClusterServiceService.SaveClusterService:output_type -> manager.admin.v1.ClusterService
+	26, // 37: manager.admin.v1.ClusterServiceService.DeleteClusterService:output_type -> google.protobuf.Empty
+	14, // 38: manager.admin.v1.ClusterServiceService.PreviewClusterServiceManifest:output_type -> manager.admin.v1.ClusterServiceResources
+	1,  // 39: manager.admin.v1.ClusterServiceService.SaveClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersion
+	19, // 40: manager.admin.v1.ClusterServiceService.CompareClusterServiceVersion:output_type -> manager.admin.v1.CompareClusterServiceVersionResponse
+	7,  // 41: manager.admin.v1.ClusterServiceService.GetClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersionDetail
+	1,  // 42: manager.admin.v1.ClusterServiceService.PublishClusterServiceVersion:output_type -> manager.admin.v1.ClusterServiceVersion
+	22, // 43: manager.admin.v1.ClusterServiceService.PreviewClusterServiceRelease:output_type -> manager.admin.v1.ClusterServiceReleaseResult
+	22, // 44: manager.admin.v1.ClusterServiceService.RunClusterServiceRelease:output_type -> manager.admin.v1.ClusterServiceReleaseResult
+	31, // [31:45] is the sub-list for method output_type
+	17, // [17:31] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_manager_admin_v1_cluster_service_proto_init() }
@@ -2227,13 +2563,14 @@ func file_manager_admin_v1_cluster_service_proto_init() {
 	if File_manager_admin_v1_cluster_service_proto != nil {
 		return
 	}
+	file_manager_admin_v1_cluster_service_proto_msgTypes[20].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_manager_admin_v1_cluster_service_proto_rawDesc), len(file_manager_admin_v1_cluster_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   24,
+			NumMessages:   26,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

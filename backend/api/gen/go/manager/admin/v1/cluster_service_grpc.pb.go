@@ -59,7 +59,7 @@ type ClusterServiceServiceClient interface {
 	DeleteClusterService(ctx context.Context, in *GetClusterServiceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 解析多资源 YAML 并预览资源列表。
 	PreviewClusterServiceManifest(ctx context.Context, in *PreviewClusterServiceManifestRequest, opts ...grpc.CallOption) (*ClusterServiceResources, error)
-	// 保存应用草稿版本，可由现有版本复制或由完整清单创建。
+	// 预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。
 	SaveClusterServiceVersion(ctx context.Context, in *SaveClusterServiceVersionRequest, opts ...grpc.CallOption) (*ClusterServiceVersion, error)
 	// 比较同一应用两个版本的资源快照。
 	CompareClusterServiceVersion(ctx context.Context, in *CompareClusterServiceVersionRequest, opts ...grpc.CallOption) (*CompareClusterServiceVersionResponse, error)
@@ -243,7 +243,7 @@ type ClusterServiceServiceServer interface {
 	DeleteClusterService(context.Context, *GetClusterServiceRequest) (*emptypb.Empty, error)
 	// 解析多资源 YAML 并预览资源列表。
 	PreviewClusterServiceManifest(context.Context, *PreviewClusterServiceManifestRequest) (*ClusterServiceResources, error)
-	// 保存应用草稿版本，可由现有版本复制或由完整清单创建。
+	// 预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。
 	SaveClusterServiceVersion(context.Context, *SaveClusterServiceVersionRequest) (*ClusterServiceVersion, error)
 	// 比较同一应用两个版本的资源快照。
 	CompareClusterServiceVersion(context.Context, *CompareClusterServiceVersionRequest) (*CompareClusterServiceVersionResponse, error)

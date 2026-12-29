@@ -449,7 +449,7 @@ paths:
         post:
             tags:
                 - ClusterServiceService
-            description: 保存应用草稿版本，可由现有版本复制或由完整清单创建。
+            description: 预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。
             operationId: ClusterServiceService_SaveClusterServiceVersion
             requestBody:
                 content:
@@ -3303,6 +3303,8 @@ components:
                     type: string
                 source_resource_id:
                     type: string
+                auto_upgrade:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceUpgradeState'
             description: 部署实例。
         manager.admin.v1.ClusterServiceDetail:
             type: object
@@ -3376,6 +3378,10 @@ components:
                     type: string
                 expected_plan_digest:
                     type: string
+                auto_upgrade:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceUpgradePolicy'
+                policy_revision:
+                    type: string
             description: 应用发布请求。
         manager.admin.v1.ClusterServiceReleaseResult:
             type: object
@@ -3447,6 +3453,54 @@ components:
                     items:
                         $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
             description: 应用资源预览结果。
+        manager.admin.v1.ClusterServiceUpgradePolicy:
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+                workload:
+                    type: string
+                container:
+                    type: string
+                interval_minutes:
+                    type: integer
+                    format: int32
+                scope:
+                    type: string
+                manual:
+                    type: boolean
+                window_start:
+                    type: string
+                window_end:
+                    type: string
+                timeout_seconds:
+                    type: integer
+                    format: int32
+                rollback:
+                    type: boolean
+                notify:
+                    type: boolean
+            description: 部署实例自动升级策略，仓库地址取自已发布版本。
+        manager.admin.v1.ClusterServiceUpgradeState:
+            type: object
+            properties:
+                policy:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceUpgradePolicy'
+                current_image:
+                    type: string
+                latest_tag:
+                    type: string
+                candidate_version_id:
+                    type: string
+                checked_at:
+                    type: string
+                phase:
+                    type: string
+                revision:
+                    type: string
+                message:
+                    type: string
+            description: 自动升级检测、候选版本和执行状态。
         manager.admin.v1.ClusterServiceVersion:
             type: object
             properties:
@@ -3473,6 +3527,10 @@ components:
                     type: string
                 updated_at:
                     type: string
+                preview:
+                    allOf:
+                        - $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseResult'
+                    description: 仅预检时返回，不创建版本。
             description: 应用版本。
         manager.admin.v1.ClusterServiceVersionDetail:
             type: object
@@ -5112,7 +5170,17 @@ components:
                     description: 需要保留且未编辑的已有资源，通过资源身份摘要关联。
                 replace_resources:
                     type: boolean
-                    description: 替换草稿资源列表时必须明确确认，包括清空全部资源。
+                    description: 替换草稿资源列表时必须明确确认。
+                cluster_id:
+                    type: string
+                namespace:
+                    type: string
+                preview_only:
+                    type: boolean
+                    description: 仅做集群预检，不保存草稿。
+                expected_plan_digest:
+                    type: string
+                    description: 保存时传入预检成功返回的 preview.plan_digest。
             description: 保存版本草稿请求，摘要用于并发编辑校验。
         manager.admin.v1.TestClusterConnectionRequest:
             type: object

@@ -17,6 +17,11 @@ const actionKeys = new Map([
   ['scale', 'manager.kube.operation_scale'],
   ['deploy', 'manager.kube.application.deploy'],
   ['upgrade', 'manager.kube.application.upgrade'],
+  ['auto_upgrade', 'manager.kube.application.auto_upgrade'],
+  ['auto_rollback', 'manager.kube.application.auto_rollback'],
+  ['auto_config', 'manager.kube.application.auto_config'],
+  ['auto_check', 'manager.kube.application.auto_check'],
+  ['auto_approve', 'manager.kube.application.auto_approve'],
   ['rollback', 'manager.kube.application.rollback'],
   ['uninstall', 'manager.kube.application.uninstall'],
 ]);

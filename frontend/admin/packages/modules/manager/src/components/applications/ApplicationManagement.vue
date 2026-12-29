@@ -52,7 +52,7 @@
             <el-descriptions-item v-if="scope.label(detail.application)" :label="label('project')">{{ scope.label(detail.application) }}</el-descriptions-item><el-descriptions-item :label="label('latest_version')">{{ detail.application.latest_version || '—' }}</el-descriptions-item>
             <el-descriptions-item :label="label('deployments')">{{ detail.application.deployment_count ?? detail.deployments.length }}</el-descriptions-item><el-descriptions-item :label="label('remark')">{{ detail.application.remark }}</el-descriptions-item>
           </el-descriptions>
-          <el-space class="toolbar"><el-button v-if="!external && BUTTONS['kube:application:version']" type="primary" :icon="CirclePlus" @click="openVersionEditor()">{{ label('new_version') }}</el-button><el-button v-if="!external && BUTTONS['kube:operation:deploy']" :icon="Promotion" :disabled="!published.length" @click="openRelease()">{{ label('deploy') }}</el-button></el-space>
+          <el-space class="toolbar"><el-button v-if="canEditVersion" type="primary" :icon="CirclePlus" @click="openVersionEditor()">{{ label('new_version') }}</el-button><el-button v-if="!external && BUTTONS['kube:operation:deploy']" :icon="Promotion" :disabled="!published.length" @click="openRelease()">{{ label('deploy') }}</el-button></el-space>
         </el-tab-pane>
         <el-tab-pane :label="label('resources')" name="resources">
           <SearchForm :columns="[{ prop: 'version', label: label('version') }]" :search-col="2" :search="loadResourceVersion" :reset="() => {}" :show-operation="false">
@@ -94,8 +94,8 @@
               { prop: 'created_at', label: label('created_at'), render: ({ row }) => displayTime(row.created_at), minWidth: 190 },
               { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
                 { label: label('resources'), type: 'primary', link: true, icon: Box, onClick: ({ row }) => selectVersion(row.id) },
-                { label: label('edit_draft'), type: 'primary', link: true, icon: EditPen, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version']) && (row.status===1)), onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
-                { label: label('copy_version'), type: 'primary', link: true, icon: CopyDocument, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version']) && (row.status!==1)), onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
+                { label: label('edit_draft'), type: 'primary', link: true, icon: EditPen, hidden: ({ row }) => !canEditVersion || row.status !== 1, onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
+                { label: label('copy_version'), type: 'primary', link: true, icon: CopyDocument, hidden: ({ row }) => !canEditVersion || row.status === 1, onClick: ({ row, $index }) => { openVersionEditor(row as ClusterServiceVersion,row.status===1) } },
                 { label: label('publish'), type: 'success', link: true, icon: Promotion, hidden: ({ row }) => !((!external && BUTTONS['kube:application:version'] && row.status===1)), onClick: ({ row, $index }) => publish(row as ClusterServiceVersion) }
               ] }
             ]">
@@ -110,15 +110,18 @@
               { prop: 'namespace', label: label('namespace') },
               { prop: 'current_version', label: label('current_version') },
               { prop: 'desired_version', label: label('desired_version') },
+              { prop: 'auto_upgrade', label: label('auto_upgrade'), minWidth: 130 },
               { prop: 'status', label: label('status') },
               { prop: 'operation', label: t('common.field.action'), fixed: 'right', cellType: 'actions', actions: [
                 { label: label('runtime_resources'), type: 'primary', link: true, icon: Monitor, onClick: ({ row }) => { runtimeDeploymentId=row.id;active='runtime' } },
                 { label: label('release'), type: 'primary', link: true, icon: Promotion, hidden: ({ row }) => !((!external && BUTTONS['kube:operation:deploy'] && row.status!==6)), onClick: ({ row, $index }) => openRelease(row as ClusterServiceDeployment) },
+                { label: label('auto_upgrade'), type: 'primary', link: true, icon: Refresh, hidden: ({ row }) => !canAutoUpgrade || !row.current_version_id || row.status === 6, onClick: ({ row }) => openUpgrade(row as ClusterServiceDeployment) },
                 { label: label('release_history'), type: 'primary', link: true, icon: Timer, onClick: ({ row }) => selectHistory(row.id) }
               ] }
             ]">
               <template #cluster="{ row }">{{ scope.label({cluster_id:row.cluster_id}) }}</template>
               <template #current_version="{ row }">{{ versionName(row.current_version_id) }}</template>
+              <template #auto_upgrade="{ row }"><el-tag v-if="row.auto_upgrade" :type="['error','failed','preflight_failed','unknown','rolled_back'].includes(row.auto_upgrade.phase) ? 'warning' : 'info'">{{ label(`auto_phase_${row.auto_upgrade.phase}`) }}</el-tag><span v-else>—</span></template>
               <template #desired_version="{ row }">{{ versionName(row.desired_version_id) }}</template>
               <template #status="{ row }"><el-tag>{{ label(`deployment_status_${row.status}`) }}</el-tag></template>
             </ProTable>
@@ -165,8 +168,9 @@
         </el-tab-pane>
       </el-tabs>
     </ProDrawer>
-    <ApplicationVersionEditor v-if="editorVisible && detail?.application" v-model="editorVisible" append-to-body :application-id="detail.application.id" :base="editorSnapshot" :edit="editingDraft" @saved="refreshDetail" />
-    <ApplicationReleaseDialog v-if="releaseVisible && detail?.application" v-model="releaseVisible" :application-id="detail.application.id" :clusters="scope.clusters.value.filter(row=>row.tenant_id===detail?.application?.tenant_id)" :versions="detail.versions" :deployment="releaseDeployment" @released="refreshDetail" />
+    <ApplicationVersionEditor v-if="canEditVersion && editorVisible && detail?.application" v-model="editorVisible" append-to-body :application-id="detail.application.id" :clusters="applicationClusters" :deployments="detail.deployments" :base="editorSnapshot" :edit="editingDraft" @saved="refreshDetail" />
+    <ApplicationUpgradeDialog v-if="canAutoUpgrade && upgradeVisible && upgradeDeployment && detail" v-model="upgradeVisible" :deployment="upgradeDeployment" :versions="detail.versions" @changed="refreshDetail" />
+    <ApplicationReleaseDialog v-if="releaseVisible && detail?.application" v-model="releaseVisible" :application-id="detail.application.id" :clusters="applicationClusters" :versions="detail.versions" :deployment="releaseDeployment" @released="refreshDetail" />
     <ProDrawer v-model="yamlVisible" title="YAML" :size="900" class="kube-detail-drawer" append-to-body destroy-on-close>
       <pre v-if="yaml?.trim()" class="yaml">{{ yaml }}</pre>
       <el-empty v-else :image-size="64" />
@@ -231,6 +235,7 @@ import { useClusterScope } from '../clusters/cluster-scope';
 import { enumLabel } from '../shared/enums';
 import { applicationDetail } from './delivery';
 import ApplicationVersionEditor from './ApplicationVersionEditor.vue';
+import ApplicationUpgradeDialog from './ApplicationUpgradeDialog.vue';
 import ApplicationReleaseDialog from './ApplicationReleaseDialog.vue';
 import ApplicationReleaseItems from './ApplicationReleaseItems.vue';
 import { clusterServiceService as api } from '../../api/manager/admin/v1/cluster_service';
@@ -273,28 +278,37 @@ const form=reactive<SaveClusterServiceRequest>({id:'',tenant_id:'',project_id:''
 const importPreview=ref<ClusterServiceResource[]>([]);
 const previewVisible = ref(false);
 const detailVisible=ref(false); const detail=ref<ClusterServiceDetail>(); const active=ref('overview');
+const applicationClusters = computed(() => scope.clusters.value.filter(row => row.tenant_id === detail.value?.application?.tenant_id && row.name));
 const external=computed(()=>['helm','gitops','observed'].includes(detail.value?.application?.source??''));
+const canEditVersion = computed(() => !external.value && BUTTONS.value['kube:application:version'] && BUTTONS.value['kube:operation:deploy']);
+const canAutoUpgrade = computed(() => canEditVersion.value && BUTTONS.value['kube:application:auto-upgrade']);
 const published=computed(()=>detail.value?.versions.filter(item=>item.status===2) ?? []);
 const resourceVersion=ref(''); const snapshot=ref<ClusterServiceVersionDetail>(); const resourceCategory=ref('all');
 const categories=['all','workloads','network','config','storage','custom'];
 const filteredResources=computed(()=> (snapshot.value?.resources ?? []).filter(row => resourceCategory.value==='all' || category(row.kind)===resourceCategory.value));
 const resourceHeaderActions = computed<HeaderActionProps[]>(() => {
-  if (external.value || !BUTTONS.value['kube:application:version'] || !snapshot.value?.version) return [];
+  if (!canEditVersion.value || !snapshot.value?.version) return [];
   const version = snapshot.value.version;
   return [{ label: label(version.status === 1 ? 'edit_draft' : 'copy_version'), icon: version.status === 1 ? EditPen : CopyDocument, onClick: () => openVersionEditor(version, version.status === 1) }];
 });
 const deploymentHeaderActions = computed<HeaderActionProps[]>(() => {
   if (external.value || !BUTTONS.value['kube:operation:deploy']) return [];
-  return [{ label: label('deploy'), type: 'primary', icon: Promotion, disabled: () => !published.value.length, onClick: () => openRelease() }];
+  return [{ label: label('deploy'), type: 'primary', icon: Promotion, disabled: () => !published.value.length, onClick: () => openRelease() }, { label: label('auto_refresh'), icon: Refresh, onClick: refreshDetail }];
 });
 const versionHeaderActions = computed<HeaderActionProps[]>(() => {
   const actions: HeaderActionProps[] = [];
   if (external.value && BUTTONS.value['kube:application:version']) actions.push({ label: label('sync_external'), icon: Refresh, onClick: syncExternal });
-  if (!external.value && BUTTONS.value['kube:application:version']) actions.push({ label: label('new_version'), type: 'primary', icon: CirclePlus, onClick: () => openVersionEditor() });
+  if (canEditVersion.value) actions.push({ label: label('new_version'), type: 'primary', icon: CirclePlus, onClick: () => openVersionEditor() });
   actions.push({ label: label('compare'), icon: DataAnalysis, disabled: () => !compareFrom.value || !compareTo.value || compareFrom.value === compareTo.value, onClick: compareVersions });
   return actions;
 });
 const editorVisible=ref(false); const editorSnapshot=ref<ClusterServiceVersionDetail>(); const editingDraft=ref(false);
+const upgradeVisible = ref(false);
+const upgradeDeployment = ref<ClusterServiceDeployment>();
+function openUpgrade(row: ClusterServiceDeployment) {
+  upgradeDeployment.value = row;
+  upgradeVisible.value = true;
+}
 const releaseVisible=ref(false); const releaseDeployment=ref<ClusterServiceDeployment>();
 const yamlVisible=ref(false); const yaml=ref('');
 const compareFrom=ref(''); const compareTo=ref(''); const compareVisible=ref(false); const differences=ref<ClusterServiceResourceDifference[]>([]);

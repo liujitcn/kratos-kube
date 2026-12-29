@@ -38,6 +38,8 @@ export interface ClusterServiceVersion {
   updated_by: string;
   created_at: string;
   updated_at: string;
+  /** 仅预检时返回，不创建版本。 */
+  preview: ClusterServiceReleaseResult | undefined;
 }
 
 /** 版本资源配置，敏感资源的清单仅返回脱敏后的内容。 */
@@ -68,6 +70,34 @@ export interface ClusterServiceDeployment {
   updated_at: string;
   /** 外部交付来源的资源索引ID */
   source_resource_id: string;
+  auto_upgrade: ClusterServiceUpgradeState | undefined;
+}
+
+/** 部署实例自动升级策略，仓库地址取自已发布版本。 */
+export interface ClusterServiceUpgradePolicy {
+  enabled: boolean;
+  workload: string;
+  container: string;
+  interval_minutes: number;
+  scope: string;
+  manual: boolean;
+  window_start: string;
+  window_end: string;
+  timeout_seconds: number;
+  rollback: boolean;
+  notify: boolean;
+}
+
+/** 自动升级检测、候选版本和执行状态。 */
+export interface ClusterServiceUpgradeState {
+  policy: ClusterServiceUpgradePolicy | undefined;
+  current_image: string;
+  latest_tag: string;
+  candidate_version_id: string;
+  checked_at: string;
+  phase: string;
+  revision: string;
+  message: string;
 }
 
 /** 应用详情。 */
@@ -144,8 +174,14 @@ export interface SaveClusterServiceVersionRequest {
   expected_digest: string;
   /** 需要保留且未编辑的已有资源，通过资源身份摘要关联。 */
   retained_resource_hashes: string[];
-  /** 替换草稿资源列表时必须明确确认，包括清空全部资源。 */
+  /** 替换草稿资源列表时必须明确确认。 */
   replace_resources: boolean;
+  cluster_id: string;
+  namespace: string;
+  /** 仅做集群预检，不保存草稿。 */
+  preview_only: boolean;
+  /** 保存时传入预检成功返回的 preview.plan_digest。 */
+  expected_plan_digest: string;
 }
 
 /** 查询或发布版本请求。 */
@@ -182,6 +218,8 @@ export interface ClusterServiceReleaseRequest {
   action: string;
   operation_key: string;
   expected_plan_digest: string;
+  auto_upgrade: ClusterServiceUpgradePolicy | undefined;
+  policy_revision?: string | undefined;
 }
 
 /** 独立资源的预检或发布结果。 */
@@ -251,7 +289,7 @@ export interface ClusterServiceService {
   DeleteClusterService(request: GetClusterServiceRequest): Promise<Empty>;
   /** 解析多资源 YAML 并预览资源列表。 */
   PreviewClusterServiceManifest(request: PreviewClusterServiceManifestRequest): Promise<ClusterServiceResources>;
-  /** 保存应用草稿版本，可由现有版本复制或由完整清单创建。 */
+  /** 预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。 */
   SaveClusterServiceVersion(request: SaveClusterServiceVersionRequest): Promise<ClusterServiceVersion>;
   /** 比较同一应用两个版本的资源快照。 */
   CompareClusterServiceVersion(

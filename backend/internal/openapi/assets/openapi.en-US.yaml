@@ -449,7 +449,7 @@ paths:
         post:
             tags:
                 - ClusterServiceService
-            description: Save an application draft version by copying an existing version or importing a complete manifest.
+            description: Preview or save an application draft version. Saving requires the plan digest from a successful preview.
             operationId: ClusterServiceService_SaveClusterServiceVersion
             requestBody:
                 content:
@@ -3303,6 +3303,8 @@ components:
                     type: string
                 source_resource_id:
                     type: string
+                auto_upgrade:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceUpgradeState'
             description: Deployment instance.
         manager.admin.v1.ClusterServiceDetail:
             type: object
@@ -3376,6 +3378,10 @@ components:
                     type: string
                 expected_plan_digest:
                     type: string
+                auto_upgrade:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceUpgradePolicy'
+                policy_revision:
+                    type: string
             description: application release request.
         manager.admin.v1.ClusterServiceReleaseResult:
             type: object
@@ -3447,6 +3453,54 @@ components:
                     items:
                         $ref: '#/components/schemas/manager.admin.v1.ClusterServiceResource'
             description: application resource Preview result.
+        manager.admin.v1.ClusterServiceUpgradePolicy:
+            type: object
+            properties:
+                enabled:
+                    type: boolean
+                workload:
+                    type: string
+                container:
+                    type: string
+                interval_minutes:
+                    type: integer
+                    format: int32
+                scope:
+                    type: string
+                manual:
+                    type: boolean
+                window_start:
+                    type: string
+                window_end:
+                    type: string
+                timeout_seconds:
+                    type: integer
+                    format: int32
+                rollback:
+                    type: boolean
+                notify:
+                    type: boolean
+            description: Deployment upgrade policy using the repository from the published version.
+        manager.admin.v1.ClusterServiceUpgradeState:
+            type: object
+            properties:
+                policy:
+                    $ref: '#/components/schemas/manager.admin.v1.ClusterServiceUpgradePolicy'
+                current_image:
+                    type: string
+                latest_tag:
+                    type: string
+                candidate_version_id:
+                    type: string
+                checked_at:
+                    type: string
+                phase:
+                    type: string
+                revision:
+                    type: string
+                message:
+                    type: string
+            description: Automatic upgrade checks, candidate version and execution status.
         manager.admin.v1.ClusterServiceVersion:
             type: object
             properties:
@@ -3473,6 +3527,10 @@ components:
                     type: string
                 updated_at:
                     type: string
+                preview:
+                    allOf:
+                        - $ref: '#/components/schemas/manager.admin.v1.ClusterServiceReleaseResult'
+                    description: Returned only for a preview. No version is created.
             description: application version.
         manager.admin.v1.ClusterServiceVersionDetail:
             type: object
@@ -5112,7 +5170,17 @@ components:
                     description: Unedited existing resources to retain, identified by their resource identity digest.
                 replace_resources:
                     type: boolean
-                    description: Explicit confirmation is required to replace draft resources, including clearing all resources.
+                    description: Explicit confirmation is required to replace draft resources.
+                cluster_id:
+                    type: string
+                namespace:
+                    type: string
+                preview_only:
+                    type: boolean
+                    description: Run cluster preflight checks without saving the draft.
+                expected_plan_digest:
+                    type: string
+                    description: To save, supply preview.plan_digest from a successful preview.
             description: Request to save a draft version, using the digest for concurrent edit validation.
         manager.admin.v1.TestClusterConnectionRequest:
             type: object

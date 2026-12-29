@@ -1,9 +1,12 @@
 package module
 
 import (
+	"context"
+
 	"github.com/liujitcn/kratos-admin/backend/pkg/agent"
 	"github.com/liujitcn/kratos-core/module"
 	adminapi "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/admin"
 	v1 "github.com/liujitcn/kratos-kube/backend/internal/server/manager/admin/v1"
 	appv1 "github.com/liujitcn/kratos-kube/backend/internal/server/manager/app/v1"
 )
@@ -13,14 +16,17 @@ type ProjectModules module.Modules
 
 // ProjectAssembly 表示当前项目的协议模块与 AI 助手工具集合。
 type ProjectAssembly struct {
-	Modules    ProjectModules
-	AgentTools []agent.Tool
+	Modules         ProjectModules
+	AgentTools      []agent.Tool
+	RunUpgrades     func(context.Context) error
+	WaitForReleases func()
 }
 
-// NewModules 创建当前项目提供给 Core 的具名模块集合和 AI 助手工具。
+// NewModules 装配协议模块、助手工具和应用发布生命周期。
 func NewModules(
 	adminServices *v1.Services,
 	appServices *appv1.Services,
+	applications *admin.ClusterServiceCase,
 ) (ProjectAssembly, error) {
 	tools := make([]agent.Tool, 0, 45)
 	var item agent.Tool
@@ -250,5 +256,5 @@ func NewModules(
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	return ProjectAssembly{Modules: ProjectModules{adminServices, appServices}, AgentTools: tools}, nil
+	return ProjectAssembly{Modules: ProjectModules{adminServices, appServices}, AgentTools: tools, RunUpgrades: applications.RunDueUpgrades, WaitForReleases: applications.WaitForReleases}, nil
 }

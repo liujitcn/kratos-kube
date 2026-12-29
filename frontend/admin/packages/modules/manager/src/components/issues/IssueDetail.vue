@@ -13,12 +13,16 @@
       <el-descriptions-item :label="t('manager.kube.field.latest_summary')" :span="2">{{ issue.latest_summary || '—' }}</el-descriptions-item>
     </el-descriptions>
     <el-alert v-if="context?.coverage?.truncated" class="coverage" type="warning" :closable="false" :title="t('manager.kube.issue_context_truncated', { reason: context.coverage.limited_by })" />
-    <div class="actions">
-      <el-button size="small" :icon="Download" :loading="exporting" @click="exportContext('markdown')">{{ t('manager.kube.issue_export_markdown') }}</el-button>
-      <el-button size="small" :icon="Download" :loading="exporting" @click="exportContext('json')">{{ t('manager.kube.issue_export_json') }}</el-button>
-      <el-button v-if="Number(issue.handling_status) !== IssueHandlingStatus.ISSUE_HANDLING_STATUS_ACKNOWLEDGED" size="small" :icon="CircleCheck" @click="updateHandling(IssueHandlingStatus.ISSUE_HANDLING_STATUS_ACKNOWLEDGED)">{{ t('manager.kube.issue_acknowledge') }}</el-button>
-      <el-button v-if="Number(issue.handling_status) !== IssueHandlingStatus.ISSUE_HANDLING_STATUS_SUPPRESSED" size="small" :icon="CircleClose" type="warning" @click="updateHandling(IssueHandlingStatus.ISSUE_HANDLING_STATUS_SUPPRESSED)">{{ t('manager.kube.issue_suppress') }}</el-button>
-      <el-button v-if="Number(issue.handling_status) !== IssueHandlingStatus.ISSUE_HANDLING_STATUS_OPEN" size="small" :icon="Refresh" type="info" @click="updateHandling(IssueHandlingStatus.ISSUE_HANDLING_STATUS_OPEN)">{{ t('manager.kube.issue_reopen') }}</el-button>
+    <div v-if="canExport || canHandle" class="actions">
+      <template v-if="canExport">
+        <el-button size="small" :icon="Download" :loading="exporting" @click="exportContext('markdown')">{{ t('manager.kube.issue_export_markdown') }}</el-button>
+        <el-button size="small" :icon="Download" :loading="exporting" @click="exportContext('json')">{{ t('manager.kube.issue_export_json') }}</el-button>
+      </template>
+      <template v-if="canHandle">
+        <el-button v-if="Number(issue.handling_status) !== IssueHandlingStatus.ISSUE_HANDLING_STATUS_ACKNOWLEDGED" size="small" :icon="CircleCheck" @click="updateHandling(IssueHandlingStatus.ISSUE_HANDLING_STATUS_ACKNOWLEDGED)">{{ t('manager.kube.issue_acknowledge') }}</el-button>
+        <el-button v-if="Number(issue.handling_status) !== IssueHandlingStatus.ISSUE_HANDLING_STATUS_SUPPRESSED" size="small" :icon="CircleClose" type="warning" @click="updateHandling(IssueHandlingStatus.ISSUE_HANDLING_STATUS_SUPPRESSED)">{{ t('manager.kube.issue_suppress') }}</el-button>
+        <el-button v-if="Number(issue.handling_status) !== IssueHandlingStatus.ISSUE_HANDLING_STATUS_OPEN" size="small" :icon="Refresh" type="info" @click="updateHandling(IssueHandlingStatus.ISSUE_HANDLING_STATUS_OPEN)">{{ t('manager.kube.issue_reopen') }}</el-button>
+      </template>
     </div>
     <el-divider content-position="left">{{ t('manager.kube.issue_evidence') }}</el-divider>
     <el-empty v-if="!loading && !context?.evidence?.length" :description="t('manager.kube.no_issue_evidence')" />
@@ -36,8 +40,9 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { t } from "@liujitcn/kratos-admin-core";
+import { useAuthButtons } from "@liujitcn/kratos-admin-core/auth";
 import { ElMessage, ElMessageBox } from "element-plus";
 import { CircleCheck, CircleClose, Download, Refresh } from "@element-plus/icons-vue";
 import { issueService } from "../../api/manager/admin/v1/issue";
@@ -46,7 +51,11 @@ import type { IssueContext } from "../../rpc/manager/admin/v1/issue";
 import type { Row } from "../shared/types";
 
 const props = defineProps<{ row: Row }>();
+const { BUTTONS } = useAuthButtons();
 const issue = ref<Row>({ ...props.row });
+const canExport = computed(() => BUTTONS.value["kube:issue:export"]);
+// 后端只允许处置已持久化的异常项，告警、资源和评估投影只能查看或导出。
+const canHandle = computed(() => BUTTONS.value["kube:issue:handle"] && issue.value.id.startsWith("issue:"));
 const context = ref<IssueContext>();
 const loading = ref(false);
 const exporting = ref(false);

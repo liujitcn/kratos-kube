@@ -142,7 +142,7 @@ func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (Pr
 		Issue:          v1IssueService,
 		Metrics:        v1MetricsService,
 	}
-	projectAssembly, err := NewModules(services, v1Services)
+	projectAssembly, err := NewModules(services, v1Services, clusterServiceCase)
 	if err != nil {
 		return ProjectAssembly{}, nil, err
 	}

@@ -59,7 +59,7 @@ type ClusterServiceServiceHTTPServer interface {
 	RunClusterServiceRelease(context.Context, *ClusterServiceReleaseRequest) (*ClusterServiceReleaseResult, error)
 	// SaveClusterService 保存应用定义。
 	SaveClusterService(context.Context, *SaveClusterServiceRequest) (*ClusterService, error)
-	// SaveClusterServiceVersion 保存应用草稿版本，可由现有版本复制或由完整清单创建。
+	// SaveClusterServiceVersion 预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。
 	SaveClusterServiceVersion(context.Context, *SaveClusterServiceVersionRequest) (*ClusterServiceVersion, error)
 	// SyncDiscoveredClusterService 从实际交付来源同步已观测版本。
 	SyncDiscoveredClusterService(context.Context, *GetClusterServiceRequest) (*ClusterServiceDetail, error)
@@ -389,7 +389,7 @@ type ClusterServiceServiceHTTPClient interface {
 	RunClusterServiceRelease(ctx context.Context, req *ClusterServiceReleaseRequest, opts ...http.CallOption) (rsp *ClusterServiceReleaseResult, err error)
 	// SaveClusterService 保存应用定义。
 	SaveClusterService(ctx context.Context, req *SaveClusterServiceRequest, opts ...http.CallOption) (rsp *ClusterService, err error)
-	// SaveClusterServiceVersion 保存应用草稿版本，可由现有版本复制或由完整清单创建。
+	// SaveClusterServiceVersion 预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。
 	SaveClusterServiceVersion(ctx context.Context, req *SaveClusterServiceVersionRequest, opts ...http.CallOption) (rsp *ClusterServiceVersion, err error)
 	// SyncDiscoveredClusterService 从实际交付来源同步已观测版本。
 	SyncDiscoveredClusterService(ctx context.Context, req *GetClusterServiceRequest, opts ...http.CallOption) (rsp *ClusterServiceDetail, err error)
@@ -613,7 +613,7 @@ func (c *ClusterServiceServiceHTTPClientImpl) SaveClusterService(ctx context.Con
 	return &out, nil
 }
 
-// SaveClusterServiceVersion 保存应用草稿版本，可由现有版本复制或由完整清单创建。
+// SaveClusterServiceVersion 预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。
 func (c *ClusterServiceServiceHTTPClientImpl) SaveClusterServiceVersion(ctx context.Context, in *SaveClusterServiceVersionRequest, opts ...http.CallOption) (*ClusterServiceVersion, error) {
 	var out ClusterServiceVersion
 	pattern := "/api/v1/admin/manager/application/version/save"

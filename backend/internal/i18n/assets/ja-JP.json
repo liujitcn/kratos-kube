@@ -1741,5 +1741,80 @@
   },
   "legacy.error.e7cfdafc684f18f2": {
     "other": "オプション洞察リポジトリが初期化されていません"
+  },
+  "legacy.error.2768f7edd68669d0": {
+    "other": "更新の承認アカウントが無効です"
+  },
+  "legacy.error.7f79cd4fc7c80c5c": {
+    "other": "自動アップグレード、アプリのバージョン管理、デプロイの各権限が必要です。"
+  },
+  "legacy.error.7334de96bcf80988": {
+    "other": "このバージョンに指定されたコンテナがありません"
+  },
+  "legacy.error.c175847790022954": {
+    "other": "自動更新の設定が無効です"
+  },
+  "legacy.error.9549ef5f6c73e7a3": {
+    "other": "更新時間帯が無効です"
+  },
+  "legacy.error.78f1cdca863ef195": {
+    "other": "イメージには正式なセマンティックバージョンのタグが必要です"
+  },
+  "legacy.error.3ed71eb4e789b870": {
+    "other": "レジストリの認証設定がないか、無効です。"
+  },
+  "legacy.error.bc793aedbd411eec": {
+    "other": "このプロジェクトで利用できないリポジトリです"
+  },
+  "legacy.error.77af175e6c3b884f": {
+    "other": "デプロイ済みの管理対象アプリを選択してください"
+  },
+  "legacy.error.c359d322c9604e00": {
+    "other": "デプロイまたはアプリが利用できません"
+  },
+  "legacy.error.914043add991a26d": {
+    "other": "承認対象のバージョンが変更されました"
+  },
+  "legacy.error.6ea508aef932d910": {
+    "other": "確認に失敗しました。設定、権限、クラスター接続を確認してください。"
+  },
+  "legacy.error.abe8889c83112bb7": {
+    "other": "事前確認に失敗しました。デプロイ済みのバージョン、更新方式、プローブ、Deployment の権限を確認してください。"
+  },
+  "legacy.error.e0e2e6747c7b282b": {
+    "other": "更新に失敗しました。元のバージョンは変更されていません。"
+  },
+  "legacy.error.e06d7a8334d6dda7": {
+    "other": "更新に失敗し、元のバージョンへの復元と正常性を確認しました。"
+  },
+  "legacy.error.3b3dd43a075d55c6": {
+    "other": "リリース履歴とワークロードを確認して、更新結果を検証してください。"
+  },
+  "legacy.error.f7e7450beb9129af": {
+    "other": "更新が完了し、対象バージョンが準備できました。"
+  },
+  "legacy.error.97ba096319130305": {
+    "other": "ヘルスチェックに失敗しました。ワークロードを確認してください。"
+  },
+  "legacy.error.f3bc5e28ace23380": {
+    "other": "デプロイの識別情報が変更されたか、更新がタイムアウトしました"
+  },
+  "legacy.error.58e84d49e2d1cadf": {
+    "other": "アップグレード対象の取得に失敗しました: %w"
+  },
+  "legacy.error.8a81e2208cf05360": {
+    "other": "クラスターがイメージ更新の事前確認を拒否しました: %w"
+  },
+  "legacy.error.ec5e6df96a94e2a2": {
+    "other": "ロールバックの適用に失敗しました: %w"
+  },
+  "legacy.error.9badf25c6c3d1600": {
+    "other": "アプリ操作を許可されたアカウントは利用できません"
+  },
+  "legacy.error.ac22183aaf6adb5c": {
+    "other": "バージョンの事前チェックにはアプリのバージョン管理権限とデプロイ権限が必要です"
+  },
+  "legacy.error.0a9df642cb8d8e17": {
+    "other": "アップグレード時間帯が終了しました。次の時間帯まで待機します。"
   }
 }

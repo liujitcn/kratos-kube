@@ -40,7 +40,7 @@ service ClusterServiceService {
   rpc PreviewClusterServiceManifest(PreviewClusterServiceManifestRequest) returns (ClusterServiceResources) {
     option (google.api.http) = {post: "/api/v1/admin/manager/application/manifest/preview" body: "*"};
   }
-  // 保存应用草稿版本，可由现有版本复制或由完整清单创建。
+  // 预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。
   rpc SaveClusterServiceVersion(SaveClusterServiceVersionRequest) returns (ClusterServiceVersion) {
     option (google.api.http) = {post: "/api/v1/admin/manager/application/version/save" body: "*"};
   }
@@ -97,6 +97,8 @@ message ClusterServiceVersion {
   string updated_by = 9;
   string created_at = 10;
   string updated_at = 11;
+  // 仅预检时返回，不创建版本。
+  ClusterServiceReleaseResult preview = 12;
 }
 
 // 版本资源配置，敏感资源的清单仅返回脱敏后的内容。
@@ -126,6 +128,35 @@ message ClusterServiceDeployment {
   string created_at = 9;
   string updated_at = 10;
   string source_resource_id = 11; // 外部交付来源的资源索引ID
+  ClusterServiceUpgradeState auto_upgrade = 12;
+}
+
+// 部署实例自动升级策略，仓库地址取自已发布版本。
+message ClusterServiceUpgradePolicy {
+  bool enabled = 1;
+  string workload = 2;
+  string container = 3;
+  int32 interval_minutes = 4;
+  string scope = 5;
+  bool manual = 6;
+  string window_start = 7;
+  string window_end = 8;
+  int32 timeout_seconds = 9;
+  bool rollback = 10;
+  bool notify = 11;
+}
+
+// 自动升级检测、候选版本和执行状态。
+message ClusterServiceUpgradeState {
+  ClusterServiceUpgradePolicy policy = 1;
+  string current_image = 2;
+  string latest_tag = 3;
+  string candidate_version_id = 4;
+  string checked_at = 5;
+  string phase = 6;
+  reserved 7;
+  string revision = 8;
+  string message = 9;
 }
 
 // 应用详情。
@@ -202,8 +233,14 @@ message SaveClusterServiceVersionRequest {
   string expected_digest = 7;
   // 需要保留且未编辑的已有资源，通过资源身份摘要关联。
   repeated string retained_resource_hashes = 8 [(buf.validate.field).repeated.max_items = 200];
-  // 替换草稿资源列表时必须明确确认，包括清空全部资源。
+  // 替换草稿资源列表时必须明确确认。
   bool replace_resources = 9;
+  string cluster_id = 10 [(buf.validate.field).string.min_len = 1];
+  string namespace = 11 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  // 仅做集群预检，不保存草稿。
+  bool preview_only = 12;
+  // 保存时传入预检成功返回的 preview.plan_digest。
+  string expected_plan_digest = 13 [(buf.validate.field).string.max_len = 64];
 }
 
 // 查询或发布版本请求。
@@ -237,9 +274,11 @@ message ClusterServiceReleaseRequest {
   string cluster_id = 2 [(buf.validate.field).string.min_len = 1];
   string namespace = 3 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   string version_id = 4;
-  string action = 5 [(buf.validate.field).string = {in: ["deploy", "upgrade", "rollback", "uninstall"]}];
+  string action = 5 [(buf.validate.field).string = {in: ["deploy", "upgrade", "rollback", "uninstall", "auto_config", "auto_check", "auto_approve"]}];
   string operation_key = 6 [(buf.validate.field).string.max_len = 128];
   string expected_plan_digest = 7;
+  ClusterServiceUpgradePolicy auto_upgrade = 8;
+  optional string policy_revision = 9;
 }
 
 // 独立资源的预检或发布结果。

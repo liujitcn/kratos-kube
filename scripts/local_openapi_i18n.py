@@ -2580,10 +2580,15 @@ for source, en, ja in (
 
 
 for source, en, ja in (
+    ("部署实例自动升级策略，仓库地址取自已发布版本。", "Deployment upgrade policy using the repository from the published version.", "公開済みバージョンのリポジトリを使用する自動更新設定です。"),
+    ("自动升级检测、候选版本和执行状态。", "Automatic upgrade checks, candidate version and execution status.", "自動更新の確認、候補バージョン、実行状態です。"),
     ("从实际交付来源同步已观测版本。", "Synchronize the observed version from the actual delivery source.", "実際の配信元から観測済みのバージョンを同期します。"),
     ("保存应用定义。", "Save the application definition.", "アプリの定義を保存します。"),
     ("保存应用定义，可同时导入一个初始草稿版本。", "Save the application definition, optionally importing an initial draft version.", "アプリの定義を保存し、必要に応じて初期下書きバージョンをインポートします。"),
-    ("保存应用草稿版本，可由现有版本复制或由完整清单创建。", "Save an application draft version by copying an existing version or importing a complete manifest.", "既存バージョンのコピーまたは完全なマニフェストからアプリの下書きバージョンを保存します。"),
+    ("预检或保存应用草稿版本，保存时需提交成功预检的计划摘要。", "Preview or save an application draft version. Saving requires the plan digest from a successful preview.", "アプリの下書きバージョンを事前チェックまたは保存します。保存には事前チェック成功時の計画ダイジェストが必要です。"),
+    ("仅预检时返回，不创建版本。", "Returned only for a preview. No version is created.", "事前チェック時にのみ返されます。バージョンは作成されません。"),
+    ("仅做集群预检，不保存草稿。", "Run cluster preflight checks without saving the draft.", "下書きを保存せずにクラスターで事前チェックを実行します。"),
+    ("保存时传入预检成功返回的 preview.plan_digest。", "To save, supply preview.plan_digest from a successful preview.", "保存時に事前チェック成功時の preview.plan_digest を指定します。"),
     ("保存版本草稿请求，摘要用于并发编辑校验。", "Request to save a draft version, using the digest for concurrent edit validation.", "同時編集の検証にダイジェストを使用する下書きバージョン保存リクエスト。"),
     ("冻结草稿并发布版本。", "Freeze the draft and publish the version.", "下書きを凍結してバージョンを公開します。"),
     ("分页查询平台应用。", "List platform applications with pagination.", "プラットフォームのアプリ一覧をページング取得します。"),
@@ -2593,7 +2598,7 @@ for source, en, ja in (
     ("应用生命周期管理服务。", "Application lifecycle management service.", "アプリのライフサイクル管理サービス。"),
     ("应用部署历史列表。", "Application deployment history list.", "アプリのデプロイ履歴一覧。"),
     ("执行已预检的应用发布。", "Execute a preflight-checked application release.", "事前チェック済みのアプリリリースを実行します。"),
-    ("替换草稿资源列表时必须明确确认，包括清空全部资源。", "Explicit confirmation is required to replace draft resources, including clearing all resources.", "下書きのリソース一覧の置換には、全リソースの消去を含めて明示的な確認が必要です。"),
+    ("替换草稿资源列表时必须明确确认。", "Explicit confirmation is required to replace draft resources.", "下書きのリソース一覧を置き換えるには明示的な確認が必要です。"),
     ("查询应用、版本和部署实例。", "Retrieve an application, its versions and deployment instances.", "アプリ、バージョン、デプロイインスタンスを取得します。"),
     ("查询部署实例的历史发布记录。", "Retrieve release history for a deployment instance.", "デプロイインスタンスのリリース履歴を取得します。"),
     ("比较同一应用两个版本的资源快照。", "Compare resource snapshots for two versions of the same application.", "同じアプリの2つのバージョンのリソーススナップショットを比較します。"),
