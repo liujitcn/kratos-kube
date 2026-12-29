@@ -35,6 +35,14 @@ test('数据源表使用真实集群ID，保留自己的名称字段', async () 
   assert.deepEqual(saved[0], { cluster_id: '30', name: 'Prometheus' });
 });
 
+test('凭据表单在加载时保留可选类型的翻译键，排除未指定值', () => {
+  const field = clusterCredentialForm.fields.find(item => item.prop === 'credential_type');
+  assert.deepEqual(field.options, [
+    { value: 1, label: 'manager.kube.enum.credential.1' },
+    { value: 2, label: 'manager.kube.enum.credential.2' },
+  ]);
+});
+
 test('凭据表单仅在 Kubeconfig 类型下展示获取命令', () => {
   const config = scopedClusterTable({ edit: clusterCredentialForm }, project);
   const field = config.edit.fields.find(field => field.prop === 'kubeconfig_command');

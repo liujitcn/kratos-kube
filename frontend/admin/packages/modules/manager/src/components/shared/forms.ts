@@ -1,5 +1,5 @@
 import type { ProFormField } from "@liujitcn/kratos-admin-core/components/ProForm/interface";
-import { enumOptionKeys } from "./enums";
+import { enumOptionKeys } from "./enum-option-keys.ts";
 
 const input = (prop: string, label: string): ProFormField => ({ prop, label, component: "input" });
 const select = (prop: string, label: string, options: {value: number; label: string}[]): ProFormField => ({ prop, label, component: "select", options });

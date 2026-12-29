@@ -82,6 +82,9 @@
         "CVE-2025-71330",
         "CVE-2025-71329"
       ]
+    },
+    "patchedDependencies": {
+      "@liujitcn/kratos-admin-system@0.1.48": "patches/@liujitcn__kratos-admin-system@0.1.48.patch"
     }
   }
 }

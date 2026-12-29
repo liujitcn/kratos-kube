@@ -1,6 +1,7 @@
 package v1
 
 import (
+	"bytes"
 	"io/fs"
 	"slices"
 	"strings"
@@ -47,7 +48,7 @@ func TestMobileHTTPRoutes(t *testing.T) {
 	}
 }
 
-// TestMobileAPIPermissions 确保底座可从 OpenAPI 还原移动端菜单使用的所有 RPC 权限。
+// TestMobileAPIPermissions 校验两种数据库的移动端菜单和首页授权与 OpenAPI 操作一致。
 func TestMobileAPIPermissions(t *testing.T) {
 	doc, err := fs.ReadFile(openapi.Assets(), "openapi.yaml")
 	if err != nil {
@@ -58,23 +59,35 @@ func TestMobileAPIPermissions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var sql []byte
-	sql, err = fs.ReadFile(migration.Assets(), "v0.0.1/mysql/default_data_update.up.sql")
-	if err != nil {
-		t.Fatal(err)
-	}
-	operations := make(map[string]bool)
+	operations := make(map[string]string)
 	for _, record := range records {
 		if !strings.HasPrefix(record.Path, "/api/v1/app/manager/") {
 			continue
 		}
-		if !strings.HasPrefix(record.Operation, "/manager.app.v1.") || !strings.Contains(string(sql), `"`+record.Operation+`"`) {
+		if !strings.HasPrefix(record.Operation, "/manager.app.v1.") {
 			t.Errorf("移动端菜单权限与路由不匹配：%s %s", record.Path, record.Operation)
 		}
-		operations[record.Operation] = true
+		operations[record.Operation] = record.Path
 	}
 	if len(operations) != 13 {
 		t.Fatalf("移动端注册权限数为 %d，期望 13", len(operations))
+	}
+
+	for _, dialect := range []string{"mysql", "postgres"} {
+		dir := "v0.0.1/" + dialect + "/"
+		issues := mobileMenuSQL(t, dir+"default_data.up.sql", "AppIssues")
+		home := mobileMenuSQL(t, dir+"default_data_update.up.sql", "AppHome")
+		for operation, path := range operations {
+			permission := []byte(`"` + operation + `"`)
+			// 异常项查询由业务菜单授权，底座首页只需要通用监控接口。
+			wantHome := !strings.HasPrefix(operation, "/manager.app.v1.IssueService/")
+			if !wantHome && !bytes.Contains(issues, permission) {
+				t.Errorf("%s AppIssues 缺少权限：%s %s", dialect, path, operation)
+			}
+			if bytes.Contains(home, permission) != wantHome {
+				t.Errorf("%s AppHome 权限不匹配：%s %s，期望授权 %t", dialect, path, operation, wantHome)
+			}
+		}
 	}
 }
 
@@ -100,4 +113,20 @@ func TestMobileMCPReadOnlyCatalog(t *testing.T) {
 			t.Fatalf("sensitive MCP tool %q must not be in the mobile catalog", name)
 		}
 	}
+}
+
+// mobileMenuSQL 按迁移脚本每条语句独占一行的约定定位菜单，避免其他菜单的授权掩盖缺失项。
+func mobileMenuSQL(t *testing.T, path, name string) []byte {
+	t.Helper()
+	sql, err := fs.ReadFile(migration.Assets(), path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for line := range bytes.Lines(sql) {
+		if bytes.Contains(line, []byte("base_menu")) && bytes.Contains(line, []byte("'"+name+"'")) {
+			return line
+		}
+	}
+	t.Fatalf("%s 中未找到菜单 %s", path, name)
+	return nil
 }
