@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import type { MetricPoint } from '../../rpc/manager/app/v1/metrics'
+import { chartScale } from '../presentation'
+
 import { getCurrentInstance, nextTick, onMounted, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{
-    points?: Array<{ period?: string | number; value?: number | string }>
+    points?: MetricPoint[]
     color?: string
     area?: boolean
     lineWidth?: number
@@ -40,7 +43,7 @@ interface Manager2DContext {
   stroke(): void
   scale(x: number, y: number): void
   strokeStyle: string
-  fillStyle: string
+  fillStyle: string | ReturnType<Manager2DContext['createLinearGradient']>
   lineWidth: number
   lineJoin: string
   lineCap: string
@@ -72,14 +75,19 @@ interface ManagerCanvasHost {
 }
 
 function paint(ctx: Manager2DContext, width: number, height: number) {
-  const data = (props.points ?? []).map((item) => Number(item.value) || 0)
+  const data = props.points
   if (!data.length) return
-  const pad = 10
-  const max = Math.max(...data, 1)
-  const points = data.map((value, index) => ({
-    x: data.length === 1 ? width / 2 : pad + (index * (width - pad * 2)) / (data.length - 1),
-    y: pad + (1 - value / max) * (height - pad * 2),
-  }))
+  const { max, first, duration } = chartScale(data)
+  const points = data.map((sample, index) => {
+    const offset = Date.parse(sample.time) - first
+    const ratio =
+      duration > 0 && Number.isFinite(offset)
+        ? offset / duration
+        : data.length === 1
+          ? 0.5
+          : index / (data.length - 1)
+    return { x: ratio * width, y: (1 - sample.value / max) * height }
+  })
   if (props.area && points.length > 1) {
     ctx.beginPath()
     points.forEach((point, index) => {
@@ -89,9 +97,9 @@ function paint(ctx: Manager2DContext, width: number, height: number) {
     ctx.lineTo(points[points.length - 1].x, height)
     ctx.lineTo(points[0].x, height)
     ctx.closePath()
-    const gradient = ctx.createLinearGradient(0, 0, 0, height)
-    gradient.addColorStop(0, rgba(props.color, 0.35))
-    gradient.addColorStop(1, rgba(props.color, 0))
+    const gradient = ctx.createLinearGradient(0, Math.min(...points.map((p) => p.y)), 0, height)
+    gradient.addColorStop(0, rgba(props.color, 0.22))
+    gradient.addColorStop(1, rgba(props.color, 0.015))
     ctx.fillStyle = gradient
     ctx.fill()
   }
@@ -109,6 +117,26 @@ function paint(ctx: Manager2DContext, width: number, height: number) {
 
 /** 通过 uni-app x 新 canvas 规范获取画布并按 dpr 绘制；重设 width 会清空位图，无需手动 clearRect。 */
 function resolveCanvas() {
+  // 微信小程序使用原生 2D 节点，H5 和 App 使用底座的 uni-app x 画布。
+  // #ifdef MP-WEIXIN
+  uni
+    .createSelectorQuery()
+    .in(instance?.proxy)
+    .select('#' + canvasId)
+    .fields({ node: true, size: true }, (field) => {
+      const result = field as unknown as { node?: ManagerCanvasElement; width: number; height: number }
+      if (!result?.node || !result.width || !result.height) return
+      const dpr = uni.getWindowInfo().pixelRatio || 1
+      result.node.width = result.width * dpr
+      result.node.height = result.height * dpr
+      const ctx = result.node.getContext('2d')
+      if (!ctx) return
+      ctx.scale(dpr, dpr)
+      paint(ctx, result.width, result.height)
+    })
+    .exec()
+  // #endif
+  // #ifndef MP-WEIXIN
   ;(uni as unknown as ManagerCanvasHost).createCanvasContextAsync({
     id: canvasId,
     component: instance?.proxy,
@@ -132,6 +160,7 @@ function resolveCanvas() {
       console.warn('LineChart 获取画布失败', error)
     },
   })
+  // #endif
 }
 
 onMounted(() => {
@@ -146,9 +175,13 @@ watch(
 </script>
 <template>
   <view class="manager-linechart">
-    <canvas :id="canvasId" :canvas-id="canvasId" class="manager-linechart__canvas" />
+    <canvas type="2d" :id="canvasId" :canvas-id="canvasId" class="manager-linechart__canvas" />
   </view>
 </template>
 <style scoped lang="scss">
-.manager-linechart, .manager-linechart__canvas { width: 100%; height: 180rpx; }
+.manager-linechart,
+.manager-linechart__canvas {
+  width: 100%;
+  height: 106px;
+}
 </style>

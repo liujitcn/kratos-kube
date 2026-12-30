@@ -1,0 +1,112 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { t } from '@liujitcn/kratos-uni-app-core'
+import type { MonitorOverview } from '../../api/monitor'
+import { alertKey, issueLifecycleKey, labelKey, resourceStatus } from '../monitor'
+import { deliveryLabel, displayTime } from '../presentation'
+import UsageBars from './UsageBars.uvue'
+
+defineOptions({ options: { virtualHost: true } })
+const props = defineProps<{
+  item: MonitorOverview
+  page: string
+  view: string
+  tab: string
+  icons: Record<string, string>
+}>()
+const emit = defineEmits<{ open: [] }>()
+const tr = (key: string) => t(labelKey(key))
+const status = computed(() => resourceStatus(props.view, props.item))
+const topology = computed(
+  () => (props.page === 'topology' || props.tab === 'topology') && !!props.item.owner_name,
+)
+const delivery = computed(() => ['release', 'helm', 'gitops'].includes(props.page))
+const chartInfo = computed(() => {
+  const item = props.item
+  return [
+    item.chart_name && 'Chart ' + item.chart_name + ' ' + item.chart_version,
+    item.app_version && tr('app_version') + ' ' + item.app_version,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+})
+</script>
+
+<template>
+  <view :class="view === 'timeline' ? 'm-event' : 'm-item'" @tap="emit('open')">
+    <view v-if="view === 'timeline'" class="m-between m-when">
+      <text>{{ displayTime(item.observed_at) }}</text
+      ><image class="m-chev" :src="icons.go" />
+    </view>
+    <view v-if="topology" class="m-tree-owner">
+      <text class="m-muted">{{ item.owner_kind }}　</text><text class="m-bold">{{ item.owner_name }}</text>
+    </view>
+    <view :class="{ 'm-tree-child': topology }">
+      <image v-if="topology" class="m-icon" :src="icons.branch" />
+      <view class="m-grow">
+        <view class="m-between"
+          ><text class="m-name">{{ item.name }}</text
+          ><text class="m-badge" :class="status">{{ tr(status) }}</text></view
+        >
+        <text class="m-meta">{{
+          [item.cluster_name, item.namespace, item.kind].filter(Boolean).join(' / ')
+        }}</text>
+      </view>
+    </view>
+    <template v-if="page === 'nodes'">
+      <UsageBars :cpu="item.cpu_usage_percent" :memory="item.memory_usage_percent" />
+      <view class="m-between m-small">
+        <text
+          :class="
+            item.node_ready === 'false' ? 'm-danger' : item.node_ready === 'true' ? 'm-accent' : 'm-muted'
+          "
+        >
+          {{ item.node_ready === 'true' ? 'Ready' : item.node_ready === 'false' ? 'NotReady' : '—' }} ·
+          {{
+            item.node_schedulable
+              ? tr(item.node_schedulable === 'true' ? 'schedulable' : 'unschedulable')
+              : '—'
+          }}
+        </text>
+        <text
+          >{{ tr('node_pod_capacity') }}　{{ item.node_pod_count || '—' }} /
+          {{ item.node_pod_capacity || '—' }}</text
+        >
+      </view>
+    </template>
+    <view v-if="delivery" class="m-between m-message">
+      <text>{{ [deliveryLabel(item, tr), item.phase].filter(Boolean).join(' · ') }}</text>
+      <text v-if="item.revision" class="m-muted">{{ tr('revision') }} {{ item.revision }}</text>
+    </view>
+    <text v-if="chartInfo" class="m-meta">{{ chartInfo }}</text>
+    <view v-if="item.desired_replicas" class="m-between m-message">
+      <view
+        >{{ tr('replicas') }}　<text
+          class="m-bold"
+          :class="{ 'm-warn': Number(item.ready_replicas) < Number(item.desired_replicas) }"
+          >{{ item.ready_replicas || '—' }} / {{ item.desired_replicas }}</text
+        ></view
+      >
+      <view
+        >{{ tr('restarts') }}　<text class="m-bold">{{ item.restart_count || '—' }}</text></view
+      >
+    </view>
+    <text v-if="item.reason" class="m-meta"
+      >{{ item.reason
+      }}{{ item.event_count ? ' · ' + t(labelKey('event_times'), { count: item.event_count }) : '' }}</text
+    >
+    <text v-if="item.message" class="m-message">{{ item.message }}</text>
+    <text v-if="view === 'timeline' && item.changed_fields" class="m-meta">{{ item.changed_fields }}</text>
+    <view v-if="view !== 'timeline'" class="m-between m-last">
+      <text
+        >{{ displayTime(item.observed_at)
+        }}{{ item.revision && !delivery ? ' · ' + tr('revision') + ' ' + item.revision : '' }}</text
+      >
+      <text v-if="page === 'alerts'" :class="alertKey(item.status) === 'firing' ? 'm-warn' : 'm-accent'">{{
+        tr(alertKey(item.status))
+      }}</text>
+      <text v-else-if="view === 'issues'">{{ tr(issueLifecycleKey(item.lifecycle_status)) }}</text>
+      <image v-else class="m-chev" :src="tab === 'logs' ? icons.log : icons.next" />
+    </view>
+  </view>
+</template>

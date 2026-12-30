@@ -43,7 +43,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     resolve: {
       preserveSymlinks: true,
       // pnpm 可能按 peer 依赖安装多个底座实例，导航菜单、语言包和会话必须由宿主共享。
-      dedupe: ['@liujitcn/kratos-uni-app-core', 'vue', 'pinia'],
+      dedupe: ['@liujitcn/kratos-uni-app-core', '@liujitcn/kratos-uni-app-system', 'vue', 'pinia'],
       alias: [
         { find: '@', replacement: resolve(coreRoot, 'src') },
         { find: '@system', replacement: resolve(systemRoot, 'src') },

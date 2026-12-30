@@ -134,8 +134,13 @@ func (s *MonitorTask) ReconcileOptionalInsights(ctx context.Context, cluster clu
 		return err
 	}
 	var resources []resourceInsightRow
-	resourceQuery := s.resourceInfoRepo.Query(ctx).ResourceInfo.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("tenant_id=? AND project_id=? AND cluster_id=? AND removed_at IS NULL", cluster.TenantID, cluster.ProjectID, cluster.ClusterID)).Where(field.NewUnsafeFieldRaw("api_group IN ?", []string{"aquasecurity.github.io", "argoproj.io", "kustomize.toolkit.fluxcd.io", "helm.toolkit.fluxcd.io", "helm.storage"}))
-	err = resourceQuery.Select(field.NewUnsafeFieldRaw("uid,api_group,kind,namespace,name,summary,observed_at")).Scan(&resources)
+	resourceInfo := s.resourceInfoRepo.Query(ctx).ResourceInfo
+	// 资源索引按租户和集群隔离，投影结果的项目归属由集群提供。
+	err = resourceInfo.WithContext(ctx).Unscoped().
+		Select(resourceInfo.UID, resourceInfo.APIGroup, resourceInfo.Kind, resourceInfo.Namespace, resourceInfo.Name, resourceInfo.Summary, resourceInfo.ObservedAt).
+		Where(resourceInfo.TenantID.Eq(cluster.TenantID), resourceInfo.ClusterID.Eq(cluster.ClusterID), resourceInfo.RemovedAt.IsNull(),
+			resourceInfo.APIGroup.In("aquasecurity.github.io", "argoproj.io", "kustomize.toolkit.fluxcd.io", "helm.toolkit.fluxcd.io", "helm.storage")).
+		Scan(&resources)
 	if err != nil {
 		return err
 	}

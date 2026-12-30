@@ -13,6 +13,7 @@ INSERT INTO "base_i18n" ("target_key", "target_id", "locale", "name") VALUES ('b
 -- base_job.name 定时任务名称
 INSERT INTO "base_i18n" ("target_key", "target_id", "locale", "name") VALUES ('base_job.name', 1901, 'en-US', 'Cluster resource observation') ON CONFLICT DO NOTHING;
 INSERT INTO "base_i18n" ("target_key", "target_id", "locale", "name") VALUES ('base_job.name', 1902, 'en-US', 'Cluster real-time collector') ON CONFLICT DO NOTHING;
+INSERT INTO "base_i18n" ("target_key", "target_id", "locale", "name") VALUES ('base_job.name', 1903, 'en-US', 'Automatic application upgrade') ON CONFLICT DO NOTHING;
 
 -- base_menu.meta.title 菜单及页面标题
 INSERT INTO "base_i18n" ("target_key", "target_id", "locale", "name") VALUES ('base_menu.meta.title', 10010000, 'en-US', 'Operations overview') ON CONFLICT DO NOTHING;

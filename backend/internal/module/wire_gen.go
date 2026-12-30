@@ -98,7 +98,8 @@ func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (Pr
 	clusterServiceVersionRepository := data.NewClusterServiceVersionRepository(dataData)
 	clusterServiceConfigRepository := data.NewClusterServiceConfigRepository(dataData)
 	clusterServiceDeploymentRepository := data.NewClusterServiceDeploymentRepository(dataData)
-	clusterServiceCase := admin.NewClusterServiceCase(baseCase, clusterServiceRepository, clusterServiceVersionRepository, clusterServiceConfigRepository, clusterServiceDeploymentRepository, clusterInfoRepository, transaction, platformReferences, operationRecordRepository, monitorTask, resourceInfoCase)
+	clusterServiceUpgradeRepository := data.NewClusterServiceUpgradeRepository(dataData)
+	clusterServiceCase := admin.NewClusterServiceCase(baseCase, clusterServiceRepository, clusterServiceVersionRepository, clusterServiceConfigRepository, clusterServiceDeploymentRepository, clusterServiceUpgradeRepository, clusterInfoRepository, transaction, platformReferences, operationRecordRepository, monitorTask, resourceInfoCase)
 	clusterServiceService := v1.NewClusterServiceService(clusterServiceCase)
 	services := &v1_2.Services{
 		ClusterCredential:  clusterCredentialService,

@@ -1,15 +1,11 @@
 import { Canvas, View } from '@tarojs/components'
 import Taro, { useReady } from '@tarojs/taro'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
-import './monitor.scss'
-
-export interface LineChartPoint {
-  period?: string | number
-  value?: number | string
-}
+import type { MetricPoint } from '../../rpc/manager/app/v1/metrics'
+import { chartScale } from '../presentation'
 
 export interface LineChartProps {
-  points?: LineChartPoint[]
+  points?: MetricPoint[]
   color?: string
   area?: boolean
   lineWidth?: number
@@ -36,18 +32,23 @@ function paint(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
-  data: number[],
+  data: MetricPoint[],
   color: string,
   area: boolean,
   lineWidth: number,
 ) {
   if (!data.length) return
-  const pad = 10
-  const max = Math.max(...data, 1)
-  const points = data.map((value, index) => ({
-    x: data.length === 1 ? width / 2 : pad + (index * (width - pad * 2)) / (data.length - 1),
-    y: pad + (1 - value / max) * (height - pad * 2),
-  }))
+  const { max, first, duration } = chartScale(data)
+  const points = data.map((sample, index) => {
+    const offset = Date.parse(sample.time) - first
+    const ratio =
+      duration > 0 && Number.isFinite(offset)
+        ? offset / duration
+        : data.length === 1
+          ? 0.5
+          : index / (data.length - 1)
+    return { x: ratio * width, y: (1 - sample.value / max) * height }
+  })
   const trace = () => {
     ctx.beginPath()
     points.forEach((point, index) => {
@@ -60,9 +61,9 @@ function paint(
     ctx.lineTo(points[points.length - 1].x, height)
     ctx.lineTo(points[0].x, height)
     ctx.closePath()
-    const gradient = ctx.createLinearGradient(0, 0, 0, height)
-    gradient.addColorStop(0, rgba(color, 0.35))
-    gradient.addColorStop(1, rgba(color, 0))
+    const gradient = ctx.createLinearGradient(0, Math.min(...points.map((p) => p.y)), 0, height)
+    gradient.addColorStop(0, rgba(color, 0.22))
+    gradient.addColorStop(1, rgba(color, 0.015))
     ctx.fillStyle = gradient
     ctx.fill()
   }
@@ -89,9 +90,13 @@ export default function LineChart({
   const h5Retry = useRef(0)
 
   const resolveAndDraw = useCallback(() => {
-    const { points: currentPoints, color: currentColor, area: currentArea, lineWidth: currentWidth } =
-      latest.current
-    const data = currentPoints.map((item) => Number(item.value) || 0)
+    const {
+      points: currentPoints,
+      color: currentColor,
+      area: currentArea,
+      lineWidth: currentWidth,
+    } = latest.current
+    const data = currentPoints
     if (process.env.TARO_ENV === 'h5') {
       const host = document.getElementById(id)
       const canvas =

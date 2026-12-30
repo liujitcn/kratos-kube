@@ -1,18 +1,65 @@
 <script setup lang="ts">
-import LineChart from './LineChart.uvue'
+import { clusterArt, monitorIcons } from '../icons'
+import {
+  alertViews,
+  alertSeverities,
+  kindOptions,
+  trendKinds,
+  homeStats,
+  latestObservation,
+  trendGroups,
+  displayTime,
+  detailFields,
+  clusterDetailFields,
+  logSegments,
+  type Selector,
+} from '../presentation'
+import { usePageToast } from '../toast'
+import OptionSheet from './OptionSheet.uvue'
+import PageState from './PageState.uvue'
+import ClusterCard from './ClusterCard.uvue'
+import UsageBars from './UsageBars.uvue'
+import TrendPanel from './TrendPanel.uvue'
+import RecordPreview from './RecordPreview.uvue'
+import ResourceRow from './ResourceRow.uvue'
 import { computed, ref } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
-import { KratosEmpty, navigateAppView, t } from '@liujitcn/kratos-uni-app-core'
+import KratosEmpty from '@liujitcn/kratos-uni-app-core/components/KratosEmpty.uvue'
+import { navigateAppView, t, useAppNavigation, type KratosSubmitButtonRef } from '@liujitcn/kratos-uni-app-core'
 import KratosNavBar from '@liujitcn/kratos-uni-app-core/components/KratosNavBar.uvue'
+import KratosSubmitButton from '@liujitcn/kratos-uni-app-core/components/KratosSubmitButton.uvue'
 import { useThemeStore } from '@liujitcn/kratos-uni-app-core/stores'
 import { monitorService } from '../../api/monitor'
 import type { ClusterOverview } from '../../rpc/manager/app/v1/cluster_info'
 import type { MonitorOverview as ResourceOverview } from '../../api/monitor'
 import type { MetricTrend } from '../../rpc/manager/app/v1/metrics'
-import { alertKey, connectionKey, deliveryMethod, driftedResources, detailView, detailViews, gib, healthKey, labelKey, percent, query, homeViews, quickViews, listTabs, relationshipTabs, resourceStatus, resourceTabs, versionHistory, viewKey, width } from '../monitor'
+import {
+  connectionKey,
+  deliveryMethod,
+  driftedResources,
+  detailSource,
+  detailView,
+  isDetailPage,
+  issueLifecycleKey,
+  issueLifecycles,
+  kindFilterViews,
+  resourceScope,
+  labelKey,
+  query,
+  homeViews,
+  quickViews,
+  listTabs,
+  relationshipTabs,
+  resourceStatus,
+  resourceTabs,
+  versionHistory,
+  viewKey,
+} from '../monitor'
 
 const props = defineProps<{ page: string }>()
 const theme = useThemeStore()
+const { menus } = useAppNavigation()
+const canOpen = (target: string) => menus.value.some((menu) => menu.viewKey === viewKey(target))
 const translate = (key: string) => t(labelKey(key))
 const clusters = ref<ClusterOverview[]>([])
 const rows = ref<ResourceOverview[]>([])
@@ -31,48 +78,52 @@ const clusterId = ref('')
 const namespace = ref('')
 const kind = ref('')
 const keyword = ref('')
+const searchButton = ref<KratosSubmitButtonRef>()
+const search = ref<string>()
+const issueLifecycle = ref('active')
+const resourceFilterUid = ref('')
 const alertView = ref('active_alerts')
 const alertSeverity = ref<number | undefined>()
 const alertCounts = ref([0, 0])
-const alertViews = ['active_alerts', 'history_alerts', 'alerts']
-const alertSeverities = ['all', 'info', 'warning', 'critical']
 const recordId = ref('')
 const source = ref('resources')
 const tab = ref('overview')
 const namespaceOptions = ref<string[]>([])
 const total = ref(0)
 const pageNum = ref(1)
-const loading = ref(false)
+const loading = ref(true)
 const failed = ref(false)
 let generation = 0
 let logGeneration = 0
-const isDetail = computed(() => detailViews.includes(props.page))
-const isCluster = computed(() => ['home', 'clusters', 'cluster', 'monitoring', 'capacity'].includes(props.page))
-const scoped = computed(() => clusters.value.filter((item) => !clusterId.value || item.id === clusterId.value))
+const isDetail = computed(() => isDetailPage(props.page, recordId.value))
+const isCluster = computed(() =>
+  ['home', 'clusters', 'cluster', 'monitoring', 'capacity'].includes(props.page),
+)
+const scoped = computed(() =>
+  clusters.value.filter((item) => !clusterId.value || item.id === clusterId.value),
+)
 const clusterOptions = computed(() => [translate('all_clusters'), ...clusters.value.map((item) => item.name)])
 const currentCluster = computed(() => clusters.value.find((item) => item.id === clusterId.value))
-const kindOptions = ['Deployment', 'StatefulSet', 'DaemonSet', 'Job', 'CronJob', 'Pod', 'Service', 'Ingress', 'PersistentVolumeClaim', 'ConfigMap', 'Secret', 'CustomResourceDefinition', 'HorizontalPodAutoscaler']
-const detailTabs = computed(() => props.page === 'detail' ? resourceTabs : props.page === 'delivery' ? ['overview', 'related', ...(selected.value && deliveryMethod(selected.value) === 'gitops' ? ['sync_history', 'drift'] : ['version_history'])] : ['overview'])
-const currentView = computed(() => isDetail.value ? source.value : props.page)
-const detailFields = computed(() => {
-  const item = selected.value
-  if (!item) return []
-  return [
-    ['name', item.resource_name || item.name], ['kind', item.kind], ['namespace', item.namespace],
-    ['status', translate(props.page === 'alert' ? alertKey(item.status) : resourceStatus(source.value, item))],
-    ['severity', props.page === 'alert' ? translate(resourceStatus('alerts', item)) : ''], ['reason', item.reason], ['message', item.message], ['replicas', item.desired_replicas ? `${item.ready_replicas || '—'}/${item.desired_replicas}` : ''],
-    ['restarts', item.restart_count], ['available_replicas', item.available_replicas], ['updated_replicas', item.updated_replicas], ['job_completions', item.job_completions], ['job_active', item.job_active], ['job_succeeded', item.job_succeeded], ['job_failed', item.job_failed], ['cron_schedule', item.cron_schedule], ['cron_suspended', item.cron_suspended], ['cron_active', item.cron_active], ['cron_last_schedule', item.cron_last_schedule], ['cron_last_success', item.cron_last_success], ['hpa_min_replicas', item.hpa_min_replicas], ['hpa_max_replicas', item.hpa_max_replicas], ['hpa_current_replicas', item.hpa_current_replicas], ['hpa_desired_replicas', item.hpa_desired_replicas], ['hpa_target_kind', item.hpa_target_kind], ['hpa_target_name', item.hpa_target_name], ['delivery_method', props.page === 'delivery' ? translate(deliveryMethod(item)) : ''], [props.page === 'delivery' && deliveryMethod(item) === 'gitops' ? 'sync_status' : 'phase', item.phase], ['revision', item.revision], ['chart_name', item.chart_name], ['chart_version', item.chart_version], ['app_version', item.app_version], ['node', item.node_name], ['app', item.app_name],
-    ...(item.kind === 'Node' && item.api_group === '' ? [['ready', item.node_ready === 'true' ? translate('ready') : item.node_ready === 'false' ? translate('not_ready') : '—'], ['schedulable', item.node_schedulable ? translate(item.node_schedulable === 'true' ? 'schedulable' : 'unschedulable') : '—'], ['node_pod_capacity', `${item.node_pod_count || '—'}/${item.node_pod_capacity || '—'}`], ['cpu', percent(item.cpu_usage_percent)], ['memory', percent(item.memory_usage_percent)], ['abnormal_conditions', item.node_abnormal_conditions]] : []),
-    ['event_count', item.event_count ? String(item.event_count) : ''], ['changed_fields', item.changed_fields], ['last_observed', item.observed_at],
-  ].filter((field) => field[1])
-})
+const currentView = computed(() => (isDetail.value ? source.value : props.page))
 
 function open(page: string, params: Record<string, string> = {}) {
-  navigateAppView(viewKey(page), { cluster_id: clusterId.value, namespace: namespace.value, ...params })
+  navigateAppView(viewKey(page), {
+    cluster_id: page === 'clusters' ? '' : clusterId.value,
+    namespace: ['clusters', 'cluster', 'nodes', 'namespaces', 'monitoring', 'capacity'].includes(page)
+      ? ''
+      : namespace.value,
+    ...params,
+  })
 }
 
 function openResource(item: ResourceOverview, view = currentView.value) {
-  open(detailView(view), { id: item.id, view, tab: view === 'topology' ? 'topology' : 'overview', cluster_id: item.cluster_id, namespace: item.namespace })
+  open(detailView(view), {
+    id: item.id,
+    view,
+    tab: view === 'topology' ? 'topology' : 'overview',
+    cluster_id: item.cluster_id,
+    namespace: item.namespace,
+  })
 }
 
 async function load(reset = true) {
@@ -80,35 +131,62 @@ async function load(reset = true) {
   const request = ++generation
   loading.value = true
   failed.value = false
-  if (reset) { pageNum.value = 1; rows.value = []; total.value = 0; recentAlerts.value = []; recentChanges.value = []; trend.value = [] }
+  const number = reset ? 1 : pageNum.value + 1
+  if (reset) {
+    pageNum.value = 1
+    rows.value = []
+    total.value = 0
+    recentAlerts.value = []
+    recentChanges.value = []
+    trend.value = []
+  }
   try {
     if (reset) {
-      const result = await monitorService.ListCluster({})
+      const result = await monitorService.ListCluster(
+        props.page === 'cluster' && clusterId.value ? { cluster_id: clusterId.value } : {},
+      )
       if (request !== generation) return
       clusters.value = result.clusters || []
       if ((!isCluster.value || props.page === 'home') && !isDetail.value) {
-        const response = await monitorService.ListResource({ ...query('namespaces', clusterId.value), page_size: 100 })
+        const response = await monitorService.ListResource({
+          ...query('namespaces', clusterId.value),
+          page_size: 100,
+        })
         if (request !== generation) return
         namespaceOptions.value = [...new Set((response.resources || []).map((item) => item.name))]
       }
     }
     if (props.page === 'home' || props.page === 'cluster') {
-      const alerts = await monitorService.ListResource({ ...query('active_alerts', clusterId.value, namespace.value), page_size: 2 })
+      const alerts = await monitorService.ListResource({
+        ...query('active_alerts', clusterId.value, namespace.value),
+        page_size: 2,
+      })
       if (request !== generation) return
       recentAlerts.value = alerts.resources || []
       if (props.page === 'home') {
-        const changes = await monitorService.ListResource({ ...query('timeline', clusterId.value, namespace.value), page_size: 2 })
+        const changes = await monitorService.ListResource({
+          ...query('timeline', clusterId.value, namespace.value),
+          page_size: 2,
+        })
         if (request === generation) recentChanges.value = changes.resources || []
       }
       return
     }
     let view = props.page === 'alerts' ? alertView.value : currentView.value
     if (props.page === 'alerts' && reset) {
-      const counts = await Promise.all([3, 2].map(severity => monitorService.ListResource({ ...query('active_alerts', clusterId.value, namespace.value), page_size: 1, severity })))
+      const counts = await Promise.all(
+        [3, 2].map((severity) =>
+          monitorService.ListResource({
+            ...query('active_alerts', clusterId.value, namespace.value, kind.value, search.value, 1, resourceFilterUid.value),
+            page_size: 1,
+            severity,
+          }),
+        ),
+      )
       if (request !== generation) return
-      alertCounts.value = counts.map(result => Number(result.total || 0))
+      alertCounts.value = counts.map((result) => Number(result.total || 0))
     }
-    let uid = ''
+    let uid = resourceFilterUid.value
     let relatedUid = ''
     let requestKind = kind.value
     if (isDetail.value) {
@@ -118,8 +196,12 @@ async function load(reset = true) {
         if (request !== generation) return
         selected.value = result.resource
       }
-      if (tab.value === 'metrics' && selected.value && ['Pod','Deployment','StatefulSet','DaemonSet','ReplicaSet','Job','CronJob'].includes(selected.value.kind)) {
-        const response = await monitorService.GetMetricTrend({ cluster_id: selected.value.cluster_id, resource_id: selected.value.id, hours: hours.value })
+      if (tab.value === 'metrics' && selected.value && trendKinds.includes(selected.value.kind)) {
+        const response = await monitorService.GetMetricTrend({
+          cluster_id: selected.value.cluster_id,
+          resource_id: selected.value.id,
+          hours: hours.value,
+        })
         if (request === generation) trend.value = response.series || []
         return
       }
@@ -129,7 +211,7 @@ async function load(reset = true) {
       if (relationshipTabs.includes(tab.value)) {
         view = 'resources'
         relatedUid = resourceUid
-        requestKind = ['pods','logs'].includes(tab.value) ? 'Pod' : ''
+        requestKind = ['pods', 'logs'].includes(tab.value) ? 'Pod' : ''
         if (tab.value === 'logs' && selected.value?.kind === 'Pod' && selected.value.api_group === '') {
           await readLog(selected.value.id)
           return
@@ -140,15 +222,33 @@ async function load(reset = true) {
       }
     } else if (isCluster.value) {
       if (props.page === 'monitoring') {
-        const response = await monitorService.GetMetricTrend({ cluster_id: clusterId.value, resource_id: '', hours: hours.value })
+        const response = await monitorService.GetMetricTrend({
+          cluster_id: clusterId.value,
+          resource_id: '',
+          hours: hours.value,
+        })
         if (request === generation) trend.value = response.series || []
       }
       return
     }
-    const result = await monitorService.ListResource({ ...query(view, isDetail.value ? selected.value?.cluster_id || clusterId.value : clusterId.value, namespace.value, requestKind, keyword.value, pageNum.value, uid, relatedUid), severity: props.page === 'alerts' ? alertSeverity.value : undefined })
+    const result = await monitorService.ListResource({
+      ...query(
+        view,
+        isDetail.value ? selected.value?.cluster_id || clusterId.value : clusterId.value,
+        namespace.value,
+        requestKind,
+        search.value,
+        number,
+        uid,
+        relatedUid,
+      ),
+      severity: props.page === 'alerts' ? alertSeverity.value : undefined,
+      lifecycle_status: props.page === 'issues' ? issueLifecycle.value : undefined,
+    })
     if (request !== generation) return
-    rows.value = reset ? (result.resources || []) : [...rows.value, ...(result.resources || [])]
+    rows.value = reset ? result.resources || [] : [...rows.value, ...(result.resources || [])]
     total.value = Number(result.total || 0)
+    pageNum.value = number
   } catch {
     if (request === generation) failed.value = true
   } finally {
@@ -158,6 +258,7 @@ async function load(reset = true) {
 
 async function readLog(id: string, container = '', previous = false) {
   const request = ++logGeneration
+  reading.value = true
   if (logPod.value !== id) {
     logContainers.value = []
     logContainer.value = ''
@@ -174,143 +275,665 @@ async function readLog(id: string, container = '', previous = false) {
     logTruncated.value = response.truncated
     logContainers.value = response.containers || []
     logContainer.value = response.container || ''
-  } catch { if (request === logGeneration) failed.value = true }
+  } catch {
+    if (request === logGeneration) failed.value = true
+  } finally {
+    if (request === logGeneration) reading.value = false
+  }
 }
 
-function selectCluster(index: number) {
-  clusterId.value = clusters.value[index - 1]?.id || ''
-  namespace.value = ''
-  void load()
-}
-function selectNamespace(index: number) {
-  namespace.value = namespaceOptions.value[index - 1] || ''
-  void load()
-}
-function selectKind(index: number) {
-  kind.value = kindOptions[index - 1] || ''
-  void load()
-}
-function more() { if (!loading.value) { pageNum.value += 1; void load(false) } }
-function selectTab(value: string) { logGeneration++; tab.value = value; logPod.value = ''; logText.value = ''; void load() }
-function count(field: 'node_count' | 'pod_count' | 'active_alert_count') {
-  return scoped.value.reduce((sum, item) => sum + Number(item[field] || 0), 0)
-}
+const reading = ref(false)
+const dark = computed(() => theme.theme === 'dark')
+const icons = computed(() => monitorIcons(dark.value))
+// 列表可连续翻页，避免每行都把整套 SVG 传到小程序视图层。
+const rowIcons = computed(() => {
+  const { branch, go, log, next } = icons.value
+  return { branch, go, log, next }
+})
+const art = computed(() => clusterArt(dark.value))
+const typed = computed(() => kindFilterViews.includes(props.page))
+const hasFilters = computed(() => !isDetail.value && !['clusters', 'cluster'].includes(props.page))
+const hasNamespace = computed(
+  () => (!isCluster.value || props.page === 'home') && !['nodes', 'namespaces'].includes(props.page),
+)
+const showPageState = computed(
+  () => !(isDetail.value && selected.value) && (failed.value || (loading.value && !rows.value.length)),
+)
+const hasSearch = computed(() =>
+  props.page === 'clusters' ? !showPageState.value : !isDetail.value && !isCluster.value,
+)
+const filtered = computed(() =>
+  props.page === 'clusters'
+    ? clusters.value.filter((c) => c.name.toLowerCase().includes(keyword.value.toLowerCase()))
+    : scoped.value,
+)
+const rowView = computed(() =>
+  isDetail.value ? (relationshipTabs.includes(tab.value) ? 'resources' : tab.value) : props.page,
+)
+const hasTabs = computed(() => props.page === 'detail' || props.page === 'delivery')
+const relatedTarget = computed(() => {
+  if (hasTabs.value) return 'alerts'
+  return ['event', 'change', 'alert'].includes(props.page) ? 'resources' : ''
+})
+const rowTabs = computed(() =>
+  props.page === 'detail'
+    ? resourceTabs.slice(0, 4)
+    : [
+        'overview',
+        'related',
+        ...(selected.value && deliveryMethod(selected.value) === 'gitops'
+          ? ['sync_history', 'drift']
+          : ['version_history']),
+      ],
+)
+const extraTabs = resourceTabs.slice(4)
+const groups = computed(() => (trend.value.length ? trendGroups(trend.value) : [[]]))
+const logActive = computed(() => isDetail.value && tab.value === 'logs' && !!logPod.value)
+const podIndex = computed(() => rows.value.findIndex((item) => item.id === logPod.value))
+const status = computed(() => (selected.value ? resourceStatus(source.value, selected.value) : ''))
+const path = computed(() =>
+  selected.value
+    ? [selected.value.cluster_name, selected.value.namespace, selected.value.kind].filter(Boolean).join(' / ')
+    : '',
+)
+const fields = computed(() =>
+  selected.value ? detailFields(selected.value, props.page, source.value, tab.value, translate) : [],
+)
+const history = computed(() => versionHistory(selected.value?.version_history || ''))
+const drift = computed(() => driftedResources(selected.value?.drifted_resources || ''))
+const emptyKey = computed(() => {
+  if (props.page === 'monitoring') return 'no_metric'
+  if (search.value) return 'no_name_match'
+  if (tab.value === 'drift') return selected.value?.drifted_resources ? 'no_relations' : 'delivery_unobserved'
+  if (tab.value === 'logs') return 'no_logs'
+  return relationshipTabs.includes(tab.value) ? 'no_relations' : 'empty'
+})
+const sheet = ref<Omit<Selector, 'select'>>()
+let chooseHandler: Selector['select']
 
+function choose(title: string, labels: string[], index: number, select: Selector['select']) {
+  chooseHandler = select
+  sheet.value = { title: translate(title), labels, index }
+}
+function pick(index: number) {
+  sheet.value = undefined
+  chooseHandler(index)
+}
+function chooseCluster() {
+  choose(
+    'cluster_count',
+    clusterOptions.value,
+    clusters.value.findIndex((c) => c.id === clusterId.value) + 1,
+    (i) => {
+      const nextCluster = clusters.value[i - 1]?.id || ''
+      if (nextCluster !== clusterId.value) resourceFilterUid.value = ''
+      clusterId.value = nextCluster
+      namespace.value = ''
+      void load()
+    },
+  )
+}
+function chooseNamespace() {
+  choose(
+    'namespace',
+    [translate('all_namespaces'), ...namespaceOptions.value],
+    namespaceOptions.value.indexOf(namespace.value) + 1,
+    (i) => {
+      namespace.value = namespaceOptions.value[i - 1] || ''
+      void load()
+    },
+  )
+}
+function chooseKind() {
+  choose('resource_kind', [translate('all_kinds'), ...kindOptions], kindOptions.indexOf(kind.value) + 1, (i) => {
+    kind.value = kindOptions[i - 1] || ''
+    void load()
+  })
+}
+function chooseSeverity() {
+  choose('severity', alertSeverities.map(translate), alertSeverity.value || 0, (i) => {
+    alertSeverity.value = i || undefined
+    void load()
+  })
+}
+function chooseTab() {
+  choose('detail', extraTabs.map(translate), extraTabs.indexOf(tab.value), (i) => selectTab(extraTabs[i]))
+}
+function choosePod() {
+  choose(
+    'choose_pod',
+    rows.value.map((row) => row.name),
+    podIndex.value,
+    (i) => void readLog(rows.value[i].id),
+  )
+}
+function chooseContainer() {
+  if (!logContainers.value.length) return
+  choose(
+    'choose_container',
+    logContainers.value,
+    logContainers.value.indexOf(logContainer.value),
+    (i) => void readLog(logPod.value, logContainers.value[i], logPrevious.value),
+  )
+}
+function selectTab(next: string) {
+  if (next === tab.value) return
+  logGeneration++
+  reading.value = false
+  logPod.value = ''
+  logText.value = ''
+  logContainer.value = ''
+  logContainers.value = []
+  logPrevious.value = false
+  tab.value = next
+  void load()
+}
+function filterAlerts(view: string, level?: number) {
+  if (level)
+    alertSeverity.value = level === alertSeverity.value && alertView.value === view ? undefined : level
+  alertView.value = view
+  void load()
+}
+/** 返回完整查询任务，由底座统一处理点击和键盘确认。 */
+function searchRows() {
+  search.value = keyword.value
+  return load()
+}
+function changeTime(h: number) {
+  if (hours.value === h) return
+  hours.value = h
+  void load()
+}
+function more() {
+  void load(false)
+}
+function clearResourceFilter() {
+  resourceFilterUid.value = ''
+  void load()
+}
+function filterIssues(status: string) {
+  if (issueLifecycle.value === status) return
+  issueLifecycle.value = status
+  void load()
+}
+const { toast, showToast } = usePageToast()
+
+/** 手动刷新成功时提示，自动加载和已过期请求不触发。 */
+async function manualRefresh() {
+  const request = generation
+  const logRequest = logGeneration
+  const logs = logActive.value
+  if (logs) await readLog(logPod.value, logContainer.value, logPrevious.value)
+  else await load()
+  if (failed.value || (logs ? logGeneration !== logRequest + 1 : generation !== request + 1)) return
+  showToast(translate('refreshed'))
+}
+function refresh() {
+  if (logActive.value) void readLog(logPod.value, logContainer.value, logPrevious.value)
+  else void load()
+}
+function diagnose() {
+  const item = selected.value
+  if (item)
+    open('detail', {
+      id: item.resource_id,
+      view: 'resources',
+      tab: 'diagnostics',
+      cluster_id: item.cluster_id,
+      namespace: item.namespace,
+    })
+}
 onLoad((options) => {
   clusterId.value = String(options?.cluster_id || '')
   namespace.value = String(options?.namespace || '')
   recordId.value = String(options?.id || '')
-  source.value = String(options?.view || 'resources')
-  tab.value = String(options?.tab || 'overview')
+  source.value = detailSource(props.page, String(options?.view || ''))
+  tab.value = hasTabs.value ? String(options?.tab || 'overview') : 'overview'
+  if (['resources', 'alerts'].includes(props.page)) resourceFilterUid.value = String(options?.resource_uid || '')
 })
-onShow(() => { void load() })
+onShow(refresh)
 </script>
 
 <template>
   <view class="monitor-page" :class="theme.themeClass">
-    <KratosNavBar :title="translate(page)" :variant="page === 'home' || page === 'clusters' ? 'tab' : 'page'" :action="{ label: translate('refresh'), onClick: () => load() }" />
-    <scroll-view class="monitor-scroll" scroll-y>
-      <view class="monitor-content">
-        <view v-if="!isDetail && page !== 'cluster' && page !== 'clusters'" class="k-glass monitor-filter">
-          <picker :range="clusterOptions" :value="Math.max(0, clusters.findIndex((item) => item.id === clusterId) + 1)" @change="selectCluster(Number($event.detail.value))">
-            <view class="monitor-row"><text>{{ translate('cluster_count') }}</text><text class="monitor-link">{{ currentCluster?.name || translate('all_clusters') }} ›</text></view>
-          </picker>
-          <picker v-if="(!isCluster || page === 'home') && page !== 'nodes' && page !== 'namespaces'" :range="[translate('all_namespaces'), ...namespaceOptions]" @change="selectNamespace(Number($event.detail.value))">
-            <view class="monitor-row"><text>{{ translate('namespace') }}</text><text class="monitor-link">{{ namespace || translate('all_namespaces') }} ›</text></view>
-          </picker>
-          <picker v-if="page === 'resources' || page === 'workloads'" :range="[translate('all_kinds'), ...kindOptions]" @change="selectKind(Number($event.detail.value))">
-            <view class="monitor-row"><text>{{ translate('kind') }}</text><text class="monitor-link">{{ kind || translate('all_kinds') }} ›</text></view>
-          </picker>
-          <input v-if="!isCluster" v-model="keyword" class="monitor-input" :placeholder="translate('search')" confirm-type="search" @confirm="load()" />
-        </view>
-        <template v-if="page === 'alerts'">
-          <view class="monitor-grid"><view v-for="(level, index) in ['critical', 'warning']" :key="level" class="k-glass monitor-card"><text class="monitor-muted">{{ translate(level) }}</text><text class="monitor-metric">{{ alertCounts[index] }}</text></view></view>
-          <view class="k-glass monitor-filter"><picker :range="alertViews.map(translate)" :value="alertViews.indexOf(alertView)" @change="alertView = alertViews[Number($event.detail.value)]; load()"><view class="monitor-row"><text>{{ translate('status') }}</text><text class="monitor-link">{{ translate(alertView) }} ›</text></view></picker><picker :range="alertSeverities.map(translate)" :value="alertSeverity || 0" @change="alertSeverity = Number($event.detail.value) || undefined; load()"><view class="monitor-row"><text>{{ translate('severity') }}</text><text class="monitor-link">{{ translate(alertSeverities[alertSeverity || 0]) }} ›</text></view></picker></view>
-        </template>
-        <view v-if="page === 'home'" class="monitor-grid">
-          <view v-for="metric in [{ key: 'cluster_count', value: scoped.length, view: 'clusters' }, { key: 'node_count', value: count('node_count'), view: 'nodes' }, { key: 'pod_count', value: count('pod_count'), view: 'workloads' }, { key: 'alert_count', value: count('active_alert_count'), view: 'alerts' }]" :key="metric.key" class="k-glass monitor-card" @tap="open(metric.view)">
-            <text class="monitor-muted">{{ translate(metric.key) }}</text><text class="monitor-metric">{{ metric.value }}</text>
+    <KratosNavBar
+      :title="translate(page)"
+      :variant="page === 'home' || page === 'clusters' ? 'tab' : 'page'"
+      :action="{ label: translate('refresh'), icon: icons.refresh, display: 'both', onClick: manualRefresh }"
+    />
+    <view v-if="hasFilters" class="m-row m-filters">
+      <view class="m-row m-filter" :class="{ 'm-accent': !!clusterId }" @tap="chooseCluster">
+        <image v-if="!typed" class="m-icon" :src="icons.scope" />
+        <text class="m-clip">{{ currentCluster?.name || translate('all_clusters') }}</text>
+        <image class="m-chev" :src="icons.down" />
+      </view>
+      <view
+        v-if="hasNamespace"
+        class="m-row m-filter"
+        :class="{ 'm-accent': !!namespace }"
+        @tap="chooseNamespace"
+      >
+        <image v-if="!typed" class="m-icon" :src="icons.namespaces" />
+        <text class="m-clip">{{ namespace || translate('all_namespaces') }}</text>
+        <image class="m-chev" :src="icons.down" />
+      </view>
+      <view v-if="typed" class="m-row m-filter" :class="{ 'm-accent': !!kind }" @tap="chooseKind">
+        <text class="m-clip">{{ kind || translate('all_kinds') }}</text>
+        <image class="m-chev" :src="icons.down" />
+      </view>
+    </view>
+    <scroll-view class="m-scroll" :scroll-y="!sheet">
+      <view class="m-content">
+        <view v-if="resourceFilterUid" class="m-card m-alert-filters">
+          <view class="m-between">
+            <text class="m-clip">{{ translate('resource_uid') }} · {{ resourceFilterUid }}</text>
+            <view class="m-link" @tap="clearResourceFilter">{{ translate('clear_filter') }}</view>
           </view>
         </view>
-        <view v-if="page === 'home'" class="monitor-stack">
-          <view class="monitor-row" @tap="open('alerts')"><text class="monitor-section">{{ translate('recent_alerts') }}</text><text class="monitor-link">›</text></view>
-          <view class="k-glass monitor-card"><view v-for="item in recentAlerts" :key="item.id" class="monitor-preview-item" @tap="openResource(item, 'alerts')"><view class="monitor-row"><text class="monitor-name">{{ item.name }}</text><text class="monitor-tag" :class="resourceStatus('alerts', item)">{{ translate(resourceStatus('alerts', item)) }}</text></view><text class="monitor-muted">{{ [item.cluster_name, item.namespace, item.observed_at].filter(Boolean).join(' · ') }}</text></view><KratosEmpty v-if="!loading && !recentAlerts.length" :title="translate('empty')" /></view>
+        <view v-if="page === 'issues' && !isDetail" class="m-card m-alert-filters">
+          <view class="m-seg m-wide">
+            <view
+              v-for="issueStatus in issueLifecycles"
+              :key="issueStatus"
+              class="m-row m-seg-option"
+              :class="{ 'm-active': issueLifecycle === issueStatus }"
+              @tap="filterIssues(issueStatus)"
+              >{{ translate(issueLifecycleKey(issueStatus)) }}</view
+            >
+          </view>
         </view>
-        <view v-if="page === 'home'" class="monitor-stack"><text class="monitor-section">{{ translate('quick_access') }}</text><view class="k-glass monitor-card monitor-grid monitor-entries"><view v-for="entry in homeViews" :key="entry" class="monitor-entry" @tap="open(entry)"><text>{{ translate(entry) }}</text></view></view><view class="monitor-row" @tap="open('clusters')"><text class="monitor-section">{{ translate('cluster_health') }}</text><text class="monitor-link">›</text></view></view>
-        <view v-if="page === 'clusters'" class="monitor-stack"><view class="k-glass monitor-card"><text class="monitor-muted">{{ translate('cluster_count') }}</text><text class="monitor-metric">{{ clusters.length }}</text></view><input v-model="keyword" class="k-glass monitor-input" :placeholder="translate('search_clusters')" /><text class="monitor-section">{{ translate('cluster_list') }}</text></view>
-        <view v-if="page === 'monitoring'" class="k-glass monitor-card">
-          <view class="monitor-row"><text>{{ translate('metrics') }}</text><view class="monitor-row"><text v-for="h in [1, 6, 24]" :key="h" class="monitor-tab" :class="{ active: hours === h }" @tap="hours = h; load()">{{ h }}h</text></view></view>
-          <view v-for="item in trend" :key="item.cluster_id + item.metric"><text class="monitor-muted">{{ item.cluster_name }} · {{ translate(item.metric) }}</text><LineChart v-if="item.points?.length" :points="item.points" :color="item.metric === 'cpu' ? '#28c8ae' : '#45aaff'" /><KratosEmpty v-else :title="translate('no_metric')" /></view>
-          <KratosEmpty v-if="!loading && !trend.length" :title="translate('no_metric')" />
-        </view>
-        <view v-if="isCluster" class="monitor-stack">
-          <view v-for="item in page === 'home' ? scoped.slice(0, 2) : page === 'clusters' ? clusters.filter((entry) => entry.name.toLowerCase().includes(keyword.toLowerCase())) : scoped" :key="item.id" class="k-glass monitor-card" @tap="(page === 'clusters' || page === 'home') && open('cluster', { cluster_id: item.id })">
-            <view class="monitor-row"><text class="monitor-name">{{ item.name }}</text><text class="monitor-tag" :class="healthKey(item.health_status)">{{ translate(healthKey(item.health_status)) }}</text></view>
-            <text class="monitor-muted">{{ [item.environment, item.region, item.kube_version].filter(Boolean).join(' · ') }}</text>
-            <view class="monitor-row"><text>{{ translate('node_count') }} {{ item.ready_node_count }}/{{ item.node_count }}</text><text>{{ translate('pod_count') }} {{ item.pod_count }}</text><text>{{ translate('alert_count') }} {{ item.active_alert_count }}</text></view>
-            <view v-for="metric in (page === 'capacity' ? [{ key: 'cpu_request', value: item.cpu_request_percent }, { key: 'memory_request', value: item.memory_request_percent }, { key: 'cpu_actual', value: item.cpu_usage_percent }, { key: 'memory_actual', value: item.memory_usage_percent }] : [{ key: 'cpu', value: item.cpu_usage_percent }, { key: 'memory', value: item.memory_usage_percent }])" :key="metric.key" class="monitor-bar-block">
-              <view class="monitor-row"><text class="monitor-muted">{{ translate(metric.key) }}</text><text>{{ percent(metric.value) }}</text></view>
-              <view class="monitor-track"><view class="monitor-fill" :style="{ width: width(metric.value) }" /></view>
+        <view v-if="!showPageState && page === 'alerts'" class="m-card m-between m-alert-counts">
+          <text class="m-title">{{ translate('active_alerts') }}</text>
+          <view class="m-stats">
+            <view
+              v-for="(level, i) in [3, 2]"
+              :key="level"
+              class="m-stat"
+              @tap="filterAlerts('active_alerts', level)"
+            >
+              <text class="m-number" :class="i ? 'm-warn' : 'm-danger'">{{ alertCounts[i] }}</text>
+              <text class="m-muted">{{ translate(alertSeverities[level]) }}</text>
             </view>
-            <view v-if="page === 'capacity' || page === 'cluster'" class="monitor-row"><text>{{ translate('cpu_capacity') }} {{ item.cpu_capacity_millicores || '—' }}</text><text>{{ translate('memory_capacity') }} {{ gib(item.memory_capacity_bytes) }}</text></view>
-            <view class="monitor-row"><text class="monitor-muted">{{ translate(connectionKey(item.connection_status)) }}</text><text class="monitor-muted">{{ item.observed_at || '—' }}</text></view>
           </view>
         </view>
-        <view v-if="page === 'cluster'" class="monitor-stack">
-          <text class="monitor-section">{{ translate('quick_access') }}</text>
-          <view class="k-glass monitor-card monitor-grid monitor-entries"><view v-for="entry in quickViews" :key="entry" class="monitor-entry" @tap="open(entry)"><text>{{ translate(entry) }}</text></view></view>
+        <view v-if="hasSearch" class="m-card m-row m-search">
+          <image class="m-icon" :src="icons.search" />
+          <input
+            class="m-input m-grow"
+            v-model="keyword"
+            :placeholder="translate(page === 'clusters' ? 'search_clusters' : 'search')"
+            confirm-type="search"
+            @confirm="searchButton?.submit()"
+          />
+          <KratosSubmitButton
+            v-if="page !== 'clusters'"
+            ref="searchButton"
+            button-class="m-link"
+            :on-submit="searchRows"
+          >
+            {{ translate('search_action') }}
+          </KratosSubmitButton>
         </view>
-        <view v-if="page === 'cluster'" class="monitor-stack">
-          <view class="monitor-row" @tap="open('alerts')"><text class="monitor-section">{{ translate('recent_alerts') }}</text><text class="monitor-link">›</text></view>
-          <view class="k-glass monitor-card"><view v-for="item in recentAlerts" :key="item.id" class="monitor-preview-item" @tap="openResource(item, 'alerts')"><view class="monitor-row"><text class="monitor-name">{{ item.name }}</text><text class="monitor-tag" :class="resourceStatus('alerts', item)">{{ translate(resourceStatus('alerts', item)) }}</text></view><text class="monitor-muted">{{ [item.cluster_name, item.namespace, item.observed_at].filter(Boolean).join(' · ') }}</text></view><KratosEmpty v-if="!loading && !recentAlerts.length" :title="translate('empty')" /></view>
-        </view>
-        <view v-if="page === 'cluster' && currentCluster" class="monitor-stack"><text class="monitor-section">{{ translate('cluster_info') }}</text><view class="k-glass monitor-card"><view v-for="field in [['connection', translate(connectionKey(currentCluster.connection_status))], ['auth_type', currentCluster.auth_type === 1 ? 'Kubeconfig' : translate('in_cluster')], ['last_observed', currentCluster.observed_at || '—']]" :key="field[0]" class="monitor-field"><text class="monitor-muted">{{ translate(field[0]) }}</text><text class="monitor-value">{{ field[1] }}</text></view></view></view>
-        <view v-if="page === 'home'" class="monitor-stack">
-          <view class="monitor-row" @tap="open('timeline')"><text class="monitor-section">{{ translate('recent_changes') }}</text><text class="monitor-link">›</text></view>
-          <view class="k-glass monitor-card"><view v-for="item in recentChanges" :key="item.id" class="monitor-preview-item" @tap="openResource(item, 'timeline')"><view class="monitor-row"><text class="monitor-name">{{ item.name }}</text><text class="monitor-tag" :class="resourceStatus('timeline', item)">{{ translate(resourceStatus('timeline', item)) }}</text></view><text class="monitor-muted">{{ [item.cluster_name, item.namespace, item.observed_at].filter(Boolean).join(' · ') }}</text></view><KratosEmpty v-if="!loading && !recentChanges.length" :title="translate('empty')" /></view>
-        </view>
-        <view v-if="page === 'release'" class="monitor-grid"><view v-for="entry in ['helm', 'gitops']" :key="entry" class="k-glass monitor-card" @tap="open(entry)"><text>{{ translate(entry) }}</text></view></view>
-        <view v-if="isDetail && selected" class="monitor-stack">
-          <view class="k-glass monitor-card"><view class="monitor-row"><text class="monitor-name">{{ selected.name }}</text><text class="monitor-tag">{{ translate(resourceStatus(source, selected)) }}</text></view><text class="monitor-muted">{{ [selected.cluster_name, selected.namespace, selected.kind].filter(Boolean).join(' / ') }}</text></view>
-          <view v-if="page === 'alert'" class="k-glass monitor-card"><text class="monitor-section">{{ translate('related') }}</text><view class="monitor-row" @tap="open('cluster', { cluster_id: selected.cluster_id })"><text>{{ translate('cluster') }}</text><text class="monitor-link">{{ selected.cluster_name }} ›</text></view><view v-if="selected.resource_id" class="monitor-row" @tap="open('detail', { id: selected.resource_id, view: 'resources', tab: 'diagnostics', cluster_id: selected.cluster_id, namespace: selected.namespace })"><text>{{ translate('diagnostics') }}</text><text class="monitor-link">{{ selected.resource_name }} ›</text></view></view>
-          <scroll-view v-if="detailTabs.length > 1" scroll-x class="monitor-tabs"><view class="monitor-tab-row"><text v-for="item in detailTabs" :key="item" class="monitor-tab" :class="{ active: item === tab }" @tap="selectTab(item)">{{ translate(item) }}</text></view></scroll-view>
-          <view v-if="tab === 'overview' || tab === 'diagnostics'" class="k-glass monitor-card"><view v-for="field in detailFields" :key="field[0]" class="monitor-field"><text class="monitor-muted">{{ translate(field[0]) }}</text><text class="monitor-value">{{ field[1] }}</text></view></view>
-          <view v-else-if="tab === 'metrics'" class="k-glass monitor-card"><template v-if="['Pod','Deployment','StatefulSet','DaemonSet','ReplicaSet','Job','CronJob'].includes(selected.kind)"><view class="monitor-row"><text v-for="h in [1,6,24]" :key="h" class="monitor-tab" :class="{ active: hours === h }" @tap="hours = h; load()">{{ h }}h</text></view><view v-for="series in trend" :key="series.metric"><text class="monitor-muted">{{ translate(series.metric) }}</text><LineChart v-if="series.points?.length" :points="series.points" :color="series.metric === 'cpu' ? '#28c8ae' : '#45aaff'" /><KratosEmpty v-else :title="translate('no_metric')" /></view><KratosEmpty v-if="!loading && !trend.length" :title="translate('no_metric')" /></template><view v-for="metric in [{ key: 'cpu', value: selected.cpu_usage_percent }, { key: 'memory', value: selected.memory_usage_percent }]" :key="metric.key"><view class="monitor-row"><text>{{ translate(metric.key) }}</text><text>{{ percent(metric.value) }}</text></view><view class="monitor-track"><view class="monitor-fill" :style="{ width: width(metric.value) }" /></view></view></view>
-          <view v-else-if="['version_history', 'sync_history'].includes(tab)" class="k-glass monitor-card"><view v-for="record in versionHistory(selected.version_history)" :key="record.version" class="monitor-preview-item"><view class="monitor-row"><text>{{ translate('revision') }} {{ record.version }}</text><text>{{ record.status }}</text></view><text class="monitor-muted">{{ record.created_at }}</text></view></view>
-          <view v-else-if="tab === 'drift'" class="k-glass monitor-card"><view v-for="record in driftedResources(selected.drifted_resources)" :key="`${record.group}/${record.kind}/${record.namespace}/${record.name}`" class="monitor-preview-item"><view class="monitor-row"><text>{{ record.name }}</text><text>{{ record.status }}</text></view><text class="monitor-muted">{{ record.namespace }} · {{ record.kind }}</text></view><KratosEmpty v-if="!selected.drifted_resources" :title="translate('delivery_unobserved')" /><KratosEmpty v-else-if="!driftedResources(selected.drifted_resources).length" :title="translate('no_relations')" /></view>
-          <KratosEmpty v-else-if="!listTabs.includes(tab)" :title="translate(tab === 'logs' ? 'no_logs' : 'no_relations')" />
-        </view>
-        <view v-if="isDetail && tab === 'logs' && logPod" class="k-glass monitor-card">
-          <picker :range="logContainers" @change="readLog(logPod, logContainers[Number($event.detail.value)] || '', logPrevious)"><view class="monitor-row"><text>{{ logContainer || '—' }}</text><text class="monitor-link">›</text></view></picker>
-          <view class="monitor-row" @tap="readLog(logPod, logContainer, !logPrevious)"><text>{{ translate(logPrevious ? 'previous_logs' : 'current_logs') }}</text><text class="monitor-link">›</text></view>
-          <text v-if="logTruncated" class="monitor-tag">{{ translate('logs_truncated') }}</text>
-          <text class="monitor-log" selectable>{{ logText || translate('no_logs') }}</text>
-        </view>
-        <view v-if="!isCluster" class="monitor-stack">
-          <view v-for="item in rows" :key="item.id" class="k-glass monitor-card" @tap="isDetail && tab === 'logs' ? readLog(item.id) : openResource(item, isDetail ? (relationshipTabs.includes(tab) ? 'resources' : tab) : currentView)">
-            <view class="monitor-row"><text class="monitor-name">{{ item.name }}</text><text class="monitor-tag" :class="resourceStatus(isDetail ? (relationshipTabs.includes(tab) ? 'resources' : tab) : currentView, item)">{{ translate(resourceStatus(isDetail ? (relationshipTabs.includes(tab) ? 'resources' : tab) : currentView, item)) }}</text></view>
-            <text class="monitor-muted">{{ [item.cluster_name, item.namespace, item.kind].filter(Boolean).join(' / ') }}</text>
-            <template v-if="page === 'nodes'"><view v-for="metric in [{ key: 'cpu', value: item.cpu_usage_percent }, { key: 'memory', value: item.memory_usage_percent }]" :key="metric.key" class="monitor-bar-block"><view class="monitor-row"><text class="monitor-muted">{{ translate(metric.key) }}</text><text>{{ percent(metric.value) }}</text></view><view class="monitor-track"><view class="monitor-fill" :style="{ width: width(metric.value) }" /></view></view></template>
-            <view v-if="page === 'nodes'" class="monitor-row"><text>{{ item.node_ready === 'true' ? 'Ready' : item.node_ready === 'false' ? 'NotReady' : '—' }}</text><text>{{ item.node_schedulable ? translate(item.node_schedulable === 'true' ? 'schedulable' : 'unschedulable') : '—' }}</text></view>
-            <text v-if="page === 'nodes'" class="monitor-muted">{{ translate('node_pod_capacity') }} {{ item.node_pod_count || '—' }}/{{ item.node_pod_capacity || '—' }}</text>
-            <text v-if="['release','helm','gitops'].includes(page)" class="monitor-muted">{{ translate(deliveryMethod(item)) }} {{ item.phase }}</text>
-            <text v-if="item.chart_name" class="monitor-muted">{{ translate('chart_name') }} {{ item.chart_name }} {{ item.chart_version }}</text>
-            <text v-if="item.app_version" class="monitor-muted">{{ translate('app_version') }} {{ item.app_version }}</text>
-            <text v-if="item.revision" class="monitor-muted">{{ translate('revision') }} {{ item.revision }}</text>
-            <view v-if="item.desired_replicas" class="monitor-row"><text>{{ translate('replicas') }} {{ item.ready_replicas || '—' }}/{{ item.desired_replicas }}</text><text>{{ translate('restarts') }} {{ item.restart_count || '—' }}</text></view>
-            <text v-if="(page === 'topology' || tab === 'topology') && item.owner_name" class="monitor-muted">{{ item.owner_kind }} {{ item.owner_name }} → {{ item.kind }} {{ item.name }}</text>
-            <text v-if="item.reason" class="monitor-muted">{{ item.reason }}</text>
-            <text v-if="item.message" class="monitor-message">{{ item.message }}</text>
-            <text class="monitor-muted">{{ item.observed_at || '—' }}</text>
+        <view v-if="!showPageState && page === 'alerts'" class="m-card m-alert-filters">
+          <view class="m-seg m-wide">
+            <view
+              v-for="view in alertViews"
+              :key="view"
+              class="m-row m-seg-option"
+              :class="{ 'm-active': alertView === view }"
+              @tap="filterAlerts(view)"
+              >{{ translate(view === 'alerts' ? 'all_alerts' : view) }}</view
+            >
+          </view>
+          <view class="m-between" @tap="chooseSeverity">
+            <text class="m-muted">{{ translate('severity') }}</text>
+            <view class="m-link"
+              >{{ translate(alertSeverities[alertSeverity || 0]) }}<image class="m-chev" :src="icons.expand"
+            /></view>
           </view>
         </view>
-        <KratosEmpty v-if="failed" :title="translate('failed')"><text class="monitor-link" @tap="load()">{{ translate('retry') }}</text></KratosEmpty>
-        <KratosEmpty v-else-if="loading" :title="translate('loading')" />
-        <KratosEmpty v-else-if="isDetail ? !selected || (listTabs.includes(tab) && !rows.length && !(tab === 'logs' && logPod)) : isCluster ? !scoped.length : !rows.length" :title="translate('empty')" />
-        <text v-if="!loading && rows.length < total" class="monitor-more" @tap="more()">{{ translate('more') }} ({{ rows.length }}/{{ total }})</text>
+        <view v-if="!showPageState && page === 'release'" class="m-row m-methods">
+          <view
+            v-for="entry in ['helm', 'gitops']"
+            :key="entry"
+            class="m-card m-between m-method"
+            @tap="open(entry)"
+          >
+            <view class="m-row"><image class="m-icon" :src="icons[entry]" />{{ translate(entry) }}</view>
+            <image class="m-chev" :src="icons.arrow" />
+          </view>
+        </view>
+
+        <PageState v-if="showPageState" :failed="failed" @retry="refresh" />
+        <template v-else-if="isCluster && (filtered.length || page === 'clusters')">
+          <template v-if="page === 'home'">
+            <view class="m-card m-cover">
+              <image class="m-art" mode="aspectFit" :src="art" />
+              <view class="m-headline">
+                <text class="m-title">{{ translate('cluster_overview') }}</text>
+                <text class="m-muted">{{
+                  namespace
+                    ? translate('cluster_scope')
+                    : translate('last_sample') + '  ' + latestObservation(scoped)
+                }}</text>
+              </view>
+              <view class="m-stats">
+                <view
+                  v-for="metric in homeStats(scoped)"
+                  :key="metric.key"
+                  class="m-stat"
+                  @tap="open(metric.view)"
+                >
+                  <text
+                    class="m-number"
+                    :class="{ 'm-danger': metric.view === 'alerts' && metric.value > 0 }"
+                    >{{ metric.value }}</text
+                  >
+                  <text class="m-muted">{{ translate(metric.key) }}</text>
+                </view>
+              </view>
+            </view>
+            <RecordPreview
+              view="alerts"
+              :items="recentAlerts"
+              :icons="icons"
+              @open="open"
+              @detail="openResource"
+            />
+          </template>
+          <template v-else>
+            <view v-if="page === 'clusters'" class="m-between m-subheading">
+              <text class="m-title">{{ translate('cluster_list') }}</text>
+              <text class="m-muted">{{ t(labelKey('cluster_total'), { count: clusters.length }) }}</text>
+            </view>
+            <template v-if="page === 'monitoring'">
+              <view v-for="(series, i) in groups" :key="i" class="m-card m-pad">
+                <TrendPanel
+                  :series="series"
+                  :title="series[0]?.cluster_name || translate('metrics')"
+                  :hours="hours"
+                  :fixed="i !== 0"
+                  @time="changeTime"
+                />
+              </view>
+            </template>
+            <ClusterCard
+              v-for="item in filtered"
+              :key="item.id"
+              :item="item"
+              :page="page"
+              :icons="icons"
+              @open="open('cluster', { cluster_id: item.id })"
+            />
+            <view v-if="!filtered.length" class="m-card m-empty">
+              <image class="m-icon" :src="icons.empty" />
+              <KratosEmpty :title="translate(keyword ? 'no_cluster_match' : 'empty')" />
+            </view>
+          </template>
+          <view v-if="page === 'home' || page === 'cluster'" class="m-card">
+            <view class="m-section"
+              ><text class="m-title">{{ translate('quick_access') }}</text></view
+            >
+            <view class="m-entries">
+              <view
+                v-for="entry in page === 'home' ? homeViews : quickViews"
+                :key="entry"
+                class="m-entry"
+                @tap="open(entry)"
+              >
+                <image class="m-icon" :src="icons[entry]" /><text>{{ translate(entry) }}</text>
+              </view>
+            </view>
+          </view>
+          <template v-if="page === 'home'">
+            <view class="m-card m-grouped">
+              <view class="m-section" @tap="open('clusters')">
+                <text class="m-title">{{ translate('cluster_health') }}</text>
+                <view class="m-row m-muted m-all"
+                  >{{ translate('all') }}<image class="m-chev" :src="icons.arrow"
+                /></view>
+              </view>
+              <ClusterCard
+                v-for="item in scoped.slice(0, 2)"
+                :key="item.id"
+                :item="item"
+                :page="page"
+                :icons="icons"
+                @open="open('cluster', { cluster_id: item.id })"
+              />
+            </view>
+            <RecordPreview
+              view="timeline"
+              :items="recentChanges"
+              :icons="icons"
+              @open="open"
+              @detail="openResource"
+            />
+          </template>
+          <template v-if="page === 'cluster' && currentCluster">
+            <RecordPreview
+              view="alerts"
+              :items="recentAlerts"
+              :icons="icons"
+              @open="open"
+              @detail="openResource"
+            />
+            <view class="m-card">
+              <view class="m-section"
+                ><text class="m-title">{{ translate('cluster_info') }}</text></view
+              >
+              <view class="m-fields">
+                <view v-for="[key, value] in clusterDetailFields(currentCluster)" :key="key" class="m-field">
+                  <text class="m-field-key">{{ translate(key) }}</text>
+                  <text class="m-value">{{ value }}</text>
+                </view>
+                <view class="m-field">
+                  <text class="m-field-key">{{ translate('connection') }}</text>
+                  <text class="m-badge" :class="connectionKey(currentCluster.connection_status)">{{
+                    translate(connectionKey(currentCluster.connection_status))
+                  }}</text>
+                </view>
+                <view class="m-field">
+                  <text class="m-field-key">{{ translate('auth_type') }}</text>
+                  <text>{{ currentCluster.auth_type === 1 ? 'Kubeconfig' : translate('in_cluster') }}</text>
+                </view>
+                <view class="m-field">
+                  <text class="m-field-key">{{ translate('last_observed') }}</text>
+                  <text>{{ displayTime(currentCluster.observed_at) }}</text>
+                </view>
+              </view>
+            </view>
+          </template>
+        </template>
+        <template v-else>
+          <view v-if="isDetail && selected && !hasTabs" class="m-card m-heading">
+            <view class="m-between"
+              ><text class="m-title">{{ selected.name }}</text
+              ><text class="m-badge" :class="status">{{ translate(status) }}</text></view
+            >
+            <text class="m-meta">{{ path }}</text>
+            <text v-if="page === 'alert' && selected.message" class="m-message">{{ selected.message }}</text>
+          </view>
+          <view v-if="page === 'alert' && selected" class="m-card">
+            <view class="m-section"
+              ><text class="m-title">{{ translate('related') }}</text></view
+            >
+            <view class="m-fields">
+              <view class="m-field" @tap="open('cluster', { cluster_id: selected.cluster_id })">
+                <text class="m-field-key">{{ translate('cluster') }}</text>
+                <view class="m-row m-accent"
+                  >{{ selected.cluster_name }}<image class="m-chev" :src="icons.forward"
+                /></view>
+              </view>
+              <view v-if="selected.resource_id && canOpen('detail')" class="m-field" @tap="diagnose">
+                <text class="m-field-key">{{ translate('diagnostics') }}</text>
+                <view class="m-row m-accent"
+                  >{{ selected.resource_name }}<image class="m-chev" :src="icons.forward"
+                /></view>
+              </view>
+            </view>
+          </view>
+          <view class="m-card">
+            <template v-if="selected && hasTabs">
+              <view class="m-heading">
+                <view class="m-between"
+                  ><text class="m-title">{{ selected.name }}</text
+                  ><text class="m-badge" :class="status">{{ translate(status) }}</text></view
+                >
+                <text class="m-meta">{{ path }}</text>
+              </view>
+              <view class="m-row m-strip">
+                <view
+                  v-for="entry in rowTabs"
+                  :key="entry"
+                  class="m-row m-tab"
+                  :class="{ 'm-active': tab === entry }"
+                  @tap="selectTab(entry)"
+                  >{{ translate(entry) }}</view
+                >
+                <view
+                  v-if="page === 'detail'"
+                  class="m-row m-tab"
+                  :class="{ 'm-active': extraTabs.includes(tab) }"
+                  @tap="chooseTab"
+                >
+                  {{ translate(extraTabs.includes(tab) ? 'tab_' + tab : 'more_tabs')
+                  }}<image class="m-chev" :src="icons.down" />
+                </view>
+              </view>
+            </template>
+            <view v-else-if="selected" class="m-section"
+              ><text class="m-title">{{ translate(page + '_info') }}</text></view
+            >
+            <view v-if="failed && !logActive" class="m-empty">
+              <image class="m-icon" :src="icons.failure" />
+              <KratosEmpty :title="translate('failed')" />
+              <view class="m-retry" @tap="refresh">{{ translate('retry') }}</view>
+            </view>
+            <view v-else-if="loading && !rows.length" class="m-empty">{{ translate('loading') }}</view>
+            <template v-else-if="selected && (tab === 'overview' || tab === 'diagnostics')">
+              <view
+                v-if="tab === 'diagnostics' && (selected.message || selected.reason)"
+                class="m-focus"
+                :class="status === 'unhealthy' || status === 'degraded' ? status : 'info'"
+              >
+                <text class="m-bold">{{ selected.reason || translate('reason') }}</text>
+                <text v-if="selected.message" class="m-focus-copy">{{ selected.message }}</text>
+              </view>
+              <view class="m-fields">
+                <view v-for="field in fields" :key="field[0]" class="m-field">
+                  <text class="m-field-key">{{ translate(field[0]) }}</text>
+                  <text v-if="field[0] === 'severity'" class="m-badge" :class="status">{{
+                    translate(status)
+                  }}</text>
+                  <text v-else class="m-value">{{ field[1] }}</text>
+                </view>
+                <view
+                  v-if="tab === 'overview' && selected.resource_uid && relatedTarget && canOpen(relatedTarget)"
+                  class="m-field"
+                  @tap="open(relatedTarget, resourceScope(selected))"
+                >
+                  <text class="m-field-key">{{ translate(hasTabs ? 'alerts' : 'related') }}</text>
+                  <view class="m-link">{{ translate('view_action') }}<image class="m-chev" :src="icons.go" /></view>
+                </view>
+              </view>
+            </template>
+            <view v-else-if="selected && tab === 'metrics'" class="m-pad">
+              <UsageBars :cpu="selected.cpu_usage_percent" :memory="selected.memory_usage_percent" />
+              <view v-if="trendKinds.includes(selected.kind)" class="m-trend">
+                <TrendPanel
+                  :series="trend"
+                  :title="translate('metric_trend')"
+                  :hours="hours"
+                  @time="changeTime"
+                />
+              </view>
+            </view>
+            <view
+              v-else-if="(tab === 'version_history' || tab === 'sync_history') && history.length"
+              class="m-pad"
+            >
+              <view v-for="(record, i) in history" :key="i" class="m-step">
+                <view class="m-between"
+                  ><text class="m-name">{{ translate('revision') }} {{ record.version }}</text
+                  ><text class="m-badge" :class="record.status">{{ record.status }}</text></view
+                >
+                <text class="m-meta">{{ displayTime(record.created_at) }}</text>
+              </view>
+            </view>
+            <template v-else-if="tab === 'drift' && drift.length">
+              <view v-for="(record, i) in drift" :key="i" class="m-item">
+                <view class="m-between"
+                  ><text class="m-name">{{ record.name }}</text
+                  ><text class="m-badge" :class="record.status">{{ record.status }}</text></view
+                >
+                <text class="m-meta">{{ [record.namespace, record.kind].filter(Boolean).join(' · ') }}</text>
+              </view>
+            </template>
+            <template v-else-if="logActive">
+              <view class="m-log-control">
+                <view class="m-between">
+                  <view v-if="podIndex >= 0" class="m-link m-grow" @tap="choosePod">
+                    <text class="m-clip">{{ rows[podIndex].name }}</text
+                    ><image class="m-chev" :src="icons.expand" />
+                  </view>
+                  <view class="m-link" @tap="chooseContainer"
+                    >{{ logContainer || '—' }}<image class="m-chev" :src="icons.expand"
+                  /></view>
+                </view>
+                <view class="m-seg m-wide">
+                  <view
+                    v-for="(entry, i) in ['current_logs', 'previous_logs']"
+                    :key="entry"
+                    class="m-row m-seg-option"
+                    :class="{ 'm-active': Boolean(i) === logPrevious }"
+                    @tap="readLog(logPod, logContainer, Boolean(i))"
+                    >{{ translate(entry) }}</view
+                  >
+                </view>
+                <view v-if="logTruncated" class="m-warn m-small m-log-warn">{{
+                  translate('logs_truncated')
+                }}</view>
+              </view>
+              <view v-if="failed" class="m-empty">
+                <image class="m-icon" :src="icons.failure" />
+                <KratosEmpty :title="translate('failed')" />
+                <view class="m-retry" @tap="refresh">{{ translate('retry') }}</view>
+              </view>
+              <view v-else-if="reading" class="m-empty">{{ translate('loading') }}</view>
+              <text v-else-if="logText" class="m-log" selectable
+                ><text v-for="(part, i) in logSegments(logText)" :key="i" :class="part.tone">{{
+                  part.value
+                }}</text></text
+              >
+              <view v-else class="m-empty"
+                ><image class="m-icon" :src="icons.empty" /><KratosEmpty :title="translate('no_logs')"
+              /></view>
+            </template>
+            <template v-else-if="rows.length">
+              <ResourceRow
+                v-for="item in rows"
+                :key="item.id"
+                :item="item"
+                :page="page"
+                :view="rowView"
+                :tab="tab"
+                :icons="rowIcons"
+                @open="isDetail && tab === 'logs' ? readLog(item.id) : openResource(item, rowView)"
+              />
+            </template>
+            <view v-else class="m-empty">
+              <image class="m-icon" :src="icons.empty" />
+              <KratosEmpty :title="translate(emptyKey)" />
+            </view>
+            <view v-if="!loading && !failed && rows.length < total" class="m-more" @tap="more"
+              >{{ t(labelKey('more_count'), { count: rows.length, total }) }}</view
+            >
+          </view>
+        </template>
       </view>
     </scroll-view>
+    <view v-if="toast" class="m-toast">{{ toast }}</view>
+    <OptionSheet v-if="sheet" :sheet="sheet" @close="sheet = undefined" @pick="pick" />
   </view>
 </template>
-
-<style lang="scss" src="./monitor.scss"></style>

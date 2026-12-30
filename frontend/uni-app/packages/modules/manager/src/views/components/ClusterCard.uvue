@@ -1,0 +1,74 @@
+<script setup lang="ts">
+import { t } from '@liujitcn/kratos-uni-app-core'
+import type { ClusterOverview } from '../../rpc/manager/app/v1/cluster_info'
+import { connectionKey, gib, millicores, healthKey, labelKey } from '../monitor'
+import { displayTime } from '../presentation'
+import UsageBars from './UsageBars.uvue'
+
+defineOptions({ options: { virtualHost: true } })
+defineProps<{ item: ClusterOverview; page: string; icons: Record<string, string> }>()
+const emit = defineEmits<{ open: [] }>()
+const tr = (key: string) => t(labelKey(key))
+</script>
+
+<template>
+  <view
+    class="m-cluster"
+    :class="{ 'm-card': page !== 'home' }"
+    @tap="(page === 'clusters' || page === 'home') && emit('open')"
+  >
+    <view class="m-row m-cluster-title">
+      <image class="m-icon-lg" :src="icons.clusters" />
+      <view class="m-grow">
+        <text class="m-title">{{ item.name }}</text>
+        <text class="m-meta">{{
+          [item.environment, item.region, item.kube_version].filter(Boolean).join(' · ')
+        }}</text>
+      </view>
+      <text class="m-badge" :class="healthKey(item.health_status)">{{
+        tr(healthKey(item.health_status))
+      }}</text>
+    </view>
+    <view class="m-between m-counters">
+      <view
+        ><text class="m-muted">{{ tr('node_count') }}</text
+        ><text class="m-bold">{{ item.ready_node_count }}/{{ item.node_count }}</text></view
+      >
+      <view
+        ><text class="m-muted">{{ tr('pod_count') }}</text
+        ><text class="m-bold">{{ item.pod_count }}</text></view
+      >
+      <view
+        ><text class="m-muted">{{ tr('alert_count') }}</text
+        ><text class="m-bold" :class="{ 'm-danger': Number(item.active_alert_count) > 0 }">{{
+          item.active_alert_count
+        }}</text></view
+      >
+    </view>
+    <UsageBars
+      v-if="page === 'capacity'"
+      :cpu="item.cpu_request_percent"
+      :memory="item.memory_request_percent"
+      mode="_request"
+    />
+    <UsageBars
+      :cpu="item.cpu_usage_percent"
+      :memory="item.memory_usage_percent"
+      :mode="page === 'capacity' ? '_actual' : ''"
+    />
+    <view v-if="page === 'capacity' || page === 'cluster'" class="m-between m-cap">
+      <view
+        >{{ tr('cpu_size') }} <text class="m-bold">{{ millicores(item.cpu_capacity_millicores) }} m</text></view
+      >
+      <view
+        >{{ tr('memory_size') }} <text class="m-bold">{{ gib(item.memory_capacity_bytes) }} GiB</text></view
+      >
+    </view>
+    <view v-if="page !== 'cluster'" class="m-between m-foot">
+      <view class="m-row" :class="connectionKey(item.connection_status) === 'online' ? 'm-accent' : 'm-warn'">
+        <image class="m-icon" :src="icons.online" />{{ tr(connectionKey(item.connection_status)) }}
+      </view>
+      <text>{{ t(labelKey('observed_time'), { time: displayTime(item.observed_at) }) }}</text>
+    </view>
+  </view>
+</template>

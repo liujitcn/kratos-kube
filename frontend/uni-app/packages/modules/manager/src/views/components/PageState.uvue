@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import { t, useThemeStore } from '@liujitcn/kratos-uni-app-core'
+import KratosEmpty from '@liujitcn/kratos-uni-app-core/components/KratosEmpty.uvue'
+import { monitorIcons } from '../icons'
+
+defineOptions({ options: { virtualHost: true } })
+defineProps<{ failed: boolean }>()
+const emit = defineEmits<{ retry: [] }>()
+const theme = useThemeStore()
+</script>
+
+<template>
+  <view class="m-state">
+    <view v-if="failed" class="m-card m-empty">
+      <image class="m-icon" :src="monitorIcons(theme.theme === 'dark').failure" />
+      <KratosEmpty :title="t('kube.failed')" />
+      <view class="m-retry" @tap="emit('retry')">{{ t('kube.retry') }}</view>
+    </view>
+    <template v-else>
+      <text class="m-loading m-muted">{{ t('kube.loading') }}</text>
+      <view v-for="i in [0, 1, 2]" :key="i" class="m-card m-skeleton">
+        <view class="m-bone" style="width: 44%" />
+        <view class="m-bone" />
+        <view class="m-bone" style="width: 68%" />
+      </view>
+    </template>
+  </view>
+</template>

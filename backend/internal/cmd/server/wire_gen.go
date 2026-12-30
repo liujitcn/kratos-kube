@@ -265,9 +265,23 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		return nil, nil, err
 	}
 	insightEventBus := stream.NewInsightEventBus(sseSSE, queueQueue)
-	tasks := kratoskube.ProvideTasks(adminTasks, v2, insightEventBus)
+	projectAssembly, cleanup10, err := kratoskube.ProvideProjectAssembly(baseCase, v2)
+	if err != nil {
+		cleanup9()
+		cleanup8()
+		cleanup7()
+		cleanup6()
+		cleanup5()
+		cleanup4()
+		cleanup3()
+		cleanup2()
+		cleanup()
+		return nil, nil, err
+	}
+	tasks := kratoskube.ProvideTasks(adminTasks, v2, insightEventBus, projectAssembly)
 	jobRegistry, err := job.NewRegistry(tasks)
 	if err != nil {
+		cleanup10()
 		cleanup9()
 		cleanup8()
 		cleanup7()
@@ -281,6 +295,7 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 	}
 	executionLocker, err := job.NewExecutionLocker(data_Redis)
 	if err != nil {
+		cleanup10()
 		cleanup9()
 		cleanup8()
 		cleanup7()
@@ -296,6 +311,7 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 	jobJob := job.NewJob(scheduler)
 	redactPolicyResolver, err := kit.NewRedactPolicyResolver(v2)
 	if err != nil {
+		cleanup10()
 		cleanup9()
 		cleanup8()
 		cleanup7()
@@ -308,8 +324,9 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		return nil, nil, err
 	}
 	lifecycle := projectaccess.NewLifecycle()
-	adminModules, cleanup10, err := backend.NewModules(structuredModels, dispatcher, migrationMigration, configv1Bootstrap, v2, baseCase, engine, authenticator, userToken, jobJob, sseSSE, i18nI18n, openapiOpenAPI, redactPolicyResolver, rateLimitPolicyResolver, v3, lifecycle, mqttServer)
+	adminModules, cleanup11, err := backend.NewModules(structuredModels, dispatcher, migrationMigration, configv1Bootstrap, v2, baseCase, engine, authenticator, userToken, jobJob, sseSSE, i18nI18n, openapiOpenAPI, redactPolicyResolver, rateLimitPolicyResolver, v3, lifecycle, mqttServer)
 	if err != nil {
+		cleanup10()
 		cleanup9()
 		cleanup8()
 		cleanup7()
@@ -321,8 +338,9 @@ func NewApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		cleanup()
 		return nil, nil, err
 	}
-	modules, cleanup11, err := kratoskube.ProvideModules(adminModules, baseCase, v2)
+	modules, err := kratoskube.ProvideModules(adminModules, projectAssembly)
 	if err != nil {
+		cleanup11()
 		cleanup10()
 		cleanup9()
 		cleanup8()

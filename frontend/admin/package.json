@@ -84,7 +84,7 @@
       ]
     },
     "patchedDependencies": {
-      "@liujitcn/kratos-admin-system@0.1.48": "patches/@liujitcn__kratos-admin-system@0.1.48.patch"
+      "@liujitcn/kratos-admin-system@0.1.49": "patches/@liujitcn__kratos-admin-system@0.1.49.patch"
     }
   }
 }

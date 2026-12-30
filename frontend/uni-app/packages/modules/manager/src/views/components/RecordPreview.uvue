@@ -1,0 +1,35 @@
+<script setup lang="ts">
+import KratosEmpty from '@liujitcn/kratos-uni-app-core/components/KratosEmpty.uvue'
+import { t } from '@liujitcn/kratos-uni-app-core'
+import type { MonitorOverview } from '../../api/monitor'
+import { labelKey, resourceStatus } from '../monitor'
+import { displayTime } from '../presentation'
+
+defineOptions({ options: { virtualHost: true } })
+defineProps<{ view: string; items: MonitorOverview[]; icons: Record<string, string> }>()
+const emit = defineEmits<{ open: [string]; detail: [MonitorOverview, string] }>()
+const tr = (key: string) => t(labelKey(key))
+</script>
+
+<template>
+  <view class="m-card">
+    <view class="m-section" @tap="emit('open', view)">
+      <text class="m-title">{{ tr(view === 'alerts' ? 'recent_alerts' : 'recent_changes') }}</text>
+      <view class="m-row m-muted m-all">{{ tr('all') }}<image class="m-chev" :src="icons.go" /></view>
+    </view>
+    <view class="m-feed">
+      <view v-for="item in items" :key="item.id" class="m-row m-preview" @tap="emit('detail', item, view)">
+        <text class="m-badge" :class="resourceStatus(view, item)">{{ tr(resourceStatus(view, item)) }}</text>
+        <view class="m-grow">
+          <text class="m-preview-name">{{ item.name }}</text>
+          <text class="m-meta">{{ [item.cluster_name, item.namespace].filter(Boolean).join(' · ') }}</text>
+        </view>
+        <text class="m-when">{{ displayTime(item.observed_at, 'short') }}</text>
+      </view>
+      <view v-if="!items.length" class="m-empty">
+        <image class="m-icon" :src="icons.empty" />
+        <KratosEmpty :title="tr('empty')" />
+      </view>
+    </view>
+  </view>
+</template>

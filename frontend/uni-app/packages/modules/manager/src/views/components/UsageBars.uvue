@@ -1,0 +1,19 @@
+<script setup lang="ts">
+import { t } from '@liujitcn/kratos-uni-app-core'
+import { labelKey, percent, width } from '../monitor'
+
+defineOptions({ options: { virtualHost: true } })
+defineProps<{ cpu: string; memory: string; mode?: string }>()
+</script>
+
+<template>
+  <view class="m-row m-bars">
+    <view v-for="(value, i) in [cpu, memory]" :key="i" class="m-grow" :class="{ 'm-memory': i === 1 }">
+      <view class="m-between">
+        <text class="m-muted">{{ t(labelKey((i ? 'memory' : 'cpu') + (mode || ''))) }}</text>
+        <text class="m-bold">{{ percent(value) }}</text>
+      </view>
+      <view class="m-track"><view class="m-fill" :style="{ width: width(value) }" /></view>
+    </view>
+  </view>
+</template>

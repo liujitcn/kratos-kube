@@ -150,7 +150,7 @@ check:
 
 # ===== 代码生成 =====
 
-# 根据数据库表生成 GORM 模型、查询和数据访问代码，并同步设计表约束。
+# 根据数据库表生成 GORM 模型、查询和数据访问代码。
 gorm-gen:
 ifneq ($(strip $(GORM_TABLE)),)
 	@echo "==> 生成 GORM 代码"
@@ -158,7 +158,11 @@ ifneq ($(strip $(GORM_TABLE)),)
 	@$(GORM_GEN_BIN) -base_path=internal/data/gen -config='$(GORM_GEN_CONFIG)' $(if $(strip $(GORM_GEN_DATABASE)),-database='$(GORM_GEN_DATABASE)') $(if $(strip $(GORM_TABLE)),-table='$(GORM_TABLE)')
 	@PATH="$(GO_BIN_DIR):$$PATH" find internal/data/gen -type f -name '*.go' -exec goimports -w {} +
 	@find internal/data/gen -type f -name '*.go' -exec perl -pi -e 's/\x54\x72\x61\x6e\x73\x6c\x61\x74\x69\x6f\x6eTargetType/I18nTargetType/g' {} +
-	@python3 scripts/model_schema.py
+	@# MySQL 未报告非自增主键的标记，显式保留部署实例编号的非自增属性。
+	@if [ -f internal/data/gen/models/cluster_service_upgrade.gen.go ]; then \
+		perl -pi -e 's/(gorm:"column:deployment_id)(?=[;"])(?![^"]*;autoIncrement:)/$${1};autoIncrement:false/' \
+			internal/data/gen/models/cluster_service_upgrade.gen.go; \
+	fi
 	@gofmt -w internal/data/gen/models
 	@echo "==> GORM 代码生成完成"
 else

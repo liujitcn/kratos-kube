@@ -53,6 +53,7 @@ type ClusterServiceCase struct {
 	versions    *gendata.ClusterServiceVersionRepository
 	configs     *gendata.ClusterServiceConfigRepository
 	deployments *gendata.ClusterServiceDeploymentRepository
+	upgrades    *gendata.ClusterServiceUpgradeRepository
 	clusters    *gendata.ClusterInfoRepository
 	tx          gendata.Transaction
 	platform    *data.PlatformReferences
@@ -70,6 +71,7 @@ func NewClusterServiceCase(
 	versions *gendata.ClusterServiceVersionRepository,
 	configs *gendata.ClusterServiceConfigRepository,
 	deployments *gendata.ClusterServiceDeploymentRepository,
+	upgrades *gendata.ClusterServiceUpgradeRepository,
 	clusters *gendata.ClusterInfoRepository,
 	tx gendata.Transaction,
 	platform *data.PlatformReferences,
@@ -83,6 +85,7 @@ func NewClusterServiceCase(
 		versions:    versions,
 		configs:     configs,
 		deployments: deployments,
+		upgrades:    upgrades,
 		clusters:    clusters,
 		tx:          tx,
 		platform:    platform,
@@ -141,15 +144,15 @@ func (s *ClusterServiceCase) GetClusterService(ctx context.Context, req *adminv1
 	if err != nil {
 		return nil, err
 	}
-	var policies []data.ApplicationUpgrade
+	var policies []*models.ClusterServiceUpgrade
 	if len(deployments) > 0 && !applicationExternal(application.Source) {
-		if err = s.upgradeDB(ctx).Where("application_id=?", id).Find(&policies).Error; err != nil {
+		upgrades := s.upgrades.Query(ctx).ClusterServiceUpgrade
+		if policies, err = upgrades.WithContext(ctx).Where(upgrades.ApplicationID.Eq(id)).Find(); err != nil {
 			return nil, err
 		}
 	}
 	states := make(map[int64]*adminv1.ClusterServiceUpgradeState, len(policies))
-	for i := range policies {
-		row := &policies[i]
+	for _, row := range policies {
 		policy := &adminv1.ClusterServiceUpgradePolicy{}
 		if err = json.Unmarshal([]byte(row.Policy), policy); err != nil {
 			return nil, err
@@ -809,7 +812,8 @@ func (s *ClusterServiceCase) RunClusterServiceRelease(ctx context.Context, req *
 		}
 		prepared.release.DeploymentID = strconv.FormatInt(deployment.ID, 10)
 		// 手工发布后需重新确认基线，尤其不能让定时任务马上覆盖人工回滚。
-		if err = s.upgradeDB(ctx).Model(&data.ApplicationUpgrade{}).Where("deployment_id=? AND enabled=?", deployment.ID, true).Updates(map[string]any{"enabled": false, "revision": gorm.Expr("revision+1"), "phase": "disabled", "message": "", "candidate_version_id": 0}).Error; err != nil {
+		upgrades := s.upgrades.Query(ctx).ClusterServiceUpgrade
+		if _, err = upgrades.WithContext(ctx).Where(upgrades.DeploymentID.Eq(deployment.ID), upgrades.Enabled.Is(true)).Updates(map[string]any{"enabled": false, "revision": upgrades.Revision.Add(1), "phase": "disabled", "message": "", "candidate_version_id": 0}); err != nil {
 			return err
 		}
 		inventory := applicationReleaseInventory(prepared.release)
@@ -1018,8 +1022,8 @@ func (s *ClusterServiceCase) prepareRelease(ctx context.Context, req *adminv1.Cl
 // expireApplicationRelease 在应用行锁保护下结束已超时的操作，保留已确认版本和资源清单。
 func (s *ClusterServiceCase) expireApplicationRelease(ctx context.Context, deployment *models.ClusterServiceDeployment) error {
 	// 自动升级可能仍在等待就绪或回滚，由调度器核对实际部署后结束。
-	var active int64
-	err := s.upgradeDB(ctx).Model(&data.ApplicationUpgrade{}).Where("deployment_id=? AND operation_id=? AND operation_id<>0", deployment.ID, deployment.OperationID).Count(&active).Error
+	upgrades := s.upgrades.Query(ctx).ClusterServiceUpgrade
+	active, err := upgrades.WithContext(ctx).Where(upgrades.DeploymentID.Eq(deployment.ID), upgrades.OperationID.Eq(deployment.OperationID), upgrades.OperationID.Neq(0)).Count()
 	if err != nil {
 		return err
 	}
@@ -1294,12 +1298,6 @@ func (s *ClusterServiceCase) saveDiscoveredSnapshot(ctx context.Context, app *mo
 	return err
 }
 
-// upgradeDB 使用部署仓储的事务连接访问同一实例的升级策略表。
-func (s *ClusterServiceCase) upgradeDB(ctx context.Context) *gorm.DB {
-	q := s.deployments.Query(ctx).ClusterServiceDeployment
-	return q.WithContext(ctx).UnderlyingDB().Session(&gorm.Session{NewDB: true})
-}
-
 // upgradeCommand 在现有发布预检和执行权限内确认策略变更、立即检测或审批指定的已发布版本。
 func (s *ClusterServiceCase) upgradeCommand(ctx context.Context, req *adminv1.ClusterServiceReleaseRequest, preview bool) (*adminv1.ClusterServiceReleaseResult, error) {
 	var result *adminv1.ClusterServiceReleaseResult
@@ -1330,10 +1328,11 @@ func (s *ClusterServiceCase) upgradeCommand(ctx context.Context, req *adminv1.Cl
 		if userTenantID, err = s.platform.ApplicationAccess(ctx, identity.UserId, app.TenantID, app.ProjectID, cluster.ProjectID, true); err != nil {
 			return err
 		}
-		var state data.ApplicationUpgrade
-		err = s.upgradeDB(ctx).Where("deployment_id=?", d.ID).Clauses(clause.Locking{Strength: "UPDATE"}).Take(&state).Error
+		upgrades := s.upgrades.Query(ctx).ClusterServiceUpgrade
+		var state *models.ClusterServiceUpgrade
+		state, err = upgrades.WithContext(ctx).Where(upgrades.DeploymentID.Eq(d.ID)).Clauses(clause.Locking{Strength: "UPDATE"}).Take()
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			state = data.ApplicationUpgrade{ApplicationID: app.ID, DeploymentID: d.ID}
+			state = &models.ClusterServiceUpgrade{ApplicationID: app.ID, DeploymentID: d.ID}
 		} else if err != nil {
 			return err
 		}
@@ -1383,7 +1382,7 @@ func (s *ClusterServiceCase) upgradeCommand(ctx context.Context, req *adminv1.Cl
 			if err != nil {
 				return err
 			}
-			state = data.ApplicationUpgrade{DeploymentID: d.ID, ApplicationID: app.ID, UserID: identity.UserId, UserTenantID: userTenantID, Revision: state.Revision, Enabled: req.AutoUpgrade.Enabled, Phase: "disabled", Policy: string(raw), BaseVersionID: d.CurrentVersionID}
+			state = &models.ClusterServiceUpgrade{DeploymentID: d.ID, ApplicationID: app.ID, UserID: identity.UserId, UserTenantID: userTenantID, Revision: state.Revision, Enabled: req.AutoUpgrade.Enabled, Phase: "disabled", Policy: string(raw), BaseVersionID: d.CurrentVersionID}
 			if state.Enabled {
 				var objects []*unstructured.Unstructured
 				objects, err = s.upgradeObjects(ctx, d.CurrentVersionID)
@@ -1419,7 +1418,7 @@ func (s *ClusterServiceCase) upgradeCommand(ctx context.Context, req *adminv1.Cl
 		state.Revision++
 		state.NextCheckAt = now
 		state.Message = ""
-		if err = s.upgradeDB(ctx).Save(&state).Error; err != nil {
+		if err = upgrades.WithContext(ctx).Save(state); err != nil {
 			return err
 		}
 		record := &models.OperationRecord{TenantID: app.TenantID, ClusterID: d.ClusterID, OperationKey: req.OperationKey, RequestHash: hash, RequestID: requestmeta.RequestID(ctx), TraceID: requestmeta.TraceID(ctx), TargetType: 5, Kind: "ApplicationUpgradePolicy", Namespace: d.Namespace, Name: app.Name, ApplicationDeploymentID: d.ID, ApplicationVersionID: parseApplicationID(req.VersionId), Action: req.Action, ExpectedVersion: digest, Status: 3, Params: state.Policy, Result: "[]", CreatedBy: identity.UserId, UpdatedBy: identity.UserId, StartedAt: &now, CompletedAt: &now}
@@ -1432,20 +1431,25 @@ func (s *ClusterServiceCase) upgradeCommand(ctx context.Context, req *adminv1.Cl
 	return result, err
 }
 
-// RunDueUpgrades 认领到期实例并在事务外执行网络请求，待审批候选只允许人工触发重新检测。
-func (s *ClusterServiceCase) RunDueUpgrades(ctx context.Context) error {
+// RunDueUpgrades 认领到期实例并返回本轮任务摘要，待审批候选只允许人工触发重新检测。
+func (s *ClusterServiceCase) RunDueUpgrades(ctx context.Context) ([]string, error) {
 	now := time.Now().UTC()
-	var states []data.ApplicationUpgrade
-	err := s.upgradeDB(ctx).Where("enabled=? AND phase<>? AND next_check_at<=?", true, "pending", now).Order("next_check_at").Limit(32).Find(&states).Error
+	upgrades := s.upgrades.Query(ctx).ClusterServiceUpgrade
+	states, err := upgrades.WithContext(ctx).Where(upgrades.Enabled.Is(true), upgrades.Phase.Neq("pending"), upgrades.NextCheckAt.Lte(now)).Order(upgrades.NextCheckAt).Limit(32).Find()
 	if err != nil {
-		return err
+		return nil, fmt.Errorf("查询到期升级实例: %w", err)
 	}
+	completed := 0
 	var failures []error
-	for i := range states {
-		state := &states[i]
-		claim := s.upgradeDB(ctx).Model(&data.ApplicationUpgrade{}).Where("deployment_id=? AND revision=? AND enabled=? AND next_check_at<=?", state.DeploymentID, state.Revision, true, now).UpdateColumn("next_check_at", time.Now().UTC().Add(2*time.Minute))
-		if claim.Error != nil {
-			failures = append(failures, claim.Error)
+	for _, state := range states {
+		if err = ctx.Err(); err != nil {
+			failures = append(failures, err)
+			break
+		}
+		var claim gen.ResultInfo
+		claim, err = upgrades.WithContext(ctx).Where(upgrades.DeploymentID.Eq(state.DeploymentID), upgrades.Revision.Eq(state.Revision), upgrades.Enabled.Is(true), upgrades.NextCheckAt.Lte(now)).UpdateColumn(upgrades.NextCheckAt, time.Now().UTC().Add(2*time.Minute))
+		if err != nil {
+			failures = append(failures, fmt.Errorf("认领部署实例 %d: %w", state.DeploymentID, err))
 			continue
 		}
 		if claim.RowsAffected == 0 {
@@ -1454,25 +1458,27 @@ func (s *ClusterServiceCase) RunDueUpgrades(ctx context.Context) error {
 		work, cancel := context.WithTimeout(ctx, 75*time.Second)
 		err = s.advanceUpgrade(work, state)
 		cancel()
-		if err != nil {
-			failures = append(failures, fmt.Errorf("部署实例 %d: %w", state.DeploymentID, err))
-			if ctx.Err() != nil {
-				return ctx.Err()
-			}
-			values := map[string]any{"next_check_at": time.Now().UTC().Add(time.Minute), "message": "自动升级检测失败，请检查配置、授权和集群连接"}
-			if state.OperationID == 0 && state.Phase != "approved" && state.Phase != "waiting" {
-				values["phase"] = "error"
-			}
-			if err = s.upgradeDB(ctx).Model(&data.ApplicationUpgrade{}).Where("deployment_id=? AND revision=?", state.DeploymentID, state.Revision).Updates(values).Error; err != nil {
-				failures = append(failures, err)
-			}
+		if err == nil {
+			completed++
+			continue
+		}
+		failures = append(failures, fmt.Errorf("部署实例 %d: %w", state.DeploymentID, err))
+		if ctx.Err() != nil {
+			break
+		}
+		values := map[string]any{"next_check_at": time.Now().UTC().Add(time.Minute), "message": "自动升级检测失败，请检查配置、授权和集群连接"}
+		if state.OperationID == 0 && state.Phase != "approved" && state.Phase != "waiting" {
+			values["phase"] = "error"
+		}
+		if _, err = upgrades.WithContext(ctx).Where(upgrades.DeploymentID.Eq(state.DeploymentID), upgrades.Revision.Eq(state.Revision)).Updates(values); err != nil {
+			failures = append(failures, fmt.Errorf("保存部署实例 %d 的重试状态: %w", state.DeploymentID, err))
 		}
 	}
-	return errors.Join(failures...)
+	return []string{fmt.Sprintf("本轮到期部署实例 %d 个，成功处理 %d 个", len(states), completed)}, errors.Join(failures...)
 }
 
 // advanceUpgrade 优先核对执行中的部署，已审批及等待窗口的候选不重新检测。
-func (s *ClusterServiceCase) advanceUpgrade(ctx context.Context, state *data.ApplicationUpgrade) error {
+func (s *ClusterServiceCase) advanceUpgrade(ctx context.Context, state *models.ClusterServiceUpgrade) error {
 	var policy adminv1.ClusterServiceUpgradePolicy
 	err := json.Unmarshal([]byte(state.Policy), &policy)
 	if err != nil {
@@ -1532,7 +1538,9 @@ func (s *ClusterServiceCase) advanceUpgrade(ctx context.Context, state *data.App
 		}
 	}
 	if !upgrade.InWindow(&policy, s.upgradeNow()) {
-		return s.upgradeDB(ctx).Model(&data.ApplicationUpgrade{}).Where("deployment_id=? AND revision=?", state.DeploymentID, state.Revision).UpdateColumn("next_check_at", time.Now().UTC().Add(15*time.Second)).Error
+		upgrades := s.upgrades.Query(ctx).ClusterServiceUpgrade
+		_, err = upgrades.WithContext(ctx).Where(upgrades.DeploymentID.Eq(state.DeploymentID), upgrades.Revision.Eq(state.Revision)).UpdateColumn(upgrades.NextCheckAt, time.Now().UTC().Add(15*time.Second))
+		return err
 	}
 	return s.startUpgrade(ctx, state, d, app, &policy, source)
 }
@@ -1551,7 +1559,7 @@ func (s *ClusterServiceCase) upgradeObjects(ctx context.Context, versionID int64
 }
 
 // saveUpgradeCandidate 持应用行锁冻结新快照，重复检测或多实例使用相同快照时复用版本。
-func (s *ClusterServiceCase) saveUpgradeCandidate(ctx context.Context, state *data.ApplicationUpgrade, p *adminv1.ClusterServiceUpgradePolicy, tag, image string) error {
+func (s *ClusterServiceCase) saveUpgradeCandidate(ctx context.Context, state *models.ClusterServiceUpgrade, p *adminv1.ClusterServiceUpgradePolicy, tag, image string) error {
 	return s.tx.Transaction(ctx, func(ctx context.Context) error {
 		err := s.lockUpgrade(ctx, state)
 		if err != nil {
@@ -1585,12 +1593,12 @@ func (s *ClusterServiceCase) saveUpgradeCandidate(ctx context.Context, state *da
 			}
 		}
 		state.Revision++
-		return s.upgradeDB(ctx).Save(state).Error
+		return s.upgrades.Query(ctx).ClusterServiceUpgrade.WithContext(ctx).Save(state)
 	})
 }
 
 // lockUpgrade 与人工发布共用应用行锁，并校验网络请求期间的策略及基线变化。
-func (s *ClusterServiceCase) lockUpgrade(ctx context.Context, state *data.ApplicationUpgrade) error {
+func (s *ClusterServiceCase) lockUpgrade(ctx context.Context, state *models.ClusterServiceUpgrade) error {
 	a := s.services.Query(ctx).ClusterService
 	_, err := a.WithContext(ctx).Where(a.ID.Eq(state.ApplicationID), a.Status.Eq(1)).Clauses(clause.Locking{Strength: "UPDATE"}).Take()
 	if err != nil {
@@ -1601,12 +1609,13 @@ func (s *ClusterServiceCase) lockUpgrade(ctx context.Context, state *data.Applic
 	if err != nil {
 		return err
 	}
-	var current data.ApplicationUpgrade
-	return s.upgradeDB(ctx).Where("deployment_id=? AND enabled=? AND revision=? AND operation_id=0", state.DeploymentID, true, state.Revision).Clauses(clause.Locking{Strength: "UPDATE"}).Take(&current).Error
+	upgrades := s.upgrades.Query(ctx).ClusterServiceUpgrade
+	_, err = upgrades.WithContext(ctx).Where(upgrades.DeploymentID.Eq(state.DeploymentID), upgrades.Enabled.Is(true), upgrades.Revision.Eq(state.Revision), upgrades.OperationID.Eq(0)).Clauses(clause.Locking{Strength: "UPDATE"}).Take()
+	return err
 }
 
 // freezeUpgradeVersion 以镜像标签命名，遇到同名不同快照时使用带摘要的独立版本。
-func (s *ClusterServiceCase) freezeUpgradeVersion(ctx context.Context, state *data.ApplicationUpgrade, tag string, objects []*unstructured.Unstructured) (*models.ClusterServiceVersion, error) {
+func (s *ClusterServiceCase) freezeUpgradeVersion(ctx context.Context, state *models.ClusterServiceUpgrade, tag string, objects []*unstructured.Unstructured) (*models.ClusterServiceVersion, error) {
 	q := s.versions.Query(ctx).ClusterServiceVersion
 	raw, err := json.Marshal(objects)
 	if err != nil {
@@ -1658,7 +1667,7 @@ func (s *ClusterServiceCase) freezeUpgradeVersion(ctx context.Context, state *da
 }
 
 // startUpgrade 结合已发布的快照和目标工作负载的版本构造计划，先记录发布，再更新镜像。
-func (s *ClusterServiceCase) startUpgrade(ctx context.Context, state *data.ApplicationUpgrade, d *models.ClusterServiceDeployment, app *models.ClusterService, p *adminv1.ClusterServiceUpgradePolicy, source *upgrade.Source) error {
+func (s *ClusterServiceCase) startUpgrade(ctx context.Context, state *models.ClusterServiceUpgrade, d *models.ClusterServiceDeployment, app *models.ClusterService, p *adminv1.ClusterServiceUpgradePolicy, source *upgrade.Source) error {
 	versions := s.versions.Query(ctx).ClusterServiceVersion
 	rows, err := versions.WithContext(ctx).Where(versions.ClusterServiceID.Eq(app.ID), versions.Status.Eq(2), versions.ID.In(state.BaseVersionID, state.CandidateVersionID)).Find()
 	if err != nil {
@@ -1736,7 +1745,7 @@ func (s *ClusterServiceCase) startUpgrade(ctx context.Context, state *data.Appli
 		state.Message = ""
 		state.NextCheckAt = now.Add(15 * time.Second)
 		state.Revision++
-		return s.upgradeDB(ctx).Save(state).Error
+		return s.upgrades.Query(ctx).ClusterServiceUpgrade.WithContext(ctx).Save(state)
 	})
 	if err != nil {
 		return err
@@ -1761,7 +1770,7 @@ func (s *ClusterServiceCase) startUpgrade(ctx context.Context, state *data.Appli
 }
 
 // observeUpgrade 按已记录的目标和操作核对部署，临时错误保留计划供下轮重试。
-func (s *ClusterServiceCase) observeUpgrade(ctx context.Context, state *data.ApplicationUpgrade, d *models.ClusterServiceDeployment, p *adminv1.ClusterServiceUpgradePolicy) error {
+func (s *ClusterServiceCase) observeUpgrade(ctx context.Context, state *models.ClusterServiceUpgrade, d *models.ClusterServiceDeployment, p *adminv1.ClusterServiceUpgradePolicy) error {
 	var plan rollout.Plan
 	err := json.Unmarshal([]byte(state.Plan), &plan)
 	if err != nil {
@@ -1794,11 +1803,13 @@ func (s *ClusterServiceCase) observeUpgrade(ctx context.Context, state *data.App
 		}
 		values["plan"] = string(raw)
 	}
-	return s.upgradeDB(ctx).Model(&data.ApplicationUpgrade{}).Where("deployment_id=? AND revision=? AND operation_id=?", d.ID, state.Revision, state.OperationID).Updates(values).Error
+	upgrades := s.upgrades.Query(ctx).ClusterServiceUpgrade
+	_, err = upgrades.WithContext(ctx).Where(upgrades.DeploymentID.Eq(d.ID), upgrades.Revision.Eq(state.Revision), upgrades.OperationID.Eq(state.OperationID)).Updates(values)
+	return err
 }
 
 // finishUpgrade 原子更新发布记录、各工作负载版本及回滚结果，错过窗口时恢复审批状态。
-func (s *ClusterServiceCase) finishUpgrade(ctx context.Context, state *data.ApplicationUpgrade, d *models.ClusterServiceDeployment, plan *rollout.Plan, p *adminv1.ClusterServiceUpgradePolicy, phase string) error {
+func (s *ClusterServiceCase) finishUpgrade(ctx context.Context, state *models.ClusterServiceUpgrade, d *models.ClusterServiceDeployment, plan *rollout.Plan, p *adminv1.ClusterServiceUpgradePolicy, phase string) error {
 	now := time.Now().UTC()
 	message := map[string]string{"deferred": "升级窗口已结束，等待下一窗口", "preflight_failed": "升级预检未通过，请检查部署版本、滚动策略、探针和部署权限", "failed": "升级失败，原版本未变更", "rolled_back": "升级失败，已回滚并确认原版本健康", "unknown": "升级结果待核对，请检查发布记录和工作负载", "succeeded": "升级完成，目标版本已就绪"}[phase]
 	status, deployStatus := int32(4), int32(3)
@@ -1885,7 +1896,7 @@ func (s *ClusterServiceCase) finishUpgrade(ctx context.Context, state *data.Appl
 			// 失败后暂停，避免重复推送同一个不可用镜像。
 			state.Enabled = false
 		}
-		return s.upgradeDB(ctx).Save(state).Error
+		return s.upgrades.Query(ctx).ClusterServiceUpgrade.WithContext(ctx).Save(state)
 	})
 	if err != nil || !p.Notify || phase == "deferred" {
 		return err

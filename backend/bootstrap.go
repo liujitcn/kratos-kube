@@ -29,6 +29,7 @@ var hostProviderSet = wire.NewSet(
 	projectaccess.NewLifecycle,
 	stream.NewInsightEventBus,
 	ProvideResources,
+	ProvideProjectAssembly,
 	ProvideModules,
 	ProvideTasks,
 	ProvideStreams,
@@ -44,40 +45,44 @@ func ProvideResources(adminResources backend.AdminResources) module.Resources {
 	return resources
 }
 
-// ProvideModules 合并业务和 Admin 协议模块，停止调度并等待已受理的发布结束后清理资源。
-func ProvideModules(adminModules backend.AdminModules, baseCase *biz.BaseCase, databases map[string]*gorm.Client) (module.Modules, func(), error) {
+// ProvideProjectAssembly 为协议和定时任务共享项目装配，等待已受理的发布结束后清理资源。
+func ProvideProjectAssembly(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (projectModule.ProjectAssembly, func(), error) {
 	assembly, cleanup, err := projectModule.BuildModules(baseCase, databases)
 	if err != nil {
-		return nil, nil, err
+		return projectModule.ProjectAssembly{}, nil, err
 	}
-	err = adminModules.RegisterAIResponseBlockRule(backend.AIResponseBlockRule{
-		ToolName: projectModule.InputFormToolName,
-		Build:    projectModule.BuildInputFormResponseBlock,
-	})
-	if err != nil {
-		cleanup()
-		return nil, nil, err
-	}
-	err = adminModules.RegisterAgentTools("admin", assembly.AgentTools...)
-	if err != nil {
-		cleanup()
-		return nil, nil, err
-	}
-	modules := make(module.Modules, 0, len(adminModules)+len(assembly.Modules))
-	modules = append(modules, module.Modules(adminModules)...)
-	modules = append(modules, module.Modules(assembly.Modules)...)
-	stop := task.StartUpgradeLoop(assembly.RunUpgrades)
-	return modules, func() {
-		stop()
+	return assembly, func() {
 		assembly.WaitForReleases()
 		cleanup()
 	}, nil
 }
 
+// ProvideModules 合并业务和 Admin 协议模块，注册项目助手工具。
+func ProvideModules(adminModules backend.AdminModules, assembly projectModule.ProjectAssembly) (module.Modules, error) {
+	err := adminModules.RegisterAIResponseBlockRule(backend.AIResponseBlockRule{
+		ToolName: projectModule.InputFormToolName,
+		Build:    projectModule.BuildInputFormResponseBlock,
+	})
+	if err != nil {
+		return nil, err
+	}
+	err = adminModules.RegisterAgentTools("admin", assembly.AgentTools...)
+	if err != nil {
+		return nil, err
+	}
+	modules := make(module.Modules, 0, len(adminModules)+len(assembly.Modules))
+	modules = append(modules, module.Modules(adminModules)...)
+	modules = append(modules, module.Modules(assembly.Modules)...)
+	return modules, nil
+}
+
 // ProvideTasks 合并底座和业务定时任务。
-func ProvideTasks(adminTasks backend.AdminTasks, databases map[string]*gorm.Client, eventBus *stream.InsightEventBus) job.Tasks {
-	tasks := append(job.Tasks(adminTasks), &cron.Task{Name: task.MonitorTaskName, Exec: task.NewMonitorTaskWithEventBus(databases, eventBus)})
-	return append(tasks, &cron.Task{Name: task.CollectorTaskName, Exec: task.NewCollectorTaskWithEventBus(databases, eventBus)})
+func ProvideTasks(adminTasks backend.AdminTasks, databases map[string]*gorm.Client, eventBus *stream.InsightEventBus, assembly projectModule.ProjectAssembly) job.Tasks {
+	return append(job.Tasks(adminTasks),
+		&cron.Task{Name: task.MonitorTaskName, Exec: task.NewMonitorTaskWithEventBus(databases, eventBus)},
+		&cron.Task{Name: task.CollectorTaskName, Exec: task.NewCollectorTaskWithEventBus(databases, eventBus)},
+		&cron.Task{Name: task.UpgradeTaskName, Exec: assembly.UpgradeTask},
+	)
 }
 
 // ProvideStreams 将 Admin SSE 流转换为 Core 流集合。

@@ -19,6 +19,7 @@ var ProviderSet = wire.NewSet(
 	NewClusterServiceRepository,
 	NewClusterServiceConfigRepository,
 	NewClusterServiceDeploymentRepository,
+	NewClusterServiceUpgradeRepository,
 	NewClusterServiceVersionRepository,
 	NewClusterStatusRepository,
 	NewCollectorCheckpointRepository,

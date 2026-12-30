@@ -58,6 +58,11 @@ func (*ClusterServiceDeployment) TableComment() string {
 }
 
 // TableComment 返回表注释。
+func (*ClusterServiceUpgrade) TableComment() string {
+	return "应用实例自动升级策略及执行状态"
+}
+
+// TableComment 返回表注释。
 func (*ClusterServiceVersion) TableComment() string {
 	return "应用版本"
 }

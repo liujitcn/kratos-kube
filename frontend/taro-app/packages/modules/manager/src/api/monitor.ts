@@ -9,12 +9,13 @@ import { alertRecordService } from "./alert-record";
 import { metricsService } from "./metrics";
 import { issueService } from "./issue";
 
-export type MonitorQuery = ListResourceRequest & Pick<ListAlertRequest, "severity"> & Pick<ListIssueRequest, "lifecycle_status">;
+export type MonitorQuery = ListResourceRequest & Pick<ListAlertRequest, "severity"> & Partial<Pick<ListIssueRequest, "lifecycle_status">>;
 
 /** 将不同业务记录映射到监控页面的展示结构。 */
 export type MonitorOverview = ResourceOverview & Pick<AlertOverview, "severity" | "status" | "resource_name" | "resource_id"> & {
   event_count: number;
   changed_fields: string;
+  lifecycle_status: string;
 };
 
 /** 将各业务响应补齐为监控页面展示所需的默认值。 */
@@ -77,6 +78,7 @@ function toMonitorOverview(row: Partial<MonitorOverview>): MonitorOverview {
     status: 0,
     event_count: 0,
     changed_fields: "",
+    lifecycle_status: "",
     resource_name: "",
     resource_id: "",
     ...row,
@@ -93,10 +95,9 @@ function toIssueOverview(row: IssueOverview): MonitorOverview {
     kind: row.kind,
     name: row.name,
     severity: row.severity,
-    reason: row.lifecycle_status,
+    lifecycle_status: row.lifecycle_status,
     message: row.summary,
     observed_at: row.observed_at,
-    health_status: row.lifecycle_status === "active" ? 4 : row.lifecycle_status === "recovered" ? 1 : 0,
   });
 }
 
@@ -106,7 +107,7 @@ export const monitorService = {
   ...metricsService,
   ReadPodLog: resourceInfoService.ReadPodLog,
   async ListResource(request: MonitorQuery) {
-    const { view, related_uid, severity, ...filters } = request;
+    const { view, related_uid, severity, lifecycle_status = "active", ...filters } = request;
     switch (view) {
       case "events": {
         const result = await resourceEventService.ListEvent(filters);
@@ -128,7 +129,7 @@ export const monitorService = {
           namespace: filters.namespace,
           kind: filters.kind,
           keyword: filters.keyword,
-          lifecycle_status: request.lifecycle_status,
+          lifecycle_status,
           page_num: filters.page_num,
           page_size: filters.page_size,
         });

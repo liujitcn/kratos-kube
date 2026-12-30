@@ -1,0 +1,56 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { t } from '@liujitcn/kratos-uni-app-core'
+import { useThemeStore } from '@liujitcn/kratos-uni-app-core/stores'
+import type { MetricTrend } from '../../rpc/manager/app/v1/metrics'
+import { labelKey } from '../monitor'
+import { periods } from '../presentation'
+import { metricChart } from './chart'
+import LineChart from './LineChart.uvue'
+
+defineOptions({ options: { virtualHost: true } })
+const props = defineProps<{ series: MetricTrend[]; title: string; hours: number; fixed?: boolean }>()
+const emit = defineEmits<{ time: [number] }>()
+const theme = useThemeStore()
+const charts = computed(() => props.series.map((item) => metricChart(item, theme.theme === 'dark')))
+</script>
+
+<template>
+  <view class="m-trend-panel">
+    <view class="m-between">
+      <text class="m-title">{{ title }}</text>
+      <view v-if="!fixed" class="m-seg">
+        <view
+          v-for="h in periods"
+          :key="h"
+          class="m-row m-seg-option"
+          :class="{ 'm-active': hours === h }"
+          @tap="emit('time', h)"
+          >{{ h }}h</view
+        >
+      </view>
+      <text v-else class="m-muted">{{ t(labelKey('duration'), { hours }) }}</text>
+    </view>
+    <view v-if="!charts.length" class="m-empty">{{ t(labelKey('no_metric')) }}</view>
+    <view v-for="chart in charts" :key="chart.metric" class="m-chart">
+      <view class="m-between m-plot-title">
+        <text>{{ t(labelKey(chart.title)) }}</text>
+        <text class="m-value" :class="{ 'm-memory': chart.metric === 'memory' }">{{ chart.latest }}</text>
+      </view>
+      <view v-if="chart.points.length">
+        <view class="m-plot">
+          <view class="m-grid-labels">
+            <text v-for="n in chart.levels" :key="n">{{ n }}%</text>
+          </view>
+          <view v-for="(n, i) in chart.levels" :key="n" class="m-gridline" :style="{ top: 50 * i + '%' }" />
+          <LineChart :points="chart.points" :color="chart.color" />
+          <view class="m-endpoint" :style="{ ...chart.marker, backgroundColor: chart.color }" />
+        </view>
+        <view class="m-between m-axis"
+          ><text v-for="(v, i) in chart.ticks" :key="i">{{ v }}</text></view
+        >
+      </view>
+      <view v-else class="m-empty">{{ t(labelKey('no_metric')) }}</view>
+    </view>
+  </view>
+</template>

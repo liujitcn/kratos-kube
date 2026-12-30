@@ -25,6 +25,7 @@ func Models() []any {
 		new(models.ClusterService),
 		new(models.ClusterServiceConfig),
 		new(models.ClusterServiceDeployment),
+		new(models.ClusterServiceUpgrade),
 		new(models.ClusterServiceVersion),
 		new(models.ClusterStatus),
 		new(models.CollectorCheckpoint),

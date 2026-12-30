@@ -27,6 +27,7 @@ func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 		ClusterService:           newClusterService(db, opts...),
 		ClusterServiceConfig:     newClusterServiceConfig(db, opts...),
 		ClusterServiceDeployment: newClusterServiceDeployment(db, opts...),
+		ClusterServiceUpgrade:    newClusterServiceUpgrade(db, opts...),
 		ClusterServiceVersion:    newClusterServiceVersion(db, opts...),
 		ClusterStatus:            newClusterStatus(db, opts...),
 		CollectorCheckpoint:      newCollectorCheckpoint(db, opts...),
@@ -59,6 +60,7 @@ type Query struct {
 	ClusterService           clusterService
 	ClusterServiceConfig     clusterServiceConfig
 	ClusterServiceDeployment clusterServiceDeployment
+	ClusterServiceUpgrade    clusterServiceUpgrade
 	ClusterServiceVersion    clusterServiceVersion
 	ClusterStatus            clusterStatus
 	CollectorCheckpoint      collectorCheckpoint
@@ -93,6 +95,7 @@ func (q *Query) clone(db *gorm.DB) *Query {
 		ClusterService:           q.ClusterService.clone(db),
 		ClusterServiceConfig:     q.ClusterServiceConfig.clone(db),
 		ClusterServiceDeployment: q.ClusterServiceDeployment.clone(db),
+		ClusterServiceUpgrade:    q.ClusterServiceUpgrade.clone(db),
 		ClusterServiceVersion:    q.ClusterServiceVersion.clone(db),
 		ClusterStatus:            q.ClusterStatus.clone(db),
 		CollectorCheckpoint:      q.CollectorCheckpoint.clone(db),
@@ -134,6 +137,7 @@ func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 		ClusterService:           q.ClusterService.replaceDB(db),
 		ClusterServiceConfig:     q.ClusterServiceConfig.replaceDB(db),
 		ClusterServiceDeployment: q.ClusterServiceDeployment.replaceDB(db),
+		ClusterServiceUpgrade:    q.ClusterServiceUpgrade.replaceDB(db),
 		ClusterServiceVersion:    q.ClusterServiceVersion.replaceDB(db),
 		ClusterStatus:            q.ClusterStatus.replaceDB(db),
 		CollectorCheckpoint:      q.CollectorCheckpoint.replaceDB(db),
@@ -165,6 +169,7 @@ type queryCtx struct {
 	ClusterService           *clusterServiceDo
 	ClusterServiceConfig     *clusterServiceConfigDo
 	ClusterServiceDeployment *clusterServiceDeploymentDo
+	ClusterServiceUpgrade    *clusterServiceUpgradeDo
 	ClusterServiceVersion    *clusterServiceVersionDo
 	ClusterStatus            *clusterStatusDo
 	CollectorCheckpoint      *collectorCheckpointDo
@@ -196,6 +201,7 @@ func (q *Query) WithContext(ctx context.Context) *queryCtx {
 		ClusterService:           q.ClusterService.WithContext(ctx),
 		ClusterServiceConfig:     q.ClusterServiceConfig.WithContext(ctx),
 		ClusterServiceDeployment: q.ClusterServiceDeployment.WithContext(ctx),
+		ClusterServiceUpgrade:    q.ClusterServiceUpgrade.WithContext(ctx),
 		ClusterServiceVersion:    q.ClusterServiceVersion.WithContext(ctx),
 		ClusterStatus:            q.ClusterStatus.WithContext(ctx),
 		CollectorCheckpoint:      q.CollectorCheckpoint.WithContext(ctx),

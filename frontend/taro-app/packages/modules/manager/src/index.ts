@@ -32,8 +32,8 @@ export const managerModule = defineKratosTaroModule({
     DELIVERY: 'pages/kube/delivery/index',
   },
   icons: {
-    KUBE_CLUSTER_DEFAULT: 'static/tabs/cluster_default.png',
-    KUBE_CLUSTER_SELECTED: 'static/tabs/cluster_selected.png',
+    KUBE_CLUSTER_DEFAULT: 'static/tabs/cluster_default.svg',
+    KUBE_CLUSTER_SELECTED: 'static/tabs/cluster_selected.svg',
   },
   messages: LOCALE_MESSAGES,
 })

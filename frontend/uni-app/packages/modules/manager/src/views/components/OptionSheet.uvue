@@ -1,0 +1,38 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useThemeStore } from '@liujitcn/kratos-uni-app-core'
+import { monitorIcons } from '../icons'
+import type { Selector } from '../presentation'
+
+defineOptions({ options: { virtualHost: true } })
+defineProps<{ sheet: Omit<Selector, 'select'> }>()
+const emit = defineEmits<{ close: []; pick: [index: number] }>()
+const theme = useThemeStore()
+const icons = computed(() => monitorIcons(theme.theme === 'dark'))
+</script>
+
+<template>
+  <view v-if="sheet" class="m-mask" @tap="emit('close')">
+    <view class="m-sheet" @tap.stop>
+      <view class="m-between m-sheet-head">
+        <text class="m-title">{{ sheet.title }}</text>
+        <view class="m-row m-close" @tap="emit('close')"><image class="m-icon" :src="icons.x" /></view>
+      </view>
+      <scroll-view scroll-y class="m-sheet-list" :style="{ height: sheet.labels.length * 48 + 'px' }">
+        <view
+          v-for="(label, i) in sheet.labels"
+          :key="i"
+          class="m-between m-option"
+          :class="{
+            'm-accent': sheet.index === i,
+            'm-bold': sheet.index === i,
+            'm-danger': sheet.danger === i,
+          }"
+          @tap="emit('pick', i)"
+        >
+          {{ label }}<image v-if="sheet.index === i" class="m-icon" :src="icons.check" />
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</template>

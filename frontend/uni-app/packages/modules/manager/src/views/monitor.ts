@@ -5,14 +5,14 @@ import type {
 } from '../api/monitor'
 
 /** 按当前语言格式化数值（千分位与小数分隔符随 locale 变化）。 */
-function formatNumber(value: number): string {
+function formatNumber(value: number, minimumFractionDigits = 1): string {
   try {
     return new Intl.NumberFormat(getCurrentLocale(), {
-      minimumFractionDigits: 1,
+      minimumFractionDigits,
       maximumFractionDigits: 1,
     }).format(value)
   } catch {
-    return value.toFixed(1)
+    return String(Number.isInteger(value) && !minimumFractionDigits ? value : value.toFixed(1))
   }
 }
 
@@ -71,8 +71,11 @@ const alert = ['unknown', 'pending', 'firing', 'resolved', 'terminated']
 export function labelKey(key: string): string {
   return `kube.${key}`
 }
+/** 按模块实际注册的名称跳转，异常项和交付详情没有 KUBE 前缀。 */
 export function viewKey(page: string): string {
-  return page === 'home' ? 'HOME' : `KUBE_${page.toUpperCase()}`
+  return ['home', 'issues', 'delivery'].includes(page)
+    ? page.toUpperCase()
+    : `KUBE_${page.toUpperCase()}`
 }
 export function healthKey(status: number): string {
   return health[status] || 'unknown'
@@ -84,7 +87,7 @@ export function alertKey(status: number): string {
   return alert[status] || 'unknown'
 }
 export function resourceStatus(view: string, resource: ResourceOverview): string {
-  if (['alerts', 'active_alerts', 'history_alerts'].includes(view))
+  if (['alerts', 'active_alerts', 'history_alerts', 'issues'].includes(view))
     return severity[resource.severity] || 'unknown'
   if (view === 'events') return event[resource.status] || 'unknown'
   if (view === 'timeline') return change[resource.status] || 'unknown'
@@ -94,12 +97,43 @@ export const relationshipTabs = ['pods', 'topology', 'related', 'logs']
 export const listTabs = ['events', 'timeline', ...relationshipTabs]
 
 export function detailView(view: string): string {
+  if (view === 'issues') return 'issues'
   if (view === 'events') return 'event'
   if (view === 'timeline') return 'change'
   if (['alerts', 'active_alerts', 'history_alerts'].includes(view)) return 'alert'
   if (view === 'release' || view === 'helm' || view === 'gitops') return 'delivery'
   return 'detail'
 }
+export const kindFilterViews = ['resources', 'workloads', 'events', 'timeline', 'alerts', 'issues']
+export const issueLifecycles = ['active', 'recovered', 'unknown']
+
+export function issueLifecycleKey(value: string): string {
+  return value === 'active' || value === 'recovered' ? 'issue_' + value : 'unknown'
+}
+
+/** 异常项列表与详情共用已授权的 ISSUES 菜单。 */
+export function isDetailPage(page: string, id: string): boolean {
+  return detailViews.includes(page) || (page === 'issues' && !!id)
+}
+
+/** 详情接口由页面所属菜单决定，保留同一服务内的资源视图。 */
+export function detailSource(page: string, view: string): string {
+  if (page === 'detail') {
+    return ['workloads', 'topology', 'nodes', 'namespaces'].includes(view) ? view : 'resources'
+  }
+  if (view && detailView(view) === page) return view
+  if (page === 'event') return 'events'
+  if (page === 'change') return 'timeline'
+  if (page === 'alert') return 'alerts'
+  if (page === 'delivery') return 'release'
+  return page === 'issues' ? 'issues' : 'resources'
+}
+
+/** 通过集群和 Kubernetes UID 查询同一个对象的观测数据。 */
+export function resourceScope(item: ResourceOverview): Record<string, string> {
+  return { cluster_id: item.cluster_id, namespace: item.namespace, resource_uid: item.resource_uid }
+}
+
 export function query(
   view: string,
   cluster_id = '',
@@ -122,8 +156,12 @@ export function query(
     related_uid,
   }
 }
+/** 按当前语言展示集群 CPU 容量，保留毫核单位。 */
+export function millicores(value: string): string {
+  return value && Number.isFinite(Number(value)) ? formatNumber(Number(value), 0) : '—'
+}
 export function gib(bytes: string): string {
-  return bytes && Number.isFinite(Number(bytes)) ? formatNumber(Number(bytes) / 1073741824) : '—'
+  return bytes && Number.isFinite(Number(bytes)) ? formatNumber(Number(bytes) / 1073741824, 0) : '—'
 }
 export function percent(value: string): string {
   return value && Number.isFinite(Number(value)) ? `${formatNumber(Number(value))}%` : '—'

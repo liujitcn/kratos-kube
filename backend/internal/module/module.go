@@ -1,24 +1,23 @@
 package module
 
 import (
-	"context"
-
 	"github.com/liujitcn/kratos-admin/backend/pkg/agent"
 	"github.com/liujitcn/kratos-core/module"
 	adminapi "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/admin"
 	v1 "github.com/liujitcn/kratos-kube/backend/internal/server/manager/admin/v1"
 	appv1 "github.com/liujitcn/kratos-kube/backend/internal/server/manager/app/v1"
+	"github.com/liujitcn/kratos-kube/backend/internal/task"
 )
 
 // ProjectModules 表示当前项目提供给 Core 的协议模块集合。
 type ProjectModules module.Modules
 
-// ProjectAssembly 表示当前项目的协议模块与 AI 助手工具集合。
+// ProjectAssembly 表示当前项目的协议模块、助手工具和发布任务。
 type ProjectAssembly struct {
 	Modules         ProjectModules
 	AgentTools      []agent.Tool
-	RunUpgrades     func(context.Context) error
+	UpgradeTask     task.UpgradeTask
 	WaitForReleases func()
 }
 
@@ -256,5 +255,5 @@ func NewModules(
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	return ProjectAssembly{Modules: ProjectModules{adminServices, appServices}, AgentTools: tools, RunUpgrades: applications.RunDueUpgrades, WaitForReleases: applications.WaitForReleases}, nil
+	return ProjectAssembly{Modules: ProjectModules{adminServices, appServices}, AgentTools: tools, UpgradeTask: applications.RunDueUpgrades, WaitForReleases: applications.WaitForReleases}, nil
 }

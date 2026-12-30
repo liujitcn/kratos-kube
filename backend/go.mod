@@ -7,7 +7,6 @@ replace modernc.org/libc v1.83.0 => modernc.org/libc v1.22.6
 
 require (
 	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2
-	buf.build/go/protovalidate v1.4.1
 	github.com/Masterminds/semver/v3 v3.5.0
 	github.com/cloudwego/eino v0.9.23
 	github.com/go-kratos/kratos/v3 v3.0.0
@@ -15,14 +14,13 @@ require (
 	github.com/google/gnostic v0.7.1
 	github.com/google/wire v0.7.0
 	github.com/liujitcn/gorm-kit v0.0.42
-	github.com/liujitcn/kratos-admin/backend v0.1.48
-	github.com/liujitcn/kratos-admin/backend/api v0.1.48
+	github.com/liujitcn/kratos-admin/backend v0.1.49
+	github.com/liujitcn/kratos-admin/backend/api v0.1.49
 	github.com/liujitcn/kratos-core v0.0.58
 	github.com/liujitcn/kratos-core/api v0.0.8
 	github.com/liujitcn/kratos-kit v0.1.2
 	github.com/liujitcn/kratos-kit/api v0.0.44
 	github.com/liujitcn/kratos-kit/auth v0.0.37
-	github.com/liujitcn/kratos-kit/auth/authn v0.0.29
 	github.com/liujitcn/kratos-kit/bootstrap v0.0.42
 	github.com/liujitcn/kratos-kit/cache v0.0.31
 	github.com/liujitcn/kratos-kit/database/gorm v0.0.62
@@ -43,13 +41,10 @@ require (
 	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972
 	google.golang.org/grpc v1.87.0-dev
 	google.golang.org/protobuf v1.36.12
-	gorm.io/driver/mysql v1.6.0
-	gorm.io/driver/sqlite v1.6.0
 	gorm.io/gen v0.3.29
 	gorm.io/gorm v1.31.2
 	gorm.io/plugin/dbresolver v1.6.2
 	gorm.io/plugin/soft_delete v1.2.1
-	helm.sh/helm/v3 v3.22.2
 	k8s.io/api v0.37.3
 	k8s.io/apimachinery v0.37.3
 	k8s.io/client-go v0.37.3
@@ -58,6 +53,7 @@ require (
 )
 
 require (
+	buf.build/go/protovalidate v1.4.1 // indirect
 	cel.dev/cel-go v0.33.4 // indirect
 	cel.dev/expr v0.26.0 // indirect
 	cloud.google.com/go v0.123.0 // indirect
@@ -270,6 +266,7 @@ require (
 	github.com/liujitcn/go-utils/translator/volc v0.0.7 // indirect
 	github.com/liujitcn/kratos-kit/ai/eino v0.0.20 // indirect
 	github.com/liujitcn/kratos-kit/ai/model v0.0.14 // indirect
+	github.com/liujitcn/kratos-kit/auth/authn v0.0.29 // indirect
 	github.com/liujitcn/kratos-kit/auth/authn/engine/jwt v0.0.25 // indirect
 	github.com/liujitcn/kratos-kit/auth/authn/middleware v0.0.26 // indirect
 	github.com/liujitcn/kratos-kit/auth/authz v0.0.28 // indirect
@@ -447,10 +444,12 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	gorm.io/datatypes v1.2.7 // indirect
 	gorm.io/driver/clickhouse v0.7.0 // indirect
+	gorm.io/driver/mysql v1.6.0 // indirect
 	gorm.io/driver/postgres v1.6.3 // indirect
 	gorm.io/hints v1.1.2 // indirect
 	gorm.io/plugin/opentelemetry v0.1.16 // indirect
 	gorm.io/plugin/prometheus v0.1.0 // indirect
+	helm.sh/helm/v3 v3.22.2 // indirect
 	k8s.io/apiextensions-apiserver v0.37.1 // indirect
 	k8s.io/apiserver v0.37.1 // indirect
 	k8s.io/cli-runtime v0.37.3 // indirect
