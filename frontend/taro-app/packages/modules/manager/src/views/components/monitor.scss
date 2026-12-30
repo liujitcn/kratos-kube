@@ -29,11 +29,8 @@
   height: 100vh;
   background: var(--m-bg);
   color: var(--kratos-color-text);
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 14PX;
   line-height: 1.48;
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
   overflow-wrap: anywhere;
   &.theme-dark {
@@ -129,14 +126,14 @@
     --kratos-submit-color:var(--m-ink);
     flex:none; width:auto; height:42PX; margin:0; padding:0 0 0 10PX;
     border:0; border-radius:0; background:transparent;
-    font-family:inherit; font-weight:400; line-height:1.48;
+    font-weight:400; line-height:1.48;
   }
   .m-input input::placeholder { color:var(--kratos-color-text-dim); opacity:1; }
   .m-input { display:flex; align-items:center; font-size:14PX; color:var(--kratos-color-text); height:42PX; min-height:42PX; line-height:22PX; }
   .m-subheading { margin:4PX 2PX -1PX; }
   .m-cover { position:relative; background:linear-gradient(114deg,var(--m-surface) 12%,var(--m-end)); }
   .m-art img { width:100% !important; height:100% !important; object-fit:contain; }
-  .m-input .weui-input { height:42PX; line-height:1.48; }
+  .m-input .weui-input { height:42PX; line-height:1.48; font-family:inherit; }
   .m-input .weui-input::placeholder { color:var(--kratos-color-text-dim); opacity:1; }
   .m-art { position:absolute; top:-2PX; right:0; width:48%; height:89PX; }
   .m-headline { position:relative; display:flex; flex-direction:column; justify-content:center; gap:4PX; height:78PX; padding:3PX 17PX 0; box-sizing:border-box; }
@@ -232,7 +229,7 @@
   .m-grid-labels > text { text-align:right; }
   .m-chart+.m-chart { border-top:1PX solid var(--m-line); margin-top:14PX; }
   .manager-linechart,.manager-linechart__canvas { width:100%; height:106PX; }
-  .m-log { display:block; font-family:ui-monospace,monospace; font-size:11.5PX; line-height:1.85; white-space:pre-wrap; word-break:break-all; padding:14PX; background:#091623; color:#daeaf0; user-select:text; }
+  .m-log { display:block; font-size:11.5PX; line-height:1.85; white-space:pre-wrap; word-break:break-all; padding:14PX; background:#091623; color:#daeaf0; user-select:text; }
   .m-between.m-message { display:flex; }
   .m-log-time { color:#829bad; }
   .m-log-info { color:#55dfc3; }

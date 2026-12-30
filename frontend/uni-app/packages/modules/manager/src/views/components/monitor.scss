@@ -29,11 +29,8 @@
   height: 100vh;
   background: var(--m-bg);
   color: var(--kratos-color-text);
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 14px;
   line-height: 1.48;
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
   overflow-wrap: anywhere;
   &.theme-dark {
@@ -139,7 +136,7 @@
     --kratos-submit-color:var(--m-ink);
     flex:none; width:auto; height:42px; margin:0; padding:0 0 0 10px;
     border:0; border-radius:0; background:transparent;
-    font-family:inherit; font-weight:400; line-height:1.48;
+    font-weight:400; line-height:1.48;
   }
   .m-input input::placeholder { color:var(--kratos-color-text-dim); opacity:1; }
   .m-input { font-size:14px; color:var(--kratos-color-text); height:42px; min-height:42px; line-height:22px; }
@@ -239,7 +236,7 @@
   .m-grid-labels > text { text-align:right; }
   .m-chart+.m-chart { border-top:1px solid var(--m-line); margin-top:14px; }
   .manager-linechart,.manager-linechart__canvas { width:100%; height:106px; }
-  .m-log { display:block; font-family:ui-monospace,monospace; font-size:11.5px; line-height:1.85; white-space:pre-wrap; word-break:break-all; padding:14px; background:#091623; color:#daeaf0; user-select:text; }
+  .m-log { display:block; font-size:11.5px; line-height:1.85; white-space:pre-wrap; word-break:break-all; padding:14px; background:#091623; color:#daeaf0; user-select:text; }
   .m-between.m-message { display:flex; }
   .m-log-time { color:#829bad; }
   .m-log-info { color:#55dfc3; }
