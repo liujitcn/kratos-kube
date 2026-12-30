@@ -272,13 +272,44 @@
   .m-empty .k-empty__title { margin-top:0; font-size:14px; font-weight:400; color:var(--m-muted); }
   .m-retry { display:flex; align-items:center; justify-content:center; min-height:36px; box-sizing:border-box; margin-top:4px; padding:0 24px; border:1px solid var(--kratos-color-primary); color:var(--m-ink); border-radius:var(--m-radius); }
   .m-state { display:flex; flex-direction:column; gap:12px; overflow:visible; }
-  .m-loading { text-align:center; }
   .m-alert-filters .m-link { min-width:0; max-width: 67%; gap:5px; }
   .m-alert-filters .m-muted { flex-shrink:1; }
+  .m-loading { text-align:center; }
   .m-skeleton { padding:20px var(--m-pad); }
-  .m-bone { height:12px; background:var(--m-soft); border-radius:4px; }
-  .m-bone+.m-bone { margin-top:16px; }
+  .m-legacy-bone { height:12px; background:var(--m-soft); border-radius:4px; }
+  .m-legacy-bone+.m-legacy-bone { margin-top:16px; }
+  .m-skeleton-copy { display:flex; flex-direction:column; gap:7px; }
+  .m-bone {
+    height:12px;
+    border-radius:5px;
+    background-color:var(--m-muted);
+    opacity:.16;
+    flex-shrink:0;
+    /* #ifdef H5 || MP-WEIXIN */
+    animation:kube-skeleton-pulse 1.6s ease-in-out 240ms infinite;
+    /* #endif */
+  }
+  .m-bone-title { width:55%; max-width:150px; height:14px; }
+  .m-bone-meta { width:38%; max-width:112px; height:9px; }
+  .m-bone-icon { width:30px; height:30px; border-radius:8px; }
+  .m-bone-badge { width:46px; height:17px; }
+  .m-bone-label { width:54px; max-width:25%; height:10px; }
+  .m-bone-number { width:36px; height:25px; }
+  .m-bone-track { height:7px; }
+  .m-bone-chart { height:124px; margin-top:12px; }
 }
+
+/* #ifdef H5 || MP-WEIXIN */
+@keyframes kube-skeleton-pulse {
+  50% { opacity:.26; }
+}
+/* #endif */
+
+/* #ifdef H5 */
+@media (prefers-reduced-motion: reduce) {
+  .monitor-page .m-bone { animation:none; }
+}
+/* #endif */
 @media (max-width:355px) {
   .monitor-page {
     --m-pad: 12px;

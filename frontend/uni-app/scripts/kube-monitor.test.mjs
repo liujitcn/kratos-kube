@@ -52,9 +52,14 @@ const {
   query,
   width,
 } = await import(new URL('views/monitor.ts', root))
-const { clusterDetailFields, detailFields, homeStats, logSegments, trendGroups } = await import(
-  new URL('views/presentation.ts', root)
-)
+const {
+  clusterDetailFields,
+  detailFields,
+  homeStats,
+  logSegments,
+  monitorSkeletonLayout,
+  trendGroups,
+} = await import(new URL('views/presentation.ts', root))
 const { metricChart } = await import(new URL('views/components/chart.ts', root))
 
 test('全部监控入口与模块视图键一致，详情保留九个页签', () => {
@@ -94,6 +99,20 @@ test('全部监控入口与模块视图键一致，详情保留九个页签', ()
     ],
     ['east', 'trade', 'Pod', 'api', 2, 20, 'owner'],
   )
+})
+
+test('主要监控入口使用对应的骨架布局，其余页面保留现有加载状态', () => {
+  assert.equal(monitorSkeletonLayout('home'), 'home')
+  assert.equal(monitorSkeletonLayout('monitoring'), 'metrics')
+  for (const page of ['clusters', 'cluster', 'capacity']) {
+    assert.equal(monitorSkeletonLayout(page), 'cluster')
+  }
+  for (const page of ['workloads', 'resources', 'alerts']) {
+    assert.equal(monitorSkeletonLayout(page), 'list')
+  }
+  for (const page of ['nodes', 'namespaces', 'issues', 'events', 'timeline', 'release', 'detail']) {
+    assert.equal(monitorSkeletonLayout(page), undefined)
+  }
 })
 
 test('异常项使用原菜单承载列表和详情，保留真实生命周期和严重级别', () => {

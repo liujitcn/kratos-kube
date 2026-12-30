@@ -2,9 +2,11 @@
 import { t, useThemeStore } from '@liujitcn/kratos-uni-app-core'
 import KratosEmpty from '@liujitcn/kratos-uni-app-core/components/KratosEmpty.uvue'
 import { monitorIcons } from '../icons'
+import type { MonitorSkeletonLayout } from '../presentation'
+import MonitorSkeleton from './MonitorSkeleton.uvue'
 
 defineOptions({ options: { virtualHost: true } })
-defineProps<{ failed: boolean }>()
+defineProps<{ failed: boolean; layout?: MonitorSkeletonLayout }>()
 const emit = defineEmits<{ retry: [] }>()
 const theme = useThemeStore()
 </script>
@@ -16,12 +18,13 @@ const theme = useThemeStore()
       <KratosEmpty :title="t('kube.failed')" />
       <view class="m-retry" @tap="emit('retry')">{{ t('kube.retry') }}</view>
     </view>
+    <MonitorSkeleton v-else-if="layout" :layout="layout" />
     <template v-else>
       <text class="m-loading m-muted">{{ t('kube.loading') }}</text>
       <view v-for="i in [0, 1, 2]" :key="i" class="m-card m-skeleton">
-        <view class="m-bone" style="width: 44%" />
-        <view class="m-bone" />
-        <view class="m-bone" style="width: 68%" />
+        <view class="m-legacy-bone" style="width: 44%" />
+        <view class="m-legacy-bone" />
+        <view class="m-legacy-bone" style="width: 68%" />
       </view>
     </template>
   </view>

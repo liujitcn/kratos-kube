@@ -1,0 +1,63 @@
+<script setup lang="ts">
+import { t } from '@liujitcn/kratos-uni-app-core'
+import type { MonitorSkeletonLayout } from '../presentation'
+
+defineOptions({ options: { virtualHost: true } })
+defineProps<{ layout: MonitorSkeletonLayout }>()
+</script>
+
+<template>
+  <view class="m-state" role="status" :aria-label="t('kube.loading')">
+    <view v-if="layout === 'home'" class="m-card m-cover" aria-hidden="true">
+      <view class="m-headline m-skeleton-copy">
+        <view class="m-bone m-bone-title" />
+        <view class="m-bone m-bone-meta" />
+      </view>
+      <view class="m-stats">
+        <view v-for="i in 3" :key="i" class="m-stat m-skeleton-copy">
+          <view class="m-bone m-bone-number" />
+          <view class="m-bone m-bone-label" />
+        </view>
+      </view>
+    </view>
+
+    <view v-if="layout === 'metrics'" class="m-card m-pad m-skeleton-copy" aria-hidden="true">
+      <view class="m-between">
+        <view class="m-bone m-bone-title" />
+        <view class="m-bone m-bone-badge" />
+      </view>
+      <view class="m-bone m-bone-chart" />
+    </view>
+
+    <template v-if="layout === 'cluster' || layout === 'metrics'">
+      <view v-for="i in layout === 'cluster' ? 2 : 1" :key="i" class="m-card m-cluster" aria-hidden="true">
+        <view class="m-row">
+          <view class="m-bone m-bone-icon" />
+          <view class="m-grow m-skeleton-copy">
+            <view class="m-bone m-bone-title" />
+            <view class="m-bone m-bone-meta" />
+          </view>
+          <view class="m-bone m-bone-badge" />
+        </view>
+        <view class="m-between m-counters">
+          <view v-for="stat in 3" :key="stat" class="m-bone m-bone-label" />
+        </view>
+        <view class="m-skeleton-copy">
+          <view class="m-bone m-bone-track" />
+          <view class="m-bone m-bone-track" />
+        </view>
+      </view>
+    </template>
+
+    <view v-if="layout === 'home' || layout === 'list'" class="m-card" aria-hidden="true">
+      <view v-for="i in layout === 'home' ? 2 : 5" :key="i" class="m-item m-row">
+        <view class="m-bone m-bone-icon" />
+        <view class="m-grow m-skeleton-copy">
+          <view class="m-bone m-bone-title" />
+          <view class="m-bone m-bone-meta" />
+        </view>
+        <view class="m-bone m-bone-badge" />
+      </view>
+    </view>
+  </view>
+</template>

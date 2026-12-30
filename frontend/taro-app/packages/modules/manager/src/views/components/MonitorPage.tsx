@@ -56,6 +56,7 @@ import {
   detailFields,
   clusterDetailFields,
   logSegments,
+  monitorSkeletonLayout,
   type Selector,
 } from '../presentation'
 import { ClusterCard, TrendPanel, UsageBars } from './MonitorCards'
@@ -100,6 +101,8 @@ export default function MonitorPage({ page }: { page: string }) {
   const [pageNum, setPageNum] = useState(1)
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
+  const [queryResult, setQueryResult] = useState<{ key: string; ok: boolean }>()
+  const skeletonLayout = monitorSkeletonLayout(page)
   const generation = useRef(0)
   const source = detailSource(page, params.view || '')
   const isDetail = isDetailPage(page, params.id || '')
@@ -108,6 +111,12 @@ export default function MonitorPage({ page }: { page: string }) {
   const scoped = clusters.filter((item) => !clusterId || item.id === clusterId)
   const currentCluster = clusters.find((item) => item.id === clusterId)
   const currentView = isDetail ? source : page
+
+  function resultKey(submittedSearch = search) {
+    return JSON.stringify([
+      page, clusterId, namespace, kind, submittedSearch || '', hours, alertView, alertSeverity, resourceFilterUid,
+    ])
+  }
 
   function open(next: string, values: Record<string, string> = {}) {
     navigateAppView(viewKey(next), {
@@ -130,10 +139,13 @@ export default function MonitorPage({ page }: { page: string }) {
   async function load(reset = true, submittedSearch = search) {
     if (!reset && loading) return
     const request = ++generation.current
+    const key = skeletonLayout ? resultKey(submittedSearch) : undefined
+    const keepContent = !!key && queryResult?.key === key && queryResult.ok
     setLoading(true)
     setFailed(false)
     const number = reset ? 1 : pageNum + 1
-    if (reset) {
+    if (reset && !keepContent) {
+      if (skeletonLayout) setQueryResult(undefined)
       setRows([])
       setTotal(0)
       setPageNum(1)
@@ -141,18 +153,24 @@ export default function MonitorPage({ page }: { page: string }) {
       setRecentChanges([])
       setTrend([])
     }
+    let ok = true
+    let nextClusters: ClusterOverview[] | undefined
+    let nextNamespaces: string[] | undefined
+    let nextAlertCounts: number[] | undefined
     try {
       if (reset) {
         const result = await monitorService.ListCluster(page === 'cluster' && clusterId ? { cluster_id: clusterId } : {})
         if (request !== generation.current) return
-        setClusters(result.clusters || [])
+        nextClusters = result.clusters || []
+        if (!keepContent) setClusters(nextClusters)
         if ((!isCluster || page === 'home') && !isDetail) {
           const response = await monitorService.ListResource({
             ...query('namespaces', clusterId),
             page_size: 100,
           })
           if (request !== generation.current) return
-          setNamespaceOptions([...new Set((response.resources || []).map((item) => item.name))])
+          nextNamespaces = [...new Set((response.resources || []).map((item) => item.name))]
+          if (!keepContent) setNamespaceOptions(nextNamespaces)
         }
       }
       if (page === 'home' || page === 'cluster') {
@@ -186,7 +204,8 @@ export default function MonitorPage({ page }: { page: string }) {
           ),
         )
         if (request !== generation.current) return
-        setAlertCounts(counts.map((result) => Number(result.total || 0)))
+        nextAlertCounts = counts.map((result) => Number(result.total || 0))
+        if (!keepContent) setAlertCounts(nextAlertCounts)
       }
       let uid = resourceFilterUid
       let relatedUid = ''
@@ -249,10 +268,23 @@ export default function MonitorPage({ page }: { page: string }) {
       setTotal(Number(response.total || 0))
       setPageNum(number)
     } catch {
-      if (request === generation.current) setFailed(true)
+      ok = false
+      if (request === generation.current) {
+        setFailed(true)
+        if (keepContent) showToast(translate('failed'))
+      }
       return false
     } finally {
-      if (request === generation.current) setLoading(false)
+      if (request === generation.current) {
+        if (ok && keepContent) {
+          if (nextClusters) setClusters(nextClusters)
+          if (nextNamespaces) setNamespaceOptions(nextNamespaces)
+          if (nextAlertCounts) setAlertCounts(nextAlertCounts)
+        }
+        // 空结果也算查询完成，同一查询刷新时继续显示。
+        if (key && reset && (ok || !keepContent)) setQueryResult({ key, ok })
+        setLoading(false)
+      }
     }
   }
   const loadRef = useRef(load)
@@ -302,7 +334,9 @@ export default function MonitorPage({ page }: { page: string }) {
   const typed = kindFilterViews.includes(page)
   const hasFilters = !isDetail && !['clusters', 'cluster'].includes(page)
   const hasNamespace = (!isCluster || page === 'home') && !['nodes', 'namespaces'].includes(page)
-  const showPageState = !(isDetail && selected) && (failed || (loading && !rows.length))
+  const waitingForResult = skeletonLayout ? queryResult?.key !== resultKey() : loading && !rows.length
+  const queryFailed = skeletonLayout ? !waitingForResult && queryResult?.ok === false : failed
+  const showPageState = !(isDetail && selected) && (queryFailed || waitingForResult)
   const hasSearch = page === 'clusters' ? !showPageState : !isDetail && !isCluster
   const filtered =
     page === 'clusters'
@@ -926,7 +960,8 @@ export default function MonitorPage({ page }: { page: string }) {
 
   function content() {
     if (isDetail && selected) return detailBody(selected)
-    if (showPageState) return <PageState failed={failed} retry={refresh} />
+    if (showPageState)
+      return <PageState failed={queryFailed} layout={skeletonLayout} retry={refresh} />
     if (isCluster && (filtered.length || page === 'clusters'))
       return (
         <>

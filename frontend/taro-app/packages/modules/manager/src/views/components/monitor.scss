@@ -264,12 +264,38 @@
   .m-empty .k-empty { margin:0; padding:0; min-height:0; color:var(--m-muted); }
   .m-empty .k-empty__title { margin-top:0; font-size:14PX; font-weight:400; color:var(--m-muted); }
   .m-retry { display:flex; align-items:center; justify-content:center; min-height:36PX; box-sizing:border-box; margin-top:4PX; padding:0 24PX; border:1PX solid var(--kratos-color-primary); color:var(--m-ink); border-radius:var(--m-radius); }
-  .m-loading { text-align:center; }
+  .m-state { display:flex; flex-direction:column; gap:12PX; }
   .m-alert-filters .m-link { min-width:0; max-width: 67%; gap:5PX; }
   .m-alert-filters .m-muted { flex-shrink:1; }
+  .m-loading { text-align:center; }
   .m-skeleton { padding:20PX var(--m-pad); }
-  .m-bone { height:12PX; background:var(--m-soft); border-radius:4PX; }
-  .m-bone+.m-bone { margin-top:16PX; }
+  .m-legacy-bone { height:12PX; background:var(--m-soft); border-radius:4PX; }
+  .m-legacy-bone+.m-legacy-bone { margin-top:16PX; }
+  .m-skeleton-copy { display:flex; flex-direction:column; gap:7PX; }
+  .m-bone {
+    height:12PX;
+    border-radius:5PX;
+    background-color:var(--m-muted);
+    opacity:.16;
+    flex-shrink:0;
+    animation:kube-skeleton-pulse 1.6s ease-in-out 240ms infinite;
+  }
+  .m-bone-title { width:55%; max-width:150PX; height:14PX; }
+  .m-bone-meta { width:38%; max-width:112PX; height:9PX; }
+  .m-bone-icon { width:30PX; height:30PX; border-radius:8PX; }
+  .m-bone-badge { width:46PX; height:17PX; }
+  .m-bone-label { width:54PX; max-width:25%; height:10PX; }
+  .m-bone-number { width:36PX; height:25PX; }
+  .m-bone-track { height:7PX; }
+  .m-bone-chart { height:124PX; margin-top:12PX; }
+}
+
+@keyframes kube-skeleton-pulse {
+  50% { opacity:.26; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monitor-page .m-bone { animation:none; }
 }
 @media (max-width:355PX) {
   .monitor-page {

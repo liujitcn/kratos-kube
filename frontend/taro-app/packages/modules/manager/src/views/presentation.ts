@@ -213,3 +213,13 @@ export function logSegments(text: string) {
                 : 'm-log-info',
     }))
 }
+
+export type MonitorSkeletonLayout = 'home' | 'cluster' | 'metrics' | 'list'
+
+/** 为主要监控入口选择贴合正文的骨架布局。 */
+export function monitorSkeletonLayout(page: string): MonitorSkeletonLayout | undefined {
+  if (page === 'home') return 'home'
+  if (page === 'monitoring') return 'metrics'
+  if (['clusters', 'cluster', 'capacity'].includes(page)) return 'cluster'
+  if (['workloads', 'resources', 'alerts'].includes(page)) return 'list'
+}
