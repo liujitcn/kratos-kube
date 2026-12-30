@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"slices"
 
-	coreconst "github.com/liujitcn/kratos-core/const"
+	_const "github.com/liujitcn/kratos-core/const"
 	"github.com/liujitcn/kratos-core/errorsx"
 	kitgorm "github.com/liujitcn/kratos-kit/database/gorm"
 	"gorm.io/gorm"
@@ -92,7 +92,7 @@ func (r *PlatformReferences) ApplicationAccess(ctx context.Context, user, tenant
 	buttons := db.Table("base_menu").Where("type=3 AND path IN ? AND status=1 AND deleted_at=0", required)
 	// 平台管理员拥有全部项目，但只有超级管理员无需单独分配按钮。
 	platform := account.TenantCode == kitgorm.DefaultTenantCode
-	if !platform || account.RoleCode != coreconst.BASE_ROLE_CODE_SUPER {
+	if !platform || account.RoleCode != _const.BASE_ROLE_CODE_SUPER {
 		var menuIDs []int64
 		if err = json.Unmarshal([]byte(account.Menus), &menuIDs); err != nil {
 			return 0, errorsx.PermissionDenied(denied)
@@ -107,13 +107,13 @@ func (r *PlatformReferences) ApplicationAccess(ctx context.Context, user, tenant
 	if count != int64(len(required)) {
 		return 0, errorsx.PermissionDenied(denied)
 	}
-	if platform && (account.RoleCode == coreconst.BASE_ROLE_CODE_SUPER || account.RoleCode == coreconst.BASE_ROLE_CODE_ADMIN) {
+	if platform && (account.RoleCode == _const.BASE_ROLE_CODE_SUPER || account.RoleCode == _const.BASE_ROLE_CODE_ADMIN) {
 		return account.TenantID, nil
 	}
-	if account.TenantID != tenant && (!platform || account.RoleCode == coreconst.BASE_ROLE_CODE_TENANT) {
+	if account.TenantID != tenant && (!platform || account.RoleCode == _const.BASE_ROLE_CODE_TENANT) {
 		return 0, errorsx.PermissionDenied("无项目操作权限")
 	}
-	if account.RoleCode == coreconst.BASE_ROLE_CODE_TENANT {
+	if account.RoleCode == _const.BASE_ROLE_CODE_TENANT {
 		return account.TenantID, nil
 	}
 	var grants []string

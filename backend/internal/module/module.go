@@ -3,7 +3,7 @@ package module
 import (
 	"github.com/liujitcn/kratos-admin/backend/pkg/agent"
 	"github.com/liujitcn/kratos-core/module"
-	adminapi "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
+	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/admin"
 	v1 "github.com/liujitcn/kratos-kube/backend/internal/server/manager/admin/v1"
 	appv1 "github.com/liujitcn/kratos-kube/backend/internal/server/manager/app/v1"
@@ -30,222 +30,222 @@ func NewModules(
 	tools := make([]agent.Tool, 0, 45)
 	var item agent.Tool
 	var err error
-	item, err = adminapi.NewClusterInfoServiceOptionClusterInfoAgentTool(adminServices.ClusterInfo)
+	item, err = adminv1.NewClusterInfoServiceOptionClusterInfoAgentTool(adminServices.ClusterInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterInfoServiceListClusterOverviewAgentTool(adminServices.ClusterInfo)
+	item, err = adminv1.NewClusterInfoServiceListClusterOverviewAgentTool(adminServices.ClusterInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterInfoServicePageClusterInfoAgentTool(adminServices.ClusterInfo)
+	item, err = adminv1.NewClusterInfoServicePageClusterInfoAgentTool(adminServices.ClusterInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterInfoServiceGetClusterInfoAgentTool(adminServices.ClusterInfo)
+	item, err = adminv1.NewClusterInfoServiceGetClusterInfoAgentTool(adminServices.ClusterInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterStatusServicePageClusterStatusAgentTool(adminServices.ClusterStatus)
+	item, err = adminv1.NewClusterStatusServicePageClusterStatusAgentTool(adminServices.ClusterStatus)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterStatusServiceGetClusterStatusAgentTool(adminServices.ClusterStatus)
+	item, err = adminv1.NewClusterStatusServiceGetClusterStatusAgentTool(adminServices.ClusterStatus)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterStatusServiceGetCapacityRecommendationsAgentTool(adminServices.ClusterStatus)
+	item, err = adminv1.NewClusterStatusServiceGetCapacityRecommendationsAgentTool(adminServices.ClusterStatus)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceInfoServiceOptionResourceNamespaceAgentTool(adminServices.ResourceInfo)
+	item, err = adminv1.NewResourceInfoServiceOptionResourceNamespaceAgentTool(adminServices.ResourceInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceInfoServicePageResourceInfoAgentTool(adminServices.ResourceInfo)
+	item, err = adminv1.NewResourceInfoServicePageResourceInfoAgentTool(adminServices.ResourceInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceInfoServiceGetResourceInfoAgentTool(adminServices.ResourceInfo)
+	item, err = adminv1.NewResourceInfoServiceGetResourceInfoAgentTool(adminServices.ResourceInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceInfoServiceGetNamespaceStatisticsAgentTool(adminServices.ResourceInfo)
+	item, err = adminv1.NewResourceInfoServiceGetNamespaceStatisticsAgentTool(adminServices.ResourceInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceInfoServiceReadResourceManifestAgentTool(adminServices.ResourceInfo)
+	item, err = adminv1.NewResourceInfoServiceReadResourceManifestAgentTool(adminServices.ResourceInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceInfoServiceCompareResourcesAgentTool(adminServices.ResourceInfo)
+	item, err = adminv1.NewResourceInfoServiceCompareResourcesAgentTool(adminServices.ResourceInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceInfoServiceReadPodLogAgentTool(adminServices.ResourceInfo)
+	item, err = adminv1.NewResourceInfoServiceReadPodLogAgentTool(adminServices.ResourceInfo)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceEventServicePageResourceEventAgentTool(adminServices.ResourceEvent)
+	item, err = adminv1.NewResourceEventServicePageResourceEventAgentTool(adminServices.ResourceEvent)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceEventServiceGetResourceEventAgentTool(adminServices.ResourceEvent)
+	item, err = adminv1.NewResourceEventServiceGetResourceEventAgentTool(adminServices.ResourceEvent)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceChangeServicePageResourceChangeAgentTool(adminServices.ResourceChange)
+	item, err = adminv1.NewResourceChangeServicePageResourceChangeAgentTool(adminServices.ResourceChange)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceChangeServiceGetResourceChangeAgentTool(adminServices.ResourceChange)
+	item, err = adminv1.NewResourceChangeServiceGetResourceChangeAgentTool(adminServices.ResourceChange)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterInsightServicePageTrafficEdgeAgentTool(adminServices.ClusterInsight)
+	item, err = adminv1.NewClusterInsightServicePageTrafficEdgeAgentTool(adminServices.ClusterInsight)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterInsightServicePageVulnerabilityAgentTool(adminServices.ClusterInsight)
+	item, err = adminv1.NewClusterInsightServicePageVulnerabilityAgentTool(adminServices.ClusterInsight)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterInsightServicePageDeliveryDriftAgentTool(adminServices.ClusterInsight)
+	item, err = adminv1.NewClusterInsightServicePageDeliveryDriftAgentTool(adminServices.ClusterInsight)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewTopologyServiceGetTopologyAgentTool(adminServices.Topology)
+	item, err = adminv1.NewTopologyServiceGetTopologyAgentTool(adminServices.Topology)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewMetricsServiceGetMetricTrendAgentTool(adminServices.Metrics)
+	item, err = adminv1.NewMetricsServiceGetMetricTrendAgentTool(adminServices.Metrics)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewAlertRecordServicePageAlertRecordAgentTool(adminServices.AlertRecord)
+	item, err = adminv1.NewAlertRecordServicePageAlertRecordAgentTool(adminServices.AlertRecord)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewAlertRecordServiceGetAlertRecordAgentTool(adminServices.AlertRecord)
+	item, err = adminv1.NewAlertRecordServiceGetAlertRecordAgentTool(adminServices.AlertRecord)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewIssueServicePageIssueAgentTool(adminServices.Issue)
+	item, err = adminv1.NewIssueServicePageIssueAgentTool(adminServices.Issue)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewIssueServiceGetIssueAgentTool(adminServices.Issue)
+	item, err = adminv1.NewIssueServiceGetIssueAgentTool(adminServices.Issue)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewIssueServiceGetIssueContextAgentTool(adminServices.Issue)
+	item, err = adminv1.NewIssueServiceGetIssueContextAgentTool(adminServices.Issue)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceCollectionServicePageResourceCollectionAgentTool(adminServices.ResourceCollection)
+	item, err = adminv1.NewResourceCollectionServicePageResourceCollectionAgentTool(adminServices.ResourceCollection)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewResourceCollectionServiceGetResourceCollectionAgentTool(adminServices.ResourceCollection)
+	item, err = adminv1.NewResourceCollectionServiceGetResourceCollectionAgentTool(adminServices.ResourceCollection)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewOperationRecordServicePageOperationRecordAgentTool(adminServices.OperationRecord)
+	item, err = adminv1.NewOperationRecordServicePageOperationRecordAgentTool(adminServices.OperationRecord)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewOperationRecordServiceGetOperationRecordAgentTool(adminServices.OperationRecord)
+	item, err = adminv1.NewOperationRecordServiceGetOperationRecordAgentTool(adminServices.OperationRecord)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewOperationRecordServiceRunWorkloadOperationAgentTool(adminServices.OperationRecord)
+	item, err = adminv1.NewOperationRecordServiceRunWorkloadOperationAgentTool(adminServices.OperationRecord)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServicePageClusterServiceAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServicePageClusterServiceAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServiceListClusterServiceReleasesAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServiceListClusterServiceReleasesAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServiceGetClusterServiceAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServiceGetClusterServiceAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServiceSaveClusterServiceAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServiceSaveClusterServiceAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServicePreviewClusterServiceManifestAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServicePreviewClusterServiceManifestAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServiceSaveClusterServiceVersionAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServiceSaveClusterServiceVersionAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServiceCompareClusterServiceVersionAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServiceCompareClusterServiceVersionAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServiceGetClusterServiceVersionAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServiceGetClusterServiceVersionAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServicePublishClusterServiceVersionAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServicePublishClusterServiceVersionAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServicePreviewClusterServiceReleaseAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServicePreviewClusterServiceReleaseAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	item, err = adminapi.NewClusterServiceServiceRunClusterServiceReleaseAgentTool(adminServices.ClusterService)
+	item, err = adminv1.NewClusterServiceServiceRunClusterServiceReleaseAgentTool(adminServices.ClusterService)
 	if err != nil {
 		return ProjectAssembly{}, err
 	}

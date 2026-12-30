@@ -37,7 +37,7 @@ import (
 	"gorm.io/gen/field"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	appsv1 "k8s.io/api/apps/v1"
+	v1 "k8s.io/api/apps/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/util/validation"
@@ -1715,7 +1715,7 @@ func (s *ClusterServiceCase) startUpgrade(ctx context.Context, state *models.Clu
 		return err
 	}
 	plan.Operation = fmt.Sprintf("kube-upgrade-%d-%d", d.ID, state.Revision)
-	var target *appsv1.Deployment
+	var target *v1.Deployment
 	target, err = plan.Prepare(ctx, kube)
 	preflightFailed := err != nil
 	if preflightFailed {

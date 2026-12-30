@@ -9,7 +9,7 @@ import (
 	"slices"
 	"time"
 
-	appsv1 "k8s.io/api/apps/v1"
+	v1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -35,14 +35,14 @@ type Plan struct {
 }
 
 // Prepare 固定目标身份和规格，预检与实际提交使用同一份资源版本。
-func (p *Plan) Prepare(ctx context.Context, k kubernetes.Interface) (*appsv1.Deployment, error) {
+func (p *Plan) Prepare(ctx context.Context, k kubernetes.Interface) (*v1.Deployment, error) {
 	d, err := k.AppsV1().Deployments(p.Namespace).Get(ctx, p.Workload, metav1.GetOptions{})
 	if err != nil {
 		return nil, fmt.Errorf("读取升级目标失败: %w", err)
 	}
 	p.UID = d.UID
 	index := p.index(d, p.PreviousImage, p.PreviousVersion)
-	if p.UID == "" || index < 0 || !Healthy(d) || d.Spec.Strategy.Type != appsv1.RollingUpdateDeploymentStrategyType || d.Spec.Template.Spec.Containers[index].ReadinessProbe == nil {
+	if p.UID == "" || index < 0 || !Healthy(d) || d.Spec.Strategy.Type != v1.RollingUpdateDeploymentStrategyType || d.Spec.Template.Spec.Containers[index].ReadinessProbe == nil {
 		return nil, errors.New("升级目标归属、版本、就绪探针或滚动更新状态不符合要求")
 	}
 	p.SpecDigest, err = specDigest(d, index)
@@ -56,7 +56,7 @@ func (p *Plan) Prepare(ctx context.Context, k kubernetes.Interface) (*appsv1.Dep
 }
 
 // Apply 只变更指定容器镜像和版本、操作注解，拒绝覆盖并发更新或同名重建的对象。
-func (p *Plan) Apply(ctx context.Context, k kubernetes.Interface, d *appsv1.Deployment, preview bool) error {
+func (p *Plan) Apply(ctx context.Context, k kubernetes.Interface, d *v1.Deployment, preview bool) error {
 	from, to, oldVersion, version, operation := p.PreviousImage, p.Image, p.PreviousVersion, p.Version, p.Operation
 	if p.RollingBack {
 		from, to, oldVersion, version = to, from, version, oldVersion
@@ -154,7 +154,7 @@ func (p *Plan) Observe(ctx context.Context, k kubernetes.Interface, now time.Tim
 }
 
 // index 校验固定的部署身份、版本注解与容器镜像。
-func (p *Plan) index(d *appsv1.Deployment, image, version string) int {
+func (p *Plan) index(d *v1.Deployment, image, version string) int {
 	if d.UID != p.UID || d.DeletionTimestamp != nil || d.Labels[deploymentLabel] != p.DeploymentID || d.Annotations[versionAnnotation] != version {
 		return -1
 	}
@@ -162,7 +162,7 @@ func (p *Plan) index(d *appsv1.Deployment, image, version string) int {
 }
 
 // Healthy 检查控制器代次及全部副本，防止旧副本可用掩盖新镜像失败。
-func Healthy(d *appsv1.Deployment) bool {
+func Healthy(d *v1.Deployment) bool {
 	if d.Spec.Replicas == nil || *d.Spec.Replicas <= 0 || d.DeletionTimestamp != nil || d.Spec.Paused {
 		return false
 	}
@@ -171,14 +171,14 @@ func Healthy(d *appsv1.Deployment) bool {
 }
 
 // Stalled 只接受当前代次的进度超时信号。
-func Stalled(d *appsv1.Deployment) bool {
-	return d.Status.ObservedGeneration >= d.Generation && slices.ContainsFunc(d.Status.Conditions, func(c appsv1.DeploymentCondition) bool {
-		return c.Type == appsv1.DeploymentProgressing && c.Status == corev1.ConditionFalse && c.Reason == "ProgressDeadlineExceeded"
+func Stalled(d *v1.Deployment) bool {
+	return d.Status.ObservedGeneration >= d.Generation && slices.ContainsFunc(d.Status.Conditions, func(c v1.DeploymentCondition) bool {
+		return c.Type == v1.DeploymentProgressing && c.Status == corev1.ConditionFalse && c.Reason == "ProgressDeadlineExceeded"
 	})
 }
 
 // specDigest 忽略单独校验的镜像，防止重启后回滚覆盖并发修改的部署规格。
-func specDigest(d *appsv1.Deployment, index int) (string, error) {
+func specDigest(d *v1.Deployment, index int) (string, error) {
 	spec := d.Spec.DeepCopy()
 	spec.Template.Spec.Containers[index].Image = ""
 	raw, err := json.Marshal(spec)
