@@ -20,6 +20,7 @@ cover.out
 # Dependency directories (optional if using Go Modules)
 vendor/
 node_modules/
+/frontend/taro-app/apps/taro-app/.swc/
 
 # Logs
 *.log

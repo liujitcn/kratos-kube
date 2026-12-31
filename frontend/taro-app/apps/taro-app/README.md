@@ -1,14 +1,11 @@
-# @local/kratos-taro-app 应用宿主
+# @local/kratos-taro-app
 
-私有 Taro React 宿主负责选择模块并提供 H5 与微信小程序的构建入口。
+`apps/taro-app` is the private Taro React host for `taro-app`. It assembles modules and provides H5 and WeChat Mini Program build entry points; reusable business implementations belong in modules.
 
-| 入口 | 职责 |
-| --- | --- |
-| [src/module-manifest.ts](src/module-manifest.ts) | 装配 core、system 和本地 Manager |
-| [src/pages/bootstrap](src/pages/bootstrap) | 固定启动页 |
-| [config/index.ts](config/index.ts) | 平台构建、输出目录、H5 代理和 HTTPS 配置 |
-| [scripts/run-taro.mjs](scripts/run-taro.mjs) | 启动 runner，构建期间装配模块页面及静态资源 |
+Development output is under `apps/taro-app/dist/dev/<platform>` and production output under `apps/taro-app/dist/build/<platform>` (`h5` or `mp-weixin`). For a Kratos-integrated project, the H5 production build is written to `backend/web/taro-app`. WeChat Developer Tools should use `dist/dev/mp-weixin`; import `dist/build/mp-weixin` for release.
 
-新增业务页面在 [Manager 模块](../../packages/modules/manager/README.md)中登记。runner 临时生成其他页面的宿主入口，结束后恢复相关宿主文件。运行命令与产物位置见 [Taro workspace](../../README.md)。
+The fixed startup page is in `src/pages/bootstrap`. The core runner temporarily generates wrappers, page configuration, and static assets for other module pages during builds, then restores the host directory.
 
-宿主只负责平台入口、模块清单和 runner 配置；业务页面、请求、RPC 和文案统一维护在 Manager 业务包，并与 uni-app 对齐。
+WeChat builds use Taro subpackages and core's `KratosWeixinPackagePlugin` for on-demand component loading and smaller default images. Minification is enabled. Import subpackage-only dependencies from their pages and use static imports for core background images rather than runtime paths. Check dependencies and package sizes in WeChat Developer Tools before uploading.
+
+To access H5 over a LAN IP, use the shared certificate under the repository's `certs` directory and set `VITE_APP_HTTPS=true` in `.env.development-h5.local`. If the backend uses HTTPS, also set `VITE_APP_API_URL=https://127.0.0.1:7001`.

@@ -4,12 +4,12 @@
 #   安装全部依赖：make init
 #   启动全部前端：make run
 #   检查全部前端：make check
-#   生成全部前端 RPC：make ts
+#   生成管理后台和 uni-app RPC：make ts
 #   构建全部宿主：make build
 #   生成全部 npm 包：make package
 
 .PHONY: help init reinstall pnpm-admin pnpm-uni-app pnpm-taro-app \
-	ts types-admin ts-admin ts-uni-app ts-taro-app \
+	ts types-admin ts-admin ts-uni-app \
 	run run-all run-h5 run-mp-weixin run-admin run-uni-app run-uni-app-h5 run-uni-app-mp-weixin run-uni-app-app run-taro-app run-taro-app-h5 run-taro-app-mp-weixin \
 	check check-admin check-uni-app check-taro-app \
 	build build-all build-h5 build-mp-weixin build-admin build-uni-app build-uni-app-h5 build-uni-app-mp-weixin build-uni-app-app build-taro-app build-taro-app-h5 build-taro-app-mp-weixin build-package \
@@ -53,7 +53,6 @@ TS_PROTO_BIN ?= $(or \
 	$(shell command -v protoc-gen-ts_proto 2>/dev/null), \
 	$(wildcard $(CURDIR)/admin/node_modules/.bin/protoc-gen-ts_proto), \
 	$(wildcard $(CURDIR)/uni-app/node_modules/.bin/protoc-gen-ts_proto), \
-	$(wildcard $(CURDIR)/taro-app/node_modules/.bin/protoc-gen-ts_proto), \
 	$(lastword $(wildcard $(HOME)/.nvm/versions/node/*/bin/protoc-gen-ts_proto)) \
 )
 TS_PROTO_BIN_DIR := $(dir $(TS_PROTO_BIN))
@@ -86,16 +85,17 @@ pnpm-uni-app:
 	@cd uni-app && $(PNPM_INSTALL)
 	@echo "==> uni-app 依赖安装完成"
 
-# 安装 Taro React 应用端依赖
+# 安装 Taro 依赖并恢复 Git 不保留的空视图目录
 pnpm-taro-app:
 	@echo "==> 安装 Taro 依赖"
+	@mkdir -p $(foreach module,$(BUSINESS_MODULES),taro-app/packages/modules/$(module)/src/views)
 	@cd taro-app && $(PNPM_INSTALL)
 	@echo "==> Taro 依赖安装完成"
 
 # ===== TypeScript RPC 生成 =====
 
-# 生成管理端、uni-app 和 Taro 的全部 TypeScript RPC 代码。
-ts: ts-admin ts-uni-app ts-taro-app
+# 仅为 Vue 管理端和 uni-app 生成业务 RPC，Taro 保留 CLI 空项目。
+ts: ts-admin ts-uni-app
 	@echo "==> 全部 TypeScript RPC 代码生成完成"
 
 # 生成管理端 TypeScript RPC 代码。
@@ -132,21 +132,6 @@ ifneq ($(strip $(APP_PROTO_FILES)),)
 	@echo "==> uni-app TypeScript RPC 代码生成完成"
 else
 	@echo "未发现业务 Proto，跳过 uni-app RPC 生成"
-endif
-
-# 生成 Taro React 端 TypeScript RPC 代码。
-ts-taro-app:
-ifneq ($(strip $(APP_PROTO_FILES)),)
-	@echo "==> 生成 Taro React TypeScript RPC 代码"
-	@test -n "$(TS_PROTO_BIN)" || (echo "未找到 protoc-gen-ts_proto，请先执行 make init，或全局安装 ts-proto" && exit 1)
-	@cd "$(API_DIR)" && \
-		set -e; for module in $(BUSINESS_MODULES); do \
-		if find "proto/$$module" ! -path "proto/$$module/admin/*" -name '*.proto' -type f | grep -q .; then \
-		PATH="$(TS_PROTO_BIN_DIR):$(GO_BIN_DIR):$$PATH" buf generate --template "buf.taro-app.$$module.typescript.gen.yaml"; \
-		fi; done
-	@echo "==> Taro React TypeScript RPC 代码生成完成"
-else
-	@echo "未发现业务 Proto，跳过 taro-app RPC 生成"
 endif
 
 # ===== 本地运行 =====
@@ -373,7 +358,7 @@ help:
 	@echo "  make run                          启动全部前端开发环境（H5 + 微信小程序）"
 	@echo "  make clean                        清理全部前端宿主构建产物"
 	@echo "  make check                        检查三个 workspace"
-	@echo "  make ts                            生成三个前端的 TypeScript RPC"
+	@echo "  make ts                           生成管理后台和 uni-app 的 TypeScript RPC"
 	@echo "  make build                        构建管理端、uni-app、Taro 的 H5 + 微信小程序"
 	@echo "  make package                      检查并生成 3 个 manager 包"
 	@echo ""

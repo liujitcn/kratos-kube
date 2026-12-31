@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path'
 import { defineConfig, type UserConfigExport } from '@tarojs/cli'
 import { dotenvParse } from '@tarojs/helper'
 import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin'
-import { runnerMessage } from '@liujitcn/kratos-taro-app-core/build'
+import { KratosWeixinPackagePlugin, runnerMessage } from '@liujitcn/kratos-taro-app-core/build'
 import devConfig from './dev'
 import prodConfig from './prod'
 
@@ -83,7 +83,7 @@ export default defineConfig<'webpack5'>(async (merge) => {
   }
   const baseConfig: UserConfigExport<'webpack5'> = {
     projectName: "taro-app",
-    date: "2026-12-08",
+    date: "2026-12-31",
     designWidth: 750,
     deviceRatio: { 375: 2, 640: 2.34 / 2, 750: 1, 828: 1.81 / 2 },
     sourceRoot: 'src',
@@ -115,7 +115,11 @@ export default defineConfig<'webpack5'>(async (merge) => {
     alias: aliases,
     mini: {
       postcss: { pxtransform: { enable: true, config: {} }, cssModules: { enable: false } },
-      webpackChain: configureWebpack,
+      optimizeMainPackage: { enable: true },
+      webpackChain(chain) {
+        configureWebpack(chain)
+        if (platform === 'weapp') chain.plugin('kratos-weixin').use(KratosWeixinPackagePlugin)
+      },
     },
     h5: {
       // Taro 默认跳过 node_modules 样式，已装配源码包需要进行 px 到 rem 转换。

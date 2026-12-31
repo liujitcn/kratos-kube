@@ -1,14 +1,11 @@
 {
-  "name": "@manager/taro-app-module",
-  "private": true,
+  "dependencies": {
+    "@liujitcn/kratos-taro-app-core": "^0.1.50",
+    "@tarojs/components": "4.2.1",
+    "@tarojs/taro": "4.2.1",
+    "react": "18.3.1"
+  },
   "description": "Local Kratos Taro module for manager.",
-  "version": "0.0.1",
-  "type": "module",
-  "files": [
-    "dist",
-    "src",
-    "README.md"
-  ],
   "exports": {
     ".": "./src/index.ts",
     "./build": {
@@ -19,15 +16,18 @@
     "./views/*": "./src/views/*",
     "./package.json": "./package.json"
   },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "name": "@manager/taro-app-module",
+  "private": true,
   "scripts": {
-    "build": "pnpm build:entries && pnpm pack --pack-destination ../../../dist/npm",
+    "build": "pnpm build:entries \u0026\u0026 pnpm pack --pack-destination ../../../dist/npm",
     "build:entries": "esbuild src/build.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/build.mjs",
     "tsc": "tsc --noEmit -p tsconfig.json"
   },
-  "dependencies": {
-    "@liujitcn/kratos-taro-app-core": "^0.1.50",
-    "@tarojs/components": "4.2.1",
-    "@tarojs/taro": "4.2.1",
-    "react": "18.3.1"
-  }
+  "type": "module",
+  "version": "0.0.1"
 }

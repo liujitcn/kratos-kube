@@ -106,12 +106,12 @@ def verify_language_bundles() -> list[str]:
         if result.returncode != 0:
             raise VerificationError(f"前端语言注册生成物校验失败: {script}: {result.stderr.strip() or result.stdout.strip()}")
     verify_code_references()
-    verify_mobile_views()
+    verify_uni_app_views()
     return locales
 
 
-def verify_mobile_views() -> None:
-    """校验移动端运行时翻译命名空间、菜单视图键与实际页面的对应关系。"""
+def verify_uni_app_views() -> None:
+    """校验 uni-app 运行时翻译命名空间、菜单视图键与实际页面的对应关系。"""
     expected = {"HOME": "pages/kube/home/index"}
     for line in (SQL_DIR / "default_data.up.sql").read_text(encoding="utf-8").splitlines():
         if "`base_menu`" not in line or "'app/manager/" not in line:
@@ -121,19 +121,19 @@ def verify_mobile_views() -> None:
             raise VerificationError("移动端菜单缺少路径或元数据")
         view_key = json.loads(values[7])["app"]["view_key"]
         expected[view_key] = "pages/kube/" + values[3].removeprefix("app/manager/") + "/index"
-    for terminal, entry, suffix in [("uni-app", "index.mjs", ".uvue"), ("taro-app", "index.ts", ".tsx")]:
-        src = ROOT / "frontend" / terminal / "packages/modules/manager/src"
-        text = (src / entry).read_text(encoding="utf-8")
-        module = re.search(r'''^\s*name:\s*['"]([^'"]+)['"]''', text, re.MULTILINE)
-        if not module or module[1].split("/")[-1].split("-")[-1] != "kube":
-            raise VerificationError(f"{src / entry} 的运行时模块名无法注册 kube.* 语言键")
-        views = dict(re.findall(r'''\b(HOME|\w+):\s*['"](pages/kube/[^'"]+)['"]''', text))
-        if views != expected:
-            raise VerificationError(f"{terminal} 移动端菜单和视图不匹配: {views.items() ^ expected.items()}")
-        messages = json.loads((src / "locales" / f"{DEFAULT_LOCALE}.json").read_text(encoding="utf-8"))
-        for route in views.values():
-            if not (src / "views" / (route + suffix)).is_file() or not messages.get(f"kube.{Path(route).parent.name}"):
-                raise VerificationError(f"{terminal} 页面或标题词条缺失: {route}")
+    src = ROOT / "frontend/uni-app/packages/modules/manager/src"
+    entry = src / "index.mjs"
+    text = entry.read_text(encoding="utf-8")
+    module = re.search(r'''^\s*name:\s*['"]([^'"]+)['"]''', text, re.MULTILINE)
+    if not module or module[1].split("/")[-1].split("-")[-1] != "kube":
+        raise VerificationError(f"{entry} 的运行时模块名无法注册 kube.* 语言键")
+    views = dict(re.findall(r'''\b(HOME|\w+):\s*['"](pages/kube/[^'"]+)['"]''', text))
+    if views != expected:
+        raise VerificationError(f"uni-app 菜单和视图不匹配: {views.items() ^ expected.items()}")
+    messages = json.loads((src / "locales" / f"{DEFAULT_LOCALE}.json").read_text(encoding="utf-8"))
+    for route in views.values():
+        if not (src / "views" / f"{route}.uvue").is_file() or not messages.get(f"kube.{Path(route).parent.name}"):
+            raise VerificationError(f"uni-app 页面或标题词条缺失: {route}")
 
 
 def verify_code_references() -> None:
@@ -183,7 +183,7 @@ def verify_code_references() -> None:
                     if path.name == "enums.ts" and "const values:" in line:
                         for group, maximum in re.findall(r'(\w+):\s*(\d+)', line):
                             keys.extend(f"manager.kube.enum.{group}.{index}" for index in range(int(maximum) + 1))
-                else:
+                elif name.startswith("uni-app-"):
                     keys.extend("kube." + key for key in re.findall(r'''\btranslate\(\s*['"](\w+)['"]''', line))
                 for key in keys:
                     if not messages.get(key):

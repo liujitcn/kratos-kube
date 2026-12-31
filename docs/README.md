@@ -19,7 +19,7 @@
 - [后端](../backend/README.md)：Go 服务、Proto、业务 Case、数据层、任务和迁移。
 - [管理端](../frontend/admin/README.md)：Vue 3 管理后台及 `manager/admin/v1` 调用方。
 - [uni-app 监控端](../frontend/uni-app/README.md)：uni-app x 的 H5、微信小程序和 App 入口。
-- [Taro 监控端](../frontend/taro-app/README.md)：Taro React 的 H5 和微信小程序入口。
+- [Taro 空项目](../frontend/taro-app/README.md) 提供 H5 和微信小程序入口。
 
 ## 文档阅读顺序
 

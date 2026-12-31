@@ -14,7 +14,7 @@
 ## 业务边界
 
 - `manager/admin/v1` 面向管理端，负责集群接入、数据源、资源观测、诊断、发布、运维、审计和 集群洞察 页面。
-- `manager/app/v1` 面向 uni-app 与 Taro，提供当前用户授权范围内的只读集群、指标、资源、事件、变更、告警和 异常项 查询。
+- `manager/app/v1` 面向 uni-app，提供当前用户授权范围内的只读集群、指标、资源、事件、变更、告警和 异常项 查询。
 - `internal/task` 负责 Monitor、Collector、资源投影、事件、变更、告警、评估、发布和历史保留清理；Service 不直接承载采集循环。
 - 异常项、Topology、Traffic、Vulnerability、GitOps 和交付漂移等 集群洞察 基础能力的具体边界见[集群洞察与智能排障能力](../docs/智能排障与集群洞察能力.md)。
 
@@ -22,7 +22,7 @@
 
 在 `backend/` 下执行 `make init` 安装工具，使用 `make run-only` 运行服务。配置、依赖和前端联调见[本地运行](../docs/本地运行.md)。
 
-`make gen` 刷新后端产物。涉及接口调用方时，从仓库根目录运行 `make gen I18N_OFFLINE=1`，同步三端 RPC 与多语言 OpenAPI。生成目录下的 Go、OpenAPI 和 RPC 文件只能通过项目命令更新。编写 Case、注册服务和更新迁移时，遵循[后端开发规则](AGENTS.md)。
+`make gen` 刷新后端产物。涉及接口调用方时，从仓库根目录运行 `make gen I18N_OFFLINE=1`，同步 Vue 管理端和 uni-app 的 RPC 与多语言 OpenAPI。生成目录下的 Go、OpenAPI 和 RPC 文件只能通过项目命令更新。编写 Case、注册服务和更新迁移时，遵循[后端开发规则](AGENTS.md)。
 
 ## 验证
 
