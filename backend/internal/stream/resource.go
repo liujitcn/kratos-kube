@@ -35,14 +35,17 @@ func (*Resource) ID() string {
 }
 
 // Resolve 将旧版无租户请求映射到用户隔离的兼容流标识。
-func (*Resource) Resolve(channelID string, userID int64) (string, error) {
-	if channelID != "" {
-		return fmt.Sprintf("%s:%s", ResourceStreamID, channelID), nil
+func (*Resource) Resolve(_ string, userID int64) (string, error) {
+	if userID <= 0 {
+		return "", fmt.Errorf("用户标识无效")
 	}
 	return fmt.Sprintf("%s:user:%d", ResourceStreamID, userID), nil
 }
 
 // ResolveTenant 将经过 Core 认证的请求映射到租户隔离流。
-func (*Resource) ResolveTenant(_ string, _ int64, tenantID int64) (string, error) {
+func (*Resource) ResolveTenant(_ string, userID, tenantID int64) (string, error) {
+	if userID <= 0 || tenantID <= 0 {
+		return "", fmt.Errorf("用户或租户标识无效")
+	}
 	return fmt.Sprintf("%s:tenant:%d", ResourceStreamID, tenantID), nil
 }

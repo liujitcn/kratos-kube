@@ -45,6 +45,15 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       // pnpm 可能按 peer 依赖安装多个底座实例，导航菜单、语言包和会话必须由宿主共享。
       dedupe: ['@liujitcn/kratos-uni-app-core', '@liujitcn/kratos-uni-app-system', 'vue', 'pinia'],
       alias: [
+        // 与页面共用安装后的模块源码，避免预打包入口内嵌的旧译文覆盖补丁。
+        {
+          find: '@liujitcn/kratos-uni-app-core/module',
+          replacement: resolve(coreRoot, 'src/module.ts'),
+        },
+        {
+          find: '@liujitcn/kratos-uni-app-system/module',
+          replacement: resolve(systemRoot, 'src/module.ts'),
+        },
         { find: '@', replacement: resolve(coreRoot, 'src') },
         { find: '@system', replacement: resolve(systemRoot, 'src') },
       ],

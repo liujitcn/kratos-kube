@@ -3,6 +3,7 @@ package admin
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strconv"
 	"time"
@@ -14,6 +15,7 @@ import (
 	"github.com/liujitcn/kratos-kit/sdk"
 	"github.com/liujitcn/kratos-kit/secretcrypto"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/projectscope"
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
@@ -22,6 +24,7 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"gorm.io/gen"
 	"gorm.io/gen/field"
+	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 	"k8s.io/client-go/rest"
 )
@@ -93,8 +96,11 @@ func (s *ClusterCredentialCase) SaveClusterCredential(ctx context.Context, req *
 			}
 			id = strconv.FormatInt(row.ID, 10)
 		} else {
-			if err = data.TakeProjection(new(s.clusterCredentialRepo.Query(ctx).ClusterCredential.WithContext(ctx).DO).Unscoped().Clauses(clause.Locking{Strength: "UPDATE"}).Where(field.NewUnsafeFieldRaw("id=? AND tenant_id=? AND project_id=? AND deleted_at=0", id, tenantID, projectID)), &row); err != nil {
+			if err = data.TakeProjection(new(s.clusterCredentialRepo.Query(ctx).ClusterCredential.WithContext(ctx).DO).Unscoped().Clauses(clause.Locking{Strength: "UPDATE"}).Where(field.NewUnsafeFieldRaw("id=? AND tenant_id=? AND project_id=? AND deleted_at=0", id, tenantID, projectID)), &row); errors.Is(err, gorm.ErrRecordNotFound) {
 				return errorsx.ResourceNotFound("凭据不存在或归属不一致")
+			}
+			if err != nil {
+				return err
 			}
 			if row.CredentialType != int32(req.CredentialType) {
 				return errorsx.InvalidArgument("凭据类型不可变更")
@@ -245,8 +251,11 @@ func loadCredential(ctx context.Context, repo *gendata.ClusterCredentialReposito
 	}
 	row := new(models.ClusterCredential)
 	err = data.TakeProjection(new(repo.Query(ctx).ClusterCredential.WithContext(ctx).DO).Unscoped().Clauses(clause.Locking{Strength: "UPDATE"}).Where(field.NewUnsafeFieldRaw("id=? AND tenant_id=? AND project_id=? AND credential_type=? AND status=1 AND deleted_at=0", id, tenant, project, kind)), row)
-	if err != nil {
+	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, errorsx.ResourceNotFound("凭据不存在、类型不符或未启用")
+	}
+	if err != nil {
+		return nil, err
 	}
 	return row, nil
 }
@@ -299,7 +308,7 @@ func authorizeProject(ctx context.Context, baseCase *biz.BaseCase, platform *dat
 	if err != nil {
 		return nil, 0, 0, err
 	}
-	if !projectAllowed(identity, tenantID, projectID) {
+	if !projectscope.Allows(identity, tenantID, projectID) {
 		return nil, 0, 0, errorsx.PermissionDenied("无项目操作权限")
 	}
 	var count int64

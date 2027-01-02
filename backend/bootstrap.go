@@ -57,7 +57,7 @@ func ProvideProjectAssembly(baseCase *biz.BaseCase, databases map[string]*gorm.C
 	}, nil
 }
 
-// ProvideModules 合并业务和 Admin 协议模块，注册项目助手工具。
+// ProvideModules 合并业务和 Admin 协议模块，分别注册管理端和应用端助手工具。
 func ProvideModules(adminModules backend.AdminModules, assembly projectModule.ProjectAssembly) (module.Modules, error) {
 	err := adminModules.RegisterAIResponseBlockRule(backend.AIResponseBlockRule{
 		ToolName: projectModule.InputFormToolName,
@@ -66,7 +66,11 @@ func ProvideModules(adminModules backend.AdminModules, assembly projectModule.Pr
 	if err != nil {
 		return nil, err
 	}
-	err = adminModules.RegisterAgentTools("admin", assembly.AgentTools...)
+	err = adminModules.RegisterAgentTools("admin", assembly.AdminAgentTools...)
+	if err != nil {
+		return nil, err
+	}
+	err = adminModules.RegisterAgentTools("app", assembly.AppAgentTools...)
 	if err != nil {
 		return nil, err
 	}

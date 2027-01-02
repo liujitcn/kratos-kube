@@ -62,7 +62,7 @@ func (s *MonitorTask) verifyClusterIdentity(ctx context.Context, cluster cluster
 		if err != nil {
 			return err
 		}
-		if current.CredentialID != cluster.CredentialID || current.AuthType != cluster.AuthType || current.ContextName != cluster.ContextName {
+		if current.CredentialID != cluster.CredentialID || current.AuthType != cluster.AuthType || current.ContextName != cluster.ContextName || current.APIServer != cluster.APIServer {
 			return errorsx.Conflict("集群连接已经更新，请刷新后重试")
 		}
 		if current.ClusterUID != "" && current.ClusterUID != uid {
@@ -161,12 +161,12 @@ func KubeconfigConnection(raw []byte, contextName string) (*rest.Config, error) 
 	if cluster == nil || user == nil {
 		return nil, fmt.Errorf("缺少集群连接信息")
 	}
-	if cluster.CertificateAuthority != "" || cluster.InsecureSkipTLSVerify || cluster.ProxyURL != "" || user.Exec != nil || user.AuthProvider != nil || user.TokenFile != "" || user.ClientCertificate != "" || user.ClientKey != "" || user.Impersonate != "" || len(user.ImpersonateGroups) > 0 || len(user.ImpersonateUserExtra) > 0 {
+	if cluster.CertificateAuthority != "" || cluster.InsecureSkipTLSVerify || cluster.ProxyURL != "" || user.Exec != nil || user.AuthProvider != nil || user.TokenFile != "" || user.ClientCertificate != "" || user.ClientKey != "" || user.Impersonate != "" || user.ImpersonateUID != "" || len(user.ImpersonateGroups) > 0 || len(user.ImpersonateUserExtra) > 0 {
 		return nil, fmt.Errorf("不支持的集群凭据配置")
 	}
 	var endpoint *url.URL
 	endpoint, err = url.Parse(cluster.Server)
-	if err != nil || endpoint.Scheme != "https" || endpoint.Hostname() == "" || endpoint.User != nil {
+	if err != nil || endpoint.Scheme != "https" || endpoint.Hostname() == "" || endpoint.User != nil || endpoint.RawQuery != "" || endpoint.Fragment != "" {
 		return nil, fmt.Errorf("集群连接地址无效")
 	}
 	var config *rest.Config

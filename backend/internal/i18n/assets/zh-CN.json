@@ -1816,5 +1816,29 @@
   },
   "legacy.error.0a9df642cb8d8e17": {
     "other": "升级窗口已结束，等待下一窗口"
+  },
+  "legacy.error.4ce218874bc990ad": {
+    "other": "系统消息"
+  },
+  "legacy.error.ae92dd873d5bbedd": {
+    "other": "安全消息"
+  },
+  "legacy.error.5f151bdced73df6a": {
+    "other": "任务消息"
+  },
+  "legacy.error.f98ea552c466cbb6": {
+    "other": "业务消息"
+  },
+  "legacy.error.200b4560bbf100ec": {
+    "other": "审批消息"
+  },
+  "legacy.error.ae5b1d8b2300c325": {
+    "other": "AI自动化"
+  },
+  "legacy.error.74bf5da21e25e9e5": {
+    "other": "密码找回"
+  },
+  "legacy.error.97381527cfed94d5": {
+    "other": "告警消息"
   }
 }

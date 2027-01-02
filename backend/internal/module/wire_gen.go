@@ -135,6 +135,7 @@ func BuildModules(baseCase *biz.BaseCase, databases map[string]*gorm.Client) (Pr
 	v1IssueService := v1_3.NewIssueService(appIssueCase)
 	v1MetricsService := v1_3.NewMetricsService(metricsCase)
 	v1Services := &v1_4.Services{
+		Platform:       platformReferences,
 		ClusterInfo:    v1ClusterInfoService,
 		ResourceInfo:   v1ResourceInfoService,
 		ResourceEvent:  v1ResourceEventService,

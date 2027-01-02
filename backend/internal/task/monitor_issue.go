@@ -12,7 +12,6 @@ import (
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 	"gorm.io/gen/field"
 	"gorm.io/gorm"
-	"gorm.io/gorm/clause"
 )
 
 type issueFact struct {
@@ -34,19 +33,16 @@ func (s *MonitorTask) ReconcileCluster(ctx context.Context, cluster clusterScope
 		return errors.New("issue 投影仓储未初始化")
 	}
 	return s.tx.Transaction(ctx, func(txCtx context.Context) error {
-		var err error
-		if s.clusterInfoRepo != nil {
-			_, err = s.clusterInfoRepo.Query(txCtx).ClusterInfo.WithContext(txCtx).Unscoped().Where(field.NewUnsafeFieldRaw("id=? AND tenant_id=? AND project_id=?", cluster.ClusterID, cluster.TenantID, cluster.ProjectID)).Clauses(clause.Locking{Strength: "UPDATE"}).Take()
-			if err != nil {
-				return err
-			}
+		err := s.lockProjectionCluster(txCtx, cluster)
+		if err != nil {
+			return err
 		}
 		var facts []issueFact
 		facts, err = s.readIssueFacts(txCtx, cluster)
 		if err != nil {
 			return err
 		}
-		normalizeFactsFingerprint(facts, cluster)
+		facts = latestIssueFacts(facts, cluster)
 		var current []*models.IssueInfo
 		current, err = s.issueInfoRepo.Query(txCtx).IssueInfo.WithContext(txCtx).Unscoped().Where(field.NewUnsafeFieldRaw("tenant_id=? AND project_id=? AND cluster_id=?", cluster.TenantID, cluster.ProjectID, cluster.ClusterID)).Find()
 		if err != nil {
@@ -92,15 +88,16 @@ func (s *MonitorTask) ReconcileCluster(ctx context.Context, cluster clusterScope
 				issue.EvidenceComplete, issue.EvidenceTruncated, issue.UnknownReason = fact.EvidenceComplete, fact.Truncated, fact.UnknownReason
 				issue.UpdatedAt = now
 			}
-			evidence, evidenceErr := s.issueEvidenceRepo.Query(txCtx).IssueEvidence.WithContext(txCtx).Where(field.NewUnsafeFieldRaw("issue_id=? AND type=? AND source_ref=? AND observed_at=?", issue.ID, fact.EvidenceType, fact.EvidenceRef, fact.ObservedAt)).First()
-			if errors.Is(evidenceErr, gorm.ErrRecordNotFound) {
+			var evidence *models.IssueEvidence
+			evidence, err = s.issueEvidenceRepo.Query(txCtx).IssueEvidence.WithContext(txCtx).Where(field.NewUnsafeFieldRaw("issue_id=? AND type=? AND source_ref=? AND observed_at=?", issue.ID, fact.EvidenceType, fact.EvidenceRef, fact.ObservedAt)).First()
+			if errors.Is(err, gorm.ErrRecordNotFound) {
 				evidence = &models.IssueEvidence{IssueID: issue.ID, Type: fact.EvidenceType, Source: fact.EvidenceSource, SourceRef: fact.EvidenceRef, ObservedAt: fact.ObservedAt, ResourceVersion: fact.ResourceVersion, Freshness: "fresh", Confidence: "high", CoverageComplete: fact.EvidenceComplete, RBACWithheld: fact.RBACWithheld, Truncated: fact.Truncated, Summary: fact.Summary, CreatedAt: now}
-				evidenceErr = s.issueEvidenceRepo.Query(txCtx).IssueEvidence.WithContext(txCtx).Create(evidence)
-			} else if evidenceErr == nil {
-				_, evidenceErr = s.issueEvidenceRepo.Query(txCtx).IssueEvidence.WithContext(txCtx).Where(field.NewUnsafeFieldRaw("id=?", evidence.ID)).Updates(map[string]any{"summary": fact.Summary, "coverage_complete": fact.EvidenceComplete, "rbac_withheld": fact.RBACWithheld, "truncated": fact.Truncated, "resource_version": fact.ResourceVersion})
+				err = s.issueEvidenceRepo.Query(txCtx).IssueEvidence.WithContext(txCtx).Create(evidence)
+			} else if err == nil {
+				_, err = s.issueEvidenceRepo.Query(txCtx).IssueEvidence.WithContext(txCtx).Where(field.NewUnsafeFieldRaw("id=?", evidence.ID)).Updates(map[string]any{"summary": fact.Summary, "coverage_complete": fact.EvidenceComplete, "rbac_withheld": fact.RBACWithheld, "truncated": fact.Truncated, "resource_version": fact.ResourceVersion})
 			}
-			if evidenceErr != nil {
-				return evidenceErr
+			if err != nil {
+				return err
 			}
 			updates := map[string]any{"source_type": issue.SourceType, "source_id": issue.SourceID, "resource_uid": issue.ResourceUID, "api_group": issue.APIGroup, "kind": issue.Kind, "namespace": issue.Namespace, "name": issue.Name, "category": issue.Category, "code": issue.Code, "severity": issue.Severity, "lifecycle_status": issue.LifecycleStatus, "last_observed_at": issue.LastObservedAt, "occurrence_count": issue.OccurrenceCount, "latest_summary": issue.LatestSummary, "latest_evidence_id": evidence.ID, "evidence_complete": issue.EvidenceComplete, "evidence_truncated": issue.EvidenceTruncated, "unknown_reason": issue.UnknownReason, "updated_at": now}
 			if fact.RecoveredAt != nil {
@@ -195,14 +192,14 @@ func (s *MonitorTask) readIssueFacts(ctx context.Context, cluster clusterScope) 
 		facts = append(facts, newIssueFact("resource", row.ID, row.ResourceUID, row.APIGroup, row.Kind, row.Namespace, row.Name, 1, severity, code, lifecycle, row.Summary, row.ResourceVersion, row.ObservedAt, nil, !rbacWithheld && lifecycle != "unknown", rbacWithheld, rbacWithheld, unknownReason))
 	}
 	var alerts []struct {
-		ID, TenantID, ClusterID, Severity                                                                     int64
-		ResourceUID, APIGroup, Kind, Namespace, Name, Fingerprint, RuleName, Reason, Message, ResourceVersion string
-		Status, ActiveKey                                                                                     int32
-		FirstObservedAt, LastObservedAt                                                                       time.Time
-		ClosedAt                                                                                              *time.Time
+		ID, TenantID, ClusterID, Severity                                                    int64
+		ResourceUID, APIGroup, Kind, Namespace, Name, Fingerprint, RuleName, Reason, Message string
+		Status, ActiveKey                                                                    int32
+		FirstObservedAt, LastObservedAt                                                      time.Time
+		ClosedAt                                                                             *time.Time
 	}
 	alertQuery := s.alertRecordRepo.Query(ctx).AlertRecord.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("tenant_id=? AND cluster_id=? AND status IN ?", cluster.TenantID, cluster.ClusterID, []int32{2, 3, 4}))
-	err = alertQuery.Select(field.NewUnsafeFieldRaw("id,tenant_id,cluster_id,severity,resource_uid,api_group,kind,namespace,name,fingerprint,rule_name,reason,message,resource_version,status,active_key,first_observed_at,last_observed_at,closed_at")).Scan(&alerts)
+	err = alertQuery.Select(field.NewUnsafeFieldRaw("id,tenant_id,cluster_id,severity,resource_uid,api_group,kind,namespace,name,fingerprint,rule_name,reason,message,status,active_key,first_observed_at,last_observed_at,closed_at")).Scan(&alerts)
 	if err != nil {
 		return nil, err
 	}
@@ -217,7 +214,7 @@ func (s *MonitorTask) readIssueFacts(ctx context.Context, cluster clusterScope) 
 		if code == "" {
 			code = row.Reason
 		}
-		facts = append(facts, newIssueFact("alert", row.ID, row.ResourceUID, row.APIGroup, row.Kind, row.Namespace, row.Name, 2, int32(row.Severity), code, lifecycle, firstNonEmpty(row.Message, row.Reason), row.ResourceVersion, observed, recovered, true, false, false, ""))
+		facts = append(facts, newIssueFact("alert", row.ID, row.ResourceUID, row.APIGroup, row.Kind, row.Namespace, row.Name, 2, int32(row.Severity), code, lifecycle, firstNonEmpty(row.Message, row.Reason), "", observed, recovered, true, false, false, ""))
 	}
 	var assessments []struct {
 		ID, TenantID, ClusterID, Severity                                int64
@@ -240,20 +237,36 @@ func (s *MonitorTask) readIssueFacts(ctx context.Context, cluster clusterScope) 
 	return facts, nil
 }
 
+// newIssueFact 统一构建各来源的异常事实及证据引用。
 func newIssueFact(source string, sourceID int64, uid, apiGroup, kind, namespace, name string, category, severity int32, code, lifecycle, summary, resourceVersion string, observedAt time.Time, recoveredAt *time.Time, evidenceComplete, truncated, rbacWithheld bool, unknownReason string) issueFact {
 	return issueFact{SourceType: source, SourceID: sourceID, ResourceUID: uid, APIGroup: apiGroup, Kind: kind, Namespace: namespace, Name: name, Category: category, Severity: severity, Code: code, LifecycleStatus: lifecycle, Summary: summary, ResourceVersion: resourceVersion, ObservedAt: observedAt, RecoveredAt: recoveredAt, EvidenceType: source, EvidenceSource: source, EvidenceRef: fmt.Sprintf("%s:%d", source, sourceID), EvidenceComplete: evidenceComplete, RBACWithheld: rbacWithheld, Truncated: truncated, UnknownReason: unknownReason}
 }
 
+// insightFingerprint 按集群、资源和规则生成稳定的异常标识。
 func insightFingerprint(tenantID, projectID, clusterID int64, resourceUID, kind string, category int32, code string) string {
 	value := fmt.Sprintf("%d\x00%d\x00%d\x00%s\x00%s\x00%d\x00%s", tenantID, projectID, clusterID, resourceUID, strings.ToLower(strings.TrimSpace(kind)), category, strings.ToLower(strings.TrimSpace(code)))
 	digest := sha256.Sum256([]byte(value))
 	return hex.EncodeToString(digest[:])
 }
 
-func normalizeFactsFingerprint(facts []issueFact, cluster clusterScope) {
-	for index := range facts {
-		facts[index].Fingerprint = insightFingerprint(cluster.TenantID, cluster.ProjectID, cluster.ClusterID, facts[index].ResourceUID, facts[index].Kind, facts[index].Category, facts[index].Code)
+// latestIssueFacts 让每个指纹只参与一次状态转换，避免历史告警反复触发恢复或重新打开。
+func latestIssueFacts(facts []issueFact, cluster clusterScope) []issueFact {
+	positions := make(map[string]int, len(facts))
+	latest := facts[:0]
+	for _, fact := range facts {
+		fact.Fingerprint = insightFingerprint(cluster.TenantID, cluster.ProjectID, cluster.ClusterID, fact.ResourceUID, fact.Kind, fact.Category, fact.Code)
+		index, exists := positions[fact.Fingerprint]
+		if !exists {
+			positions[fact.Fingerprint] = len(latest)
+			latest = append(latest, fact)
+			continue
+		}
+		current := latest[index]
+		if fact.ObservedAt.After(current.ObservedAt) || fact.ObservedAt.Equal(current.ObservedAt) && fact.SourceID > current.SourceID {
+			latest[index] = fact
+		}
 	}
+	return latest
 }
 
 func firstNonEmpty(values ...string) string {

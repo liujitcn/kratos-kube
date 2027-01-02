@@ -1,0 +1,60 @@
+diff --git a/src/locales/ja-JP.json b/src/locales/ja-JP.json
+index 1e9eaf06eb2a49900dc5bf90b0eafe4936bd1282..a2dcdd5d5b3276b1d73617d47080df3181585a68 100644
+--- a/src/locales/ja-JP.json
++++ b/src/locales/ja-JP.json
+@@ -36,5 +36,5 @@
+   "system.ai.chat.error.details_unavailable": "チャットでは内部エラーの詳細は表示されません。サービスログを確認してください。",
+-  "system.ai.greeting": "こんにちは、{period} こんにちは！今日は何かお手伝いが必要なことはありますか?",
++  "system.ai.greeting": "{period}。今日はどのようなご用件ですか？",
+   "system.ai.greeting_hello": "こんにちは、AI アシスタントがお手伝いします。",
+-  "system.ai.history": "歴史的な会話",
++  "system.ai.history": "会話履歴",
+   "system.ai.image_attachment": "図",
+@@ -50,6 +50,6 @@
+   "system.ai.no_summary": "概要はまだありません",
+-  "system.ai.period.afternoon": "午後",
+-  "system.ai.period.evening": "夕方",
+-  "system.ai.period.morning": "朝",
+-  "system.ai.period.noon": "正午",
++  "system.ai.period.afternoon": "こんにちは",
++  "system.ai.period.evening": "こんばんは",
++  "system.ai.period.morning": "おはようございます",
++  "system.ai.period.noon": "こんにちは",
+   "system.ai.placeholder.continue": "質問の入力を続けます",
+diff --git a/src/views/pagesMember/ai/components/WorkspacePanel.tsx b/src/views/pagesMember/ai/components/WorkspacePanel.tsx
+index 1f7d9c338f6f8f8c185ccfac4472eb8f9f3e4bf3..a830e13ad61067eb117464d37e582c43aa157fa3 100644
+--- a/src/views/pagesMember/ai/components/WorkspacePanel.tsx
++++ b/src/views/pagesMember/ai/components/WorkspacePanel.tsx
+@@ -754,2 +754,3 @@ const WorkspacePanel = forwardRef<AiWorkspaceHandle, WorkspacePanelProps>(functi
+                   <Picker
++                    textProps={{ cancelText: t('common.action.cancel'), okText: t('common.action.confirm') }}
+                     range={scopes.map((value) => statusLabel(value || 'all'))}
+diff --git a/src/views/pagesMember/ai/index.tsx b/src/views/pagesMember/ai/index.tsx
+index fe01d1086f25936bc59658b2e4da957f030c1891..232d6211c9a4cb7b4699ce4faad522780481a0ed 100644
+--- a/src/views/pagesMember/ai/index.tsx
++++ b/src/views/pagesMember/ai/index.tsx
+@@ -479,3 +479,3 @@ export default function AiPage() {
+       const loaded = normalizeMessageList(response.messages)
+-      const active = response.messages.find((message) => message.status === AiMessageStatus.AI_MESSAGE_STATUS_GENERATING)
++      const active = response.messages?.find((message) => message.status === AiMessageStatus.AI_MESSAGE_STATUS_GENERATING)
+       if (active) void recoverSessionEvents(sessionID, active.id)
+diff --git a/src/views/pagesMember/profile/profile.tsx b/src/views/pagesMember/profile/profile.tsx
+index 6ec6d3fd29f1249762a8017ce439237579cd886b..96263662b2e3c9129db26dcde712b815fc4e1f0d 100644
+--- a/src/views/pagesMember/profile/profile.tsx
++++ b/src/views/pagesMember/profile/profile.tsx
+@@ -194,2 +194,3 @@ export default function ProfilePage() {
+               <Picker
++                textProps={{ cancelText: t('common.action.cancel'), okText: t('common.action.confirm') }}
+                 mode='selector'
+diff --git a/src/views/pagesMember/settings/settings.tsx b/src/views/pagesMember/settings/settings.tsx
+index 2de37a2adab00314c117dbbc4773c40a1feb1e96..aa74c2c17682ec17df5db167c60e9df45567ba3e 100644
+--- a/src/views/pagesMember/settings/settings.tsx
++++ b/src/views/pagesMember/settings/settings.tsx
+@@ -239,2 +239,3 @@ export default function SettingsPage() {
+           <Picker
++            textProps={{ cancelText: t('common.action.cancel'), okText: t('common.action.confirm') }}
+             mode='selector'
+@@ -260,2 +261,3 @@ export default function SettingsPage() {
+           <Picker
++            textProps={{ cancelText: t('common.action.cancel'), okText: t('common.action.confirm') }}
+             mode='selector'

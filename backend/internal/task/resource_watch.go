@@ -4,9 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"time"
 
-	"github.com/liujitcn/kratos-kube/backend/internal/data"
+	"github.com/go-kratos/kratos/v3/log"
 	projectstream "github.com/liujitcn/kratos-kube/backend/internal/stream"
 	"github.com/liujitcn/kube-kit/inventory"
 	"gorm.io/gorm"
@@ -47,24 +48,21 @@ func (s *MonitorTask) watchResourceCollection(ctx context.Context, cluster clust
 	}
 	for ctx.Err() == nil {
 		stream, err := startWatch(ctx, v1.ListOptions{ResourceVersion: version, AllowWatchBookmarks: true})
-		if err != nil {
-			if isResourceVersionExpired(err) {
-				version, err = s.resyncResourceCollection(ctx, cluster, plan, collection)
-				if err == nil {
-					continue
-				}
-			}
-			return s.interruptCollection(ctx, cluster, selection, collection.selection.Namespace, version, err)
+		if err == nil {
+			err = s.consumeResourceWatch(ctx, cluster, plan, selection, collection.selection.Namespace, stream, &version)
+			stream.Stop()
 		}
-		err = s.consumeResourceWatch(ctx, cluster, plan, selection, collection.selection.Namespace, stream, &version)
-		stream.Stop()
-		if err != nil {
-			if isResourceVersionExpired(err) {
-				version, err = s.resyncResourceCollection(ctx, cluster, plan, collection)
-				if err == nil {
-					continue
-				}
+		if isResourceVersionExpired(err) {
+			var synced string
+			synced, err = s.resyncResourceCollection(ctx, cluster, plan, collection)
+			if synced != "" {
+				version = synced
 			}
+			if err == nil {
+				continue
+			}
+		}
+		if err != nil {
 			return s.interruptCollection(ctx, cluster, selection, collection.selection.Namespace, version, err)
 		}
 		// 防止持续关闭的流产生高频重试。
@@ -83,8 +81,10 @@ func (s *MonitorTask) resyncResourceCollection(ctx context.Context, cluster clus
 	defer cancel()
 	var items []*unstructured.Unstructured
 	var resourceVersion string
+	var err error
 	if collection.metadataOnly {
-		page, err := plan.metadata.Resource(selection.Resource.GVR).Namespace(selection.Namespace).List(listContext, v1.ListOptions{})
+		var page *v1.PartialObjectMetadataList
+		page, err = plan.metadata.Resource(selection.Resource.GVR).Namespace(selection.Namespace).List(listContext, v1.ListOptions{})
 		if err != nil {
 			return "", err
 		}
@@ -94,7 +94,8 @@ func (s *MonitorTask) resyncResourceCollection(ctx context.Context, cluster clus
 			items = append(items, resourceMetadataObject(selection.Resource, &page.Items[i]))
 		}
 	} else {
-		page, err := plan.client.Resource(selection.Resource.GVR).Namespace(selection.Namespace).List(listContext, v1.ListOptions{})
+		var page *unstructured.UnstructuredList
+		page, err = plan.client.Resource(selection.Resource.GVR).Namespace(selection.Namespace).List(listContext, v1.ListOptions{})
 		if err != nil {
 			return "", err
 		}
@@ -108,38 +109,30 @@ func (s *MonitorTask) resyncResourceCollection(ctx context.Context, cluster clus
 		return "", fmt.Errorf("%s 重同步未返回 resourceVersion", selection.Resource.Kind)
 	}
 	observation := plan.observation
-	if observation.owners == nil {
-		observation.owners = map[string]string{}
-	}
+	// 不同资源类型会并行重同步，快照中的所有者映射只能读取。
+	observation.owners = make(map[string]string, len(plan.observation.owners)+len(items))
+	maps.Copy(observation.owners, plan.observation.owners)
 	for _, obj := range items {
 		if owners := obj.GetOwnerReferences(); len(owners) > 0 {
 			observation.owners[string(obj.GetUID())] = string(owners[0].UID)
+		} else {
+			delete(observation.owners, string(obj.GetUID()))
 		}
 	}
 	now := time.Now().Truncate(time.Millisecond)
-	_, err := s.saveCollectionWithOwner(ctx, cluster, inventory.Collection{Selection: selection, Items: items, ResourceVersion: resourceVersion}, observation, now, s.instanceID)
+	_, err = s.saveCollectionWithOwner(ctx, cluster, inventory.Collection{Selection: selection, Items: items, ResourceVersion: resourceVersion}, observation, now, plan.owner, true)
 	if err != nil {
 		return "", err
 	}
-	if s.collectorCheckpointRepo != nil {
-		clusterScope := clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}
-		err = s.SaveCheckpoint(ctx, clusterScope, selection.Resource.GVR.Group, selection.Resource.GVR.Version, selection.Resource.Kind, selection.Namespace, resourceVersion, s.instanceID, "ready", "", now, true)
-		err = errors.Join(err, s.reconcileWatchProjection(ctx, cluster, selection.Resource, now))
-		if err != nil {
-			return "", err
-		}
+	err = s.reconcileWatchProjection(ctx, cluster, selection.Resource, now)
+	if err != nil {
+		return resourceVersion, err
 	}
 	if s.eventBus != nil {
 		eventID := fmt.Sprintf("resync:%d:%s:%s", cluster.ID, selection.Resource.Kind, resourceVersion)
-		// SSE/Redis 只是失效通知，投影已经成功提交时不能因通知失败中断 watch。
-		_ = s.eventBus.Publish(ctx, cluster.TenantID, eventID, projectstream.ResourceResyncedEvent, map[string]any{
-			"type":             projectstream.ResourceResyncedEvent,
-			"kind":             selection.Resource.Kind,
-			"observed_at":      now.UTC().Format(time.RFC3339Nano),
-			"resource_version": resourceVersion,
-		})
+		s.notifyResourceChange(ctx, cluster, eventID, projectstream.ResourceResyncedEvent, now)
 	}
-	return resourceVersion, err
+	return resourceVersion, nil
 }
 
 // consumeResourceWatch 顺序提交同一范围的事件，只有事务成功后才推进监听版本。
@@ -180,13 +173,13 @@ func (s *MonitorTask) consumeResourceWatch(ctx context.Context, cluster clusterR
 			if err != nil {
 				return err
 			}
+			*version = obj.GetResourceVersion()
 			if event.Type != watch.Bookmark {
 				err = s.reconcileWatchProjection(ctx, cluster, selection, now)
 				if err != nil {
 					return err
 				}
 			}
-			*version = obj.GetResourceVersion()
 		}
 	}
 }
@@ -196,16 +189,18 @@ func (s *MonitorTask) saveResourceWatchEvent(ctx context.Context, cluster cluste
 	if action != watch.Bookmark && (obj.GetUID() == "" || obj.GetResourceVersion() == "") {
 		return fmt.Errorf("监听返回无效资源身份")
 	}
-	err := s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		var current clusterRecord
-		err := tx.Table("cluster_info").Where(data.ActiveProjectCondition("cluster_info")).Where("id=? AND tenant_id=? AND project_id=? AND status=1 AND deleted_at=0", cluster.ID, cluster.TenantID, cluster.ProjectID).Clauses(clause.Locking{Strength: "UPDATE"}).Take(&current).Error
+	var err error
+	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		err = lockCollectionCluster(tx, cluster)
 		if err != nil {
 			return err
 		}
-		if current.CredentialID != cluster.CredentialID || current.AuthType != cluster.AuthType || current.ContextName != cluster.ContextName || current.APIServer != cluster.APIServer {
-			return fmt.Errorf("集群连接配置已更新")
+		status := "ready"
+		if action == watch.Deleted {
+			status = "deleted"
 		}
-		if err = s.assertCollectorLease(tx, clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}, s.instanceID, now); err != nil {
+		_, err = saveLockedCheckpoint(tx, clusterScope{cluster.TenantID, cluster.ProjectID, cluster.ID}, selection.GVR.Group, selection.GVR.Version, selection.Kind, namespace, obj.GetResourceVersion(), s.instanceID, status, "", now, false)
+		if err != nil {
 			return err
 		}
 		coverage := resourceWatchCoverage(tx, cluster, selection, previousVersion)
@@ -250,28 +245,24 @@ func (s *MonitorTask) saveResourceWatchEvent(ctx context.Context, cluster cluste
 			return fmt.Errorf("未知资源监听事件")
 		}
 	})
-	if err == nil && s.collectorCheckpointRepo != nil {
-		status := "ready"
-		if action == watch.Deleted {
-			status = "deleted"
-		}
-		err = s.SaveCheckpoint(ctx, clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}, selection.GVR.Group, selection.GVR.Version, selection.Kind, namespace, obj.GetResourceVersion(), s.instanceID, status, "", now, false)
+	if err != nil {
+		return err
 	}
-	if err == nil && action != watch.Bookmark && s.eventBus != nil {
-		resourceUID := ""
-		resourceVersion := ""
-		if obj != nil {
-			resourceUID = string(obj.GetUID())
-			resourceVersion = obj.GetResourceVersion()
-		}
-		eventID := fmt.Sprintf("%d:%s:%s", cluster.ID, resourceUID, resourceVersion)
-		// 事件通知失败不应回滚已经提交的资源投影，也不应让 Collector 停止监听。
-		_ = s.eventBus.Publish(ctx, cluster.TenantID, eventID, projectstream.ResourceChangedEvent, map[string]any{
-			"type":        projectstream.ResourceChangedEvent,
-			"observed_at": now.UTC().Format(time.RFC3339Nano),
-		})
+	if action != watch.Bookmark && s.eventBus != nil {
+		eventID := fmt.Sprintf("%d:%s:%s", cluster.ID, obj.GetUID(), obj.GetResourceVersion())
+		s.notifyResourceChange(ctx, cluster, eventID, projectstream.ResourceChangedEvent, now)
 	}
-	return err
+	return nil
+}
+
+// notifyResourceChange 只发送失效通知，通知失败不能中断已提交投影的监听。
+func (s *MonitorTask) notifyResourceChange(ctx context.Context, cluster clusterRecord, eventID, eventType string, now time.Time) {
+	err := s.eventBus.Publish(ctx, cluster.TenantID, eventID, eventType, map[string]any{
+		"observed_at": now.UTC().Format(time.RFC3339Nano),
+	})
+	if err != nil {
+		log.Warn("资源刷新通知未送达", "cluster_id", cluster.ID, "error_type", fmt.Sprintf("%T", err))
+	}
 }
 
 // interruptCollection 记录监听失败，保留最后一次完整投影及已确认版本。
@@ -283,19 +274,25 @@ func (s *MonitorTask) interruptCollection(ctx context.Context, cluster clusterRe
 	if apierrors.IsForbidden(watchErr) || apierrors.IsUnauthorized(watchErr) {
 		status, message = 4, "资源监听权限不足"
 	}
-	err := resourceWatchCoverage(s.db.WithContext(ctx), cluster, selection, version).Where("status=2").Updates(map[string]any{"status": status, "error_message": message}).Error
-	if s.collectorCheckpointRepo != nil {
-		resync := apierrors.IsResourceExpired(watchErr) || apierrors.IsGone(watchErr)
+	var err error
+	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		err = lockCollectionCluster(tx, cluster)
+		if err != nil {
+			return err
+		}
+		result := resourceWatchCoverage(tx, cluster, selection, version).Where("status=2").Updates(map[string]any{"status": status, "error_message": message})
+		if result.Error != nil || result.RowsAffected == 0 {
+			return result.Error
+		}
 		checkpointStatus := "interrupted"
 		if status == 4 {
 			checkpointStatus = "permission_denied"
-		}
-		if resync {
+		} else if isResourceVersionExpired(watchErr) {
 			checkpointStatus = "resync_required"
 		}
-		checkpointErr := s.SaveCheckpoint(ctx, clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}, selection.GVR.Group, selection.GVR.Version, selection.Kind, namespace, version, s.instanceID, checkpointStatus, message, time.Now().Truncate(time.Millisecond), resync)
-		err = errors.Join(err, checkpointErr)
-	}
+		_, err = saveLockedCheckpoint(tx, clusterScope{cluster.TenantID, cluster.ProjectID, cluster.ID}, selection.GVR.Group, selection.GVR.Version, selection.Kind, namespace, version, s.instanceID, checkpointStatus, message, time.Now().Truncate(time.Millisecond), false)
+		return err
+	})
 	return errors.Join(fmt.Errorf("%s: %s", selection.Kind, message), err)
 }
 
@@ -314,7 +311,7 @@ func resourceWatchCoverage(db *gorm.DB, cluster clusterRecord, selection invento
 }
 
 // newResourceWatchPlan 创建使用任务生命周期控制超时的动态客户端。
-func newResourceWatchPlan(config *rest.Config, kube kubernetes.Interface, observation resourceObservation) (resourceWatchPlan, error) {
+func newResourceWatchPlan(config *rest.Config, kube kubernetes.Interface, observation resourceObservation, owner string) (resourceWatchPlan, error) {
 	watchConfig := rest.CopyConfig(config)
 	watchConfig.Timeout = 0
 	client, err := dynamic.NewForConfig(watchConfig)
@@ -323,7 +320,7 @@ func newResourceWatchPlan(config *rest.Config, kube kubernetes.Interface, observ
 	}
 	var reader metadata.Interface
 	reader, err = metadata.NewForConfig(watchConfig)
-	return resourceWatchPlan{client: client, kubernetes: kube, metadata: reader, observation: observation}, err
+	return resourceWatchPlan{client: client, kubernetes: kube, metadata: reader, observation: observation, owner: owner}, err
 }
 
 // observedResourceAncestors 根据增量对象和当前已提交的控制器投影解析祖先关系。

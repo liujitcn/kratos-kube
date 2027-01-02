@@ -225,12 +225,11 @@ func resourceQuery(ctx context.Context, baseCase *biz.BaseCase, dao gen.Dao, clu
 	if err != nil {
 		return nil, "", err
 	}
-	var ids []int64
-	ids, err = authorizedClusters(ctx, baseCase, clusterInfoRepo, table != "resource_info" && view != "active_alerts")
+	query := dao.As("r").Join(clusterInfoRepo.Query(ctx).ClusterInfo.As("c"), field.NewUnsafeFieldRaw("c.id=r.cluster_id AND c.tenant_id=r.tenant_id"))
+	query, err = clusterQuery(ctx, baseCase, query, table != "resource_info" && view != "active_alerts")
 	if err != nil {
 		return nil, "", err
 	}
-	query := dao.As("r").Join(clusterInfoRepo.Query(ctx).ClusterInfo.As("c"), field.NewUnsafeFieldRaw("c.id=r.cluster_id AND c.tenant_id=r.tenant_id")).Where(field.NewUnsafeFieldRaw("r.cluster_id IN ?", ids))
 	if definition.filter != "" {
 		query = query.Where(field.NewUnsafeFieldRaw(definition.filter))
 	}

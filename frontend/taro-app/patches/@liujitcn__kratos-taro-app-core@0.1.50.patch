@@ -1,0 +1,29 @@
+diff --git a/src/locales/ja-JP.json b/src/locales/ja-JP.json
+index 2930d63f3b76ec58a9c86db2d07827662f252648..935e8d475a949c649baf43d7a443d85983b70fdd 100644
+--- a/src/locales/ja-JP.json
++++ b/src/locales/ja-JP.json
+@@ -94,4 +94,4 @@
+   "core.login.password_hide": "パスワードを非表示",
+-  "core.login.privacy": "「プライバシー規約」",
+-  "core.login.protocol_missing": "利用規約とプライバシー規約が設定されていません",
++  "core.login.privacy": "「プライバシーポリシー」",
++  "core.login.protocol_missing": "利用規約とプライバシーポリシーが設定されていません",
+   "core.login.protocol_prompt": "まずは契約内容を読んで確認してください。 「OK」をクリックすると、自動的にチェックが行われ、ログインが続行されます。",
+@@ -152,3 +152,3 @@
+   "core.navigation.error.view_key": "未登録の viewKey: {viewKey}",
+-  "core.navigation.my": "鉱山",
++  "core.navigation.my": "マイページ",
+   "core.navigation.protocol": "契約の詳細",
+@@ -156,3 +156,3 @@
+   "core.protocol.not_configured": "{title} は構成されていないため、一時的に表示できません。",
+-  "core.protocol.privacy": "プライバシー規約",
++  "core.protocol.privacy": "プライバシーポリシー",
+   "core.protocol.service": "利用規約",
+diff --git a/src/views/pages/login/login.tsx b/src/views/pages/login/login.tsx
+index 1dc0d917064689978356660fd528be8156f2d6ad..24554e7ecb4bd8634c0d91e4ee92ff828a3d4149 100644
+--- a/src/views/pages/login/login.tsx
++++ b/src/views/pages/login/login.tsx
+@@ -622,2 +622,3 @@ export default function LoginPage() {
+           <Picker
++            textProps={{ cancelText: t('common.action.cancel'), okText: t('common.action.confirm') }}
+             className='login-locale'

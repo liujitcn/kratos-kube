@@ -15,8 +15,11 @@ type ProjectModules module.Modules
 
 // ProjectAssembly 表示当前项目的协议模块、助手工具和发布任务。
 type ProjectAssembly struct {
-	Modules         ProjectModules
-	AgentTools      []agent.Tool
+	Modules ProjectModules
+	// AdminAgentTools 包含管理端查询和需要确认的运维工具。
+	AdminAgentTools []agent.Tool
+	// AppAgentTools 仅包含移动端已授权的监控查询。
+	AppAgentTools   []agent.Tool
 	UpgradeTask     task.UpgradeTask
 	WaitForReleases func()
 }
@@ -255,5 +258,16 @@ func NewModules(
 		return ProjectAssembly{}, err
 	}
 	tools = append(tools, item)
-	return ProjectAssembly{Modules: ProjectModules{adminServices, appServices}, AgentTools: tools, UpgradeTask: applications.RunDueUpgrades, WaitForReleases: applications.WaitForReleases}, nil
+	var appTools []agent.Tool
+	appTools, err = appServices.AppAgentTools()
+	if err != nil {
+		return ProjectAssembly{}, err
+	}
+	return ProjectAssembly{
+		Modules:         ProjectModules{adminServices, appServices},
+		AdminAgentTools: tools,
+		AppAgentTools:   appTools,
+		UpgradeTask:     applications.RunDueUpgrades,
+		WaitForReleases: applications.WaitForReleases,
+	}, nil
 }

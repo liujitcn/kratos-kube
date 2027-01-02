@@ -9,7 +9,10 @@ import (
 	"github.com/liujitcn/kratos-core/errorsx"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/projectscope"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
+	"gorm.io/gen"
 	"gorm.io/gen/field"
 )
 
@@ -34,7 +37,8 @@ func (s *TopologyCase) GetTopology(ctx context.Context, req *adminv1.GetTopology
 	if err != nil || clusterID <= 0 {
 		return nil, errorsx.InvalidArgument("集群ID必须为有效正整数")
 	}
-	query, err := projectQuery(ctx, s.BaseCase, s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.id=? AND c.status=1 AND c.deleted_at=0", clusterID)), "c")
+	var query gen.Dao
+	query, err = projectscope.Query(ctx, s.BaseCase, s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.id=? AND c.status=1 AND c.deleted_at=0", clusterID)), "c")
 	if err != nil {
 		return nil, err
 	}
@@ -49,12 +53,17 @@ func (s *TopologyCase) GetTopology(ctx context.Context, req *adminv1.GetTopology
 	if s.resourceInfoRepo == nil || s.resourceEdgeRepo == nil || s.checkpointRepo == nil || s.collectionRepo == nil {
 		return &adminv1.GetTopologyResponse{Coverage: topologyCoverage(false, false, false, "insight_store_unavailable")}, nil
 	}
-	maxItems := min(max(int(req.GetMaxItems()), 1), 500)
+	maxItems := int(req.GetMaxItems())
+	if maxItems == 0 {
+		maxItems = 200
+	}
+	maxItems = min(max(maxItems, 1), 500)
 	edgeQuery := s.resourceEdgeRepo.Query(ctx).ResourceEdge.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("tenant_id=? AND project_id=? AND cluster_id=? AND valid_to IS NULL", scope.TenantID, scope.ProjectID, scope.ClusterID))
 	if req.GetResourceUid() != "" {
 		edgeQuery = edgeQuery.Where(field.NewUnsafeFieldRaw("(from_uid=? OR to_uid=?)", req.GetResourceUid(), req.GetResourceUid()))
 	}
-	edges, err := edgeQuery.Order(field.NewUnsafeFieldRaw("observed_at DESC, id DESC")).Limit(maxItems + 1).Find()
+	var edges []*models.ResourceEdge
+	edges, err = edgeQuery.Order(field.NewUnsafeFieldRaw("observed_at DESC, id DESC")).Limit(maxItems + 1).Find()
 	if err != nil {
 		return nil, err
 	}
@@ -87,43 +96,47 @@ func (s *TopologyCase) GetTopology(ctx context.Context, req *adminv1.GetTopology
 			return nil, err
 		}
 	}
-	complete := true
 	limitedBy := ""
+	rbacWithheld := false
 	checkpointQuery := s.checkpointRepo.Query(ctx).CollectorCheckpoint.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("tenant_id=? AND project_id=? AND cluster_id=? AND kind <> ?", scope.TenantID, scope.ProjectID, scope.ClusterID, "__cluster__"))
-	var checkpointStatuses []struct{ Status string }
-	err = checkpointQuery.Select(field.NewUnsafeFieldRaw("status")).Scan(&checkpointStatuses)
+	var checkpointStatuses []struct {
+		Status          string
+		ResourceVersion string
+	}
+	err = checkpointQuery.Select(field.NewUnsafeFieldRaw("status,resource_version")).Scan(&checkpointStatuses)
 	if err != nil {
 		return nil, err
 	}
 	if len(checkpointStatuses) == 0 {
-		complete = false
 		limitedBy = "collector_not_initialized"
 	}
 	for _, checkpoint := range checkpointStatuses {
-		if checkpoint.Status == "interrupted" || checkpoint.Status == "resync_required" || checkpoint.Status == "permission_denied" {
-			complete = false
-			limitedBy = checkpoint.Status
-			break
+		switch {
+		case checkpoint.Status == "permission_denied":
+			rbacWithheld = true
+		case checkpoint.Status == "interrupted":
+			limitedBy = "interrupted"
+		case limitedBy == "" && (checkpoint.ResourceVersion == "" || (checkpoint.Status != "ready" && checkpoint.Status != "deleted")):
+			limitedBy = "resync_required"
 		}
 	}
 	collectionQuery := s.collectionRepo.Query(ctx).ResourceCollection.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("tenant_id=? AND cluster_id=? AND status=4", scope.TenantID, scope.ClusterID))
-	withheldCount, err := collectionQuery.Count()
+	var withheldCount int64
+	withheldCount, err = collectionQuery.Count()
 	if err != nil {
 		return nil, err
 	}
-	rbacWithheld := withheldCount > 0
-	if rbacWithheld {
-		complete = false
+	rbacWithheld = rbacWithheld || withheldCount > 0
+	switch {
+	case rbacWithheld:
 		limitedBy = "permission_denied"
-	}
-	if len(nodes) < len(uids) {
-		complete = false
-		if limitedBy == "" {
-			limitedBy = "resource_projection_missing"
-		}
+	case limitedBy == "" && len(nodes) < len(uids):
+		limitedBy = "resource_projection_missing"
+	case limitedBy == "" && truncated:
+		limitedBy = "max_items"
 	}
 	generatedAt := time.Now().UTC().Format(time.RFC3339Nano)
-	response := &adminv1.GetTopologyResponse{Coverage: topologyCoverage(complete, rbacWithheld, truncated, limitedBy), GeneratedAt: generatedAt}
+	response := &adminv1.GetTopologyResponse{Coverage: topologyCoverage(limitedBy == "", rbacWithheld, truncated, limitedBy), GeneratedAt: generatedAt}
 	response.Coverage.GeneratedAt = generatedAt
 	for _, node := range nodes {
 		response.Nodes = append(response.Nodes, &adminv1.TopologyNode{Id: strconv.FormatInt(node.ID, 10), Uid: node.UID, ApiGroup: node.APIGroup, Kind: node.Kind, Namespace: node.Namespace, Name: node.Name, HealthStatus: commonv1.HealthStatus(node.HealthStatus), HealthReason: node.HealthReason, ObservedAt: node.ObservedAt.UTC().Format(time.RFC3339Nano)})

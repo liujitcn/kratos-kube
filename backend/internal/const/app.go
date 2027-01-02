@@ -7,6 +7,6 @@ const (
 	AppID = "kube"
 	// Name 是当前项目展示名称。
 	Name = "云原生集群管理平台"
-	// Version 表示校园生活客户运营平台服务版本。
+	// Version 表示云原生集群管理平台服务版本。
 	Version = "0.0.7"
 )

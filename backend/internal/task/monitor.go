@@ -135,20 +135,48 @@ func (s *MonitorTask) Exec(ctx context.Context, _ map[string]string) ([]string, 
 	if err != nil {
 		return nil, err
 	}
-	return observeClusters(ctx, clusters, func(ctx context.Context, cluster clusterRecord) (resourceWatchPlan, error) {
-		var plan resourceWatchPlan
-		err := errors.Join(s.collect(ctx, cluster, &plan), s.pruneHistory(ctx, cluster, time.Now()))
-		return plan, err
-	}, func(context.Context, clusterRecord, resourceWatchPlan) error { return nil })
+	results := make([]string, len(clusters))
+	failures := make([]error, len(clusters))
+	var workers sync.WaitGroup
+	slots := make(chan struct{}, 4)
+	started := 0
+schedule:
+	for i, cluster := range clusters {
+		select {
+		case <-ctx.Done():
+			break schedule
+		case slots <- struct{}{}:
+		}
+		started++
+		workers.Go(func() {
+			defer func() { <-slots }()
+			runCtx, cancel := context.WithTimeout(ctx, 90*time.Second)
+			defer cancel()
+			failures[i] = errors.Join(s.collect(runCtx, cluster, nil), s.pruneHistory(runCtx, cluster, time.Now()))
+			if failures[i] != nil {
+				results[i] = fmt.Sprintf("集群 %d 观测未完整完成", cluster.ID)
+				failures[i] = fmt.Errorf("集群 %d: %w", cluster.ID, collectionFailure(failures[i]))
+				return
+			}
+			results[i] = fmt.Sprintf("集群 %d: 已观测", cluster.ID)
+		})
+	}
+	workers.Wait()
+	return results[:started], errors.Join(append(failures, ctx.Err())...)
 }
 
 // watchCluster 等待本集群所有已提交的采集范围完成增量监听。
 func (s *MonitorTask) watchCluster(ctx context.Context, cluster clusterRecord, plan resourceWatchPlan) error {
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
 	var watchers sync.WaitGroup
 	failures := make([]error, len(plan.collections))
 	for i, collection := range plan.collections {
 		watchers.Go(func() {
 			failures[i] = s.watchResourceCollection(ctx, cluster, plan, collection)
+			if failures[i] != nil {
+				cancel()
+			}
 		})
 	}
 	watchers.Wait()
@@ -345,7 +373,7 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 		}
 	}
 	if plan != nil {
-		*plan, err = newResourceWatchPlan(config, kube.Kubernetes, observation)
+		*plan, err = newResourceWatchPlan(config, kube.Kubernetes, observation, plan.owner)
 		if err != nil {
 			return err
 		}
@@ -389,16 +417,9 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 			}
 		}
 		var resourceHealth int
-		resourceHealth, err = s.saveCollectionWithOwner(ctx, cluster, collection, observation, now, checkpointOwner)
+		resourceHealth, err = s.saveCollectionWithOwner(ctx, cluster, collection, observation, now, checkpointOwner, false)
 		if err != nil {
 			return err
-		}
-		if s.collectorCheckpointRepo != nil {
-			checkpointStatus, checkpointMessage := collectionCheckpointStatus(collection)
-			err = s.SaveCheckpoint(ctx, clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}, collection.Selection.Resource.GVR.Group, collection.Selection.Resource.GVR.Version, collection.Selection.Resource.Kind, collection.Selection.Namespace, collection.ResourceVersion, checkpointOwner, checkpointStatus, checkpointMessage, now, false)
-			if err != nil {
-				return err
-			}
 		}
 		if plan != nil && collection.Err == nil && collection.ResourceVersion != "" {
 			metadataOnly := !slices.ContainsFunc(dynamicSelections, func(selection inventory.Selection) bool {
@@ -449,7 +470,7 @@ func (s *MonitorTask) collect(ctx context.Context, cluster clusterRecord, plan *
 	} else {
 		status["error_message"] = "存在未完成的资源采集范围"
 	}
-	helmErr := s.collectHelm(ctx, cluster, kube.Kubernetes, config, now)
+	helmErr := s.collectHelm(ctx, cluster, kube.Kubernetes, config, now, checkpointOwner)
 	eventErr := s.collectEvents(ctx, cluster, kube, now)
 	cancel()
 	// 事件采集超时后，已成功观测的其他资源仍能在集群任务期限内评估告警。
@@ -473,40 +494,14 @@ func monitorInstanceID() string {
 	return "monitor-" + strconv.FormatInt(time.Now().UnixNano(), 10)
 }
 
-// observeClusters 限制全量采集并发数，每个集群从开始采集时独立计算监听期限。
-func observeClusters(ctx context.Context, clusters []clusterRecord, collect func(context.Context, clusterRecord) (resourceWatchPlan, error), watch func(context.Context, clusterRecord, resourceWatchPlan) error) ([]string, error) {
-	results := make([]string, len(clusters))
-	failures := make([]error, len(clusters))
-	var workers sync.WaitGroup
-	slots := make(chan struct{}, 4)
-	started := 0
-schedule:
-	for i, cluster := range clusters {
-		select {
-		case <-ctx.Done():
-			break schedule
-		case slots <- struct{}{}:
-		}
-		started++
-		workers.Go(func() {
-			watchContext, cancelWatch := context.WithTimeout(ctx, 90*time.Second)
-			defer cancelWatch()
-			plan, err := collect(watchContext, cluster)
-			<-slots
-			if err != nil {
-				failures[i] = fmt.Errorf("集群 %d 观测未完整完成", cluster.ID)
-			}
-			err = watch(watchContext, cluster, plan)
-			if err != nil {
-				failures[i] = errors.Join(failures[i], fmt.Errorf("集群 %d: %w", cluster.ID, err))
-			}
-			if failures[i] != nil {
-				results[i] = fmt.Sprintf("集群 %d: 观测未完整完成", cluster.ID)
-				return
-			}
-			results[i] = fmt.Sprintf("集群 %d: 已观测", cluster.ID)
-		})
+// collectionFailure 避免调度结果记录客户端原始错误中的连接地址和响应正文。
+func collectionFailure(err error) error {
+	switch {
+	case errors.Is(err, context.DeadlineExceeded):
+		return context.DeadlineExceeded
+	case errors.Is(err, context.Canceled):
+		return context.Canceled
+	default:
+		return errors.New("部分观测任务未完成")
 	}
-	workers.Wait()
-	return results[:started], errors.Join(append(failures, ctx.Err())...)
 }

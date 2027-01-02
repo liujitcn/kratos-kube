@@ -14,7 +14,7 @@
         <el-form-item :label="label('status')"><el-radio-group v-model="form.status"><el-radio :value="1">{{ label('active') }}</el-radio><el-radio :value="2">{{ label('inactive') }}</el-radio></el-radio-group></el-form-item>
         <template v-if="importMode">
           <el-form-item :label="label('version')" required><el-input v-model="form.initial_version" /></el-form-item>
-          <el-form-item label="YAML" required><input type="file" accept=".yaml,.yml,.json" @change="readFile" /><el-input v-model="form.manifest_content_secret" type="textarea" :rows="10" spellcheck="false" @input="importPreview=[]" /></el-form-item>
+          <el-form-item label="YAML" required><input type="file" accept=".yaml,.yml,.json" @change="readFile" /><el-input v-model="form.manifest_content_secret" type="textarea" :rows="10" spellcheck="false" @input="invalidatePreview" /></el-form-item>
           <el-button :icon="View" :disabled="!form.manifest_content_secret" @click="previewManifest">{{ label('preview') }}</el-button>
         </template>
       </el-form>
@@ -220,7 +220,8 @@ import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import type { ColumnProps, HeaderActionProps, ProTableInstance, SearchRenderScope } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
 import { computed, h, onMounted, reactive, ref, watch } from 'vue';
-import { ElMessageBox, ElOption, ElSelect } from 'element-plus';
+import { ElOption, ElSelect } from 'element-plus';
+import { confirmAction, handleConfirmDismissal } from '@liujitcn/kratos-admin-core/utils';
 import { Box, Check, CirclePlus, Close, CopyDocument, DataAnalysis, Delete, Document, EditPen, Monitor, Promotion, Refresh, Timer, View } from '@element-plus/icons-vue';
 import { t } from '@liujitcn/kratos-admin-core';
 import { useAuthButtons } from '@liujitcn/kratos-admin-core/auth';
@@ -273,6 +274,11 @@ const applicationHeaderActions = computed<HeaderActionProps[]>(() => {
     { label: label('import_yaml'), icon: Document, onClick: () => openForm(true) },
   ];
 });
+let formRevision = 0;
+let fileRevision = 0;
+let detailRevision = 0;
+let versionRevision = 0;
+let historyRevision = 0;
 const formVisible=ref(false); const importMode=ref(false); const saving=ref(false);
 const form=reactive<SaveClusterServiceRequest>({id:'',tenant_id:'',project_id:'',code:'',name:'',remark:'',status:1,initial_version:'',manifest_content_secret:''});
 const importPreview=ref<ClusterServiceResource[]>([]);
@@ -328,10 +334,23 @@ const renderDeploymentSearch = ({ searchParam }: SearchRenderScope) => h(ElSelec
   label: [scope.label(item), item.namespace].filter(Boolean).join(' / ') || '—',
   value: item.id,
 })) ?? []);
-watch([active,runtimeDeploymentId],async()=> {
+watch(formVisible, opened => {
+  if (opened) return;
+  formRevision++;
+  invalidatePreview();
+  form.manifest_content_secret = '';
+}, { flush: 'sync' });
+watch(detailVisible, opened => {
+  if (!opened) detailRevision++;
+}, { flush: 'sync' });
+watch([active,runtimeDeploymentId],async(_, __, onCleanup)=> {
+  let cancelled = false;
+  onCleanup(() => { cancelled = true; });
   externalResource.value=undefined;
   const id=detail.value?.deployments.find(item=>item.id===runtimeDeploymentId.value)?.source_resource_id;
-  if(active.value==='runtime'&&id) externalResource.value=await resourceInfoService.GetResourceInfo({id}) as unknown as Row;
+  if (active.value !== 'runtime' || !id) return;
+  const resource = await resourceInfoService.GetResourceInfo({ id });
+  if (!cancelled) externalResource.value = resource as unknown as Row;
 });
 async function syncExternal() {
   const id=detail.value?.application?.id;
@@ -368,25 +387,63 @@ async function requestApplications(params: { tenant_project_tree_value?: string;
   return { data: { list: response.applications ?? [], total: Number(response.total ?? 0) } };
 }
 async function load() { await table.value?.getTableList(); }
-function openForm(importing: boolean,row?: ClusterService) { importMode.value=importing; Object.assign(form,{id:row?.id??'',tenant_id:row?.tenant_id??'',project_id:row?.project_id??'',code:row?.code??'',name:row?.name??'',remark:row?.remark??'',status:row?.status??1,initial_version:importing?'v1.0.0':'',manifest_content_secret:''}); owner.value=row?`${row.tenant_id}:${row.project_id}`:owners.value[0]?.value??''; importPreview.value=[]; formVisible.value=true; }
-async function readFile(event: Event) { const file=(event.target as HTMLInputElement).files?.[0]; if(file) { form.manifest_content_secret=await file.text(); importPreview.value=[]; } }
+function openForm(importing: boolean,row?: ClusterService) { formRevision++; importMode.value=importing; Object.assign(form,{id:row?.id??'',tenant_id:row?.tenant_id??'',project_id:row?.project_id??'',code:row?.code??'',name:row?.name??'',remark:row?.remark??'',status:row?.status??1,initial_version:importing?'v1.0.0':'',manifest_content_secret:''}); owner.value=row?`${row.tenant_id}:${row.project_id}`:owners.value[0]?.value??''; invalidatePreview(); formVisible.value=true; }
+function invalidatePreview() {
+  fileRevision++;
+  importPreview.value = [];
+  previewVisible.value = false;
+}
+async function readFile(event: Event) {
+  const file = (event.target as HTMLInputElement).files?.[0];
+  if (!file) return;
+  invalidatePreview();
+  const revision = fileRevision;
+  const contents = await file.text();
+  if (revision !== fileRevision || !formVisible.value) return;
+  // 文件读取期间可能对旧内容发起了预览。
+  invalidatePreview();
+  form.manifest_content_secret = contents;
+}
 /** 仅展示当前导入内容的预览，返回后保留表单和校验结果。 */
 async function previewManifest() {
+  const revision = fileRevision;
   const manifest = form.manifest_content_secret;
   const response = await api.PreviewClusterServiceManifest({ manifest_content_secret: manifest });
-  if (!formVisible.value || manifest !== form.manifest_content_secret) return;
+  if (revision !== fileRevision || !formVisible.value || manifest !== form.manifest_content_secret) return;
   importPreview.value = response.resources ?? [];
   previewVisible.value = true;
 }
-async function saveForm() { const [tenantId,projectId]=owner.value.split(':'); if(!tenantId||!projectId)return; saving.value=true; try { const created=await api.SaveClusterService({...form,tenant_id:tenantId,project_id:projectId}); formVisible.value=false; await load(); await openDetail(created.id); } finally { saving.value=false; form.manifest_content_secret=''; } }
-async function remove(row:ClusterService) { await ElMessageBox.confirm(row.name,label('delete_confirm'),{type:'warning'}); await api.DeleteClusterService({id:row.id}); await load(); }
+async function saveForm() {
+  const [tenantId, projectId] = owner.value.split(':');
+  if (!tenantId || !projectId || saving.value || !formVisible.value || !BUTTONS.value['kube:application:save']) return;
+  if (importMode.value && !importPreview.value.length) return;
+  const revision = formRevision;
+  const previousDetail = detailRevision;
+  saving.value = true;
+  try {
+    const created = await api.SaveClusterService({ ...form, tenant_id: tenantId, project_id: projectId });
+    const current = revision === formRevision;
+    if (current) formVisible.value = false;
+    const closedRevision = formRevision;
+    await load();
+    if (current && closedRevision === formRevision && previousDetail === detailRevision) await openDetail(created.id);
+  } finally {
+    saving.value = false;
+  }
+}
+async function remove(row: ClusterService) {
+  await confirmAction(row.name, { title: label('delete_confirm') }).then(async () => {
+    if (!BUTTONS.value['kube:application:delete']) return;
+    await api.DeleteClusterService({ id: row.id });
+    await load();
+  }, handleConfirmDismissal);
+}
 async function openDetail(id: string) {
   active.value = 'overview';
   resourceCategory.value = 'all';
   compareFrom.value = '';
   compareTo.value = '';
-  await loadDetail(id, false);
-  detailVisible.value = true;
+  if (await loadDetail(id, false)) detailVisible.value = true;
 }
 async function refreshDetail() {
   const id = detail.value?.application?.id;
@@ -394,7 +451,9 @@ async function refreshDetail() {
   await load();
 }
 async function loadDetail(id: string, keepSelection: boolean) {
+  const revision = ++detailRevision;
   const data = applicationDetail(await api.GetClusterService({ id }));
+  if (revision !== detailRevision) return false;
   detail.value = data;
   if (!keepSelection || !data.versions.some(item => item.id === resourceVersion.value)) {
     resourceVersion.value = data.versions[0]?.id ?? '';
@@ -406,16 +465,51 @@ async function loadDetail(id: string, keepSelection: boolean) {
     runtimeDeploymentId.value = historyDeployment.value;
   }
   await Promise.all([loadResourceVersion(), loadHistory()]);
+  return revision === detailRevision;
 }
-async function loadResourceVersion() { snapshot.value=resourceVersion.value?await api.GetClusterServiceVersion({id:resourceVersion.value,expected_digest:''}):undefined; }
-async function selectVersion(id:string) { resourceVersion.value=id;await loadResourceVersion();active.value='resources'; }
-async function openVersionEditor(row?:ClusterServiceVersion,edit=false) { editorSnapshot.value=row?await api.GetClusterServiceVersion({id:row.id,expected_digest:''}):undefined;editingDraft.value=edit;editorVisible.value=true; }
-async function publish(row:ClusterServiceVersion) { await ElMessageBox.confirm(row.version,label('publish_confirm'),{type:'warning'}); await api.PublishClusterServiceVersion({id:row.id,expected_digest:row.digest});await refreshDetail(); }
+async function loadResourceVersion() {
+  const revision = ++versionRevision;
+  const id = resourceVersion.value;
+  snapshot.value = undefined;
+  if (!id) return;
+  const digest = detail.value?.versions.find(item => item.id === id)?.digest ?? '';
+  const version = await api.GetClusterServiceVersion({ id, expected_digest: digest });
+  if (revision === versionRevision && id === resourceVersion.value) snapshot.value = version;
+}
+async function selectVersion(id: string) {
+  resourceVersion.value = id;
+  active.value = 'resources';
+  await loadResourceVersion();
+}
+let editorRevision = 0;
+async function openVersionEditor(row?: ClusterServiceVersion, edit = false) {
+  const revision = ++editorRevision;
+  const current = detailRevision;
+  const version = row ? await api.GetClusterServiceVersion({ id: row.id, expected_digest: row.digest }) : undefined;
+  if (revision !== editorRevision || current !== detailRevision) return;
+  editorSnapshot.value = version;
+  editingDraft.value = edit;
+  editorVisible.value = true;
+}
+async function publish(row: ClusterServiceVersion) {
+  await confirmAction(row.version, { title: label('publish_confirm') }).then(async () => {
+    if (!BUTTONS.value['kube:application:version']) return;
+    await api.PublishClusterServiceVersion({ id: row.id, expected_digest: row.digest });
+    await refreshDetail();
+  }, handleConfirmDismissal);
+}
 async function compareVersions() { differences.value=(await api.CompareClusterServiceVersion({source_id:compareFrom.value,target_id:compareTo.value})).differences??[];compareVisible.value=true; }
 function openRelease(row?:ClusterServiceDeployment) {releaseDeployment.value=row;releaseVisible.value=true;}
 function versionName(id:string){return detail.value?.versions.find(row=>row.id===id)?.version||'—';}
 async function selectHistory(id:string) { historyDeployment.value=id;await loadHistory();active.value='history'; }
-async function loadHistory() {history.value=historyDeployment.value?(await api.ListClusterServiceReleases({deployment_id:historyDeployment.value,page_num:1,page_size:100})).releases??[]:[];}
+async function loadHistory() {
+  const revision = ++historyRevision;
+  const id = historyDeployment.value;
+  history.value = [];
+  if (!id) return;
+  const response = await api.ListClusterServiceReleases({ deployment_id: id, page_num: 1, page_size: 100 });
+  if (revision === historyRevision && id === historyDeployment.value) history.value = response.releases ?? [];
+}
 function showYaml(value:string){yaml.value=value;yamlVisible.value=true;}
 function category(kind:string){if(['Deployment','StatefulSet','DaemonSet','Job','CronJob','Pod','HorizontalPodAutoscaler'].includes(kind))return 'workloads';if(['Service','Ingress','HTTPRoute','NetworkPolicy'].includes(kind))return 'network';if(['ConfigMap','Secret','ServiceAccount'].includes(kind))return 'config';if(['PersistentVolumeClaim'].includes(kind))return 'storage';return 'custom';}
 </script>

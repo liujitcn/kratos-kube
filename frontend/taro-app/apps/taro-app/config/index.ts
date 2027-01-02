@@ -94,7 +94,11 @@ export default defineConfig<'webpack5'>(async (merge) => {
       prebundle: { enable: false },
     },
     compile: { include: sourceRoots },
-    cache: { enable: true },
+    cache: {
+      enable: true,
+      // pnpm 补丁会改变源码路径，版本号不变时也要让 webpack 重新解析依赖。
+      buildDependencies: { lockfile: [resolve(workspaceRoot, 'pnpm-lock.yaml')] },
+    },
     copy: {
       patterns: [
         {

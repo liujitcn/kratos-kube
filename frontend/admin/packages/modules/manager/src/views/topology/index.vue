@@ -36,7 +36,7 @@
           <strong>{{ root.kind }}</strong><span>{{ root.name }}</span
           ><small>{{ root.namespace || "—" }}</small>
         </div>
-        <div v-if="topology?.edges.length" class="connector">↓</div>
+        <div v-if="topology?.edges?.length" class="connector">↓</div>
         <div class="nodes">
           <div
             v-for="item in topologyNodes"
@@ -54,7 +54,7 @@
           v-if="topology && !topology.coverage?.complete"
           type="warning"
           :closable="false"
-          :title="topology.coverage?.limited_by || t('manager.kube.topology_incomplete')"
+          :title="coverageReason(topology.coverage?.limited_by) || t('manager.kube.topology_incomplete')"
         />
         <el-empty v-if="!loading && !topologyNodes.length" :description="t('manager.kube.no_relations')" />
       </div>
@@ -75,6 +75,7 @@
 import SearchForm from "@liujitcn/kratos-admin-core/components/SearchForm/index.vue";
 import { computed, onMounted, ref } from "vue";
 import { t } from "@liujitcn/kratos-admin-core";
+import { coverageReason } from "../../components/shared/enums";
 import { resourceInfoService } from "../../api/manager/admin/v1/resource_info";
 import { topologyService } from "../../api/manager/admin/v1/topology";
 import ProDrawer from "@liujitcn/kratos-admin-core/components/Dialog/ProDrawer.vue";
@@ -137,8 +138,9 @@ async function openNode(item: TopologyNode) {
   detail.value = (await resourceInfoService.GetResourceInfo({ id: item.id })) as unknown as Row;
   visible.value = true;
 }
+/** 无关联边时接口会省略 edges，此时不显示关系标签。 */
 function edgeLabel(uid: string) {
-  return topology.value?.edges.find(item => item.to_uid === uid || item.from_uid === uid)?.relation_type || "";
+  return topology.value?.edges?.find(item => item.to_uid === uid || item.from_uid === uid)?.relation_type || "";
 }
 function open(item: ResourceInfo) {
   detail.value = item as unknown as Row;

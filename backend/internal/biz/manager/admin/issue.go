@@ -15,6 +15,7 @@ import (
 	"github.com/liujitcn/kratos-core/errorsx"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/projectscope"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 	"google.golang.org/protobuf/encoding/protojson"
@@ -26,7 +27,7 @@ import (
 
 const (
 	defaultIssuePageSize    = 20
-	maxIssueCandidateCount  = 1000
+	resourceSeveritySQL     = "CASE WHEN r.health_status IN (4,6) THEN 3 WHEN r.health_status=7 THEN 1 ELSE 2 END"
 	defaultContextMaxItems  = 50
 	defaultContextMaxBytes  = 256 * 1024
 	defaultContextWindow    = 24 * time.Hour
@@ -36,6 +37,9 @@ const (
 	maxEvidenceSummaryBytes = 4096
 )
 
+// 异常项冗余存储归属，历史脏数据不能仅凭集群 ID 通过鉴权。
+const issueOwnership = "EXISTS (SELECT 1 FROM cluster_info c WHERE c.id=issue_info.cluster_id AND c.tenant_id=issue_info.tenant_id AND c.project_id=issue_info.project_id AND c.status=1 AND c.deleted_at=0)"
+
 const (
 	issueHandlingOpen         = "open"
 	issueHandlingAcknowledged = "acknowledged"
@@ -44,9 +48,7 @@ const (
 
 // IssueCase 提供 集群洞察 当前 Issue 投影及有界证据上下文查询。
 //
-// 当前 Issue 由已有告警、资源健康投影和评估明细派生，避免在实时采集链路
-// 尚未完成长期 ownership 改造前引入第二套事实源。每个来源仍保留稳定的
-// source:id 标识，后续切换为持久化 issue_info 投影时可以保持 API 兼容。
+// 检查点完整时使用持久化投影，否则从授权的告警、资源健康和评估明细派生。
 type IssueCase struct {
 	*biz.BaseCase
 	clusterInfoRepo    *data.ClusterInfoRepository
@@ -111,15 +113,9 @@ func (s *IssueCase) PageIssue(ctx context.Context, req *adminv1.PageIssueRequest
 	if persistent {
 		return &adminv1.PageIssueResponse{Issues: items, Total: total}, nil
 	}
-	candidates, total, err := s.collectIssues(ctx, filter)
+	items, total, err = s.collectIssues(ctx, filter, (page-1)*limit, limit)
 	if err != nil {
 		return nil, err
-	}
-	start := min((page-1)*limit, len(candidates))
-	end := min(start+limit, len(candidates))
-	items = make([]*adminv1.Issue, 0, end-start)
-	for _, candidate := range candidates[start:end] {
-		items = append(items, candidate.issue)
 	}
 	return &adminv1.PageIssueResponse{Issues: items, Total: total}, nil
 }
@@ -131,23 +127,26 @@ func (s *IssueCase) GetIssue(ctx context.Context, req *adminv1.GetIssueRequest) 
 		return nil, err
 	}
 	if source == "issue" {
-		issue, found, getErr := s.getPersistentIssue(ctx, sourceID)
-		if getErr != nil {
-			return nil, getErr
+		var issue *adminv1.Issue
+		var found bool
+		issue, found, err = s.getPersistentIssue(ctx, sourceID)
+		if err != nil {
+			return nil, err
 		}
 		if found {
 			return issue, nil
 		}
 		return nil, errorsx.ResourceNotFound("异常项不存在或无访问权限")
 	}
-	candidates, _, err := s.collectIssues(ctx, issueFilter{source: source, sourceID: sourceID})
+	var candidates []*adminv1.Issue
+	candidates, _, err = s.collectIssues(ctx, issueFilter{source: source, sourceID: sourceID}, 0, 1)
 	if err != nil {
 		return nil, err
 	}
 	if len(candidates) == 0 {
 		return nil, errorsx.ResourceNotFound("异常项不存在或无访问权限")
 	}
-	return candidates[0].issue, nil
+	return candidates[0], nil
 }
 
 // GetIssueContext 查询指定 Issue 的有限证据集合，不返回未经权限过滤的原始对象。
@@ -202,27 +201,31 @@ func (s *IssueCase) GetIssueContext(ctx context.Context, req *adminv1.GetIssueCo
 		RbacWithheld: rbacWithheld,
 	})
 	if strings.HasPrefix(issue.GetId(), "issue:") && s.issueEvidenceRepo != nil {
-		issueID, parseErr := strconv.ParseInt(strings.TrimPrefix(issue.GetId(), "issue:"), 10, 64)
-		if parseErr == nil {
-			maxEvidenceItems := min(maxItems, 200)
-			stored, evidenceErr := s.issueEvidenceRepo.Query(ctx).IssueEvidence.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("issue_id=?", issueID)).Order(field.NewUnsafeFieldRaw("observed_at DESC, id DESC")).Limit(maxEvidenceItems).Find()
-			if evidenceErr != nil {
-				return nil, evidenceErr
-			}
-			for _, item := range stored {
-				rbacWithheld = rbacWithheld || item.RBACWithheld
-				appendEvidence(&adminv1.IssueEvidence{Type: item.Type, Source: item.Source, SourceRef: item.SourceRef, ObservedAt: formatTime(item.ObservedAt), ResourceVersion: item.ResourceVersion, Freshness: item.Freshness, Confidence: item.Confidence, Summary: limitEvidenceSummary(item.Summary), RbacWithheld: item.RBACWithheld, Truncated: item.Truncated})
-			}
+		var issueID int64
+		issueID, err = strconv.ParseInt(strings.TrimPrefix(issue.GetId(), "issue:"), 10, 64)
+		if err != nil {
+			return nil, err
+		}
+		var stored []*models.IssueEvidence
+		stored, err = s.issueEvidenceRepo.Query(ctx).IssueEvidence.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("issue_id=? AND observed_at>=?", issueID, from)).Order(field.NewUnsafeFieldRaw("observed_at DESC, id DESC")).Limit(maxItems + 1).Find()
+		if err != nil {
+			return nil, err
+		}
+		for _, item := range stored {
+			rbacWithheld = rbacWithheld || item.RBACWithheld
+			appendEvidence(&adminv1.IssueEvidence{Type: item.Type, Source: item.Source, SourceRef: item.SourceRef, ObservedAt: formatTime(item.ObservedAt), ResourceVersion: item.ResourceVersion, Freshness: item.Freshness, Confidence: item.Confidence, Summary: limitEvidenceSummary(item.Summary), RbacWithheld: item.RBACWithheld, Truncated: item.Truncated})
 		}
 	}
-	events, err := s.issueEvents(ctx, filter)
+	var events []*adminv1.IssueEvidence
+	events, err = s.issueEvents(ctx, filter)
 	if err != nil {
 		return nil, err
 	}
 	for _, event := range events {
 		appendEvidence(event)
 	}
-	changes, err := s.issueChanges(ctx, filter)
+	var changes []*adminv1.IssueEvidence
+	changes, err = s.issueChanges(ctx, filter)
 	if err != nil {
 		return nil, err
 	}
@@ -292,7 +295,9 @@ func (s *IssueCase) UpdateIssueHandling(ctx context.Context, req *adminv1.Update
 	if err != nil || identity == nil || identity.UserId <= 0 {
 		return nil, errorsx.Unauthenticated("用户认证失败")
 	}
-	source, issueID, err := parseIssueID(req.GetId())
+	var source string
+	var issueID int64
+	source, issueID, err = parseIssueID(req.GetId())
 	if err != nil {
 		return nil, err
 	}
@@ -302,34 +307,37 @@ func (s *IssueCase) UpdateIssueHandling(ctx context.Context, req *adminv1.Update
 	if s.issueInfoRepo == nil || s.issueAckRepo == nil || s.tx == nil {
 		return nil, errorsx.Internal("异常项投影服务暂不可用")
 	}
-	handlingStatus, err := issueHandlingStatus(req.GetStatus())
+	var handlingStatus string
+	handlingStatus, err = issueHandlingStatus(req.GetStatus())
 	if err != nil {
 		return nil, err
 	}
 	if handlingStatus == issueHandlingSuppressed && req.GetReason() == "" {
 		return nil, errorsx.InvalidArgument("抑制异常项 必须填写原因")
 	}
-	clusterIDs, err := s.authorizedClusterIDs(ctx)
+	var clusterIDs []int64
+	clusterIDs, err = s.authorizedClusterIDs(ctx, issueFilter{})
 	if err != nil {
 		return nil, err
 	}
 	err = s.tx.Transaction(ctx, func(txCtx context.Context) error {
-		issueQuery := s.issueInfoRepo.Query(txCtx).IssueInfo.WithContext(txCtx).Unscoped().Where(field.NewUnsafeFieldRaw("id=? AND cluster_id IN ?", issueID, clusterIDs)).Clauses(clause.Locking{Strength: "UPDATE"})
-		issue, queryErr := issueQuery.First()
-		if queryErr != nil {
-			return queryErr
+		issueQuery := s.issueInfoRepo.Query(txCtx).IssueInfo.WithContext(txCtx).Unscoped().Where(field.NewUnsafeFieldRaw("id=? AND cluster_id IN ? AND "+issueOwnership, issueID, clusterIDs)).Clauses(clause.Locking{Strength: "UPDATE"})
+		var issue *models.IssueInfo
+		issue, err = issueQuery.First()
+		if err != nil {
+			return err
 		}
 		if issue.HandlingStatus == handlingStatus {
 			return nil
 		}
 		now := time.Now().UTC()
-		_, queryErr = issueQuery.Updates(map[string]any{"handling_status": handlingStatus, "updated_at": now})
-		if queryErr != nil {
-			return queryErr
+		_, err = issueQuery.Updates(map[string]any{"handling_status": handlingStatus, "updated_at": now})
+		if err != nil {
+			return err
 		}
-		_, queryErr = s.issueAckRepo.Query(txCtx).IssueAck.WithContext(txCtx).Where(field.NewUnsafeFieldRaw("issue_id=? AND ended_at IS NULL", issueID)).Updates(map[string]any{"ended_at": now})
-		if queryErr != nil {
-			return queryErr
+		_, err = s.issueAckRepo.Query(txCtx).IssueAck.WithContext(txCtx).Where(field.NewUnsafeFieldRaw("issue_id=? AND ended_at IS NULL", issueID)).Updates(map[string]any{"ended_at": now})
+		if err != nil {
+			return err
 		}
 		if handlingStatus == issueHandlingOpen {
 			return nil
@@ -362,8 +370,9 @@ type contextFilter struct {
 	resourceKinds                []string
 }
 
-type issueCandidate struct {
-	issue *adminv1.Issue
+type issueKey struct {
+	Source string
+	ID     int64
 }
 
 type alertIssueRow struct {
@@ -451,118 +460,99 @@ type changeEvidenceRow struct {
 	ObservedAt      time.Time
 }
 
-// collectIssues 从已有事实表派生当前 Issue，并在内存中完成跨来源排序。
-func (s *IssueCase) collectIssues(ctx context.Context, filter issueFilter) ([]issueCandidate, int64, error) {
-	candidates := make([]issueCandidate, 0)
-	var total int64
+// collectIssues 合并授权范围内的事实主键并在数据库分页，只读取当前页的摘要和证据。
+func (s *IssueCase) collectIssues(ctx context.Context, filter issueFilter, offset, limit int) ([]*adminv1.Issue, int64, error) {
+	var subqueries []any
+	queries := make(map[string]*gorm.DB)
 	var err error
-	if filter.category == adminv1.IssueCategory_ISSUE_CATEGORY_UNSPECIFIED || filter.category == adminv1.IssueCategory_ISSUE_CATEGORY_ALERT {
-		var rows []alertIssueRow
-		var count int64
-		rows, count, err = s.alertIssues(ctx, filter)
+	for _, source := range []struct {
+		name               string
+		category           adminv1.IssueCategory
+		table              string
+		dao                gen.Dao
+		severity, observed string
+	}{
+		{"alert", adminv1.IssueCategory_ISSUE_CATEGORY_ALERT, models.TableNameAlertRecord, new(s.alertRecordRepo.Query(ctx).AlertRecord.WithContext(ctx).DO), "r.severity", "r.last_observed_at"},
+		{"resource", adminv1.IssueCategory_ISSUE_CATEGORY_RESOURCE_HEALTH, models.TableNameResourceInfo, new(s.resourceInfoRepo.Query(ctx).ResourceInfo.WithContext(ctx).DO), resourceSeveritySQL, "r.observed_at"},
+		{"assessment", adminv1.IssueCategory_ISSUE_CATEGORY_ASSESSMENT, models.TableNameAssessmentItem, new(s.assessmentItemRepo.Query(ctx).AssessmentItem.WithContext(ctx).DO), "r.severity", "r.created_at"},
+	} {
+		if filter.source != "" && filter.source != source.name || filter.category != 0 && filter.category != source.category {
+			continue
+		}
+		var query gen.Dao
+		query, err = readQuery(ctx, s.BaseCase, source.dao.Unscoped(), s.clusterInfoRepo, readSpec{table: source.table, includeRetired: source.name != "resource"})
 		if err != nil {
 			return nil, 0, err
 		}
-		for _, row := range rows {
-			candidates = append(candidates, issueCandidate{issue: alertIssue(row)})
+		query = applyIssueFilter(query, filter, source.name)
+		if filter.sourceID > 0 {
+			query = query.Where(field.NewUnsafeFieldRaw("r.id=?", filter.sourceID))
 		}
-		total += count
+		switch source.name {
+		case "alert":
+			query = applyAlertLifecycle(query, filter.lifecycleStatus)
+		case "resource":
+			query = applyResourceLifecycle(query.Where(field.NewUnsafeFieldRaw("r.removed_at IS NULL")), filter.lifecycleStatus)
+		case "assessment":
+			query = applyAssessmentLifecycle(query, filter.lifecycleStatus)
+		}
+		// Gen 的 Dao 没有 UNION ALL，保留其已绑定的租户、项目与筛选条件。
+		dao, ok := query.(*gen.DO)
+		if !ok {
+			return nil, 0, errors.New("无法构造异常项联合查询")
+		}
+		db := dao.UnderlyingDB().Session(&gorm.Session{})
+		queries[source.name] = db
+		subqueries = append(subqueries, db.Select("? AS source, r.id, "+source.severity+" AS severity, "+source.observed+" AS observed_at", source.name))
 	}
-	if filter.category == adminv1.IssueCategory_ISSUE_CATEGORY_UNSPECIFIED || filter.category == adminv1.IssueCategory_ISSUE_CATEGORY_RESOURCE_HEALTH {
-		var rows []resourceIssueRow
-		var count int64
-		rows, count, err = s.resourceIssues(ctx, filter)
-		if err != nil {
-			return nil, 0, err
-		}
-		for _, row := range rows {
-			candidates = append(candidates, issueCandidate{issue: resourceIssue(row)})
-		}
-		total += count
+	if len(subqueries) == 0 {
+		return []*adminv1.Issue{}, 0, nil
 	}
-	if filter.category == adminv1.IssueCategory_ISSUE_CATEGORY_UNSPECIFIED || filter.category == adminv1.IssueCategory_ISSUE_CATEGORY_ASSESSMENT {
-		var rows []assessmentIssueRow
-		var count int64
-		rows, count, err = s.assessmentIssues(ctx, filter)
-		if err != nil {
-			return nil, 0, err
-		}
-		for _, row := range rows {
-			candidates = append(candidates, issueCandidate{issue: assessmentIssue(row)})
-		}
-		total += count
-	}
-	sortIssueCandidates(candidates)
-	return candidates, total, nil
-}
-
-// alertIssues 查询当前或历史告警，并将集群项目归属加入权限过滤。
-func (s *IssueCase) alertIssues(ctx context.Context, filter issueFilter) ([]alertIssueRow, int64, error) {
-	if filter.source != "" && filter.source != "alert" {
-		return nil, 0, nil
-	}
-	query, err := readQuery(ctx, s.BaseCase, new(s.alertRecordRepo.Query(ctx).AlertRecord.WithContext(ctx).DO).Unscoped(), s.clusterInfoRepo, readSpec{table: models.TableNameAlertRecord, project: false, includeRetired: true})
+	db := s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).UnderlyingDB().Session(&gorm.Session{NewDB: true})
+	combined := db.Table("(?"+strings.Repeat(" UNION ALL ?", len(subqueries)-1)+") AS candidates", subqueries...).Session(&gorm.Session{})
+	var total int64
+	err = combined.Count(&total).Error
 	if err != nil {
 		return nil, 0, err
 	}
-	query = applyIssueFilter(query, filter, "alert")
-	if filter.sourceID > 0 {
-		query = query.Where(field.NewUnsafeFieldRaw("r.id=?", filter.sourceID))
+	if int64(offset) >= total {
+		return []*adminv1.Issue{}, total, nil
 	}
-	query = applyAlertLifecycle(query, filter.lifecycleStatus)
-	projection := `r.id, r.tenant_id, c.project_id, r.cluster_id, r.resource_uid, r.api_group, r.kind, r.namespace, r.name,
+	var keys []issueKey
+	err = combined.Select("source,id").Order("severity DESC, observed_at DESC, source ASC, id ASC").Offset(offset).Limit(limit).Scan(&keys).Error
+	if err != nil {
+		return nil, 0, err
+	}
+	ids := make(map[string][]int64)
+	for _, key := range keys {
+		ids[key.Source] = append(ids[key.Source], key.ID)
+	}
+	items := make(map[string]*adminv1.Issue, len(keys))
+	for source, values := range ids {
+		query := queries[source].Where("r.id IN ?", values)
+		switch source {
+		case "alert":
+			err = loadIssuePage(query, `r.id, r.tenant_id, c.project_id, r.cluster_id, r.resource_uid, r.api_group, r.kind, r.namespace, r.name,
   r.rule_name, r.fingerprint, r.severity, r.title, r.reason, r.message, r.evidence, r.status, r.active_key,
-  r.first_observed_at, r.last_observed_at, r.fired_at, r.closed_at, r.created_at, r.updated_at`
-	var rows []alertIssueRow
-	var total int64
-	total, err = scanIssueRows(query, projection, "r.last_observed_at", &rows)
-	return rows, total, err
-}
-
-// resourceIssues 查询当前资源健康异常投影。
-func (s *IssueCase) resourceIssues(ctx context.Context, filter issueFilter) ([]resourceIssueRow, int64, error) {
-	if filter.source != "" && filter.source != "resource" {
-		return nil, 0, nil
+  r.first_observed_at, r.last_observed_at, r.fired_at, r.closed_at, r.created_at, r.updated_at`, alertIssue, items)
+		case "resource":
+			err = loadIssuePage(query, `r.id, r.tenant_id, c.project_id, r.cluster_id, r.uid AS resource_uid, r.api_group, r.kind, r.namespace, r.name,
+  r.resource_version, r.health_status, r.health_reason, r.summary, r.observed_at, r.created_at, r.updated_at`, resourceIssue, items)
+		case "assessment":
+			err = loadIssuePage(query, `r.id, r.tenant_id, c.project_id, r.cluster_id, r.resource_uid, r.api_group, r.kind, r.namespace, r.name,
+  r.check_code, r.category, r.severity, r.result, r.message, r.evidence, r.created_at`, assessmentIssue, items)
+		}
+		if err != nil {
+			return nil, 0, err
+		}
 	}
-	query, err := readQuery(ctx, s.BaseCase, new(s.resourceInfoRepo.Query(ctx).ResourceInfo.WithContext(ctx).DO).Unscoped(), s.clusterInfoRepo, readSpec{table: models.TableNameResourceInfo, project: false})
-	if err != nil {
-		return nil, 0, err
+	result := make([]*adminv1.Issue, 0, len(keys))
+	for _, key := range keys {
+		if item := items[key.Source+":"+strconv.FormatInt(key.ID, 10)]; item != nil {
+			result = append(result, item)
+		}
 	}
-	query = applyIssueFilter(query, filter, "resource")
-	if filter.sourceID > 0 {
-		query = query.Where(field.NewUnsafeFieldRaw("r.id=?", filter.sourceID))
-	}
-	query = query.Where(field.NewUnsafeFieldRaw("r.health_status IN ?", []int32{3, 4, 5, 6, 7}))
-	query = applyResourceLifecycle(query, filter.lifecycleStatus)
-	projection := `r.id, r.tenant_id, c.project_id, r.cluster_id, r.uid AS resource_uid, r.api_group, r.kind, r.namespace, r.name,
-  r.resource_version, r.health_status, r.health_reason, r.summary, r.observed_at, r.created_at, r.updated_at`
-	var rows []resourceIssueRow
-	var total int64
-	total, err = scanIssueRows(query, projection, "r.observed_at", &rows)
-	return rows, total, err
-}
-
-// assessmentIssues 查询评估失败、关注和未知结果。
-func (s *IssueCase) assessmentIssues(ctx context.Context, filter issueFilter) ([]assessmentIssueRow, int64, error) {
-	if filter.source != "" && filter.source != "assessment" {
-		return nil, 0, nil
-	}
-	query, err := readQuery(ctx, s.BaseCase, new(s.assessmentItemRepo.Query(ctx).AssessmentItem.WithContext(ctx).DO).Unscoped(), s.clusterInfoRepo, readSpec{table: models.TableNameAssessmentItem, project: false, includeRetired: true})
-	if err != nil {
-		return nil, 0, err
-	}
-	query = applyIssueFilter(query, filter, "assessment")
-	if filter.sourceID > 0 {
-		query = query.Where(field.NewUnsafeFieldRaw("r.id=?", filter.sourceID))
-	}
-	query = query.Where(field.NewUnsafeFieldRaw("r.result IN ?", []int32{2, 3, 4}))
-	query = applyAssessmentLifecycle(query, filter.lifecycleStatus)
-	projection := `r.id, r.tenant_id, c.project_id, r.cluster_id, r.resource_uid, r.api_group, r.kind, r.namespace, r.name,
-  r.check_code, r.category, r.severity, r.result, r.message, r.evidence, r.created_at`
-	var rows []assessmentIssueRow
-	var total int64
-	total, err = scanIssueRows(query, projection, "r.created_at", &rows)
-	return rows, total, err
+	return result, total, nil
 }
 
 // issueEvents 查询 Issue 关联的 Kubernetes 事件证据。
@@ -624,6 +614,139 @@ func (s *IssueCase) issueChanges(ctx context.Context, filter contextFilter) ([]*
 	return evidence, nil
 }
 
+// pagePersistentIssues 查询已完成重算的持久化异常项；没有投影时返回 persistent=false 触发兼容回退。
+func (s *IssueCase) pagePersistentIssues(ctx context.Context, filter issueFilter, page, pageSize int) ([]*adminv1.Issue, int64, bool, error) {
+	if s.issueInfoRepo == nil || s.checkpointRepo == nil {
+		return nil, 0, false, nil
+	}
+	clusterIDs, err := s.authorizedClusterIDs(ctx, filter)
+	if err != nil {
+		return nil, 0, false, err
+	}
+	if len(clusterIDs) == 0 {
+		return []*adminv1.Issue{}, 0, true, nil
+	}
+	checkpointQuery := s.checkpointRepo.Query(ctx).CollectorCheckpoint.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("cluster_id IN ? AND kind <> ? AND EXISTS (SELECT 1 FROM cluster_info c WHERE c.id=collector_checkpoint.cluster_id AND c.tenant_id=collector_checkpoint.tenant_id AND c.project_id=collector_checkpoint.project_id)", clusterIDs, "__cluster__"))
+	var checkpoints []struct {
+		ClusterID       int64
+		Status          string
+		ResourceVersion string
+	}
+	err = checkpointQuery.Select(field.NewUnsafeFieldRaw("cluster_id,status,resource_version")).Scan(&checkpoints)
+	if err != nil {
+		return nil, 0, false, err
+	}
+	ready := make(map[int64]bool, len(clusterIDs))
+	seen := make(map[int64]bool, len(clusterIDs))
+	for _, clusterID := range clusterIDs {
+		ready[clusterID] = true
+	}
+	for _, checkpoint := range checkpoints {
+		if _, ok := ready[checkpoint.ClusterID]; !ok {
+			continue
+		}
+		seen[checkpoint.ClusterID] = true
+		if checkpoint.ResourceVersion == "" || (checkpoint.Status != "ready" && checkpoint.Status != "deleted") {
+			ready[checkpoint.ClusterID] = false
+		}
+	}
+	for _, clusterID := range clusterIDs {
+		if !seen[clusterID] || !ready[clusterID] {
+			return nil, 0, false, nil
+		}
+	}
+	issueQuery := s.issueInfoRepo.Query(ctx).IssueInfo.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("cluster_id IN ? AND "+issueOwnership, clusterIDs))
+	if filter.tenantID != "" {
+		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("tenant_id=?", filter.tenantID))
+	}
+	if filter.projectID != "" {
+		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("project_id=?", filter.projectID))
+	}
+	if category := int32(filter.category); category > 0 {
+		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("category=?", category))
+	}
+	if severity := int32(filter.severity); severity > 0 {
+		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("severity=?", severity))
+	}
+	if lifecycle := persistentLifecycle(filter.lifecycleStatus); lifecycle != "" {
+		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("lifecycle_status=?", lifecycle))
+	}
+	if filter.namespaceSet {
+		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("namespace=?", filter.namespace))
+	}
+	if filter.kind != "" {
+		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("kind=?", filter.kind))
+	}
+	if filter.keyword != "" {
+		keyword := "%" + filter.keyword + "%"
+		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("(name LIKE ? OR kind LIKE ? OR code LIKE ? OR latest_summary LIKE ?)", keyword, keyword, keyword, keyword))
+	}
+	var total int64
+	total, err = issueQuery.Count()
+	if err != nil {
+		return nil, 0, false, err
+	}
+	var rows []*models.IssueInfo
+	rows, err = issueQuery.Order(field.NewUnsafeFieldRaw("severity DESC, last_observed_at DESC, id ASC")).Offset((page - 1) * pageSize).Limit(pageSize).Find()
+	if err != nil {
+		return nil, 0, false, err
+	}
+	items := make([]*adminv1.Issue, 0, len(rows))
+	for _, row := range rows {
+		items = append(items, persistentIssue(*row))
+	}
+	return items, total, true, nil
+}
+
+// getPersistentIssue 查询一个持久化异常项 并重新校验当前用户的集群权限。
+func (s *IssueCase) getPersistentIssue(ctx context.Context, id int64) (*adminv1.Issue, bool, error) {
+	if s.issueInfoRepo == nil {
+		return nil, false, nil
+	}
+	clusterIDs, err := s.authorizedClusterIDs(ctx, issueFilter{})
+	if err != nil {
+		return nil, false, err
+	}
+	var row *models.IssueInfo
+	row, err = s.issueInfoRepo.Query(ctx).IssueInfo.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("id=? AND cluster_id IN ? AND "+issueOwnership, id, clusterIDs)).First()
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, false, nil
+	}
+	if err != nil {
+		return nil, false, err
+	}
+	return persistentIssue(*row), true, nil
+}
+
+// authorizedClusterIDs 返回当前用户可以查询 集群洞察 投影的活动集群。
+func (s *IssueCase) authorizedClusterIDs(ctx context.Context, filter issueFilter) ([]int64, error) {
+	query, err := projectscope.Query(ctx, s.BaseCase, s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).Unscoped().As("c"), "c")
+	if err != nil {
+		return nil, err
+	}
+	// 只对筛选范围内的集群判断检查点，其他项目采集失败不能让本页退回临时异常项。
+	for column, value := range map[string]string{"c.id": filter.clusterID, "c.tenant_id": filter.tenantID, "c.project_id": filter.projectID} {
+		if value != "" {
+			var id int64
+			id, err = strconv.ParseInt(value, 10, 64)
+			if err != nil || id <= 0 {
+				return nil, nil
+			}
+			query = query.Where(field.NewUnsafeFieldRaw(column+"=?", id))
+		}
+	}
+	var rows []struct{ ID int64 }
+	err = query.Select(field.NewUnsafeFieldRaw("c.id")).Where(field.NewUnsafeFieldRaw("c.status=1 AND c.deleted_at=0")).Scan(&rows)
+	if err != nil {
+		return nil, err
+	}
+	ids := make([]int64, 0, len(rows))
+	for _, row := range rows {
+		ids = append(ids, row.ID)
+	}
+	return ids, nil
+}
+
 // applyIssueFilter 应用跨来源共享的权限后筛选条件。
 func applyIssueFilter(query gen.Dao, filter issueFilter, source string) gen.Dao {
 	if filter.tenantID != "" {
@@ -642,7 +765,11 @@ func applyIssueFilter(query gen.Dao, filter issueFilter, source string) gen.Dao 
 		query = query.Where(field.NewUnsafeFieldRaw("r.kind=?", filter.kind))
 	}
 	if filter.severity != commonv1.Severity_SEVERITY_UNSPECIFIED {
-		query = query.Where(field.NewUnsafeFieldRaw("r.severity=?", int32(filter.severity)))
+		if source == "resource" {
+			query = query.Where(field.NewUnsafeFieldRaw(resourceSeveritySQL+" = ?", int32(filter.severity)))
+		} else {
+			query = query.Where(field.NewUnsafeFieldRaw("r.severity=?", int32(filter.severity)))
+		}
 	}
 	if filter.keyword != "" {
 		fields := map[string][]string{
@@ -705,14 +832,18 @@ func applyAssessmentLifecycle(query gen.Dao, status adminv1.IssueLifecycleStatus
 	}
 }
 
-// scanIssueRows 对候选 Issue 先计数，再限制候选数量，避免调查接口无限读取数据库。
-func scanIssueRows[T any](query gen.Dao, projection, orderColumn string, rows *[]T) (int64, error) {
-	total, err := query.Count()
+// loadIssuePage 批量读取同一来源的当前页数据，按完整异常项 ID 关联。
+func loadIssuePage[T any](query *gorm.DB, projection string, convert func(T) *adminv1.Issue, items map[string]*adminv1.Issue) error {
+	var rows []T
+	err := query.Select(projection).Scan(&rows).Error
 	if err != nil {
-		return 0, err
+		return err
 	}
-	err = query.Select(field.NewUnsafeFieldRaw(projection)).Order(field.NewUnsafeFieldRaw(orderColumn + " DESC, r.id DESC")).Limit(maxIssueCandidateCount).Scan(rows)
-	return total, err
+	for _, row := range rows {
+		item := convert(row)
+		items[item.Id] = item
+	}
+	return nil
 }
 
 // issueFilterFromRequest 将协议条件转换为内部筛选条件。
@@ -743,6 +874,7 @@ func resourceIssue(row resourceIssueRow) *adminv1.Issue {
 	}
 	lifecycle := adminv1.IssueLifecycleStatus_ISSUE_LIFECYCLE_STATUS_ACTIVE
 	if row.HealthStatus == 7 {
+		severity = 1
 		lifecycle = adminv1.IssueLifecycleStatus_ISSUE_LIFECYCLE_STATUS_UNKNOWN
 	}
 	category := adminv1.IssueCategory_ISSUE_CATEGORY_RESOURCE_HEALTH
@@ -791,30 +923,6 @@ func newIssue(source string, id, tenantID, projectID, clusterID int64, uid, apiG
 	}
 }
 
-// sortIssueCandidates 按严重度、观测时间和稳定ID排序，保证跨来源结果稳定。
-func sortIssueCandidates(items []issueCandidate) {
-	for i := 1; i < len(items); i++ {
-		current := items[i]
-		j := i
-		for j > 0 && issueBefore(current.issue, items[j-1].issue) {
-			items[j] = items[j-1]
-			j--
-		}
-		items[j] = current
-	}
-}
-
-// issueBefore 判断两个 Issue 的排序优先级。
-func issueBefore(left, right *adminv1.Issue) bool {
-	if left.GetSeverity() != right.GetSeverity() {
-		return left.GetSeverity() > right.GetSeverity()
-	}
-	if left.GetLastObservedAt() != right.GetLastObservedAt() {
-		return left.GetLastObservedAt() > right.GetLastObservedAt()
-	}
-	return left.GetId() < right.GetId()
-}
-
 // parseIssueID 解析 source:id 形式的稳定 Issue 标识。
 func parseIssueID(value string) (string, int64, error) {
 	source, idText, ok := strings.Cut(value, ":")
@@ -826,150 +934,6 @@ func parseIssueID(value string) (string, int64, error) {
 		return "", 0, errorsx.InvalidArgument("异常项ID格式无效")
 	}
 	return source, id, nil
-}
-
-// pagePersistentIssues 查询已完成重算的持久化异常项；没有投影时返回 persistent=false 触发兼容回退。
-func (s *IssueCase) pagePersistentIssues(ctx context.Context, filter issueFilter, page, pageSize int) ([]*adminv1.Issue, int64, bool, error) {
-	if s.issueInfoRepo == nil || s.checkpointRepo == nil {
-		return nil, 0, false, nil
-	}
-	clusterIDs, err := s.authorizedClusterIDs(ctx)
-	if err != nil {
-		return nil, 0, false, err
-	}
-	if filter.clusterID != "" {
-		clusterID, parseErr := strconv.ParseInt(filter.clusterID, 10, 64)
-		if parseErr != nil {
-			return nil, 0, true, nil
-		}
-		if !containsInt64(clusterIDs, clusterID) {
-			return []*adminv1.Issue{}, 0, true, nil
-		}
-		clusterIDs = []int64{clusterID}
-	}
-	var tenantID, projectID int64
-	if filter.tenantID != "" {
-		tenantID, err = strconv.ParseInt(filter.tenantID, 10, 64)
-		if err != nil || tenantID <= 0 {
-			return []*adminv1.Issue{}, 0, true, nil
-		}
-	}
-	if filter.projectID != "" {
-		projectID, err = strconv.ParseInt(filter.projectID, 10, 64)
-		if err != nil || projectID <= 0 {
-			return []*adminv1.Issue{}, 0, true, nil
-		}
-	}
-	checkpointQuery := s.checkpointRepo.Query(ctx).CollectorCheckpoint.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("cluster_id IN ? AND kind <> ?", clusterIDs, "__cluster__"))
-	if tenantID > 0 {
-		checkpointQuery = checkpointQuery.Where(field.NewUnsafeFieldRaw("tenant_id=?", tenantID))
-	}
-	if projectID > 0 {
-		checkpointQuery = checkpointQuery.Where(field.NewUnsafeFieldRaw("project_id=?", projectID))
-	}
-	var checkpoints []struct {
-		ClusterID int64
-		Status    string
-	}
-	err = checkpointQuery.Select(field.NewUnsafeFieldRaw("cluster_id,status")).Scan(&checkpoints)
-	if err != nil {
-		return nil, 0, false, err
-	}
-	ready := make(map[int64]bool, len(clusterIDs))
-	seen := make(map[int64]bool, len(clusterIDs))
-	for _, clusterID := range clusterIDs {
-		ready[clusterID] = true
-	}
-	for _, checkpoint := range checkpoints {
-		if _, ok := ready[checkpoint.ClusterID]; !ok {
-			continue
-		}
-		seen[checkpoint.ClusterID] = true
-		if checkpoint.Status != "ready" && checkpoint.Status != "deleted" {
-			ready[checkpoint.ClusterID] = false
-		}
-	}
-	for _, clusterID := range clusterIDs {
-		if !seen[clusterID] || !ready[clusterID] {
-			return nil, 0, false, nil
-		}
-	}
-	issueQuery := s.issueInfoRepo.Query(ctx).IssueInfo.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("cluster_id IN ?", clusterIDs))
-	if tenantID > 0 {
-		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("tenant_id=?", tenantID))
-	}
-	if projectID > 0 {
-		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("project_id=?", projectID))
-	}
-	if category := int32(filter.category); category > 0 {
-		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("category=?", category))
-	}
-	if severity := int32(filter.severity); severity > 0 {
-		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("severity=?", severity))
-	}
-	if lifecycle := persistentLifecycle(filter.lifecycleStatus); lifecycle != "" {
-		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("lifecycle_status=?", lifecycle))
-	}
-	if filter.namespace != "" {
-		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("namespace=?", filter.namespace))
-	}
-	if filter.kind != "" {
-		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("kind=?", filter.kind))
-	}
-	if filter.keyword != "" {
-		keyword := "%" + filter.keyword + "%"
-		issueQuery = issueQuery.Where(field.NewUnsafeFieldRaw("(name LIKE ? OR kind LIKE ? OR code LIKE ? OR latest_summary LIKE ?)", keyword, keyword, keyword, keyword))
-	}
-	total, err := issueQuery.Count()
-	if err != nil {
-		return nil, 0, false, err
-	}
-	rows, err := issueQuery.Order(field.NewUnsafeFieldRaw("severity DESC, last_observed_at DESC, id ASC")).Offset((page - 1) * pageSize).Limit(pageSize).Find()
-	if err != nil {
-		return nil, 0, false, err
-	}
-	items := make([]*adminv1.Issue, 0, len(rows))
-	for _, row := range rows {
-		items = append(items, persistentIssue(*row))
-	}
-	return items, total, true, nil
-}
-
-// getPersistentIssue 查询一个持久化异常项 并重新校验当前用户的集群权限。
-func (s *IssueCase) getPersistentIssue(ctx context.Context, id int64) (*adminv1.Issue, bool, error) {
-	if s.issueInfoRepo == nil {
-		return nil, false, nil
-	}
-	clusterIDs, err := s.authorizedClusterIDs(ctx)
-	if err != nil {
-		return nil, false, err
-	}
-	row, err := s.issueInfoRepo.Query(ctx).IssueInfo.WithContext(ctx).Unscoped().Where(field.NewUnsafeFieldRaw("id=? AND cluster_id IN ?", id, clusterIDs)).First()
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return nil, false, nil
-	}
-	if err != nil {
-		return nil, false, err
-	}
-	return persistentIssue(*row), true, nil
-}
-
-// authorizedClusterIDs 返回当前用户可以查询 集群洞察 投影的活动集群。
-func (s *IssueCase) authorizedClusterIDs(ctx context.Context) ([]int64, error) {
-	query, err := projectQuery(ctx, s.BaseCase, s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).Unscoped().As("c"), "c")
-	if err != nil {
-		return nil, err
-	}
-	var rows []struct{ ID int64 }
-	err = query.Select(field.NewUnsafeFieldRaw("c.id")).Where(field.NewUnsafeFieldRaw("c.status=1 AND c.deleted_at=0")).Scan(&rows)
-	if err != nil {
-		return nil, err
-	}
-	ids := make([]int64, 0, len(rows))
-	for _, row := range rows {
-		ids = append(ids, row.ID)
-	}
-	return ids, nil
 }
 
 // issueHandlingStatus 将协议枚举转换为持久化处理状态。
@@ -1020,16 +984,6 @@ func persistentIssue(row models.IssueInfo) *adminv1.Issue {
 	return &adminv1.Issue{
 		Id: "issue:" + strconv.FormatInt(row.ID, 10), TenantId: strconv.FormatInt(row.TenantID, 10), ProjectId: strconv.FormatInt(row.ProjectID, 10), ClusterId: strconv.FormatInt(row.ClusterID, 10), ResourceUid: row.ResourceUID, ApiGroup: row.APIGroup, Kind: row.Kind, Namespace: row.Namespace, Name: row.Name, Category: category, Code: row.Code, Severity: commonv1.Severity(row.Severity), LifecycleStatus: lifecycle, HandlingStatus: handling, Fingerprint: row.Fingerprint, DetectorVersion: row.DetectorVersion, FirstObservedAt: formatTime(row.FirstObservedAt), LastObservedAt: formatTime(row.LastObservedAt), LastRecoveredAt: formatOptionalTime(row.LastRecoveredAt), OccurrenceCount: row.OccurrenceCount, LatestSummary: limitEvidenceSummary(row.LatestSummary), LatestEvidenceId: strconv.FormatInt(row.LatestEvidenceID, 10), EvidenceComplete: row.EvidenceComplete, EvidenceTruncated: row.EvidenceTruncated, UnknownReason: row.UnknownReason, CreatedAt: formatTime(row.CreatedAt), UpdatedAt: formatTime(row.UpdatedAt),
 	}
-}
-
-// containsInt64 判断切片中是否包含指定集群 ID。
-func containsInt64(values []int64, target int64) bool {
-	for _, value := range values {
-		if value == target {
-			return true
-		}
-	}
-	return false
 }
 
 // issueFingerprint 根据租户、项目、集群、UID、类型、诊断类别和诊断原因生成稳定指纹。

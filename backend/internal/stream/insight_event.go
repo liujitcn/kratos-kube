@@ -3,9 +3,11 @@ package stream
 import (
 	"context"
 	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"strconv"
 	"time"
 
@@ -60,9 +62,10 @@ func (b *InsightEventBus) Publish(ctx context.Context, tenantID int64, eventID, 
 	if eventID == "" {
 		return errors.New("insight 事件标识为空")
 	}
-	if eventType == "" {
-		return errors.New("insight 事件类型为空")
+	if eventType != ResourceChangedEvent && eventType != ResourceResyncedEvent {
+		return errors.New("insight 事件类型无效")
 	}
+	eventID = fmt.Sprintf("%x", sha256.Sum256([]byte(eventID)))
 	if b.queue == nil {
 		if b.runtime == nil || !b.runtime.PublishEnabled() {
 			return nil
@@ -106,36 +109,36 @@ func (b *InsightEventBus) retryOrDeadLetter(message data.Message, event insightE
 	if attempt == 0 {
 		attempt = parseInsightEventAttempt(message.Values["attempt"])
 	}
+	values := make(map[string]any, len(message.Values)+2)
+	maps.Copy(values, message.Values)
 	if attempt < maxInsightEventRetries {
-		values := cloneMessageValues(message.Values)
 		values["attempt"] = strconv.Itoa(attempt + 1)
 		retryMessage := data.Message{Values: values}
+		var err error
 		if delayedQueue, ok := b.queue.(kitqueue.DelayedQueue); ok {
 			retryMessage.ID = insightEventRetryID(message, attempt+1)
-			if err := delayedQueue.Schedule(InsightEventStream, retryMessage, time.Now().Add(insightEventRetryBackoff(attempt))); err != nil {
-				return errors.Join(cause, err)
-			}
-			return nil
+			err = delayedQueue.Schedule(InsightEventStream, retryMessage, time.Now().Add(insightEventRetryBackoff(attempt)))
+		} else {
+			err = b.queue.Append(InsightEventStream, retryMessage)
 		}
-		if err := b.queue.Append(InsightEventStream, retryMessage); err != nil {
+		if err != nil {
 			return errors.Join(cause, err)
 		}
 		return nil
 	}
-	values := cloneMessageValues(message.Values)
 	values["attempt"] = strconv.Itoa(attempt)
 	values["error"] = cause.Error()
 	return b.queue.Append(InsightEventDLQStream, data.Message{Values: values})
 }
 
-// insightEventPayload 添加事件元数据，避免客户端只能依赖 SSE event 名称识别和去重事件。
+// insightEventPayload 仅保留刷新通知字段，旧队列消息中的资源详情也不得透传。
 func insightEventPayload(payload map[string]any, eventID, eventType string) map[string]any {
-	result := make(map[string]any, len(payload)+2)
-	for key, value := range payload {
-		result[key] = value
+	result := map[string]any{"event_id": eventID, "type": eventType}
+	if observed, ok := payload["observed_at"].(string); ok {
+		if timestamp, err := time.Parse(time.RFC3339Nano, observed); err == nil {
+			result["observed_at"] = timestamp.UTC().Format(time.RFC3339Nano)
+		}
 	}
-	result["event_id"] = eventID
-	result["type"] = eventType
 	return result
 }
 
@@ -175,24 +178,21 @@ func decodeInsightEvent(message data.Message) (insightEvent, error) {
 		return insightEvent{}, errors.New("insight 事件标识为空")
 	}
 	eventType := stringValue(message.Values["event_type"])
-	if eventType == "" {
-		return insightEvent{}, errors.New("insight 事件类型为空")
+	if eventType != ResourceChangedEvent && eventType != ResourceResyncedEvent {
+		return insightEvent{}, errors.New("insight 事件类型无效")
 	}
 	var payload map[string]any
 	err = json.Unmarshal([]byte(stringValue(message.Values["payload"])), &payload)
 	if err != nil {
 		return insightEvent{}, fmt.Errorf("insight 事件内容无效: %w", err)
 	}
-	return insightEvent{TenantID: tenantID, EventID: eventID, Type: eventType, Payload: payload, Attempt: parseInsightEventAttempt(message.Values["attempt"])}, nil
-}
-
-// cloneMessageValues 复制队列消息字段，避免重试时修改消费者收到的底层 map。
-func cloneMessageValues(values map[string]any) map[string]any {
-	cloned := make(map[string]any, len(values)+1)
-	for key, value := range values {
-		cloned[key] = value
+	// 历史事件使用包含集群和资源身份的复合标识。
+	var digest []byte
+	digest, err = hex.DecodeString(eventID)
+	if err != nil || len(digest) != sha256.Size {
+		eventID = fmt.Sprintf("%x", sha256.Sum256([]byte(eventID)))
 	}
-	return cloned
+	return insightEvent{TenantID: tenantID, EventID: eventID, Type: eventType, Payload: payload, Attempt: parseInsightEventAttempt(message.Values["attempt"])}, nil
 }
 
 // parseInsightEventAttempt 兼容 Redis 返回字符串和内存队列返回整数的重试次数。

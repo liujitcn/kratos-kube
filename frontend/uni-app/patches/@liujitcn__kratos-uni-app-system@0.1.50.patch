@@ -1,0 +1,51 @@
+diff --git a/src/locales/ja-JP.json b/src/locales/ja-JP.json
+index 970412e4e4bfe9af64789e754792d5dc2fa05151..fb783843c9759bb9324763fc8e5bb034d96454b4 100644
+--- a/src/locales/ja-JP.json
++++ b/src/locales/ja-JP.json
+@@ -36,5 +36,5 @@
+   "system.ai.chat.error.details_unavailable": "チャットでは内部エラーの詳細は表示されません。サービスログを確認してください。",
+-  "system.ai.greeting": "こんにちは、{period} こんにちは！今日は何かお手伝いが必要なことはありますか?",
++  "system.ai.greeting": "{period}。今日はどのようなご用件ですか？",
+   "system.ai.greeting_hello": "こんにちは、AI アシスタントがお手伝いします。",
+-  "system.ai.history": "歴史的な会話",
++  "system.ai.history": "会話履歴",
+   "system.ai.image_attachment": "図",
+@@ -50,6 +50,6 @@
+   "system.ai.no_summary": "概要はまだありません",
+-  "system.ai.period.afternoon": "午後",
+-  "system.ai.period.evening": "夕方",
+-  "system.ai.period.morning": "朝",
+-  "system.ai.period.noon": "正午",
++  "system.ai.period.afternoon": "こんにちは",
++  "system.ai.period.evening": "こんばんは",
++  "system.ai.period.morning": "おはようございます",
++  "system.ai.period.noon": "こんにちは",
+   "system.ai.placeholder.continue": "質問の入力を続けます",
+diff --git a/src/views/pagesMember/ai/index.uvue b/src/views/pagesMember/ai/index.uvue
+index 4db03f112587ab8ad9af7e150a48750c706a7066..8e80f027377d32c21c5b71d7dec4b25653b960cc 100644
+--- a/src/views/pagesMember/ai/index.uvue
++++ b/src/views/pagesMember/ai/index.uvue
+@@ -1104,3 +1104,3 @@ async function loadMessages(sessionID: string) {
+     const loaded = normalizeMessageList(response.messages)
+-    const active = response.messages.find((message) => message.status === AiMessageStatus.AI_MESSAGE_STATUS_GENERATING)
++    const active = response.messages?.find((message) => message.status === AiMessageStatus.AI_MESSAGE_STATUS_GENERATING)
+     if (active) void recoverSessionEvents(sessionID, active.id)
+diff --git a/src/views/pagesMember/password/components/ChangePasswordPage.uvue b/src/views/pagesMember/password/components/ChangePasswordPage.uvue
+index dfa7e8b9dea1ca07414dae102a8cefbc71f60475..cb388b6f1f37eeb40a378ee4858d29b12f4780b7 100644
+--- a/src/views/pagesMember/password/components/ChangePasswordPage.uvue
++++ b/src/views/pagesMember/password/components/ChangePasswordPage.uvue
+@@ -10,3 +10,3 @@ import { useThemeStore, useUserStore } from '@liujitcn/kratos-uni-app-core/store
+ import { navigateToLogin } from '@liujitcn/kratos-uni-app-core/utils/navigation'
+-import { launchAppStatus, resolveAppRoute } from '@liujitcn/kratos-uni-app-core'
++import { initializeAppNavigation, launchAppStatus, resolveAppRoute, useAppNavigation } from '@liujitcn/kratos-uni-app-core'
+ import {
+@@ -77,3 +77,3 @@ const policyTip = computed(() => {
+ /** 页面加载时校验登录态并读取当前密码策略。 */
+-onLoad(() => {
++onLoad(async () => {
+   if (!userStore.ensureAuthenticated()) {
+@@ -82,2 +82,4 @@ onLoad(() => {
+   }
++  // 刷新或直达页面时，等待当前登录态的菜单加载后再校验路由。
++  if (!useAppNavigation().ready.value) await initializeAppNavigation()
+   if (!resolveAppRoute('app/password')) {

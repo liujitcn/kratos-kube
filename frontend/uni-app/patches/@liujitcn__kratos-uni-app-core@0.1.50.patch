@@ -1,0 +1,75 @@
+diff --git a/src/bootstrap.ts b/src/bootstrap.ts
+index f08310f452e36f2bae458b3ff80691052f98fab0..203a8fa1f12d2a106591461315b12a6d3ffe7e89 100644
+--- a/src/bootstrap.ts
++++ b/src/bootstrap.ts
+@@ -11,3 +11,3 @@ import {
+ } from './locales'
+-import { initializeAppNavigation } from './navigation'
++import { initializeAppNavigation, setAppPageTitle } from './navigation'
+ import { useSettingStore } from './stores'
+@@ -32,3 +32,6 @@ function syncH5DocumentTitle(): void {
+   document.documentElement.lang = getCurrentLocale()
+-  document.title = t('core.home.main_title')
++  const pages = getCurrentPages()
++  const route = pages[pages.length - 1]?.route
++  if (route) setAppPageTitle(route)
++  else document.title = t('core.home.main_title')
+   // #endif
+@@ -56,2 +59,3 @@ export function bootstrapKratosApp(options: KratosAppBootstrapOptions) {
+     await initializeAppNavigation()
++    syncH5DocumentTitle()
+   })
+@@ -60,2 +64,3 @@ export function bootstrapKratosApp(options: KratosAppBootstrapOptions) {
+     .then(() => initializeAppNavigation())
++    .then(syncH5DocumentTitle)
+     .catch((error) => {
+diff --git a/src/components/KratosSettingsPage.uvue b/src/components/KratosSettingsPage.uvue
+index 28abf57abe2b8ff97cbf2c440d633a1ee2fc80e5..e8c8f746d8e5d3396276916a2cc25d47b234a491 100644
+--- a/src/components/KratosSettingsPage.uvue
++++ b/src/components/KratosSettingsPage.uvue
+@@ -29,2 +29,4 @@ const mfaMethod = ref('totp')
+ const mfaStatusLoading = ref(false)
++// H5 的关闭动画仍需访问选择器节点，不能随选中值变化卸载。
++const isH5 = typeof window !== 'undefined'
+ const localeOptions = computed(() => getLanguageOptions())
+@@ -227,4 +229,4 @@ const onLogout = () => {
+       <text class="k-set-cat settings-category--following">{{ t('core.settings.section_appearance') }}</text>
+-      <!-- key 绑定当前值：uni picker 打开时内部游标不同步 value 变化，强制重建保证定位与当前值一致。 -->
+-      <picker :key="`theme-${themeModeIndex}`" :range="themeModeLabels" :value="themeModeIndex" @change="onThemeModeChange">
++      <!-- 小程序仍按当前值重建选择器，保证内部游标同步。 -->
++      <picker :key="isH5 ? 'theme' : `theme-${themeModeIndex}`" :range="themeModeLabels" :value="themeModeIndex" @change="onThemeModeChange">
+         <view class="k-set-row k-set-row--arrow">
+@@ -242,3 +244,3 @@ const onLogout = () => {
+       </picker>
+-      <picker :key="`locale-${localeIndex}`" :range="localeLabels" :value="localeIndex" @change="onLocaleChange">
++      <picker :key="isH5 ? 'locale' : `locale-${localeIndex}`" :range="localeLabels" :value="localeIndex" @change="onLocaleChange">
+         <view class="k-set-row k-set-row--arrow">
+diff --git a/src/locales/ja-JP.json b/src/locales/ja-JP.json
+index d9de24791b3562ae2dd44d67b8db99137f378abb..33f36005ca6119947cd4229b27121babf56d3815 100644
+--- a/src/locales/ja-JP.json
++++ b/src/locales/ja-JP.json
+@@ -80,4 +80,4 @@
+   "core.login.password_hide": "パスワードを非表示",
+-  "core.login.privacy": "「プライバシー同意書」",
+-  "core.login.protocol_missing": "利用規約とプライバシー規約が設定されていません",
++  "core.login.privacy": "「プライバシーポリシー」",
++  "core.login.protocol_missing": "利用規約とプライバシーポリシーが設定されていません",
+   "core.login.protocol_prompt": "まずは契約内容を読んで確認してください。 「OK」をクリックすると、自動的にチェックが行われ、ログインが続行されます。",
+@@ -137,3 +137,3 @@
+   "core.navigation.error.view_key": "未登録 viewKey: {viewKey}",
+-  "core.navigation.my": "鉱山",
++  "core.navigation.my": "マイページ",
+   "core.navigation.protocol": "契約の詳細",
+@@ -141,3 +141,3 @@
+   "core.protocol.not_configured": "{title} は構成されていないため、一時的に表示できません。",
+-  "core.protocol.privacy": "プライバシー規約",
++  "core.protocol.privacy": "プライバシーポリシー",
+   "core.protocol.service": "利用規約",
+diff --git a/src/navigation.ts b/src/navigation.ts
+index 19313e14fe373373cd81597adda9f7c57b2da2f9..61a9f2e565f987bb1620602fd92cad983fe07168 100644
+--- a/src/navigation.ts
++++ b/src/navigation.ts
+@@ -187,2 +187,3 @@ const pageTitleKeys: Record<string, string> = {
+   'pages/login/login': 'common.action.login',
++  'pages/login/recovery': 'core.recovery.title',
+   'pages/login/protocal': 'core.navigation.protocol',

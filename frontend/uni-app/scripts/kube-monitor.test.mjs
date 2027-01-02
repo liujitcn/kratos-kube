@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { registerHooks } from 'node:module'
 import { after, test } from 'node:test'
+import { runInNewContext } from 'node:vm'
+import ts from 'typescript'
 
 const httpMock =
   'data:text/javascript,' +
@@ -335,4 +337,94 @@ test('详情保留零值、节点和伸缩字段，诊断单独展示原因和�
     'm-log-warning',
     'm-log-error',
   ])
+})
+
+/** 运行监控页脚本并模拟查询，保持加载顺序和失效判断与页面一致。 */
+function monitorPage(page, monitorService) {
+  const source = readFileSync(new URL('views/components/MonitorPage.uvue', root), 'utf8')
+  const script = source.slice(
+    source.indexOf('const props = defineProps'),
+    source.indexOf('</script>'),
+  )
+  const code = ts.transpileModule(script, {
+    compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.CommonJS },
+  }).outputText
+  return runInNewContext(
+    code +
+      '\n;({ load, readLog, rows, clusterId, namespaceOptions, recordId, selected, logText, showPageState, failed })',
+    {
+      defineProps: () => ({ page }),
+      ref: (value) => ({ value }),
+      computed: (get) => ({
+        get value() {
+          return get()
+        },
+      }),
+      useThemeStore: () => ({}),
+      useAppNavigation: () => ({}),
+      usePageToast: () => ({ showToast: (message) => message }),
+      getSessionVersion: () => 1,
+      onLoad: () => undefined,
+      onShow: () => undefined,
+      query,
+      monitorService,
+      monitorSkeletonLayout,
+      isDetailPage,
+      resourceTabs,
+      listTabs: [],
+    },
+  )
+}
+
+test('命名空间翻页合并同名项，节点列表不发起命名空间请求', async () => {
+  const pages = []
+  const service = {
+    ListCluster: async () => ({ clusters: [] }),
+    async ListResource(request) {
+      if (request.view !== 'namespaces') return { resources: [] }
+      pages.push(request.page_num)
+      const names =
+        request.page_num === 1 ? Array.from({ length: 100 }, (_, i) => String(i)) : ['1', '100']
+      return { resources: names.map((name) => ({ name })), total: 102 }
+    },
+  }
+  const workloads = monitorPage('workloads', service)
+  await workloads.load()
+  await monitorPage('nodes', service).load()
+  assert.deepEqual(pages, [1, 2])
+  assert.equal(workloads.namespaceOptions.value.length, 101)
+  assert.equal(workloads.namespaceOptions.value.at(-1), '100')
+})
+
+test('撤权后清空列表，迟到的日志不能恢复已失权的详情', async () => {
+  const delayed = Promise.withResolvers()
+  const service = {
+    ListCluster: async () => ({ clusters: [{ id: '7' }] }),
+    ListResource: async () => ({ resources: [{ name: 'test' }], total: 1 }),
+    GetResource: async () => ({ resource: { id: '42', cluster_id: '7' } }),
+    ReadPodLog: () => delayed.promise,
+  }
+  const list = monitorPage('workloads', service)
+  list.clusterId.value = '7'
+  await list.load()
+  assert.equal(list.rows.value.length, 1)
+  const detail = monitorPage('detail', service)
+  detail.recordId.value = '42'
+  await detail.load()
+  assert.equal(detail.selected.value.id, '42')
+  const log = detail.readLog('42')
+  service.GetResource = async () => {
+    throw { statusCode: 403 }
+  }
+  await detail.load()
+  delayed.resolve({ text: 'old', containers: [] })
+  await log
+  assert.equal(detail.selected.value, undefined)
+  assert.equal(detail.logText.value, '')
+  assert.equal(detail.showPageState.value, true)
+  service.ListCluster = async () => ({ clusters: [] })
+  await list.load()
+  assert.equal(list.rows.value.length, 0)
+  assert.equal(list.failed.value, true)
+  assert.equal(list.showPageState.value, true)
 })

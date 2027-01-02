@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { displayFields, displayValue, isIdentifier, scopeName } from '../packages/modules/manager/src/components/shared/display-fields.ts';
+import { enumOptionKeys } from '../packages/modules/manager/src/components/shared/enum-option-keys.ts';
 import { alertRuleForm, clusterCredentialForm, clusterDataSourceForm, clusterInfoForm, notificationSelection } from '../packages/modules/manager/src/components/shared/forms.ts';
 
 const projects = new Map([
@@ -11,6 +12,20 @@ const projects = new Map([
   ['0:3', { tenantName: '', projectName: '本租户集群' }]
 ]);
 const clusters = new Map([['2', { tenant_id: '1', project_id: '3', name: '其他集群' }]]);
+
+test('异常项分类使用独立的四语标签，不与资源分类混用', () => {
+  const options = enumOptionKeys('issue', 'category');
+  assert.deepEqual(options, [
+    { value: 1, label: 'manager.kube.issue_category.resource_health' },
+    { value: 2, label: 'manager.kube.issue_category.alert' },
+    { value: 3, label: 'manager.kube.issue_category.assessment' },
+  ]);
+  assert.equal(enumOptionKeys('resource_info', 'category')[1].label, 'manager.kube.enum.resource_category.1');
+  for (const locale of ['zh-CN', 'zh-TW', 'en-US', 'ja-JP']) {
+    const messages = JSON.parse(readFileSync(new URL(`../packages/modules/manager/src/locales/${locale}.json`, import.meta.url), 'utf8'));
+    for (const { label } of options) assert.ok(messages[label], `${locale} 缺少 ${label}`);
+  }
+});
 
 test('凭据详情只显示授权范围与人员名称，不将凭据主键误作集群主键', () => {
   const row = Object.freeze({ id: '2', tenant_id: '1', project_id: '3', name: 'kubeconfig', created_by: '1', updated_by: '1', status: 1 });

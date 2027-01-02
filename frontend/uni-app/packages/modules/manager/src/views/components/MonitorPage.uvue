@@ -30,6 +30,7 @@ import { navigateAppView, t, useAppNavigation, type KratosSubmitButtonRef } from
 import KratosNavBar from '@liujitcn/kratos-uni-app-core/components/KratosNavBar.uvue'
 import KratosSubmitButton from '@liujitcn/kratos-uni-app-core/components/KratosSubmitButton.uvue'
 import { useThemeStore } from '@liujitcn/kratos-uni-app-core/stores'
+import { getSessionVersion } from '@liujitcn/kratos-uni-app-core/utils/auth'
 import { monitorService } from '../../api/monitor'
 import type { ClusterOverview } from '../../rpc/manager/app/v1/cluster_info'
 import type { MonitorOverview as ResourceOverview } from '../../api/monitor'
@@ -99,11 +100,12 @@ const queryResult = ref<{ key: string; ok: boolean }>()
 const queryKey = computed(() =>
   JSON.stringify([
     props.page, clusterId.value, namespace.value, kind.value, search.value || '', hours.value,
-    alertView.value, alertSeverity.value, resourceFilterUid.value,
+    alertView.value, alertSeverity.value, resourceFilterUid.value, issueLifecycle.value,
   ]),
 )
 let generation = 0
 let logGeneration = 0
+let sessionVersion = getSessionVersion()
 const isDetail = computed(() => isDetailPage(props.page, recordId.value))
 const isCluster = computed(() =>
   ['home', 'clusters', 'cluster', 'monitoring', 'capacity'].includes(props.page),
@@ -135,12 +137,42 @@ function openResource(item: ResourceOverview, view = currentView.value) {
   })
 }
 
+/** 关闭旧查询和日志，避免权限变更后继续展示上一会话的内容。 */
+function clearContent() {
+  clearLog()
+  selected.value = undefined
+  queryResult.value = undefined
+  sheet.value = undefined
+  clusters.value = []
+  namespaceOptions.value = []
+  rows.value = []
+  total.value = 0
+  pageNum.value = 1
+  recentAlerts.value = []
+  recentChanges.value = []
+  trend.value = []
+  alertCounts.value = [0, 0]
+}
+
+function accessChanged(error: unknown) {
+  const response = error as { statusCode?: number; data?: { code?: number; reason?: string } } | undefined
+  return sessionVersion !== getSessionVersion() ||
+    [response?.statusCode, response?.data?.code, response?.data?.reason].some((value) =>
+      ['401', '403', 'UNAUTHENTICATED', 'PERMISSION_DENIED'].includes(String(value)),
+    )
+}
+
 async function load(reset = true) {
+  if (sessionVersion !== getSessionVersion()) {
+    sessionVersion = getSessionVersion()
+    clearContent()
+    reset = true
+  }
   if (!reset && loading.value) return
   const request = ++generation
   const layout = skeletonLayout.value
   const key = layout ? queryKey.value : undefined
-  const keepContent = !!key && queryResult.value?.key === key && queryResult.value.ok
+  let keepContent = !!key && queryResult.value?.key === key && queryResult.value.ok
   loading.value = true
   failed.value = false
   const number = reset ? 1 : pageNum.value + 1
@@ -154,6 +186,7 @@ async function load(reset = true) {
     trend.value = []
   }
   let ok = true
+  let detailLoaded = !reset
   let nextClusters: ClusterOverview[] | undefined
   let nextNamespaces: string[] | undefined
   let nextAlertCounts: number[] | undefined
@@ -165,13 +198,28 @@ async function load(reset = true) {
       if (request !== generation) return
       nextClusters = result.clusters || []
       if (!keepContent) clusters.value = nextClusters
-      if ((!isCluster.value || props.page === 'home') && !isDetail.value) {
-        const response = await monitorService.ListResource({
-          ...query('namespaces', clusterId.value),
-          page_size: 100,
-        })
-        if (request !== generation) return
-        nextNamespaces = [...new Set((response.resources || []).map((item) => item.name))]
+      if (clusterId.value && !nextClusters.some((item) => item.id === clusterId.value)) {
+        clearContent()
+        clusters.value = nextClusters
+        keepContent = false
+        failed.value = true
+        ok = false
+        return
+      }
+      if (hasNamespace.value && !isDetail.value) {
+        const names = new Set<string>()
+        for (let page = 1; ; page++) {
+          const response = await monitorService.ListResource({
+            ...query('namespaces', clusterId.value),
+            page_num: page,
+            page_size: 100,
+          })
+          if (request !== generation) return
+          const items = response.resources || []
+          for (const item of items) names.add(item.name)
+          if (items.length < 100 || page * 100 >= Number(response.total || 0)) break
+        }
+        nextNamespaces = [...names]
         if (!keepContent) namespaceOptions.value = nextNamespaces
       }
     }
@@ -216,6 +264,11 @@ async function load(reset = true) {
         const result = await monitorService.GetResource({ id: recordId.value, view: source.value })
         if (request !== generation) return
         selected.value = result.resource
+        if (!selected.value) {
+          clearLog()
+          return
+        }
+        detailLoaded = true
       }
       if (tab.value === 'metrics' && selected.value && trendKinds.includes(selected.value.kind)) {
         const response = await monitorService.GetMetricTrend({
@@ -270,21 +323,31 @@ async function load(reset = true) {
     rows.value = reset ? result.resources || [] : [...rows.value, ...(result.resources || [])]
     total.value = Number(result.total || 0)
     pageNum.value = number
-  } catch {
+  } catch (error) {
     ok = false
     if (request === generation) {
+      if (accessChanged(error) || (isDetail.value && !detailLoaded)) {
+        clearContent()
+        keepContent = false
+      }
       failed.value = true
       if (keepContent) showToast(translate('failed'))
     }
   } finally {
     if (request === generation) {
+      if (sessionVersion !== getSessionVersion()) {
+        clearContent()
+        keepContent = false
+        failed.value = true
+        ok = false
+      }
       if (ok && keepContent) {
         if (nextClusters) clusters.value = nextClusters
         if (nextNamespaces) namespaceOptions.value = nextNamespaces
         if (nextAlertCounts) alertCounts.value = nextAlertCounts
       }
       // 空结果也算查询完成，同一查询刷新时继续显示。
-      if (key && reset && (ok || !keepContent)) queryResult.value = { key, ok }
+      if (key && (reset || !ok) && (ok || !keepContent)) queryResult.value = { key, ok }
       loading.value = false
     }
   }
@@ -305,12 +368,19 @@ async function readLog(id: string, container = '', previous = false) {
   try {
     const response = await monitorService.ReadPodLog({ id, container, previous })
     if (request !== logGeneration || logPod.value !== id) return
+    if (sessionVersion !== getSessionVersion()) {
+      clearContent()
+      failed.value = true
+      return
+    }
     logText.value = response.text || ''
     logTruncated.value = response.truncated
     logContainers.value = response.containers || []
     logContainer.value = response.container || ''
-  } catch {
-    if (request === logGeneration) failed.value = true
+  } catch (error) {
+    if (request !== logGeneration) return
+    if (accessChanged(error)) clearContent()
+    failed.value = true
   } finally {
     if (request === logGeneration) reading.value = false
   }
@@ -458,8 +528,7 @@ function chooseContainer() {
     (i) => void readLog(logPod.value, logContainers.value[i], logPrevious.value),
   )
 }
-function selectTab(next: string) {
-  if (next === tab.value) return
+function clearLog() {
   logGeneration++
   reading.value = false
   logPod.value = ''
@@ -467,6 +536,11 @@ function selectTab(next: string) {
   logContainer.value = ''
   logContainers.value = []
   logPrevious.value = false
+  logTruncated.value = false
+}
+function selectTab(next: string) {
+  if (next === tab.value) return
+  clearLog()
   tab.value = next
   void load()
 }
@@ -533,7 +607,10 @@ onLoad((options) => {
   tab.value = hasTabs.value ? String(options?.tab || 'overview') : 'overview'
   if (['resources', 'alerts'].includes(props.page)) resourceFilterUid.value = String(options?.resource_uid || '')
 })
-onShow(refresh)
+onShow(() => {
+  if (isDetail.value) clearLog()
+  void load()
+})
 </script>
 
 <template>

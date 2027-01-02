@@ -3,6 +3,7 @@ package data
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"slices"
 
 	_const "github.com/liujitcn/kratos-core/const"
@@ -21,6 +22,51 @@ func NewPlatformReferences(databases map[string]*kitgorm.Client) (*PlatformRefer
 		return nil, errorsx.Internal("默认数据库客户端不存在")
 	}
 	return &PlatformReferences{db: client.DB}, nil
+}
+
+// MenuTitles 批量读取当前菜单已有的非主语言标题，未启用的语言保留菜单原文。
+func (r *PlatformReferences) MenuTitles(ctx context.Context, locale string, ids []int64) (map[int64]string, error) {
+	var rows []struct {
+		TargetID int64
+		Name     string
+	}
+	err := r.translations(ctx, locale).Select("t.target_id, t.name").
+		Where("t.target_key = ? AND t.target_id IN ?", "base_menu.meta.title", ids).Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	titles := make(map[int64]string, len(rows))
+	for _, row := range rows {
+		titles[row.TargetID] = row.Name
+	}
+	return titles, nil
+}
+
+// DictLabels 按移动端字典返回的值匹配译文，保持选项值和顺序不变。
+func (r *PlatformReferences) DictLabels(ctx context.Context, locale, code string) (map[string]string, error) {
+	var rows []struct {
+		Value string
+		Name  string
+	}
+	err := r.translations(ctx, locale).Select("i.value, t.name").
+		Joins("JOIN base_dict_item i ON i.id=t.target_id AND i.deleted_at=0 AND i.status=1").
+		Joins("JOIN base_dict d ON d.id=i.dict_id AND d.deleted_at=0 AND d.status=1").
+		Where("t.target_key = ? AND d.code = ?", "base_dict_item.label", code).Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	labels := make(map[string]string, len(rows))
+	for _, row := range rows {
+		labels[row.Value] = row.Name
+	}
+	return labels, nil
+}
+
+// translations 限定为语言管理中已启用的非主语言及非空译文。
+func (r *PlatformReferences) translations(ctx context.Context, locale string) *gorm.DB {
+	return r.db.WithContext(ctx).Table("base_i18n t").
+		Joins("JOIN base_language l ON l.language_code=t.locale AND l.status=1 AND l.deleted_at=0 AND l.is_primary=false").
+		Where("t.locale = ? AND t.name <> ''", locale)
 }
 
 // CountProject 统计租户下已启用的指定项目。
@@ -80,8 +126,11 @@ func (r *PlatformReferences) ApplicationAccess(ctx context.Context, user, tenant
 		Joins("JOIN base_tenant t ON t.id=u.tenant_id AND t.status=1 AND t.deleted_at=0").
 		Joins("JOIN base_tenant target ON target.id=? AND target.status=1 AND target.deleted_at=0", tenant).
 		Where("u.id=? AND u.status=1 AND u.deleted_at=0", user).Take(&account).Error
-	if err != nil {
+	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return 0, errorsx.PermissionDenied("应用操作授权账号不可用")
+	}
+	if err != nil {
+		return 0, err
 	}
 	required := []string{"kube:application:version", "kube:operation:deploy"}
 	denied := "版本预检需要维护应用版本和部署应用权限"

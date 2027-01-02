@@ -52,6 +52,10 @@
       "ignoreCves": [
         "CVE-2024-6783"
       ]
+    },
+    "patchedDependencies": {
+      "@liujitcn/kratos-uni-app-core@0.1.50": "patches/@liujitcn__kratos-uni-app-core@0.1.50.patch",
+      "@liujitcn/kratos-uni-app-system@0.1.50": "patches/@liujitcn__kratos-uni-app-system@0.1.50.patch"
     }
   }
 }

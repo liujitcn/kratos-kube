@@ -2,17 +2,17 @@
   <div class="issue-detail">
     <el-descriptions :column="2" border>
       <el-descriptions-item :label="t('manager.kube.field.issue_id')">{{ issue.id }}</el-descriptions-item>
-      <el-descriptions-item :label="t('manager.kube.field.issue_category')">{{ categoryLabel(issue.category) }}</el-descriptions-item>
+      <el-descriptions-item :label="t('manager.kube.field.issue_category')">{{ enumLabel('issue', 'category', issue.category) ?? '—' }}</el-descriptions-item>
       <el-descriptions-item :label="t('manager.kube.field.issue_code')">{{ issue.code || '—' }}</el-descriptions-item>
       <el-descriptions-item :label="t('manager.kube.field.severity')">{{ severityLabel(issue.severity) }}</el-descriptions-item>
       <el-descriptions-item :label="t('manager.kube.field.cluster_id')">{{ issue.cluster_id || '—' }}</el-descriptions-item>
       <el-descriptions-item :label="t('manager.kube.field.resource')">{{ resourceLabel(issue) }}</el-descriptions-item>
-      <el-descriptions-item :label="t('manager.kube.field.last_observed_at')">{{ issue.last_observed_at || '—' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('manager.kube.field.last_observed_at')">{{ displayTime(issue.last_observed_at) }}</el-descriptions-item>
       <el-descriptions-item :label="t('manager.kube.field.fingerprint')">{{ issue.fingerprint || '—' }}</el-descriptions-item>
       <el-descriptions-item :label="t('manager.kube.field.issue_handling_status')">{{ handlingLabel(issue.handling_status) }}</el-descriptions-item>
       <el-descriptions-item :label="t('manager.kube.field.latest_summary')" :span="2">{{ issue.latest_summary || '—' }}</el-descriptions-item>
     </el-descriptions>
-    <el-alert v-if="context?.coverage?.truncated" class="coverage" type="warning" :closable="false" :title="t('manager.kube.issue_context_truncated', { reason: context.coverage.limited_by })" />
+    <el-alert v-if="context?.coverage?.truncated" class="coverage" type="warning" :closable="false" :title="t('manager.kube.issue_context_truncated', { reason: coverageReason(context.coverage.limited_by) || t('manager.kube.insight.status.unknown') })" />
     <div v-if="canExport || canHandle" class="actions">
       <template v-if="canExport">
         <el-button size="small" :icon="Download" :loading="exporting" @click="exportContext('markdown')">{{ t('manager.kube.issue_export_markdown') }}</el-button>
@@ -27,9 +27,9 @@
     <el-divider content-position="left">{{ t('manager.kube.issue_evidence') }}</el-divider>
     <el-empty v-if="!loading && !context?.evidence?.length" :description="t('manager.kube.no_issue_evidence')" />
     <el-timeline v-else>
-      <el-timeline-item v-for="item in context?.evidence ?? []" :key="`${item.type}:${item.source_ref}`" :timestamp="item.observed_at" placement="top">
+      <el-timeline-item v-for="item in context?.evidence ?? []" :key="`${item.type}:${item.source_ref}`" :timestamp="displayTime(item.observed_at)" placement="top">
         <el-card shadow="never" class="admin-page-card">
-          <div class="evidence-title">{{ item.type }} · {{ item.source }}</div>
+          <div class="evidence-title">{{ evidenceLabel(item.type) }}<template v-if="item.source && item.source !== item.type"> · {{ evidenceLabel(item.source) }}</template></div>
           <div class="evidence-summary">{{ item.summary || '—' }}</div>
           <div class="evidence-meta">{{ item.source_ref }}<span v-if="item.resource_version"> · rv={{ item.resource_version }}</span></div>
         </el-card>
@@ -42,6 +42,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 import { t } from "@liujitcn/kratos-admin-core";
+import { displayTime } from "../shared/display-fields";
+import { coverageReason, enumLabel } from "../shared/enums";
 import { useAuthButtons } from "@liujitcn/kratos-admin-core/auth";
 import { ElMessage, ElMessageBox } from "element-plus";
 import { CircleCheck, CircleClose, Download, Refresh } from "@element-plus/icons-vue";
@@ -60,8 +62,24 @@ const context = ref<IssueContext>();
 const loading = ref(false);
 const exporting = ref(false);
 
-function categoryLabel(value: unknown) {
-  return ({ 1: t("manager.kube.issue_category.resource_health"), 2: t("manager.kube.issue_category.alert"), 3: t("manager.kube.issue_category.assessment") } as Record<number, string>)[Number(value)] ?? "—";
+const evidenceKeys = new Map([
+  ["issue", "manager.kube.evidence.issue"],
+  ["resource_event", "manager.kube.tab.events"],
+  ["resource_change", "manager.kube.tab.changes"],
+  ["kubernetes_event", "manager.kube.evidence.kubernetes_event"],
+  ["resource_projection", "manager.kube.evidence.resource_projection"],
+  ["resource", "manager.kube.field.resource"],
+  ["alert", "manager.kube.issue_category.alert"],
+  ["assessment", "manager.kube.issue_category.assessment"],
+  ["ISSUE_CATEGORY_RESOURCE_HEALTH", "manager.kube.issue_category.resource_health"],
+  ["ISSUE_CATEGORY_ALERT", "manager.kube.issue_category.alert"],
+  ["ISSUE_CATEGORY_ASSESSMENT", "manager.kube.issue_category.assessment"]
+]);
+
+/** 只翻译已知证据类型和来源，保留外部来源标识、引用和证据原文。 */
+function evidenceLabel(code: string) {
+  const key = evidenceKeys.get(code);
+  return key ? t(key) : code;
 }
 
 function severityLabel(value: unknown) {

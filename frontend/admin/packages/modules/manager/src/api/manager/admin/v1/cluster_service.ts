@@ -12,7 +12,7 @@ export const clusterServiceService: ClusterServiceService = {
   DeleteClusterService(params) { return request({ url: `${url}/${encodeURIComponent(params.id)}`, method: 'delete' }); },
   PreviewClusterServiceManifest(data) { return request({ url: `${url}/manifest/preview`, method: 'post', data }); },
   SaveClusterServiceVersion(data) { return request({ url: `${url}/version/save`, method: 'post', data }); },
-  GetClusterServiceVersion(params) { return request({ url: `${url}/version/${encodeURIComponent(params.id)}`, method: 'get' }); },
+  GetClusterServiceVersion(params) { return request({ url: `${url}/version/${encodeURIComponent(params.id)}`, method: 'get', params: { expected_digest: params.expected_digest } }); },
   PublishClusterServiceVersion(data) { return request({ url: `${url}/version/${encodeURIComponent(data.id)}/publish`, method: 'post', data }); },
   CompareClusterServiceVersion(params) { return request({ url: `${url}/version/compare`, method: 'get', params }); },
   PreviewClusterServiceRelease(data) { return request({ url: `${url}/release/preview`, method: 'post', data }); },

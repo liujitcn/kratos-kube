@@ -14,6 +14,7 @@ import (
 	"github.com/liujitcn/kratos-core/biz"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/biz/datasource"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/projectscope"
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
@@ -102,7 +103,7 @@ type capacityGroup struct {
 
 // GetCapacityRecommendations 使用指定授权集群最近24小时的 Pod 指标生成只读容量建议。
 func (s *ClusterStatusCase) GetCapacityRecommendations(ctx context.Context, req *adminv1.GetCapacityRecommendationsRequest) (*adminv1.GetCapacityRecommendationsResponse, error) {
-	query, err := projectQuery(ctx, s.BaseCase, new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.id=? AND c.status=1 AND c.deleted_at=0", req.ClusterId)), "c")
+	query, err := projectscope.Query(ctx, s.BaseCase, new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.id=? AND c.status=1 AND c.deleted_at=0", req.ClusterId)), "c")
 	if err != nil {
 		return nil, err
 	}

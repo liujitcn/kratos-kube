@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 	"github.com/liujitcn/kube-kit/inventory"
 	"gorm.io/gen/field"
@@ -33,46 +34,35 @@ func (s *MonitorTask) AcquireCollectorLease(ctx context.Context, cluster cluster
 	lease := now.Add(ttl)
 	values := map[string]any{"owner_id": owner, "lease_until": lease, "status": "leased", "error_message": "", "updated_at": now}
 	acquired := false
-	err := s.tx.Transaction(ctx, func(txCtx context.Context) error {
-		query := s.collectorCheckpointRepo.Query(txCtx).CollectorCheckpoint.WithContext(txCtx).Unscoped().Where(field.NewUnsafeFieldRaw("tenant_id=? AND project_id=? AND cluster_id=? AND kind=?", cluster.TenantID, cluster.ProjectID, cluster.ClusterID, "__cluster__")).Clauses(clause.Locking{Strength: "UPDATE"})
-		current, queryErr := query.Take()
-		if queryErr == nil {
+	var err error
+	err = s.tx.Transaction(ctx, func(txCtx context.Context) error {
+		err = s.lockProjectionCluster(txCtx, cluster)
+		if err != nil {
+			return err
+		}
+		q := s.collectorCheckpointRepo.Query(txCtx).CollectorCheckpoint
+		var current *models.CollectorCheckpoint
+		current, err = q.WithContext(txCtx).Where(q.TenantID.Eq(cluster.TenantID), q.ProjectID.Eq(cluster.ProjectID), q.ClusterID.Eq(cluster.ClusterID), q.Kind.Eq("__cluster__")).Clauses(clause.Locking{Strength: "UPDATE"}).Take()
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			checkpoint := models.CollectorCheckpoint{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ClusterID, Kind: "__cluster__", OwnerID: owner, LeaseUntil: lease, Status: "leased", CreatedAt: now, UpdatedAt: now}
+			err = q.WithContext(txCtx).Create(&checkpoint)
+		} else if err == nil {
 			if current.OwnerID != "" && current.OwnerID != owner && current.LeaseUntil.After(now) {
 				return nil
 			}
-			result, updateErr := query.Updates(values)
-			acquired = result.RowsAffected > 0
-			return updateErr
+			_, err = q.WithContext(txCtx).Where(q.ID.Eq(current.ID)).Updates(values)
 		}
-		if !errors.Is(queryErr, gorm.ErrRecordNotFound) {
-			return queryErr
-		}
-		result, updateErr := query.Where(field.NewUnsafeFieldRaw("owner_id=? OR owner_id='' OR lease_until<=?", owner, now)).Updates(values)
-		if updateErr != nil {
-			return updateErr
-		}
-		if result.RowsAffected > 0 {
-			acquired = true
-			return nil
-		}
-		checkpoint := models.CollectorCheckpoint{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ClusterID, Kind: "__cluster__", OwnerID: owner, LeaseUntil: lease, Status: "leased", ErrorMessage: "", CreatedAt: now, UpdatedAt: now}
-		updateErr = query.Clauses(clause.OnConflict{DoNothing: true}).Create(&checkpoint)
-		if updateErr != nil {
-			return updateErr
-		}
-		current, updateErr = query.Take()
-		if updateErr != nil {
-			return updateErr
-		}
-		if current.OwnerID == owner {
-			acquired = true
-			return nil
-		}
-		result, updateErr = query.Where(field.NewUnsafeFieldRaw("owner_id=? OR owner_id='' OR lease_until<=?", owner, now)).Updates(values)
-		acquired = result.RowsAffected > 0
-		return updateErr
+		acquired = err == nil
+		return err
 	})
-	return acquired, err
+	return acquired && err == nil, err
+}
+
+// lockProjectionCluster 先锁集群行，串行化同一集群的租约、检查点和投影重算。
+func (s *MonitorTask) lockProjectionCluster(ctx context.Context, cluster clusterScope) error {
+	q := s.clusterInfoRepo.Query(ctx).ClusterInfo
+	_, err := q.WithContext(ctx).Select(q.ID).Where(q.ID.Eq(cluster.ClusterID), q.TenantID.Eq(cluster.TenantID), q.ProjectID.Eq(cluster.ProjectID), q.Status.Eq(1)).Clauses(clause.Locking{Strength: "UPDATE"}).Take()
+	return err
 }
 
 // RenewCollectorLease 延长当前采集器持有的集群租约。
@@ -101,47 +91,18 @@ func (s *MonitorTask) ReleaseCollectorLease(ctx context.Context, cluster cluster
 
 // SaveCheckpoint 保存资源范围的 resourceVersion 和采集状态。
 func (s *MonitorTask) SaveCheckpoint(ctx context.Context, cluster clusterScope, apiGroup, apiVersion, kind, namespace, resourceVersion, owner, status, message string, observedAt time.Time, resync bool) error {
-	if s.collectorCheckpointRepo == nil || s.tx == nil {
+	if s.collectorCheckpointRepo == nil || s.db == nil {
 		return errors.New("采集 checkpoint 未初始化")
 	}
-	values := map[string]any{"tenant_id": cluster.TenantID, "project_id": cluster.ProjectID, "cluster_id": cluster.ClusterID, "api_group": apiGroup, "api_version": apiVersion, "kind": kind, "namespace": namespace, "resource_version": resourceVersion, "owner_id": owner, "last_event_at": observedAt, "status": status, "error_message": message}
-	checkpoint := models.CollectorCheckpoint{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ClusterID, APIGroup: apiGroup, APIVersion: apiVersion, Kind: kind, Namespace: namespace, ResourceVersion: resourceVersion, OwnerID: owner, LeaseUntil: observedAt, LastEventAt: &observedAt, Status: status, ErrorMessage: message, CreatedAt: observedAt, UpdatedAt: observedAt}
-	if resync {
-		values["last_resync_at"] = observedAt
-		values["resync_count"] = gorm.Expr("resync_count + 1")
-		checkpoint.LastResyncAt = &observedAt
-		checkpoint.ResyncCount = 1
-	}
-	return s.tx.Transaction(ctx, func(txCtx context.Context) error {
-		lease, err := s.collectorCheckpointRepo.Query(txCtx).CollectorCheckpoint.WithContext(txCtx).Unscoped().Where(field.NewUnsafeFieldRaw("tenant_id=? AND project_id=? AND cluster_id=? AND kind=?", cluster.TenantID, cluster.ProjectID, cluster.ClusterID, "__cluster__")).Clauses(clause.Locking{Strength: "UPDATE"}).Take()
-		if err == nil {
-			active := lease.OwnerID != "" && lease.LeaseUntil.After(observedAt)
-			if active && owner == "" {
-				return nil
-			}
-			if owner != "" && (!active || lease.OwnerID != owner) {
-				return fmt.Errorf("采集器租约已失效")
-			}
-		} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+	return s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var current models.ClusterInfo
+		err := tx.Select("id").Where("id=? AND tenant_id=? AND project_id=? AND status=1", cluster.ClusterID, cluster.TenantID, cluster.ProjectID).Clauses(clause.Locking{Strength: "UPDATE"}).Take(&current).Error
+		if err != nil {
 			return err
-		} else if owner != "" {
-			return fmt.Errorf("采集器租约已失效")
 		}
-		return s.collectorCheckpointRepo.Query(txCtx).CollectorCheckpoint.WithContext(txCtx).Clauses(clause.OnConflict{Columns: []clause.Column{{Name: "tenant_id"}, {Name: "project_id"}, {Name: "cluster_id"}, {Name: "api_group"}, {Name: "api_version"}, {Name: "kind"}, {Name: "namespace"}}, DoUpdates: clause.Assignments(values)}).Create(&checkpoint)
+		_, err = saveLockedCheckpoint(tx, cluster, apiGroup, apiVersion, kind, namespace, resourceVersion, owner, status, message, observedAt, resync)
+		return err
 	})
-}
-
-// assertCollectorLease 在投影写入事务中校验采集器仍持有当前集群租约。
-func (s *MonitorTask) assertCollectorLease(tx *gorm.DB, cluster clusterScope, owner string, now time.Time) error {
-	if owner == "" {
-		return nil
-	}
-	var lease models.CollectorCheckpoint
-	err := tx.Where("tenant_id=? AND project_id=? AND cluster_id=? AND kind=?", cluster.TenantID, cluster.ProjectID, cluster.ClusterID, "__cluster__").Clauses(clause.Locking{Strength: "UPDATE"}).Take(&lease).Error
-	if errors.Is(err, gorm.ErrRecordNotFound) || (err == nil && (lease.OwnerID != owner || !lease.LeaseUntil.After(now))) {
-		return fmt.Errorf("采集器租约已失效")
-	}
-	return err
 }
 
 // collectorCoverageComplete 判断一个集群的资源范围 checkpoint 是否全部可用于恢复投影。
@@ -167,6 +128,65 @@ func (s *MonitorTask) collectorCoverageComplete(ctx context.Context, cluster clu
 		}
 	}
 	return true, nil
+}
+
+// lockCollectionCluster 在写入前锁定集群，确保本次观测的连接配置和项目仍然有效。
+func lockCollectionCluster(tx *gorm.DB, cluster clusterRecord) error {
+	var current clusterRecord
+	err := tx.Table("cluster_info").Where(data.ActiveProjectCondition("cluster_info")).Where("id=? AND tenant_id=? AND project_id=? AND status=1 AND deleted_at=0", cluster.ID, cluster.TenantID, cluster.ProjectID).Clauses(clause.Locking{Strength: "UPDATE"}).Take(&current).Error
+	if err != nil {
+		return err
+	}
+	if current.CredentialID != cluster.CredentialID || current.AuthType != cluster.AuthType || current.ContextName != cluster.ContextName || current.APIServer != cluster.APIServer {
+		return fmt.Errorf("集群连接配置已更新")
+	}
+	return nil
+}
+
+// saveLockedCheckpoint 在集群行锁保护下校验租约，返回是否允许当前事务继续写入资源投影。
+func saveLockedCheckpoint(tx *gorm.DB, cluster clusterScope, apiGroup, apiVersion, kind, namespace, version, owner, status, message string, now time.Time, resync bool) (bool, error) {
+	const scope = "tenant_id=? AND project_id=? AND cluster_id=?"
+	var lease models.CollectorCheckpoint
+	err := tx.Where(scope+" AND kind=?", cluster.TenantID, cluster.ProjectID, cluster.ClusterID, "__cluster__").Clauses(clause.Locking{Strength: "UPDATE"}).Take(&lease).Error
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return false, err
+	}
+	active := lease.OwnerID != "" && lease.LeaseUntil.After(time.Now())
+	if owner != "" && (!active || lease.OwnerID != owner) {
+		return false, errors.New("采集器租约已失效")
+	}
+	// Helm 仅由全量轮询维护，不参与增量监听覆盖状态。
+	if apiGroup == "helm.storage" {
+		return true, nil
+	}
+	if owner == "" && active {
+		return false, nil
+	}
+	const condition = scope + " AND api_group=? AND api_version=? AND kind=? AND namespace=?"
+	args := []any{cluster.TenantID, cluster.ProjectID, cluster.ClusterID, apiGroup, apiVersion, kind, namespace}
+	var current models.CollectorCheckpoint
+	err = tx.Where(condition, args...).Order("id DESC").Clauses(clause.Locking{Strength: "UPDATE"}).Take(&current).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		checkpoint := models.CollectorCheckpoint{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ClusterID, APIGroup: apiGroup, APIVersion: apiVersion, Kind: kind, Namespace: namespace, ResourceVersion: version, OwnerID: owner, LeaseUntil: now, LastEventAt: &now, Status: status, ErrorMessage: message, CreatedAt: now, UpdatedAt: now}
+		if resync {
+			checkpoint.LastResyncAt = &now
+			checkpoint.ResyncCount = 1
+		}
+		return true, tx.Create(&checkpoint).Error
+	}
+	if err != nil {
+		return false, err
+	}
+	if owner == "" && current.LastEventAt != nil && current.LastEventAt.After(now) {
+		return false, nil
+	}
+	values := map[string]any{"resource_version": version, "owner_id": owner, "last_event_at": now, "updated_at": now, "status": status, "error_message": message}
+	if resync {
+		values["last_resync_at"] = now
+		values["resync_count"] = current.ResyncCount + 1
+	}
+	// 旧库可能只有普通索引，同一范围的历史重复记录同时推进。
+	return true, tx.Model(&models.CollectorCheckpoint{}).Where(condition, args...).Updates(values).Error
 }
 
 // collectionCheckpointStatus 将单个资源范围的读取结果映射为可持久化的 checkpoint 状态。

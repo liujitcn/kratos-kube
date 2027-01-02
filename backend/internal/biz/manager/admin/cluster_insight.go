@@ -8,6 +8,7 @@ import (
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-core/errorsx"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/projectscope"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
 	"gorm.io/gen"
@@ -227,7 +228,7 @@ func (s *ClusterInsightCase) clusterScope(ctx context.Context, clusterIDText str
 		return insightScope{}, errorsx.InvalidArgument("集群ID必须为有效正整数")
 	}
 	var query gen.Dao
-	query, err = projectQuery(ctx, s.BaseCase, s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.id=? AND c.status=1 AND c.deleted_at=0", clusterID)), "c")
+	query, err = projectscope.Query(ctx, s.BaseCase, s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.id=? AND c.status=1 AND c.deleted_at=0", clusterID)), "c")
 	if err != nil {
 		return insightScope{}, err
 	}

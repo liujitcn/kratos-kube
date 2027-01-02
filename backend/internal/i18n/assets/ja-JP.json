@@ -1816,5 +1816,29 @@
   },
   "legacy.error.0a9df642cb8d8e17": {
     "other": "アップグレード時間帯が終了しました。次の時間帯まで待機します。"
+  },
+  "legacy.error.4ce218874bc990ad": {
+    "other": "システム通知"
+  },
+  "legacy.error.ae92dd873d5bbedd": {
+    "other": "セキュリティ通知"
+  },
+  "legacy.error.5f151bdced73df6a": {
+    "other": "タスク通知"
+  },
+  "legacy.error.f98ea552c466cbb6": {
+    "other": "業務通知"
+  },
+  "legacy.error.200b4560bbf100ec": {
+    "other": "承認通知"
+  },
+  "legacy.error.ae5b1d8b2300c325": {
+    "other": "AI 自動化"
+  },
+  "legacy.error.74bf5da21e25e9e5": {
+    "other": "パスワードの再設定"
+  },
+  "legacy.error.97381527cfed94d5": {
+    "other": "アラート通知"
   }
 }

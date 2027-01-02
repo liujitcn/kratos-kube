@@ -8,7 +8,7 @@
       class="kube-detail-drawer"
       append-to-body
       destroy-on-close
-      @closed="actionResult = undefined"
+      @closed="resetDetail"
     >
       <component v-if="!actionResult && detail && config.detailComponent" :is="config.detailComponent" :row="detail" v-bind="config.title === 'resource_info' ? { scope, initialTab: config.initialDetailTab } : {}" />
       <el-descriptions direction="horizontal" v-else :column="actionResult ? 1 : 2" border>
@@ -24,7 +24,7 @@
       class="adaptive-dialog kube-field-form" width="min(960px, 95vw)" style="height: auto; max-height: calc(100dvh - 32px)"
       label-width="var(--kube-label-width)"
       label-position="right" append-to-body align-center destroy-on-close
-      :model="form" :fields="formFields" :confirm-loading="saving" @confirm="submit" @closed="clearForm"
+      :model="form" :fields="formFields" :confirm-loading="saving" @confirm="submit" @closed="!formVisible && clearForm()"
     >
       <template #submit_error>
         <el-alert :title="submitError" type="error" :closable="false" show-icon />
@@ -44,7 +44,8 @@
 
 <script setup lang="ts">
 import { computed, h, onMounted, reactive, ref, watch } from "vue";
-import { ElMessage, ElMessageBox } from "element-plus";
+import { ElMessage } from "element-plus";
+import { confirmAction, handleConfirmDismissal } from "@liujitcn/kratos-admin-core/utils";
 import { CirclePlus, Delete, EditPen, View } from "@element-plus/icons-vue";
 import { t } from "@liujitcn/kratos-admin-core";
 import { useAuthButtons } from "@liujitcn/kratos-admin-core/auth";
@@ -101,6 +102,8 @@ watch([namespaceScope, namespaceSearch], async ([selection, enabled], [previousS
   } catch { /* 请求层统一展示错误 */ }
 }, { immediate: true, flush: "sync" });
 
+let detailRevision = 0;
+let formRevision = 0;
 const detail = ref<Row>();
 const actionResult = ref<{ label: string; fields: Record<string, unknown> }>();
 const detailScope = computed(() => !actionResult.value && detail.value ? scope.label(detail.value) : "");
@@ -110,6 +113,14 @@ const hasScopeName = computed(() => pageRows.value.some(row => scope.label(row))
 const detailVisible = ref(false);
 const formVisible = ref(false);
 const manifestVisible = ref(false);
+watch(formVisible, opened => { if (!opened) formRevision++; }, { flush: "sync" });
+watch(detailVisible, opened => { if (!opened) detailRevision++; }, { flush: "sync" });
+watch(() => props.config, () => {
+  formRevision++;
+  detailRevision++;
+  formVisible.value = false;
+  detailVisible.value = false;
+});
 const form = reactive<Record<string, unknown>>({});
 const saving = ref(false);
 const submitError = ref("");
@@ -213,7 +224,13 @@ const formFields = computed<ProFormField[]>(() => {
   if (submitError.value) fields.push({ prop: "submit_error", label: "", component: "slot", itemProps: { labelWidth: "0" } });
   return fields;
 });
-function fieldLabel(key: string) { return t(`manager.kube.field.${key}`); }
+/** 异常项的分类、诊断编码与资源及集群同名字段含义不同。 */
+function fieldLabel(key: string) {
+  if (props.config.title === "issue" && (key === "category" || key === "code")) {
+    return t(`manager.kube.field.issue_${key}`);
+  }
+  return t(`manager.kube.field.${key}`);
+}
 /** 判断详情字段是否为结构化 JSON（对象或 JSON 字符串），用于套用代码块样式。 */
 function isStructuredValue(value: unknown) {
   if (value != null && typeof value === 'object') return true;
@@ -277,8 +294,10 @@ const columns = computed<ColumnProps[]>(() => {
       label: t(action.label), type: "primary" as const, link: true, icon: action.icon,
       hidden: scope => !BUTTONS.value[action.key] || (action.visible ? !action.visible(scope.row as Row) : false),
       onClick: async scope => {
+        if (!BUTTONS.value[action.key]) return;
+        const revision = ++detailRevision;
         const fields = await action.run(scope.row as Row);
-        if (fields) {
+        if (fields && revision === detailRevision && BUTTONS.value[action.key]) {
           actionResult.value = { label: action.label, fields };
           detailVisible.value = true;
         }
@@ -307,43 +326,60 @@ async function load(params: Partial<KubePageFilters> & { tenant_project_tree_val
 }
 /** 详情按需补全关联名称，编辑、操作始终读取原始记录。 */
 async function openDetail(id: string) {
+  const revision = ++detailRevision;
   const row = await props.config.get(id);
-  detail.value = props.config.title === "resource_info" ? row : await withDetailNames(row);
+  if (revision !== detailRevision) return;
+  const resolved = props.config.title === "resource_info" ? row : await withDetailNames(row);
+  if (revision !== detailRevision) return;
+  detail.value = resolved;
   actionResult.value = undefined;
   detailVisible.value = true;
+}
+function resetDetail() {
+  if (detailVisible.value) return;
+  detail.value = undefined;
+  actionResult.value = undefined;
 }
 function clearForm() {
   Object.keys(form).forEach(key => delete form[key]);
 }
 async function openForm(id?: string) {
   const edit = props.config.edit;
-  if (!edit) return;
-  const row = id ? (edit.prepare ? edit.prepare(await props.config.get(id)) : await props.config.get(id)) : {};
+  if (!edit || !canEdit.value) return;
+  const revision = ++formRevision;
+  const record = id ? await props.config.get(id) : undefined;
+  if (revision !== formRevision || !canEdit.value) return;
+  const row = record && edit.prepare ? edit.prepare(record) : record ?? {};
   submitError.value = "";
   clearForm();
   for (const [key, value] of Object.entries(edit.defaults)) form[key] = key in row ? row[key as keyof typeof row] : value;
   formVisible.value = true;
 }
 async function submit() {
-  if (!props.config.edit || saving.value) return;
+  if (!props.config.edit || !canEdit.value || !formVisible.value || saving.value) return;
+  const revision = formRevision;
   submitError.value = "";
   saving.value = true;
   try {
     await props.config.edit.save({ ...form });
-    formVisible.value = false;
+    if (revision === formRevision) formVisible.value = false;
     ElMessage.success(t("common.message.success"));
     table.value?.getTableList();
   } catch (error) {
+    if (revision !== formRevision) return;
     submitError.value = error instanceof Error && error.message ? error.message : t("common.message.system_error");
   } finally {
     saving.value = false;
   }
 }
 async function remove(id: string) {
-  if (!props.config.edit) return;
-  await ElMessageBox.confirm(t("manager.kube.confirm_delete"), t("common.action.delete"), { type: "warning" });
-  await props.config.edit.remove(id);
-  table.value?.getTableList();
+  const edit = props.config.edit;
+  if (!edit || !canDelete.value) return;
+  await confirmAction(`${t("manager.kube.confirm_delete")} (#${id})`, { title: t("common.action.delete") }).then(async () => {
+    if (edit !== props.config.edit || !canDelete.value) return;
+    await edit.remove(id);
+    table.value?.getTableList();
+  }, handleConfirmDismissal);
 }
 </script>
 

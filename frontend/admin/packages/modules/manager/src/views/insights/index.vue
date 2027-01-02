@@ -29,6 +29,7 @@
 import { computed, h, onMounted, ref, watch } from "vue";
 import { ElTag } from "element-plus";
 import { t } from "@liujitcn/kratos-admin-core";
+import { coverageReason } from "../../components/shared/enums";
 import { useRoute } from "vue-router";
 import ProTable from "@liujitcn/kratos-admin-core/components/ProTable";
 import type { ColumnProps, ProTableInstance, SearchRenderScope } from "@liujitcn/kratos-admin-core/components/ProTable/interface";
@@ -171,7 +172,8 @@ const activeColumns = computed<ColumnProps[]>(() => {
 
 const coverageMessage = computed(() => {
   if (!coverage.value) return "";
-  const reason = coverage.value.limited_by ? ` (${coverage.value.limited_by})` : "";
+  const label = coverageReason(coverage.value.limited_by);
+  const reason = label ? ` (${label})` : "";
   if (coverage.value.rbac_withheld) return `${t("manager.kube.insight.rbac_withheld")}${reason}`;
   if (coverage.value.stale) return `${t("manager.kube.insight.stale")}${reason}`;
   if (coverage.value.truncated) return `${t("manager.kube.insight.truncated")}${reason}`;

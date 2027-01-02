@@ -62,6 +62,13 @@ function enumGroup(table: string, field: string) {
 
 /** 返回固定枚举的国际化键选项，供表单配置复用。 */
 export function enumOptionKeys(table: string, field: string) {
+  if (table === "issue" && field === "category") {
+    return [
+      { value: 1, label: "manager.kube.issue_category.resource_health" },
+      { value: 2, label: "manager.kube.issue_category.alert" },
+      { value: 3, label: "manager.kube.issue_category.assessment" }
+    ];
+  }
   const group = enumGroup(table, field);
   if (!group) return undefined;
   return Array.from({ length: values[group] + 1 }, (_, value) => ({ value, label: `manager.kube.enum.${group}.${value}` }));

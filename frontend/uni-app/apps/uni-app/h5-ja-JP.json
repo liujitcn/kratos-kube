@@ -1,0 +1,10 @@
+{
+  "uni.picker.cancel": "キャンセル",
+  "uni.picker.done": "完了",
+  "uni.showActionSheet.cancel": "キャンセル",
+  "uni.showModal.cancel": "キャンセル",
+  "uni.showModal.confirm": "確認",
+  "uni.setClipboardData.success": "コピーしました",
+  "uni.setClipboardData.fail": "コピーできませんでした。手動でコピーしてください",
+  "uni.getClipboardData.fail": "読み取れませんでした。手動で貼り付けてください"
+}

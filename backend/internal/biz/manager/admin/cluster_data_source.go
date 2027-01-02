@@ -13,6 +13,7 @@ import (
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	commonv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/common/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/biz/datasource"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/projectscope"
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
@@ -188,7 +189,7 @@ func (s *ClusterDataSourceCase) QueryClusterCost(ctx context.Context, req *admin
 		return nil, errorsx.InvalidArgument("成本查询时间范围无效")
 	}
 	query := new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c").Select(field.NewUnsafeFieldRaw(`c.id AS cluster_id, c.tenant_id, c.project_id, c.name AS cluster_name, COALESCE(d.id,0) AS source_id, COALESCE(d.name,'') AS name, COALESCE(d.credential_id,0) AS credential_id, COALESCE(d.endpoint,'') AS endpoint, COALESCE(d.cluster_label,'') AS cluster_label, COALESCE(d.cluster_label_value,'') AS cluster_label_value, COALESCE(d.cluster_scope_type,0) AS cluster_scope_type, COALESCE(d.status=1 AND c.status=1,0) AS enabled`)).LeftJoin(s.clusterDataSourceRepo.Query(ctx).ClusterDataSource.As("d"), field.NewUnsafeFieldRaw("c.id=d.cluster_id AND c.tenant_id=d.tenant_id AND d.source_type=2 AND d.deleted_at=0")).Where(field.NewUnsafeFieldRaw("c.deleted_at=0"))
-	query, err = projectQuery(ctx, s.BaseCase, query, "c")
+	query, err = projectscope.Query(ctx, s.BaseCase, query, "c")
 	if err != nil {
 		return nil, err
 	}

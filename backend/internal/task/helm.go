@@ -95,8 +95,8 @@ func readHelm(ctx context.Context, kube kubernetes.Interface, config *rest.Confi
 }
 
 // collectHelm 保存 Helm 发布状态观测结果。
-func (s *MonitorTask) collectHelm(ctx context.Context, cluster clusterRecord, kube kubernetes.Interface, config *rest.Config, now time.Time) error {
+func (s *MonitorTask) collectHelm(ctx context.Context, cluster clusterRecord, kube kubernetes.Interface, config *rest.Config, now time.Time, owner string) error {
 	collection := readHelm(ctx, kube, config)
-	_, err := s.saveCollection(ctx, cluster, collection, resourceObservation{}, now)
+	_, err := s.saveCollectionWithOwner(ctx, cluster, collection, resourceObservation{}, now, owner, false)
 	return err
 }

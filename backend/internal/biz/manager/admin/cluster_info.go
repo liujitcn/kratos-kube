@@ -2,7 +2,6 @@ package admin
 
 import (
 	"context"
-	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -10,10 +9,10 @@ import (
 	"github.com/liujitcn/kratos-core/biz"
 	"github.com/liujitcn/kratos-core/errorsx"
 	authdata "github.com/liujitcn/kratos-kit/auth/data"
-	"github.com/liujitcn/kratos-kit/database/gorm"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/app"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/projectscope"
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
@@ -62,7 +61,7 @@ func NewClusterInfoCase(
 
 // OptionClusterInfo 查询项目范围内的集群选项，供实时及历史记录筛选。
 func (s *ClusterInfoCase) OptionClusterInfo(ctx context.Context) (*adminv1.OptionClusterInfoResponse, error) {
-	query, err := projectQuery(ctx, s.BaseCase, new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c"), "c")
+	query, err := projectscope.Query(ctx, s.BaseCase, new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c"), "c")
 	if err != nil {
 		return nil, err
 	}
@@ -88,7 +87,7 @@ func (s *ClusterInfoCase) PageClusterInfo(ctx context.Context, req *adminv1.Page
 		ids = append(ids, row.Id)
 	}
 	var query gen.Dao
-	query, err = projectQuery(ctx, s.BaseCase, new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.id IN ? AND c.deleted_at=0", ids)), "c")
+	query, err = projectscope.Query(ctx, s.BaseCase, new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.id IN ? AND c.deleted_at=0", ids)), "c")
 	if err != nil {
 		return nil, err
 	}
@@ -102,7 +101,7 @@ func (s *ClusterInfoCase) PageClusterInfo(ctx context.Context, req *adminv1.Page
 
 // ListClusterOverview 查询启用集群的监控汇总信息。
 func (s *ClusterInfoCase) ListClusterOverview(ctx context.Context, req *adminv1.ListClusterOverviewRequest) (*adminv1.ListClusterOverviewResponse, error) {
-	query, err := projectQuery(ctx, s.BaseCase, new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.status=1 AND c.deleted_at=0")), "c")
+	query, err := projectscope.Query(ctx, s.BaseCase, new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.status=1 AND c.deleted_at=0")), "c")
 	if err != nil {
 		return nil, err
 	}
@@ -141,7 +140,7 @@ func (s *ClusterInfoCase) SaveClusterInfo(ctx context.Context, req *adminv1.Save
 	if err != nil {
 		return nil, err
 	}
-	if req.AuthType == 2 && (!isPlatformAdmin(identity) || req.CredentialId != "") {
+	if req.AuthType == 2 && (!projectscope.IsPlatformAdmin(identity) || req.CredentialId != "") {
 		return nil, errorsx.PermissionDenied("集群内配置仅允许平台管理员设置，且无需凭据")
 	}
 	id := req.Id
@@ -363,48 +362,6 @@ func (s *ClusterInfoCase) terminateClusterAlerts(ctx context.Context, tenantID i
 	return err
 }
 
-// projectAllowed 验证目标项目是否在用户的授权范围内。
-func projectAllowed(identity *authdata.UserTokenPayload, tenant, project int64) bool {
-	if identity.UserId <= 0 {
-		return false
-	}
-	if isPlatformAdmin(identity) {
-		return true
-	}
-	for _, scope := range identity.TenantProjects {
-		if scope.TenantId == tenant && (slices.Contains(scope.ProjectId, int64(0)) || slices.Contains(scope.ProjectId, project)) {
-			return true
-		}
-	}
-	return false
-}
-
-// projectQuery 将认证声明中的租户项目权限转换成数据库查询条件。
-func projectQuery(ctx context.Context, baseCase *biz.BaseCase, query gen.Dao, alias string) (gen.Dao, error) {
-	identity, err := baseCase.GetAuthInfo(ctx)
-	if err != nil || identity == nil || identity.UserId <= 0 {
-		return nil, errorsx.Unauthenticated("用户认证失败")
-	}
-	query = query.Where(field.NewUnsafeFieldRaw(data.ActiveProjectCondition(alias)))
-	if isPlatformAdmin(identity) {
-		return query, nil
-	}
-	conditions := []field.Expr{field.NewUnsafeFieldRaw("1=0")}
-	for _, scope := range identity.TenantProjects {
-		if slices.Contains(scope.ProjectId, int64(0)) {
-			conditions = append(conditions, field.NewUnsafeFieldRaw(alias+".tenant_id=?", scope.TenantId))
-		} else if len(scope.ProjectId) > 0 {
-			conditions = append(conditions, field.NewUnsafeFieldRaw(alias+".tenant_id=? AND "+alias+".project_id IN ?", scope.TenantId, scope.ProjectId))
-		}
-	}
-	return query.Where(field.Or(conditions...)), nil
-}
-
-// isPlatformAdmin 判断底座平台管理角色。
-func isPlatformAdmin(identity *authdata.UserTokenPayload) bool {
-	return identity.TenantCode == gorm.DefaultTenantCode && (identity.RoleCode == "super" || identity.RoleCode == "admin")
-}
-
 // pageFilter 描述内部业务表分页筛选条件。
 type pageFilter struct {
 	TenantId                string
@@ -457,7 +414,7 @@ func readQuery(ctx context.Context, baseCase *biz.BaseCase, dao gen.Dao, cluster
 	if spec.softDelete {
 		query = query.Where(field.NewUnsafeFieldRaw("r.deleted_at=0"))
 	}
-	return projectQuery(ctx, baseCase, query, alias)
+	return projectscope.Query(ctx, baseCase, query, alias)
 }
 
 // pageRows 查询业务表的分页数据。

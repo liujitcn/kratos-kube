@@ -13,13 +13,8 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 )
 
-// saveCollection 在同一事务内保存范围覆盖、资源摘要及观测版本。
-func (s *MonitorTask) saveCollection(ctx context.Context, cluster clusterRecord, collection inventory.Collection, observation resourceObservation, now time.Time) (int, error) {
-	return s.saveCollectionWithOwner(ctx, cluster, collection, observation, now, "")
-}
-
 // saveCollectionWithOwner 在采集器租约约束下保存范围覆盖、资源摘要及观测版本。
-func (s *MonitorTask) saveCollectionWithOwner(ctx context.Context, cluster clusterRecord, collection inventory.Collection, observation resourceObservation, now time.Time, owner string) (int, error) {
+func (s *MonitorTask) saveCollectionWithOwner(ctx context.Context, cluster clusterRecord, collection inventory.Collection, observation resourceObservation, now time.Time, owner string, resync bool) (int, error) {
 	selection := collection.Selection.Resource
 	gvr := selection.GVR
 	scope := 1
@@ -33,27 +28,35 @@ func (s *MonitorTask) saveCollectionWithOwner(ctx context.Context, cluster clust
 		if collection.Reason() == "Forbidden" || collection.Reason() == "Unauthorized" {
 			coverage["status"] = 4
 		}
-		var err error
-		err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-			err = s.assertCollectorLease(tx, clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}, owner, now)
-			if err != nil {
-				return err
-			}
-			return tx.Table("resource_collection").Clauses(clause.OnConflict{DoUpdates: clause.Assignments(coverage)}).Create(coverage).Error
-		})
-		return 7, err
+	} else {
+		coverage["resource_version"] = collection.ResourceVersion
+		coverage["last_synced_at"] = now
 	}
-	coverage["resource_version"] = collection.ResourceVersion
-	coverage["last_synced_at"] = now
 	worst := 1
 	var err error
 	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		err = s.assertCollectorLease(tx, clusterScope{TenantID: cluster.TenantID, ProjectID: cluster.ProjectID, ClusterID: cluster.ID}, owner, now)
+		err = lockCollectionCluster(tx, cluster)
 		if err != nil {
 			return err
 		}
-		err = tx.Table("resource_collection").Clauses(clause.OnConflict{DoUpdates: clause.Assignments(coverage)}).Create(coverage).Error
+		status, message := collectionCheckpointStatus(collection)
+		var write bool
+		write, err = saveLockedCheckpoint(tx, clusterScope{cluster.TenantID, cluster.ProjectID, cluster.ID}, gvr.Group, gvr.Version, selection.Kind, collection.Selection.Namespace, collection.ResourceVersion, owner, status, message, now, resync)
 		if err != nil {
+			return err
+		}
+		if !write {
+			// 轮询可以继续计算集群健康度，但不能覆盖监听已经提交的快照。
+			for _, obj := range collection.Items {
+				state, _, _ := resourceSummary(obj, observation)
+				if state == 3 || state == 4 {
+					worst = max(worst, state)
+				}
+			}
+			return nil
+		}
+		err = tx.Table("resource_collection").Clauses(clause.OnConflict{DoUpdates: clause.Assignments(coverage)}).Create(coverage).Error
+		if err != nil || collection.Err != nil {
 			return err
 		}
 		for _, obj := range collection.Items {
@@ -76,6 +79,9 @@ func (s *MonitorTask) saveCollectionWithOwner(ctx context.Context, cluster clust
 		}
 		return tx.Table("resource_info").Where(condition, args...).Update("removed_at", now).Error
 	})
+	if collection.Err != nil {
+		return 7, err
+	}
 	return worst, err
 }
 

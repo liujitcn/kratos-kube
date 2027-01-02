@@ -48,10 +48,7 @@ func NewMetricsCase(
 
 // GetMetricTrend 查询授权集群已配置的 Prometheus 指标，使用固定查询表达式。
 func (s *MetricsCase) GetMetricTrend(ctx context.Context, req *appv1.GetMetricTrendRequest) (*appv1.GetMetricTrendResponse, error) {
-	ids, err := authorizedClusters(ctx, s.BaseCase, s.clusterInfoRepo, false)
-	if err != nil {
-		return nil, err
-	}
+	var err error
 	podScope, nodeScope, volumeScope := "", "", ""
 	clusterID := req.GetClusterId()
 	if req.GetResourceId() != "" {
@@ -72,7 +69,7 @@ func (s *MetricsCase) GetMetricTrend(ctx context.Context, req *appv1.GetMetricTr
 			if resource.Kind == "Pod" {
 				names = []string{resource.Name}
 			} else {
-				err = new(s.resourceInfoRepo.Query(ctx).ResourceInfo.WithContext(ctx).DO).Unscoped().Where(field.NewUnsafeFieldRaw("cluster_id=? AND namespace=? AND api_group='' AND kind='Pod' AND removed_at IS NULL AND JSON_CONTAINS(summary, JSON_QUOTE(?), '$.ancestor_uids')", clusterID, resource.Namespace, resource.ResourceUid)).Limit(1001).Pluck(field.NewField("", "name"), &names)
+				err = new(s.resourceInfoRepo.Query(ctx).ResourceInfo.WithContext(ctx).DO).Unscoped().Where(field.NewUnsafeFieldRaw("cluster_id=? AND tenant_id=(SELECT tenant_id FROM cluster_info WHERE id=?) AND namespace=? AND api_group='' AND kind='Pod' AND removed_at IS NULL AND JSON_CONTAINS(summary, JSON_QUOTE(?), '$.ancestor_uids')", clusterID, clusterID, resource.Namespace, resource.ResourceUid)).Limit(1001).Pluck(field.NewField("", "name"), &names)
 				if err != nil {
 					return nil, err
 				}
@@ -91,7 +88,11 @@ func (s *MetricsCase) GetMetricTrend(ctx context.Context, req *appv1.GetMetricTr
 			return &appv1.GetMetricTrendResponse{}, nil
 		}
 	}
-	query := new(s.clusterDataSourceRepo.Query(ctx).ClusterDataSource.WithContext(ctx).DO).Unscoped().As("d").Select(field.NewUnsafeFieldRaw("d.cluster_id, d.tenant_id, c.project_id, c.name AS cluster_name, COALESCE(d.credential_id,0) AS credential_id,d.endpoint,d.cluster_label,d.cluster_label_value,d.cluster_scope_type")).Join(s.clusterInfoRepo.Query(ctx).ClusterInfo.As("c"), field.NewUnsafeFieldRaw("c.id=d.cluster_id AND c.tenant_id=d.tenant_id")).Where(field.NewUnsafeFieldRaw("d.cluster_id IN ? AND d.source_type=1 AND d.status=1 AND d.deleted_at=0", ids))
+	query := new(s.clusterDataSourceRepo.Query(ctx).ClusterDataSource.WithContext(ctx).DO).Unscoped().As("d").Select(field.NewUnsafeFieldRaw("d.cluster_id, d.tenant_id, c.project_id, c.name AS cluster_name, COALESCE(d.credential_id,0) AS credential_id,d.endpoint,d.cluster_label,d.cluster_label_value,d.cluster_scope_type")).Join(s.clusterInfoRepo.Query(ctx).ClusterInfo.As("c"), field.NewUnsafeFieldRaw("c.id=d.cluster_id AND c.tenant_id=d.tenant_id")).Where(field.NewUnsafeFieldRaw("d.source_type=1 AND d.status=1 AND d.deleted_at=0"))
+	query, err = clusterQuery(ctx, s.BaseCase, query, false)
+	if err != nil {
+		return nil, err
+	}
 	if clusterID != "" {
 		query = query.Where(field.NewUnsafeFieldRaw("d.cluster_id=?", clusterID))
 	}

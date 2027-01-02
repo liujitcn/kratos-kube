@@ -2,14 +2,10 @@ package app
 
 import (
 	"context"
-	"slices"
 
 	"github.com/liujitcn/kratos-core/biz"
-	"github.com/liujitcn/kratos-core/errorsx"
-	authdata "github.com/liujitcn/kratos-kit/auth/data"
-	"github.com/liujitcn/kratos-kit/database/gorm"
 	appv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/app/v1"
-	"github.com/liujitcn/kratos-kube/backend/internal/data"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/projectscope"
 	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"gorm.io/gen"
 	"gorm.io/gen/field"
@@ -37,11 +33,10 @@ func NewClusterInfoCase(
 
 // ListCluster 查询当前用户可访问的集群概况。
 func (s *ClusterInfoCase) ListCluster(ctx context.Context, req *appv1.ListClusterRequest) (*appv1.ListClusterResponse, error) {
-	clusters, err := authorizedClusters(ctx, s.BaseCase, s.clusterInfoRepo, false)
+	query, err := clusterQuery(ctx, s.BaseCase, new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c"), false)
 	if err != nil {
 		return nil, err
 	}
-	query := new(s.clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().As("c").Where(field.NewUnsafeFieldRaw("c.id IN ?", clusters))
 	if req.GetClusterId() != "" {
 		query = query.Where(field.NewUnsafeFieldRaw("c.id=?", req.GetClusterId()))
 	}
@@ -75,41 +70,10 @@ func QueryClusterOverview(ctx context.Context, clusterStatusRepo *gendata.Cluste
 	return &appv1.ListClusterResponse{Clusters: items}, nil
 }
 
-// authorizedClusters 按登录身份的租户项目权限过滤集群，历史观测可包含退役集群。
-func authorizedClusters(ctx context.Context, baseCase *biz.BaseCase, clusterInfoRepo *gendata.ClusterInfoRepository, includeRetired bool) ([]int64, error) {
-	identity, err := baseCase.GetAuthInfo(ctx)
-	if err != nil || identity == nil || identity.UserId <= 0 {
-		return nil, errorsx.Unauthenticated("用户认证失败")
-	}
-	var clusters []struct {
-		ID, TenantID, ProjectID int64
-	}
-	query := new(clusterInfoRepo.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped().Select(field.NewUnsafeFieldRaw("id, tenant_id, project_id")).Where(field.NewUnsafeFieldRaw(data.ActiveProjectCondition("cluster_info")))
+// clusterQuery 在读取观测数据的同一条 SQL 内校验集群归属，历史查询允许查看退役集群。
+func clusterQuery(ctx context.Context, baseCase *biz.BaseCase, query gen.Dao, includeRetired bool) (gen.Dao, error) {
 	if !includeRetired {
-		query = query.Where(field.NewUnsafeFieldRaw("status = 1 AND deleted_at = 0"))
+		query = query.Where(field.NewUnsafeFieldRaw("c.status=1 AND c.deleted_at=0"))
 	}
-	err = query.Scan(&clusters)
-	if err != nil {
-		return nil, err
-	}
-	ids := make([]int64, 0, len(clusters))
-	for _, cluster := range clusters {
-		if allowsProject(identity, cluster.TenantID, cluster.ProjectID) {
-			ids = append(ids, cluster.ID)
-		}
-	}
-	return ids, nil
-}
-
-// allowsProject 依据认证声明判断用户的集群项目访问权限。
-func allowsProject(identity *authdata.UserTokenPayload, tenantID, projectID int64) bool {
-	if identity.TenantCode == gorm.DefaultTenantCode && (identity.RoleCode == "super" || identity.RoleCode == "admin") {
-		return true
-	}
-	for _, scope := range identity.TenantProjects {
-		if scope.TenantId == tenantID && (slices.Contains(scope.ProjectId, int64(0)) || slices.Contains(scope.ProjectId, projectID)) {
-			return true
-		}
-	}
-	return false
+	return projectscope.Query(ctx, baseCase, query, "c")
 }

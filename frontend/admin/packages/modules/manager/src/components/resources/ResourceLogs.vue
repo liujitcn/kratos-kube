@@ -14,7 +14,8 @@
   </div>
   <el-alert v-if="truncated" :title="t('manager.kube.logs_truncated')" type="warning" :closable="false" />
   <div v-loading="loading">
-    <pre v-if="text.trim()" class="logs">{{ text }}</pre>
+    <el-alert v-if="failed" :title="t('common.message.system_error')" type="error" :closable="false" show-icon />
+    <pre v-else-if="text.trim()" class="logs">{{ text }}</pre>
     <el-empty v-else-if="!loading" :image-size="64" />
   </div>
 </template>
@@ -35,6 +36,7 @@ const previous = ref(false);
 const containers = ref<string[]>([]);
 const text = ref('');
 const loading = ref(false);
+const failed = ref(false);
 const truncated = ref(false);
 let searchRevision = 0;
 
@@ -59,6 +61,7 @@ async function selectPod() {
 async function loadLogs() {
   if (!podId.value || loading.value) return;
   loading.value = true;
+  failed.value = false;
   text.value = '';
   truncated.value = false;
   try {
@@ -67,6 +70,8 @@ async function loadLogs() {
     container.value = result.container;
     text.value = result.text;
     truncated.value = result.truncated;
+  } catch {
+    failed.value = true;
   } finally { loading.value = false; }
 }
 onMounted(() => props.row.kind === 'Pod' ? loadLogs() : loadPods());

@@ -24,6 +24,29 @@ UPDATE `base_config` SET `value` = '<h2>Kratos Kube 服务条款</h2><p>欢迎�
 UPDATE `base_config` SET `value` = 'digit', `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 1250 AND `site` = 3 AND `key` = 'captchaType' AND `deleted_at` = 0;
 
 -- base_i18n 国际化翻译
+UPDATE `base_i18n` SET `name` = 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.' WHERE `target_key` = 'base_config.value' AND `target_id` = 1100 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.' WHERE `target_key` = 'base_config.value' AND `target_id` = 1100 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = 'Copyright © 2025 - 2030 Kratos Kube All Rights Reserved.' WHERE `target_key` = 'base_config.value' AND `target_id` = 1100 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'Cloud Native Cluster Management Platform' WHERE `target_key` = 'base_config.value' AND `target_id` = 1120 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = '雲端原生叢集管理平臺' WHERE `target_key` = 'base_config.value' AND `target_id` = 1120 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = 'クラウドネイティブクラスター管理プラットフォーム' WHERE `target_key` = 'base_config.value' AND `target_id` = 1120 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'Kratos Kube' WHERE `target_key` = 'base_config.value' AND `target_id` = 1140 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = 'Kratos Kube' WHERE `target_key` = 'base_config.value' AND `target_id` = 1140 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = 'Kratos Kube' WHERE `target_key` = 'base_config.value' AND `target_id` = 1140 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'Cloud Native Cluster Management Platform' WHERE `target_key` = 'base_config.value' AND `target_id` = 1200 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = '雲端原生叢集管理平臺' WHERE `target_key` = 'base_config.value' AND `target_id` = 1200 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = 'クラウドネイティブクラスター管理プラットフォーム' WHERE `target_key` = 'base_config.value' AND `target_id` = 1200 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'Cloud Native Cluster Management Platform' WHERE `target_key` = 'base_config.value' AND `target_id` = 1210 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = '雲端原生叢集管理平臺' WHERE `target_key` = 'base_config.value' AND `target_id` = 1210 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = 'クラウドネイティブクラスター管理プラットフォーム' WHERE `target_key` = 'base_config.value' AND `target_id` = 1210 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = '<h2>Kratos Kube Privacy Policy</h2><p>Thank you for using Kratos Kube. We value and protect your personal information and process it only as necessary for account sign-in, cluster operations, and alert notifications.</p><h3>1. Use of Information</h3><p>We use your information in accordance with applicable laws, regulations, and this policy. We do not use it for unrelated purposes.</p><h3>2. Your Rights</h3><p>You may access, correct, or delete your personal information as permitted by law, or contact us through the channels published in the application.</p>' WHERE `target_key` = 'base_config.value' AND `target_id` = 1230 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = '<h2>Kratos Kube 隱私政策</h2><p>感謝您使用 Kratos Kube。我們重視並保護您的個人資訊，僅在提供帳號登入、叢集維運和告警通知所必需的範圍內處理相關資訊。</p><h3>一、資訊使用</h3><p>我們會按照法律法規和本協議約定使用您的資訊，不會將其用於無關目的。</p><h3>二、您的權利</h3><p>您可以依法查詢、更正、刪除個人資訊，或透過應用程式內公布的管道聯絡我們。</p>' WHERE `target_key` = 'base_config.value' AND `target_id` = 1230 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '<h2>Kratos Kube プライバシーポリシー</h2><p>Kratos Kube をご利用いただきありがとうございます。当サービスはお客様の個人情報を尊重し、保護します。アカウントへのログイン、クラスターの運用管理、アラート通知に必要な範囲でのみ個人情報を取り扱います。</p><h3>1. 情報の利用</h3><p>法令および本ポリシーに従ってお客様の情報を利用し、無関係な目的には利用しません。</p><h3>2. お客様の権利</h3><p>お客様は法令に基づき個人情報の開示、訂正、削除を求めることができます。また、アプリ内に掲載された窓口からお問い合わせいただけます。</p>' WHERE `target_key` = 'base_config.value' AND `target_id` = 1230 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = '<h2>Kratos Kube Terms of Service</h2><p>Welcome to Kratos Kube. Please read and understand these terms before using the application. By using its services, you agree to comply with these terms and related rules.</p><h3>1. Use of Services</h3><p>Please use the features lawfully and in accordance with the instructions shown in the application. Do not use the application for unlawful activities or activities that infringe the rights of others.</p><h3>2. Changes to the Terms</h3><p>We may update these terms in response to business or regulatory changes and display the updated terms in the application.</p>' WHERE `target_key` = 'base_config.value' AND `target_id` = 1240 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = '<h2>Kratos Kube 服務條款</h2><p>歡迎使用 Kratos Kube。使用本應用程式前，請您閱讀並理解本協議。您開始使用應用程式服務，即表示同意遵守本協議及相關規則。</p><h3>一、服務使用</h3><p>請您依法、合規並按照頁面提示使用各項功能，不得利用本應用程式從事違法或損害他人權益的活動。</p><h3>二、協議變更</h3><p>我們會根據業務和法律法規變化更新本協議，並在應用程式內向您展示更新後的內容。</p>' WHERE `target_key` = 'base_config.value' AND `target_id` = 1240 AND `locale` = 'zh-TW';
+UPDATE `base_i18n` SET `name` = '<h2>Kratos Kube 利用規約</h2><p>Kratos Kube へようこそ。アプリをご利用になる前に、本規約をお読みいただき、内容をご理解ください。サービスの利用を開始することで、本規約および関連するルールに同意したものとします。</p><h3>1. サービスの利用</h3><p>法令および画面の案内に従って各機能をご利用ください。違法行為や他者の権利を侵害する行為に本アプリを利用することは禁止されています。</p><h3>2. 規約の変更</h3><p>事業や法令の変更に応じて本規約を更新し、更新後の内容をアプリ内に表示します。</p>' WHERE `target_key` = 'base_config.value' AND `target_id` = 1240 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'Prefer not to say' WHERE `target_key` = 'base_dict_item.label' AND `target_id` = 12501 AND `locale` = 'en-US';
+UPDATE `base_i18n` SET `name` = '非公開' WHERE `target_key` = 'base_dict_item.label' AND `target_id` = 12501 AND `locale` = 'ja-JP';
 UPDATE `base_i18n` SET `name` = '运维总览' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 10010000 AND `locale` = 'zh-CN';
 UPDATE `base_i18n` SET `name` = 'Operations overview' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 10010000 AND `locale` = 'en-US';
 UPDATE `base_i18n` SET `name` = '運維總覽' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 10010000 AND `locale` = 'zh-TW';
@@ -40,6 +63,7 @@ UPDATE `base_i18n` SET `name` = '集群授权' WHERE `target_key` = 'base_menu.m
 UPDATE `base_i18n` SET `name` = 'Cluster Access' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 20050500 AND `locale` = 'en-US';
 UPDATE `base_i18n` SET `name` = '叢集授權' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 20050500 AND `locale` = 'zh-TW';
 UPDATE `base_i18n` SET `name` = 'クラスター権限' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 20050500 AND `locale` = 'ja-JP';
+UPDATE `base_i18n` SET `name` = 'マイページ' WHERE `target_key` = 'base_menu.meta.title' AND `target_id` = 99100000 AND `locale` = 'ja-JP';
 
 -- base_menu 菜单
 UPDATE `base_menu` SET `meta` = JSON_SET(`meta`, '$.always_show', true), `updated_by` = 1, `updated_at` = CURRENT_TIMESTAMP(3) WHERE `id` = 10000000 AND `deleted_at` = 0;

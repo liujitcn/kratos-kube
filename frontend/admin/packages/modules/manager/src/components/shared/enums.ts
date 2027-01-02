@@ -41,3 +41,25 @@ export function enumLabel(table:string, field:string, value:unknown) {
   }
   return enumOptions(table,field)?.find(option => option.value === Number(value))?.label;
 }
+
+const coverageReasonKeys = new Map([
+  ['permission_denied', 'manager.kube.enum.collection.4'],
+  ['no_data', 'manager.kube.insight.status.no_data'],
+  ['collector_not_initialized', 'manager.kube.coverage.collector_not_initialized'],
+  ['interrupted', 'manager.kube.coverage.interrupted'],
+  ['resync_required', 'manager.kube.coverage.resync_required'],
+  ['resource_projection_missing', 'manager.kube.coverage.resource_projection_missing'],
+  ['page_size', 'manager.kube.coverage.page_size'],
+  ['source_coverage', 'manager.kube.coverage.source_coverage'],
+  ['stale_source', 'manager.kube.coverage.stale_source'],
+  ['insight_store_unavailable', 'manager.kube.coverage.insight_store_unavailable'],
+  ['max_items', 'manager.kube.coverage.max_items'],
+  ['max_bytes', 'manager.kube.coverage.max_bytes'],
+  ['source_limit', 'manager.kube.coverage.source_limit'],
+]);
+
+/** 按当前语言显示拓扑、洞察及异常证据的覆盖限制，未知编码由页面使用通用提示。 */
+export function coverageReason(code?: string) {
+  const key = coverageReasonKeys.get(code ?? '');
+  return key ? t(key) : '';
+}

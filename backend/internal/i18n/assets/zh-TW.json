@@ -1816,5 +1816,29 @@
   },
   "legacy.error.0a9df642cb8d8e17": {
     "other": "升級時段已結束，等待下一個時段"
+  },
+  "legacy.error.4ce218874bc990ad": {
+    "other": "系統訊息"
+  },
+  "legacy.error.ae92dd873d5bbedd": {
+    "other": "安全訊息"
+  },
+  "legacy.error.5f151bdced73df6a": {
+    "other": "任務訊息"
+  },
+  "legacy.error.f98ea552c466cbb6": {
+    "other": "業務訊息"
+  },
+  "legacy.error.200b4560bbf100ec": {
+    "other": "審批訊息"
+  },
+  "legacy.error.ae5b1d8b2300c325": {
+    "other": "AI 自動化"
+  },
+  "legacy.error.74bf5da21e25e9e5": {
+    "other": "密碼找回"
+  },
+  "legacy.error.97381527cfed94d5": {
+    "other": "告警訊息"
   }
 }

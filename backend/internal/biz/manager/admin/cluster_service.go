@@ -26,6 +26,7 @@ import (
 	"github.com/liujitcn/kratos-kit/secretcrypto"
 	adminv1 "github.com/liujitcn/kratos-kube/backend/api/gen/go/manager/admin/v1"
 	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/admin/upgrade"
+	"github.com/liujitcn/kratos-kube/backend/internal/biz/manager/projectscope"
 	"github.com/liujitcn/kratos-kube/backend/internal/data"
 	gendata "github.com/liujitcn/kratos-kube/backend/internal/data/gen/data"
 	"github.com/liujitcn/kratos-kube/backend/internal/data/gen/models"
@@ -101,20 +102,49 @@ var clusterServiceRead = readSpec{table: models.TableNameClusterService, project
 // PageClusterService 分页查询授权项目中的平台应用。
 func (s *ClusterServiceCase) PageClusterService(ctx context.Context, req *adminv1.PageClusterServiceRequest) (*adminv1.PageClusterServiceResponse, error) {
 	query := s.services.Query(ctx).ClusterService
-	rows, total, err := pageRows[adminv1.ClusterService](ctx, s.BaseCase, new(query.WithContext(ctx).DO).Unscoped(), s.clusters, clusterServiceRead, pageFilter{TenantId: req.TenantId, ProjectId: req.ProjectId, Keyword: req.Keyword, PageNum: int64(req.PageNum), PageSize: int64(req.PageSize)})
+	spec := clusterServiceRead
+	spec.projection += ", (SELECT v.version FROM cluster_service_version v WHERE v.cluster_service_id=r.id AND v.status=2 AND v.deleted_at=0 ORDER BY v.id DESC LIMIT 1) AS latest_version"
+	rows, total, err := pageRows[adminv1.ClusterService](ctx, s.BaseCase, new(query.WithContext(ctx).DO).Unscoped(), s.clusters, spec, pageFilter{TenantId: req.TenantId, ProjectId: req.ProjectId, Keyword: req.Keyword, PageNum: int64(req.PageNum), PageSize: int64(req.PageSize)})
 	if err != nil {
 		return nil, err
 	}
-	for _, row := range rows {
-		var detail *adminv1.ClusterServiceDetail
-		detail, err = s.GetClusterService(ctx, &adminv1.GetClusterServiceRequest{Id: row.Id})
-		if err != nil {
-			return nil, err
-		}
-		row.LatestVersion = detail.Application.LatestVersion
-		row.DeploymentCount = detail.Application.DeploymentCount
+	response := &adminv1.PageClusterServiceResponse{Applications: rows, Total: total}
+	if len(rows) == 0 {
+		return response, nil
 	}
-	return &adminv1.PageClusterServiceResponse{Applications: rows, Total: total}, nil
+	ids := make([]int64, 0, len(rows))
+	applications := make(map[int64]*adminv1.ClusterService, len(rows))
+	for _, row := range rows {
+		id := parseApplicationID(row.Id)
+		ids = append(ids, id)
+		applications[id] = row
+	}
+	var deployments gen.Dao
+	deployments, err = s.visibleDeployments(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	var counts []struct {
+		ClusterServiceID int64
+		Total            int32
+	}
+	err = deployments.Where(field.NewUnsafeFieldRaw("d.status<>6")).Select(field.NewUnsafeFieldRaw("d.cluster_service_id, COUNT(*) AS total")).Group(field.NewUnsafeFieldRaw("d.cluster_service_id")).Scan(&counts)
+	if err != nil {
+		return nil, err
+	}
+	for _, count := range counts {
+		applications[count.ClusterServiceID].DeploymentCount = count.Total
+	}
+	return response, nil
+}
+
+// visibleDeployments 按已授权的应用集合查询同租户、且目标项目可见的部署实例。
+func (s *ClusterServiceCase) visibleDeployments(ctx context.Context, ids []int64) (gen.Dao, error) {
+	query := new(s.deployments.Query(ctx).ClusterServiceDeployment.WithContext(ctx).DO).Unscoped().As("d").
+		Join(s.services.Query(ctx).ClusterService.As("a"), field.NewUnsafeFieldRaw("a.id=d.cluster_service_id AND a.deleted_at=0")).
+		Join(s.clusters.Query(ctx).ClusterInfo.As("c"), field.NewUnsafeFieldRaw("c.id=d.cluster_id AND c.tenant_id=a.tenant_id AND c.deleted_at=0")).
+		Where(field.NewUnsafeFieldRaw("d.cluster_service_id IN ?", ids))
+	return projectscope.Query(ctx, s.BaseCase, query, "c")
 }
 
 // GetClusterService 查询应用及其可访问的部署实例。
@@ -138,16 +168,24 @@ func (s *ClusterServiceCase) GetClusterService(ctx context.Context, req *adminv1
 			application.LatestVersion = version.Version
 		}
 	}
-	deploymentQuery := s.deployments.Query(ctx).ClusterServiceDeployment
+	var deploymentQuery gen.Dao
+	deploymentQuery, err = s.visibleDeployments(ctx, []int64{id})
+	if err != nil {
+		return nil, err
+	}
 	var deployments []*models.ClusterServiceDeployment
-	deployments, err = deploymentQuery.WithContext(ctx).Where(deploymentQuery.ClusterServiceID.Eq(id)).Order(deploymentQuery.ID.Desc()).Find()
+	err = deploymentQuery.Select(field.NewUnsafeFieldRaw("d.*")).Order(field.NewUnsafeFieldRaw("d.id DESC")).Scan(&deployments)
 	if err != nil {
 		return nil, err
 	}
 	var policies []*models.ClusterServiceUpgrade
 	if len(deployments) > 0 && !applicationExternal(application.Source) {
+		ids := make([]int64, 0, len(deployments))
+		for _, deployment := range deployments {
+			ids = append(ids, deployment.ID)
+		}
 		upgrades := s.upgrades.Query(ctx).ClusterServiceUpgrade
-		if policies, err = upgrades.WithContext(ctx).Where(upgrades.ApplicationID.Eq(id)).Find(); err != nil {
+		if policies, err = upgrades.WithContext(ctx).Where(upgrades.ApplicationID.Eq(id), upgrades.DeploymentID.In(ids...)).Find(); err != nil {
 			return nil, err
 		}
 	}
@@ -165,14 +203,6 @@ func (s *ClusterServiceCase) GetClusterService(ctx context.Context, req *adminv1
 		states[row.DeploymentID] = state
 	}
 	for _, deployment := range deployments {
-		var target *adminv1.ClusterInfo
-		target, err = getRow[adminv1.ClusterInfo](ctx, s.BaseCase, new(s.clusters.Query(ctx).ClusterInfo.WithContext(ctx).DO).Unscoped(), s.clusters, clusterinfoRead, strconv.FormatInt(deployment.ClusterID, 10))
-		if err != nil {
-			continue
-		}
-		if target.TenantId != application.TenantId {
-			continue
-		}
 		view := &adminv1.ClusterServiceDeployment{AutoUpgrade: states[deployment.ID], Id: strconv.FormatInt(deployment.ID, 10), ClusterServiceId: application.Id, ClusterId: strconv.FormatInt(deployment.ClusterID, 10), Namespace: deployment.Namespace, DesiredVersionId: applicationOptionalID(deployment.DesiredVersionID), CurrentVersionId: applicationOptionalID(deployment.CurrentVersionID), OperationId: applicationOptionalID(deployment.OperationID), Status: deployment.Status, CreatedAt: deployment.CreatedAt.Format(time.RFC3339Nano), UpdatedAt: deployment.UpdatedAt.Format(time.RFC3339Nano)}
 		if applicationExternal(application.Source) {
 			var ref applicationExternalRef
@@ -288,8 +318,11 @@ func (s *ClusterServiceCase) lockApplication(ctx context.Context, id string) (*m
 	q := s.services.Query(ctx).ClusterService
 	var row *models.ClusterService
 	row, err = q.WithContext(ctx).Where(q.ID.Eq(parsed)).Clauses(clause.Locking{Strength: "UPDATE"}).Take()
-	if err != nil {
+	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, nil, errorsx.ResourceNotFound("应用不存在或无访问权限")
+	}
+	if err != nil {
+		return nil, nil, err
 	}
 	var identity *authdata.UserTokenPayload
 	identity, _, _, err = authorizeProject(ctx, s.BaseCase, s.platform, strconv.FormatInt(row.TenantID, 10), strconv.FormatInt(row.ProjectID, 10))
@@ -398,8 +431,11 @@ func (s *ClusterServiceCase) buildDraft(ctx context.Context, app *models.Cluster
 	var baseID int64
 	if req.Id != "" {
 		version, err = q.WithContext(ctx).Where(q.ID.Eq(parseApplicationID(req.Id)), q.ClusterServiceID.Eq(app.ID)).Take()
-		if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, errorsx.ResourceNotFound("应用草稿不存在")
+		}
+		if err != nil {
+			return nil, err
 		}
 		if version.Status != 1 || version.Digest != req.ExpectedDigest {
 			return nil, errorsx.InvalidArgument("版本已发布或草稿已经变更，请刷新")
@@ -408,8 +444,11 @@ func (s *ClusterServiceCase) buildDraft(ctx context.Context, app *models.Cluster
 	} else if req.BaseVersionId != "" {
 		var base *models.ClusterServiceVersion
 		base, err = q.WithContext(ctx).Where(q.ID.Eq(parseApplicationID(req.BaseVersionId)), q.ClusterServiceID.Eq(app.ID)).Take()
-		if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, errorsx.ResourceNotFound("基础版本不存在")
+		}
+		if err != nil {
+			return nil, err
 		}
 		baseID = base.ID
 	}
@@ -526,12 +565,20 @@ func (s *ClusterServiceCase) saveApplicationResourceVersion(ctx context.Context,
 
 // GetClusterServiceVersion 查询已授权的版本及独立资源配置。
 func (s *ClusterServiceCase) GetClusterServiceVersion(ctx context.Context, req *adminv1.GetClusterServiceVersionRequest) (*adminv1.ClusterServiceVersionDetail, error) {
-	version, err := s.readApplicationVersion(ctx, req.Id)
-	if err != nil {
-		return nil, err
-	}
+	var version *models.ClusterServiceVersion
 	var resources []applicationResourceSnapshot
-	resources, err = s.loadApplicationResources(ctx, version.ID)
+	var err error
+	err = s.tx.Transaction(ctx, func(txCtx context.Context) error {
+		version, err = s.readApplicationVersion(txCtx, req.Id)
+		if err != nil {
+			return err
+		}
+		if req.ExpectedDigest != "" && version.Digest != req.ExpectedDigest {
+			return errorsx.Conflict("版本已发布或草稿已经变更，请刷新")
+		}
+		resources, err = s.loadApplicationResources(txCtx, version.ID)
+		return err
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -665,8 +712,11 @@ func (s *ClusterServiceCase) readApplicationVersion(ctx context.Context, id stri
 	q := s.versions.Query(ctx).ClusterServiceVersion
 	var version *models.ClusterServiceVersion
 	version, err = q.WithContext(ctx).Where(q.ID.Eq(parsed)).Take()
-	if err != nil {
+	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, errorsx.ResourceNotFound("应用版本不存在或无访问权限")
+	}
+	if err != nil {
+		return nil, err
 	}
 	appQuery := s.services.Query(ctx).ClusterService
 	_, err = getRow[adminv1.ClusterService](ctx, s.BaseCase, new(appQuery.WithContext(ctx).DO).Unscoped(), s.clusters, clusterServiceRead, strconv.FormatInt(version.ClusterServiceID, 10))
@@ -995,8 +1045,11 @@ func (s *ClusterServiceCase) prepareRelease(ctx context.Context, req *adminv1.Cl
 		versionQuery := s.versions.Query(ctx).ClusterServiceVersion
 		var version *models.ClusterServiceVersion
 		version, err = versionQuery.WithContext(ctx).Where(versionQuery.ID.Eq(parseApplicationID(req.VersionId)), versionQuery.ClusterServiceID.Eq(app.ID), versionQuery.Status.Eq(2)).Take()
-		if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, errorsx.ResourceNotFound("已发布的应用版本不存在")
+		}
+		if err != nil {
+			return nil, err
 		}
 		prepared.versionID = version.ID
 		versionDigest = version.Digest
@@ -1086,8 +1139,11 @@ func (s *ClusterServiceCase) ListClusterServiceReleases(ctx context.Context, req
 func (s *ClusterServiceCase) authorizedDeployment(ctx context.Context, id int64) (*models.ClusterServiceDeployment, error) {
 	q := s.deployments.Query(ctx).ClusterServiceDeployment
 	deployment, err := q.WithContext(ctx).Where(q.ID.Eq(id)).Take()
-	if err != nil {
+	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, errorsx.ResourceNotFound("部署实例不存在")
+	}
+	if err != nil {
+		return nil, err
 	}
 	appQuery := s.services.Query(ctx).ClusterService
 	var app *adminv1.ClusterService

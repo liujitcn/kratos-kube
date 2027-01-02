@@ -49,5 +49,5 @@ make -C frontend run-h5
 - [本地运行](docs/本地运行.md)
 - [开发与验证](docs/开发与验证.md)
 - [构建与部署](docs/构建与部署.md)
-- [集群洞察与智能排障能力](docs/智能排障与集群洞察能力.md)
+- [集群洞察与智能排障能力](docs/集群洞察与智能排障能力.md)
 - [MySQL 初始化与迁移](backend/migration/assets/v0.0.1/README.md)

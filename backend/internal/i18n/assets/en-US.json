@@ -1816,5 +1816,29 @@
   },
   "legacy.error.0a9df642cb8d8e17": {
     "other": "The upgrade window has closed. Waiting for the next window."
+  },
+  "legacy.error.4ce218874bc990ad": {
+    "other": "System"
+  },
+  "legacy.error.ae92dd873d5bbedd": {
+    "other": "Security"
+  },
+  "legacy.error.5f151bdced73df6a": {
+    "other": "Tasks"
+  },
+  "legacy.error.f98ea552c466cbb6": {
+    "other": "Business"
+  },
+  "legacy.error.200b4560bbf100ec": {
+    "other": "Approvals"
+  },
+  "legacy.error.ae5b1d8b2300c325": {
+    "other": "AI automation"
+  },
+  "legacy.error.74bf5da21e25e9e5": {
+    "other": "Password recovery"
+  },
+  "legacy.error.97381527cfed94d5": {
+    "other": "Alerts"
   }
 }

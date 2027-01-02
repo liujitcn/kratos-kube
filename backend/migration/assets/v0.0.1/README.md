@@ -38,7 +38,7 @@
 
 - `base_api`：为平台托管应用、版本、发布预检与部署执行相关的 11 个接口补齐 `tool_prompts` 提示词。
 - `base_config`：更新管理端（`site=2`）的 `copyright`、`icp`、`sysName`、`watermark` 和移动端（`site=3`）的 `mainTitle`、`subTitle`、`appLogo`、`privacyProtocol`、`serviceProtocol`、`captchaType` 配置。
-- `base_i18n` 修正底座运维总览、集群管理、集群列表、集群授权的已有译文。忽略冲突的初始化插入不会覆盖底座译文。
+- `base_i18n` 修正底座预置的版权、站点标题、水印、移动端主副标题、隐私政策与服务条款译文，以及性别选项、个人中心、运维总览、集群管理、集群列表和集群授权的已有译文。忽略冲突的初始化插入不会覆盖底座译文。
 - `base_menu` 按底座菜单编号调整首页、AppHome、集群管理、集群列表和集群授权。业务菜单的父级、排序、接口均在初始化数据中维护。
 - `base_role` 为默认租户的 `tenant`、`mgr` 角色补齐缺少的菜单，不重复追加已有编号。新环境分别包含 22、13 个 `kube:*` 按钮权限，保留原有底座菜单。
 

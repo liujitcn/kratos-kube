@@ -12,6 +12,13 @@ interface ImportMeta {
   readonly env: ImportMetaEnv
 }
 
+declare module '@dcloudio/uni-h5' {
+  export function useI18n(): {
+    add(locale: string, messages: Record<string, string>): void
+    setLocale(locale: string): void
+  }
+}
+
 declare module '*.uvue' {
   import type { DefineComponent } from 'vue'
 
